@@ -1,0 +1,392 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Evaluaciones y Proyecto Final - Desarrollo de Software Comercial Web">
+  <Navigation />
+  <main class="pt-24 pb-16">
+    <!-- Hero Section -->
+    <section class="py-20 px-6 bg-white border-b border-gray-200">
+      <div class="container mx-auto max-w-4xl text-center">
+        <h1 class="text-4xl md:text-5xl font-light mb-6 text-gray-900 tracking-tight">
+          Evaluaciones y Proyecto Final
+        </h1>
+        <p class="text-lg text-gray-600 leading-relaxed font-light max-w-2xl mx-auto">
+          En esta sección encontrarás las actividades de evaluación del curso, el cuestionario correspondiente y las 
+          instrucciones para presentar tu proyecto final. Lee cuidadosamente cada parte para asegurarte de cumplir con 
+          todos los requisitos.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cuestionario del Curso -->
+    <section class="py-16 px-6 bg-white">
+      <div class="container mx-auto max-w-4xl">
+        <div class="mb-8 pb-8 border-b border-gray-200">
+          <div class="flex items-center gap-3 mb-6">
+            <h2 class="text-3xl md:text-4xl font-light text-gray-900 tracking-tight">
+              1. Cuestionario del Curso
+            </h2>
+          </div>
+          
+          <div class="bg-gray-50 p-8 mb-6">
+            <p class="text-lg text-gray-700 font-light leading-relaxed mb-6">
+              Este cuestionario te ayudará a reforzar los conceptos fundamentales del desarrollo de software comercial 
+              web y la integración de servicios externos de IA.
+            </p>
+
+            <div class="mb-6">
+              <h3 class="text-xl font-light text-gray-900 mb-4 tracking-tight">Instrucciones:</h3>
+              <ul class="space-y-3">
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Puedes completar el cuestionario desde cualquier dispositivo.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Asegúrate de haber revisado los contenidos de la sección <a href="/temas" class="text-gray-900 underline hover:opacity-70 transition-opacity">Temas</a> antes de responder.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>El envío del cuestionario es obligatorio para continuar con la evaluación final.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <h3 class="text-lg font-light text-gray-900 mb-4 tracking-tight">📌 Enlace al cuestionario:</h3>
+              <a 
+                href="https://forms.google.com" 
+                target="_blank"
+                class="inline-flex items-center gap-3 px-8 py-3 bg-gray-900 text-white font-medium hover:bg-gray-800 transition-colors text-sm tracking-wide group"
+              >
+                Completar Cuestionario
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Iframe para cuestionario incrustado (descomentar y reemplazar URL cuando tengas el formulario) -->
+            <!--
+            <div class="mt-8 bg-white p-4 rounded">
+              <iframe 
+                src="URL_DEL_FORMULARIO"
+                width="100%"
+                height="900"
+                frameborder="0"
+                allowfullscreen
+                class="w-full rounded"
+              ></iframe>
+            </div>
+            -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Indicaciones del Proyecto Final -->
+    <section class="py-16 px-6 bg-gray-50">
+      <div class="container mx-auto max-w-4xl">
+        <div class="mb-8 pb-8 border-b border-gray-200">
+          <div class="flex items-center gap-3 mb-6">
+            <h2 class="text-3xl md:text-4xl font-light text-gray-900 tracking-tight">
+              2. Indicaciones del Proyecto Final
+            </h2>
+          </div>
+
+          <div class="bg-white p-8 mb-8">
+            <p class="text-lg text-gray-700 font-light leading-relaxed mb-6">
+              El proyecto final consiste en desarrollar un prototipo funcional (MVP) de un sistema web comercial que 
+              incluya un chatbot con inteligencia artificial capaz de interactuar con la aplicación de forma útil para el usuario.
+            </p>
+
+            <div class="bg-white text-gray-900 p-6 mb-6">
+              <h3 class="text-xl font-light mb-4 tracking-tight">Objetivo del proyecto</h3>
+              <p class="text-gray-700 font-light leading-relaxed">
+                Construir un sistema web comercial sencillo, funcional y bien organizado, donde un chatbot pueda realizar 
+                consultas o acciones reales dentro del sistema (por ejemplo: ver pedidos, revisar disponibilidad de productos, 
+                responder preguntas frecuentes, etc.).
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-8">
+            <!-- Componente 1 -->
+            <div class="bg-white p-8">
+              <h3 class="text-2xl font-light text-gray-900 mb-6 tracking-tight">
+                1. Sistema Web Comercial Básico
+              </h3>
+              <p class="text-gray-700 font-light mb-4">Tu sistema debe incluir como mínimo:</p>
+              <ul class="space-y-3 ml-6">
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Listado de productos, servicios o recursos.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Detalle de un producto o elemento.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Algún flujo simple (ej: agregar a un carrito, registrar un pedido, consultar información, etc.).</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Interfaz básica pero funcional.</span>
+                </li>
+              </ul>
+              <p class="text-gray-600 font-light mt-6 italic">
+                No se evaluará el diseño visual, sino la organización y funcionalidad.
+              </p>
+            </div>
+
+            <!-- Componente 2 -->
+            <div class="bg-white p-8">
+              <h3 class="text-2xl font-light text-gray-900 mb-6 tracking-tight">
+                2. Chatbot Integrado con tu Sistema
+              </h3>
+              <p class="text-gray-700 font-light mb-4">El chatbot debe:</p>
+              <ul class="space-y-3 ml-6">
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Responder preguntas relacionadas con tu aplicación.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Consultar información real del sistema (no solo responder texto genérico).</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Ejecutar acciones simples si corresponde (ej: mostrar un pedido simulado).</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Mantener coherencia en su interacción con el usuario.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Componente 3 -->
+            <div class="bg-white p-8">
+              <h3 class="text-2xl font-light text-gray-900 mb-6 tracking-tight">
+                3. Documentación Técnica Básica
+              </h3>
+              <p class="text-gray-700 font-light mb-4">Deberás entregar un archivo (PDF) con:</p>
+              <ul class="space-y-3 ml-6">
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Un diagrama simple de la estructura de tu sistema.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Una explicación breve de cómo se integra el chatbot.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Las decisiones más importantes que tomaste durante el desarrollo.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Instrucciones para ejecutar o probar tu proyecto.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Componente 4 -->
+            <div class="bg-white p-8">
+              <h3 class="text-2xl font-light text-gray-900 mb-6 tracking-tight">
+                4. Video Demostrativo
+              </h3>
+              <p class="text-gray-700 font-light mb-4">Tu video debe mostrar:</p>
+              <ul class="space-y-3 ml-6">
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>El sistema funcionando.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>El chatbot respondiendo y consultando información.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Explicación breve del flujo general.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Duración recomendada: 2 a 4 minutos.</span>
+                </li>
+              </ul>
+              <p class="text-gray-600 font-light mt-6">
+                Puedes grabarlo con Loom, OBS, Zoom, Meet o el método que prefieras.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Entrega Final del Proyecto -->
+    <section class="py-16 px-6 bg-white">
+      <div class="container mx-auto max-w-4xl">
+        <div class="mb-8 pb-8 border-b border-gray-200">
+          <div class="flex items-center gap-3 mb-6">
+            <h2 class="text-3xl md:text-4xl font-light text-gray-900 tracking-tight">
+              3. Entrega Final del Proyecto
+            </h2>
+          </div>
+
+          <p class="text-lg text-gray-700 font-light leading-relaxed mb-8">
+            Cuando tu proyecto esté listo, deberás subir tres enlaces:
+          </p>
+
+          <div class="space-y-6">
+            <!-- Repositorio GitHub -->
+            <div class="bg-gray-50 p-8">
+              <div class="flex items-center gap-3 mb-4">
+                <h3 class="text-xl font-light text-gray-900 tracking-tight">1. Repositorio en GitHub</h3>
+              </div>
+              <p class="text-gray-700 font-light mb-4">Debe contener:</p>
+              <ul class="space-y-2 ml-6">
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Código fuente organizado.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Archivo README con instrucciones breves.</span>
+                </li>
+                <li class="flex items-start gap-4 text-gray-700 font-light">
+                  <span class="text-gray-600 mt-1">•</span>
+                  <span>Cualquier configuración necesaria para ejecutar tu sistema.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Despliegue Funcional -->
+            <div class="bg-gray-50 p-8">
+              <div class="flex items-center gap-3 mb-4">
+                <h3 class="text-xl font-light text-gray-900 tracking-tight">2. Despliegue Funcional</h3>
+              </div>
+              <p class="text-gray-700 font-light mb-4">Tu proyecto debe estar accesible en línea usando plataformas como:</p>
+              <ul class="flex flex-wrap gap-3">
+                <li class="px-4 py-2 bg-white text-gray-700 font-light text-sm">Vercel</li>
+                <li class="px-4 py-2 bg-white text-gray-700 font-light text-sm">Netlify</li>
+                <li class="px-4 py-2 bg-white text-gray-700 font-light text-sm">Railway</li>
+                <li class="px-4 py-2 bg-white text-gray-700 font-light text-sm">Render</li>
+              </ul>
+              <p class="text-gray-600 font-light mt-4 italic">
+                Esto permite al docente evaluar el funcionamiento sin necesidad de instalar nada.
+              </p>
+            </div>
+
+            <!-- Video Demostrativo -->
+            <div class="bg-gray-50 p-8">
+              <div class="flex items-center gap-3 mb-4">
+                <h3 class="text-xl font-light text-gray-900 tracking-tight">3. Video Demostrativo</h3>
+              </div>
+              <p class="text-gray-700 font-light mb-4">Subido preferentemente a:</p>
+              <ul class="flex flex-wrap gap-3">
+                <li class="px-4 py-2 bg-white text-gray-700 font-light text-sm">Google Drive</li>
+                <li class="px-4 py-2 bg-white text-gray-700 font-light text-sm">YouTube (oculto)</li>
+                <li class="px-4 py-2 bg-white text-gray-700 font-light text-sm">Loom</li>
+              </ul>
+              <p class="text-gray-600 font-light mt-4 italic">
+                Asegúrate de que el enlace esté público o con acceso permitido.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plataforma de Entrega -->
+    <section class="py-16 px-6 bg-gray-50">
+      <div class="container mx-auto max-w-4xl">
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-6">
+            <h2 class="text-3xl md:text-4xl font-light text-gray-900 tracking-tight">
+              4. Plataforma de Entrega
+            </h2>
+          </div>
+
+          <div class="bg-white p-8">
+            <p class="text-lg text-gray-700 font-light leading-relaxed mb-6">
+              Puedes entregar tus enlaces en el formulario correspondiente dentro de esta página o en el medio que indique el docente.
+            </p>
+
+            <div class="mt-6">
+              <h3 class="text-lg font-light text-gray-900 mb-4 tracking-tight">Enlace para enviar tu proyecto final:</h3>
+              <a 
+                href="https://forms.google.com" 
+                target="_blank"
+                class="inline-flex items-center gap-3 px-8 py-3 bg-gray-900 text-white font-medium hover:bg-gray-800 transition-colors text-sm tracking-wide group"
+              >
+                Enviar Proyecto Final
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recomendaciones Finales -->
+    <section class="py-16 px-6 bg-white">
+      <div class="container mx-auto max-w-4xl">
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-6">
+            <h2 class="text-3xl md:text-4xl font-light text-gray-900 tracking-tight">
+              5. Recomendaciones Finales
+            </h2>
+          </div>
+
+          <div class="bg-gray-50 p-8">
+            <ul class="space-y-4">
+              <li class="flex items-start gap-4 text-gray-700 font-light">
+                <span class="text-gray-600 mt-1">•</span>
+                <span>Revisa primero la página <a href="/temas" class="text-gray-900 underline hover:opacity-70 transition-opacity">Temas</a> para asegurarte de entender los conceptos necesarios.</span>
+              </li>
+              <li class="flex items-start gap-4 text-gray-700 font-light">
+                <span class="text-gray-600 mt-1">•</span>
+                <span>Consulta los <a href="/recursos" class="text-gray-900 underline hover:opacity-70 transition-opacity">Recursos</a> para reforzar habilidades específicas.</span>
+              </li>
+              <li class="flex items-start gap-4 text-gray-700 font-light">
+                <span class="text-gray-600 mt-1">•</span>
+                <span>Planifica tu proyecto por etapas:</span>
+              </li>
+            </ul>
+
+            <div class="ml-8 mt-4 mb-6">
+              <ol class="space-y-2 text-gray-700 font-light list-decimal list-inside">
+                <li>Diseño del sistema</li>
+                <li>Construcción del backend</li>
+                <li>Integración del chatbot</li>
+                <li>Pruebas</li>
+                <li>Documentación</li>
+                <li>Grabación del video</li>
+              </ol>
+            </div>
+
+            <ul class="space-y-4">
+              <li class="flex items-start gap-4 text-gray-700 font-light">
+                <span class="text-gray-600 mt-1">•</span>
+                <span>No esperes hasta el último momento para desplegar la aplicación.</span>
+              </li>
+              <li class="flex items-start gap-4 text-gray-700 font-light">
+                <span class="text-gray-600 mt-1">•</span>
+                <span>Si tienes dudas, utiliza la sección <a href="/contacto" class="text-gray-900 underline hover:opacity-70 transition-opacity">Contacto</a> para comunicarte con el docente.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+

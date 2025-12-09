@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Hero from '../components/Hero';
+import MisionCurso from '../components/MisionCurso';
+import ResumenCurso from '../components/ResumenCurso';
+import CompetenciaCentral from '../components/CompetenciaCentral';
+import DirigidoA from '../components/DirigidoA';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Desarrollo de Software Comercial Web - Pedro Anze">
+  <Navigation />
+  <Hero client:load />
+  <MisionCurso client:load />
+  <ResumenCurso client:load />
+  <CompetenciaCentral client:load />
+  <DirigidoA client:load />
+  <Footer />
+</Layout>
+
