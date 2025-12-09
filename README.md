@@ -2,6 +2,8 @@
 
 Plataforma educativa desarrollada con Astro, Tailwind CSS 4 y Motion para el curso de Desarrollo de Software Comercial Web.
 
+> **Instructor:** Lic. Pedro Anze
+
 ## 🚀 Características
 
 - ⚡ **Astro** - Framework web moderno y rápido
