@@ -1,12 +1,12 @@
 ---
-import '../styles/global.css';
+import "../styles/global.css";
 
 interface Props {
   title: string;
   description?: string;
 }
 
-const { title, description = 'Curso de Desarrollo de Software Comercial Web - Integración de IA, arquitectura desacoplada y desarrollo profesional' } = Astro.props;
+const { title, description = "Portafolio de Pedro Anze" } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,13 +17,18 @@ const { title, description = 'Curso de Desarrollo de Software Comercial Web - In
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
   </head>
-  <body class="bg-white text-gray-900">
-    <slot />
+  <body class="bg-slate-50 text-slate-900">
+    <main class="min-h-screen flex items-center justify-center">
+      <slot />
+    </main>
   </body>
 </html>
 
@@ -31,9 +36,8 @@ const { title, description = 'Curso de Desarrollo de Software Comercial Web - In
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: "Inter", system-ui, sans-serif;
   }
 </style>
-

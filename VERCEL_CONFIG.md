@@ -35,3 +35,4 @@ Si tienes problemas con Vercel, Netlify es más simple:
    - Publish directory: `dist`
 4. Deploy automático ✨
 
+
