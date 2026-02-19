@@ -1,6 +1,7 @@
 ---
 import { ViewTransitions } from "astro:transitions";
 import "../styles/global.css";
+import Loader from "../components/Loader.astro";
 
 interface Props {
   title: string;
@@ -36,6 +37,7 @@ const {
     <ViewTransitions />
   </head>
   <body>
+    <Loader />
     <slot />
 
     <script is:inline>

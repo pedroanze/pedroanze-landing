@@ -1,0 +1,66 @@
+---
+
+---
+
+<div
+  id="loader"
+  class="fixed inset-0 z-[100] flex items-center justify-center bg-light-bg dark:bg-dark-bg transition-opacity duration-700 pointer-events-none"
+>
+  <div class="flex flex-col items-center gap-4">
+    <div class="text-sm font-medium tracking-[0.2em] uppercase animate-pulse">
+      Pedro Anze
+    </div>
+    <div class="w-12 h-[1px] bg-gray-ultra-dim overflow-hidden relative">
+      <div
+        class="absolute inset-0 bg-light-text dark:bg-dark-text translate-x-[-100%] animate-loading-bar"
+      >
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes loading-bar {
+    0% {
+      transform: translateX(-100%);
+    }
+    50% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-loading-bar {
+    animation: loading-bar 2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+</style>
+
+<script is:inline>
+  function initLoader() {
+    const loader = document.getElementById("loader");
+    if (!loader) return;
+
+    // Reset visibility if it was hidden (for view transitions)
+    loader.style.opacity = "1";
+    loader.style.pointerEvents = "auto";
+
+    setTimeout(() => {
+      loader.style.opacity = "0";
+      loader.style.pointerEvents = "none";
+
+      // Remove from DOM after transition to avoid any interaction issues
+      setTimeout(() => {
+        // We only hide it to keep the DOM structure stable during view transitions if needed
+        // but pointer-events-none is enough.
+      }, 700);
+    }, 2000);
+  }
+
+  // Initial load
+  initLoader();
+
+  // Handle View Transitions
+  document.addEventListener("astro:after-swap", initLoader);
+</script>

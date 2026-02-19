@@ -1,5 +1,5 @@
 ---
-import { Github, Linkedin, Sun, Moon } from "lucide-astro";
+import { Github, Linkedin, Instagram, Sun, Moon } from "lucide-astro";
 const { lang } = Astro.props;
 ---
 
@@ -25,20 +25,28 @@ const { lang } = Astro.props;
     <!-- Center: Socials -->
     <div class="flex justify-center gap-4 relative z-20">
       <a
-        href="https://github.com/pedroanze"
+        href="https://github.com/pedroanze/"
         target="_blank"
         aria-label="GitHub"
-        class="hover:text-light-text dark:hover:text-dark-text transition-colors"
+        class="hover:text-light-text dark:hover:text-dark-text transition-colors group"
       >
         <Github size={16} strokeWidth={1.5} />
       </a>
       <a
-        href="https://linkedin.com/in/pedroanze"
+        href="https://www.linkedin.com/in/pedroanze/"
         target="_blank"
         aria-label="LinkedIn"
         class="hover:text-light-text dark:hover:text-dark-text transition-colors"
       >
         <Linkedin size={16} strokeWidth={1.5} />
+      </a>
+      <a
+        href="https://www.instagram.com/pedroanze_/"
+        target="_blank"
+        aria-label="Instagram"
+        class="hover:text-light-text dark:hover:text-dark-text transition-colors"
+      >
+        <Instagram size={16} strokeWidth={1.5} />
       </a>
     </div>
 
