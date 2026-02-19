@@ -25,30 +25,30 @@ const { lang } = Astro.props;
     </div>
 
     <!-- Center: Socials -->
-    <div class="flex justify-center gap-4 relative z-20">
+    <div class="flex justify-center gap-6 relative z-20">
       <a
         href="https://github.com/pedroanze/"
         target="_blank"
         aria-label="GitHub"
-        class="hover:text-light-text dark:hover:text-dark-text transition-colors group"
+        class="hover:text-light-text dark:hover:text-dark-text transition-colors group p-2"
       >
-        <Github size={16} strokeWidth={1.5} />
+        <Github size={20} strokeWidth={1.5} />
       </a>
       <a
         href="https://www.linkedin.com/in/pedroanze/"
         target="_blank"
         aria-label="LinkedIn"
-        class="hover:text-light-text dark:hover:text-dark-text transition-colors"
+        class="hover:text-light-text dark:hover:text-dark-text transition-colors p-2"
       >
-        <Linkedin size={16} strokeWidth={1.5} />
+        <Linkedin size={20} strokeWidth={1.5} />
       </a>
       <a
         href="https://www.instagram.com/pedroanze_/"
         target="_blank"
         aria-label="Instagram"
-        class="hover:text-light-text dark:hover:text-dark-text transition-colors"
+        class="hover:text-light-text dark:hover:text-dark-text transition-colors p-2"
       >
-        <Instagram size={16} strokeWidth={1.5} />
+        <Instagram size={20} strokeWidth={1.5} />
       </a>
     </div>
 
@@ -56,11 +56,11 @@ const { lang } = Astro.props;
     <div class="flex justify-end relative z-20">
       <button
         id="theme-toggle"
-        class="flex items-center gap-2 hover:opacity-100 transition-opacity cursor-pointer p-1 -m-1"
+        class="flex items-center gap-2 hover:opacity-100 transition-opacity cursor-pointer p-2 -mr-2"
         aria-label="Toggle theme"
       >
-        <Sun class="hidden dark:block w-4 h-4 text-white" strokeWidth={1.5} />
-        <Moon class="dark:hidden w-4 h-4 text-black" strokeWidth={1.5} />
+        <Sun class="hidden dark:block w-5 h-5 text-white" strokeWidth={1.5} />
+        <Moon class="dark:hidden w-5 h-5 text-black" strokeWidth={1.5} />
       </button>
     </div>
   </div>
