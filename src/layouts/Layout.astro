@@ -84,6 +84,29 @@ const {
         applyTheme(getTheme());
       });
     </script>
+
+    <script>
+      import mixpanel from "mixpanel-browser";
+
+      mixpanel.init("4a230c7646df0e947cec6dc64b308ca6", {
+        autocapture: true,
+        record_sessions_percent: 100,
+      });
+
+      mixpanel.track("Page View", {
+        type: "Landing Page",
+      });
+
+      // Force identify to flush the people queue
+      mixpanel.identify(mixpanel.get_distinct_id());
+
+      // Set people properties so they show up in the "Users" tab
+      mixpanel.people.set({
+        $last_seen: new Date().toISOString(),
+        Language: document.documentElement.lang || "unknown",
+        "Initial Status": "Anonymous Landing Visitor",
+      });
+    </script>
   </body>
 </html>
 
