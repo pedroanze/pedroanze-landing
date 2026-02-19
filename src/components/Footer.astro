@@ -11,12 +11,14 @@ const { lang } = Astro.props;
     <div class="flex gap-2 relative z-20">
       <a
         href="/en/"
+        onclick="localStorage.setItem('language', 'en')"
         class={`${lang === "en" ? "text-light-text dark:text-white" : "text-gray-dim/30 dark:text-gray-dim/40"}`}
         >EN</a
       >
       <span class="opacity-20">/</span>
       <a
         href="/es/"
+        onclick="localStorage.setItem('language', 'es')"
         class={`${lang === "es" ? "text-light-text dark:text-white" : "text-gray-dim/30 dark:text-gray-dim/40"}`}
         >ES</a
       >
