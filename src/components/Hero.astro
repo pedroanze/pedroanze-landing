@@ -1,0 +1,83 @@
+---
+import { useTranslations } from "../i18n/utils";
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Mock data for previews
+const articles = [
+  { title: "Building a Design System", date: "2024" },
+  { title: "Distributed Systems at Scale", date: "2023" },
+];
+
+const project = {
+  title: "Command menu component",
+  desc: "React library for command palettes.",
+};
+---
+
+<div class="container-minimal space-y-24 relative z-0">
+  <!-- Header & Bio -->
+  <header>
+    <div class="text-base font-medium mb-4">{t("site.name")}</div>
+    <p class="text-base text-gray-dim leading-relaxed max-w-lg">
+      <span class="text-inherit font-medium text-light-text dark:text-dark-text"
+        >{t("site.tagline")}</span
+      >
+      {t("site.bio")}
+    </p>
+  </header>
+
+  <!-- Navigation Links -->
+  <nav class="flex flex-col gap-4 text-base font-medium">
+    <a href={`/${lang}/about`} class="link-arrow">
+      <span>→ {t("nav.about")}</span>
+    </a>
+    <a href={`/${lang}/blog`} class="link-arrow">
+      <span>→ {t("nav.blog")}</span>
+    </a>
+    <a href={`/${lang}/experience`} class="link-arrow">
+      <span>→ {t("nav.experience")}</span>
+    </a>
+    <a href={`/${lang}/projects`} class="link-arrow">
+      <span>→ {t("nav.projects")}</span>
+    </a>
+  </nav>
+
+  <!-- Previews -->
+  <div class="space-y-16">
+    <section>
+      <h2 class="mono-small mb-6">{t("section.articles")}</h2>
+      <ul class="space-y-4">
+        {
+          articles.map((post) => (
+            <li class="flex justify-between items-baseline group">
+              <a
+                href="#"
+                class="text-sm border-b border-transparent group-hover:border-gray-dim transition-all"
+              >
+                {post.title}
+              </a>
+              <span class="mono-small opacity-50">{post.date}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="mono-small mb-6">{t("section.featured")}</h2>
+      <div class="group">
+        <a
+          href="#"
+          class="text-sm font-medium border-b border-transparent group-hover:border-gray-dim transition-all"
+        >
+          {project.title}
+        </a>
+        <p class="text-sm text-gray-dim mt-1">
+          {project.desc}
+        </p>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+---
+import { useTranslations } from "../i18n/utils";
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<header
+  class="max-w-3xl mx-auto px-6 pt-24 pb-12 flex justify-between items-center bg-transparent"
+>
+  <div class="text-xs font-medium tracking-wide uppercase text-gray-soft">
+    {t("site.name")}
+  </div>
+
+  <div class="flex items-center gap-4">
+    <div
+      class="flex items-center gap-1.5 px-3 py-1 bg-white/5 rounded-full border border-white/10"
+    >
+      <a
+        href="/en/"
+        class={`text-[10px] font-bold transition-all ${lang === "en" ? "text-white" : "text-gray-dim hover:text-gray-soft"}`}
+      >
+        EN
+      </a>
+      <span class="text-white/10 text-[10px]">/</span>
+      <a
+        href="/es/"
+        class={`text-[10px] font-bold transition-all ${lang === "es" ? "text-white" : "text-gray-dim hover:text-gray-soft"}`}
+      >
+        ES
+      </a>
+    </div>
+  </div>
+</header>

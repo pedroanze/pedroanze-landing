@@ -1,43 +1,87 @@
 ---
+import { ViewTransitions } from "astro:transitions";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description?: string;
+  lang?: string;
 }
 
-const { title, description = "Portafolio de Pedro Anze" } = Astro.props;
+const {
+  title,
+  description = "Systems Engineer & UI/UX Specialist - Portfolio",
+  lang = "en",
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Fonts: Inter + Mono fallback for Geist -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
+
     <title>{title}</title>
+    <ViewTransitions />
   </head>
-  <body class="bg-slate-50 text-slate-900">
-    <main class="min-h-screen flex items-center justify-center">
-      <slot />
-    </main>
+  <body>
+    <slot />
+
+    <script is:inline>
+      const getTheme = () => {
+        if (
+          typeof localStorage !== "undefined" &&
+          localStorage.getItem("theme")
+        ) {
+          return localStorage.getItem("theme");
+        }
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      };
+
+      const applyTheme = (theme) => {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+        localStorage.setItem("theme", theme);
+      };
+
+      // Initial set
+      applyTheme(getTheme());
+
+      // Global toggle function
+      window.toggleTheme = () => {
+        const currentTheme = document.documentElement.classList.contains("dark")
+          ? "dark"
+          : "light";
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+        applyTheme(newTheme);
+      };
+
+      // Re-apply on view transitions
+      document.addEventListener("astro:after-swap", () => {
+        applyTheme(getTheme());
+      });
+    </script>
   </body>
 </html>
 
 <style is:global>
   html {
     scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: "Inter", system-ui, sans-serif;
   }
 </style>
