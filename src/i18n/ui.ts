@@ -18,6 +18,9 @@ export const ui = {
     "section.featured": "Featured project",
     "footer.theme.light": "Light",
     "footer.theme.dark": "Dark",
+    "404.title": "404 - Not Found",
+    "404.message": "The page you're looking for doesn't exist.",
+    "404.back": "→ Back Home",
   },
   es: {
     "site.name": "Pedro Anze",
@@ -32,5 +35,8 @@ export const ui = {
     "section.featured": "Proyecto destacado",
     "footer.theme.light": "Claro",
     "footer.theme.dark": "Oscuro",
+    "404.title": "404 - No Encontrado",
+    "404.message": "La página que buscas no existe.",
+    "404.back": "→ Volver al Inicio",
   },
 } as const;
