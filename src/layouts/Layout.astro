@@ -38,6 +38,11 @@ const {
   </head>
   <body>
     <Loader />
+    <div
+      class="fixed top-0 left-0 right-0 h-24 z-40 bg-light-bg/60 dark:bg-dark-bg/60 backdrop-blur-md pointer-events-none"
+      style="mask-image: linear-gradient(to bottom, black 0%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);"
+    >
+    </div>
     <slot />
 
     <script is:inline>
