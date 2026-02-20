@@ -20,10 +20,7 @@ export const ui = {
     "nav.blog": "Blog",
     "nav.experience": "Experience",
     "nav.projects": "Projects",
-    "section.articles": "Latest articles",
-    "section.featured": "Featured project",
-    "footer.theme.light": "Light",
-    "footer.theme.dark": "Dark",
+
     "404.title": "404 - Not Found",
     "404.message": "The page you're looking for doesn't exist.",
     "404.back": "→ Back Home",
@@ -42,10 +39,7 @@ export const ui = {
     "nav.blog": "Blog",
     "nav.experience": "Experiencia",
     "nav.projects": "Proyectos",
-    "section.articles": "Últimos artículos",
-    "section.featured": "Proyecto destacado",
-    "footer.theme.light": "Claro",
-    "footer.theme.dark": "Oscuro",
+
     "404.title": "404 - No Encontrado",
     "404.message": "La página que buscas no existe.",
     "404.back": "→ Volver al Inicio",

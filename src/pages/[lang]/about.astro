@@ -10,27 +10,122 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 const t = useTranslations(lang);
+
+const isEs = lang === "es";
+
+const experience = [
+  {
+    role: isEs ? "CTO & Co-Fundador" : "CTO & Co-Founder",
+    company: "Favorcito",
+    period: "2021 — 2024",
+    description: isEs
+      ? "Lideré el equipo técnico desde cero hasta escalar la plataforma a más de 20,000 usuarios activos. Diseñé la arquitectura, coordiné las releases y balanceé la deuda técnica con la velocidad de entrega."
+      : "Led the technical team from scratch, scaling the platform to over 20,000 active users. Designed the architecture, coordinated releases, and balanced technical debt with delivery speed.",
+  },
+  {
+    role: isEs ? "Docente Universitario" : "University Lecturer",
+    company: isEs ? "Unidad Académica Campesina de Camiri (UAC-C)" : "UAC-C",
+    period: "2022 — Present",
+    description: isEs
+      ? "Dicto materias de programación y sistemas. Creo que transferir conocimiento es una de las formas más efectivas de impactar un ecosistema a largo plazo."
+      : "Teaching programming and systems courses. I believe knowledge transfer is one of the most effective ways to impact an ecosystem long-term.",
+  },
+  {
+    role: isEs ? "Organizador" : "Organizer",
+    company: "GDG Tarija",
+    period: "2023 — Present",
+    description: isEs
+      ? "Organizo eventos, charlas y talleres para la comunidad de desarrolladores de Tarija. Mi objetivo es crear espacios donde los profesionales puedan conectar, aprender y crecer."
+      : "Organizing events, talks, and workshops for the developer community in Tarija. My goal is to create spaces where professionals can connect, learn, and grow.",
+  },
+  {
+    role: isEs ? "Desarrollador Freelance" : "Freelance Developer",
+    company: isEs ? "Proyectos Independientes" : "Independent Projects",
+    period: "2019 — Present",
+    description: isEs
+      ? "He colaborado con startups y empresas regionales para construir productos digitales desde cero. Mi enfoque siempre es entregar valor real, no solo líneas de código."
+      : "Collaborated with startups and regional businesses to build digital products from scratch. My focus is always on delivering real value, not just lines of code.",
+  },
+];
+
+const skills = {
+  frontend: ["TypeScript", "React", "Astro", "Vue.js", "TailwindCSS"],
+  backend: ["Node.js", "Express", "Firebase", "PostgreSQL", "REST APIs"],
+  tools: ["Git", "Figma", "Mixpanel", "Notion", "GCP"],
+};
 ---
 
 <Layout title={`${t("nav.about")} | Pedro Anze`} lang={lang}>
-  <main class="container-minimal space-y-16">
-    <header>
-      <div class="text-base font-medium mb-4">{t("nav.about")}</div>
-      <p class="text-base text-gray-dim leading-relaxed max-w-lg">
+  <main class="container-minimal space-y-16 pb-24">
+    <!-- Header -->
+    <header class="space-y-4">
+      <div class="text-base font-medium">{t("nav.about")}</div>
+      <p class="text-base text-gray-dim leading-relaxed max-w-2xl">
         {
-          lang === "es"
-            ? "Próximamente: Una sección detallada sobre mi trayectoria y enfoque."
-            : "Coming soon: A detailed section about my background and approach."
+          isEs
+            ? "Soy un desarrollador y líder técnico con más de 5 años construyendo productos digitales en latinoamérica. Mi enfoque combina ejecución técnica de alta calidad con una visión orientada al impacto real."
+            : "I'm a developer and technical leader with over 5 years building digital products in Latin America. My approach combines high-quality technical execution with a vision oriented toward real-world impact."
         }
       </p>
     </header>
 
-    <nav class="flex flex-col gap-4 text-sm">
+    <!-- Experience -->
+    <section class="space-y-8">
+      <h2 class="mono-small">
+        {isEs ? "Experiencia" : "Experience"}
+      </h2>
+      <ul class="space-y-10">
+        {
+          experience.map((item) => (
+            <li class="grid grid-cols-[1fr_auto] gap-4 group">
+              <div>
+                <div class="text-sm font-medium mb-1">{item.role}</div>
+                <div class="mono-small mb-3">{item.company}</div>
+                <p class="text-sm text-gray-dim leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+              <div class="mono-small opacity-30 text-right whitespace-nowrap">
+                {item.period}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Skills -->
+    <section class="space-y-6">
+      <h2 class="mono-small">
+        {isEs ? "Herramientas" : "Toolset"}
+      </h2>
+      <div class="space-y-4">
+        {
+          Object.entries(skills).map(([category, items]) => (
+            <div class="flex gap-4 items-start">
+              <span class="mono-small opacity-30 w-20 shrink-0">
+                {category}
+              </span>
+              <div class="flex flex-wrap gap-2">
+                {items.map((skill) => (
+                  <span class="text-xs px-2 py-1 border border-gray-dim/20 rounded text-gray-dim hover:border-gray-dim/50 transition-colors">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Back nav -->
+    <nav>
       <a
         href={`/${lang}/`}
-        class="text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors"
+        class="text-sm text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors"
       >
-        ← {lang === "es" ? "Volver" : "Back"}
+        ← {isEs ? "Volver" : "Back"}
       </a>
     </nav>
   </main>
