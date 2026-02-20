@@ -15,7 +15,7 @@ export const ui = {
     "site.bio.p3":
       "Outside of work, my main driver is the growth of the tech community. As an organizer at GDG Tarija, I’m dedicated to creating spaces where other developers can connect and learn. I believe technology only fulfills its purpose when it creates a social and professional impact on the people around it.",
     "site.bio.p4":
-      '<a href="mailto:pedro@example.com" class="text-black dark:text-white border-b border-gray-dim/30 hover:border-gray-dim transition-colors">Reach out</a> if you want to talk about leadership, development, or if you\'re looking to collaborate on projects that boost the ecosystem.',
+      '<a href="mailto:pedro2528anze@gmail.com" class="text-black dark:text-white border-b border-gray-dim/30 hover:border-gray-dim transition-colors">Reach out</a> if you want to talk about leadership, development, or if you\'re looking to collaborate on projects that boost the ecosystem.',
     "nav.about": "About me",
     "nav.blog": "Blog",
     "nav.experience": "Experience",
@@ -37,7 +37,7 @@ export const ui = {
     "site.bio.p3":
       "Fuera de lo laboral, mi motor es el crecimiento de la comunidad tecnológica. Como organizador del GDG Tarija, me dedico a crear espacios donde otros desarrolladores puedan conectar y aprender. Creo que la tecnología solo cumple su propósito cuando genera un impacto social y profesional en quienes la rodean.",
     "site.bio.p4":
-      '<a href="mailto:pedro@example.com" class="text-black dark:text-white border-b border-gray-dim/30 hover:border-gray-dim transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o si buscas colaborar en proyectos que impulsen el ecosistema.',
+      '<a href="mailto:pedro2528anze@gmail.com" class="text-black dark:text-white border-b border-gray-dim/30 hover:border-gray-dim transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o si buscas colaborar en proyectos que impulsen el ecosistema.',
     "nav.about": "Sobre mí",
     "nav.blog": "Blog",
     "nav.experience": "Experiencia",

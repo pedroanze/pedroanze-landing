@@ -88,7 +88,8 @@ const {
     <script>
       import mixpanel from "mixpanel-browser";
 
-      mixpanel.init("4a230c7646df0e947cec6dc64b308ca6", {
+      const token = import.meta.env.PUBLIC_MIXPANEL_TOKEN;
+      mixpanel.init(token, {
         autocapture: true,
         record_sessions_percent: 100,
       });
