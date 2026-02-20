@@ -15,43 +15,86 @@ const isEs = lang === "es";
 
 const experience = [
   {
-    role: isEs ? "CTO & Co-Fundador" : "CTO & Co-Founder",
+    role: "CTO & Co-Founder",
     company: "Favorcito",
-    period: "2021 — 2024",
-    description: isEs
-      ? "Lideré el equipo técnico desde cero hasta escalar la plataforma a más de 20,000 usuarios activos. Diseñé la arquitectura, coordiné las releases y balanceé la deuda técnica con la velocidad de entrega."
-      : "Led the technical team from scratch, scaling the platform to over 20,000 active users. Designed the architecture, coordinated releases, and balanced technical debt with delivery speed.",
+    location: "Remote",
+    period: "Jan 2025 — Feb 2026",
+    bullets: isEs
+      ? [
+          "Lideré el diseño y desarrollo de agentes de matching con IA, automatizando la asignación de talento y reduciendo cuellos de botella operativos.",
+          "Definí y ejecuté la estrategia técnica para las plataformas web y móvil, priorizando escalabilidad y velocidad de iteración.",
+          "Lideré el equipo de desarrollo, estableciendo la arquitectura, estándares y procesos de entrega.",
+          "La plataforma escaló a más de 20,000 trabajadores registrados y 40+ empresas, incluyendo fintechs y grandes corporaciones.",
+        ]
+      : [
+          "Led the design and development of AI-driven matching agents, automating talent-to-business allocation and reducing operational bottlenecks.",
+          "Defined and executed the technical strategy for web and mobile platforms, prioritizing scalability and fast iteration.",
+          "Led and coordinated the development team, setting architecture, standards, and delivery processes.",
+          "The platform scaled to 20,000+ registered workers and 40+ partner companies, including fintechs and large enterprises.",
+        ],
+    tech: ["Flutter", "React", "Google Cloud", "Firebase", "Vertex AI", "n8n"],
   },
   {
-    role: isEs ? "Docente Universitario" : "University Lecturer",
-    company: isEs ? "Unidad Académica Campesina de Camiri (UAC-C)" : "UAC-C",
-    period: "2022 — Present",
-    description: isEs
-      ? "Dicto materias de programación y sistemas. Creo que transferir conocimiento es una de las formas más efectivas de impactar un ecosistema a largo plazo."
-      : "Teaching programming and systems courses. I believe knowledge transfer is one of the most effective ways to impact an ecosystem long-term.",
+    role: isEs ? "Ingeniero de Software" : "Software Engineer",
+    company: "Universidad Católica Boliviana",
+    location: "Cochabamba",
+    period: "Apr 2024 — Dec 2024",
+    bullets: isEs
+      ? [
+          "Lideré el desarrollo de repoUCB, un repositorio documental académico-administrativo utilizado por ~40 directores de carrera y personal administrativo.",
+          "Gestioné y optimicé el acceso a un repositorio de más de 10,000 documentos administrativos y académicos.",
+          "Reduje el tiempo promedio de búsqueda de documentos de 1 minuto a 10 segundos.",
+        ]
+      : [
+          "Led the development of repoUCB, an academic and administrative document repository used by ~40 career directors and administrative staff.",
+          "Managed and optimized access to a repository of 10,000+ academic and administrative documents.",
+          "Reduced average document search time from 1 minute to 10 seconds.",
+        ],
+    tech: ["React", "Tailwind CSS", "Spring Boot", "PostgreSQL", "Nginx"],
   },
+];
+
+const volunteer = [
   {
     role: isEs ? "Organizador" : "Organizer",
     company: "GDG Tarija",
-    period: "2023 — Present",
+    period: "May 2022 — Present",
     description: isEs
-      ? "Organizo eventos, charlas y talleres para la comunidad de desarrolladores de Tarija. Mi objetivo es crear espacios donde los profesionales puedan conectar, aprender y crecer."
-      : "Organizing events, talks, and workshops for the developer community in Tarija. My goal is to create spaces where professionals can connect, learn, and grow.",
-  },
-  {
-    role: isEs ? "Desarrollador Freelance" : "Freelance Developer",
-    company: isEs ? "Proyectos Independientes" : "Independent Projects",
-    period: "2019 — Present",
-    description: isEs
-      ? "He colaborado con startups y empresas regionales para construir productos digitales desde cero. Mi enfoque siempre es entregar valor real, no solo líneas de código."
-      : "Collaborated with startups and regional businesses to build digital products from scratch. My focus is always on delivering real value, not just lines of code.",
+      ? "Organizo la comunidad tecnológica más importante de Tarija. Eventos, workshops gratuitos y charlas sobre blockchain, IA y desarrollo de software."
+      : "Organizing the most prominent tech community in Tarija. Free events, workshops, and talks on blockchain, AI, and software development.",
   },
 ];
 
 const skills = {
-  frontend: ["TypeScript", "React", "Astro", "Vue.js", "TailwindCSS"],
-  backend: ["Node.js", "Express", "Firebase", "PostgreSQL", "REST APIs"],
-  tools: ["Git", "Figma", "Mixpanel", "Notion", "GCP"],
+  Languages: ["JavaScript", "TypeScript", "Dart", "Java", "Python", "PHP"],
+  Technologies: [
+    "React",
+    "Astro",
+    "Flutter",
+    "Node.js",
+    "Spring Boot",
+    "Firebase",
+    "PostgreSQL",
+    "Google Cloud",
+    "Supabase",
+    "n8n",
+  ],
+  Tools: ["Figma", "GitHub", "Notion", "Vertex AI", "Nginx", "WordPress"],
+  Soft: isEs
+    ? [
+        "Liderazgo",
+        "Toma de decisiones",
+        "Trabajo en equipo",
+        "Hablar en público",
+        "Adaptabilidad",
+      ]
+    : [
+        "Leadership",
+        "Decision-making",
+        "Teamwork",
+        "Public Speaking",
+        "Adaptability",
+      ],
 };
 ---
 
@@ -63,30 +106,44 @@ const skills = {
       <p class="text-base text-gray-dim leading-relaxed max-w-2xl">
         {
           isEs
-            ? "Soy un desarrollador y líder técnico con más de 5 años construyendo productos digitales en latinoamérica. Mi enfoque combina ejecución técnica de alta calidad con una visión orientada al impacto real."
-            : "I'm a developer and technical leader with over 5 years building digital products in Latin America. My approach combines high-quality technical execution with a vision oriented toward real-world impact."
+            ? "Ingeniero de Sistemas, CTO y co-fundador con experiencia construyendo y escalando productos web y móvil para startups en etapa temprana. Especializado en plataformas B2B, liderazgo técnico y operaciones automatizadas."
+            : "Systems Engineer, CTO and co-founder with experience building and scaling web and mobile products for early-stage startups. Strong background in B2B platforms, technical leadership, and automation-driven operations."
         }
       </p>
     </header>
 
-    <!-- Experience -->
-    <section class="space-y-8">
-      <h2 class="mono-small">
-        {isEs ? "Experiencia" : "Experience"}
-      </h2>
-      <ul class="space-y-10">
+    <!-- Work Experience -->
+    <section class="space-y-10">
+      <h2 class="mono-small">{isEs ? "Experiencia" : "Experience"}</h2>
+      <ul class="space-y-12">
         {
           experience.map((item) => (
-            <li class="grid grid-cols-[1fr_auto] gap-4 group">
-              <div>
-                <div class="text-sm font-medium mb-1">{item.role}</div>
-                <div class="mono-small mb-3">{item.company}</div>
-                <p class="text-sm text-gray-dim leading-relaxed">
-                  {item.description}
-                </p>
+            <li class="space-y-4">
+              <div class="flex justify-between items-start gap-4">
+                <div>
+                  <div class="text-sm font-medium">{item.role}</div>
+                  <div class="mono-small mt-0.5">
+                    {item.company} · {item.location}
+                  </div>
+                </div>
+                <div class="mono-small opacity-30 text-right whitespace-nowrap shrink-0">
+                  {item.period}
+                </div>
               </div>
-              <div class="mono-small opacity-30 text-right whitespace-nowrap">
-                {item.period}
+              <ul class="space-y-2">
+                {item.bullets.map((bullet) => (
+                  <li class="text-sm text-gray-dim leading-relaxed flex gap-2">
+                    <span class="opacity-30 shrink-0 mt-0.5">—</span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="flex flex-wrap gap-2 pt-1">
+                {item.tech.map((t) => (
+                  <span class="text-xs px-2 py-0.5 border border-gray-dim/20 rounded text-gray-dim">
+                    {t}
+                  </span>
+                ))}
               </div>
             </li>
           ))
@@ -94,16 +151,61 @@ const skills = {
       </ul>
     </section>
 
+    <!-- Education -->
+    <section class="space-y-6">
+      <h2 class="mono-small">{isEs ? "Educación" : "Education"}</h2>
+      <div class="flex justify-between items-start gap-4">
+        <div>
+          <div class="text-sm font-medium">
+            {isEs ? "Ingeniería de Sistemas" : "Systems Engineering"}
+          </div>
+          <div class="mono-small mt-0.5">Universidad Católica Boliviana</div>
+          <p class="text-sm text-gray-dim mt-3 leading-relaxed max-w-lg">
+            {
+              isEs
+                ? 'Participante en el ACM ICPC con el equipo "Strong Byte" (Java y C), clasificado 3 veces en las finales sudamericanas. Miembro activo de la sociedad científica. Instructor de cursos de GitHub y despliegue de proyectos. Promedio académico 85/100.'
+                : 'Participant in ACM ICPC with team "Strong Byte" (Java and C), classified 3 times in South Finals. Active member of the scientific society. GitHub course instructor and project deployment. Academic average 85/100.'
+            }
+          </p>
+        </div>
+        <div
+          class="mono-small opacity-30 text-right whitespace-nowrap shrink-0"
+        >
+          2020 — 2024
+        </div>
+      </div>
+    </section>
+
+    <!-- Volunteer -->
+    <section class="space-y-6">
+      <h2 class="mono-small">{isEs ? "Voluntariado" : "Volunteer"}</h2>
+      {
+        volunteer.map((item) => (
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <div class="text-sm font-medium">
+                {item.role} · {item.company}
+              </div>
+              <p class="text-sm text-gray-dim mt-2 leading-relaxed max-w-lg">
+                {item.description}
+              </p>
+            </div>
+            <div class="mono-small opacity-30 text-right whitespace-nowrap shrink-0">
+              {item.period}
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
     <!-- Skills -->
     <section class="space-y-6">
-      <h2 class="mono-small">
-        {isEs ? "Herramientas" : "Toolset"}
-      </h2>
+      <h2 class="mono-small">{isEs ? "Herramientas" : "Toolset"}</h2>
       <div class="space-y-4">
         {
           Object.entries(skills).map(([category, items]) => (
             <div class="flex gap-4 items-start">
-              <span class="mono-small opacity-30 w-20 shrink-0">
+              <span class="mono-small opacity-30 w-24 shrink-0">
                 {category}
               </span>
               <div class="flex flex-wrap gap-2">
@@ -119,7 +221,7 @@ const skills = {
       </div>
     </section>
 
-    <!-- Back nav -->
+    <!-- Back -->
     <nav>
       <a
         href={`/${lang}/`}
