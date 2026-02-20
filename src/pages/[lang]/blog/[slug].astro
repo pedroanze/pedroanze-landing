@@ -1,0 +1,95 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Footer from "../../../components/Footer.astro";
+import { languages } from "../../../i18n/ui";
+import { getPosts, getPostBySlug } from "../../../lib/notion";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const paths = [];
+
+  for (const lang of Object.keys(languages)) {
+    for (const post of posts) {
+      if (post.slug) {
+        paths.push({
+          params: { lang, slug: post.slug },
+          props: { postMetadata: post },
+        });
+      }
+    }
+  }
+
+  return paths;
+}
+
+const { lang, slug } = Astro.params;
+const post = await getPostBySlug(slug);
+
+if (!post) {
+  return Astro.redirect(`/${lang}/404`);
+}
+---
+
+<Layout title={`${post.metadata.title} | Blog`} lang={lang || "en"}>
+  <main class="container-minimal pb-24">
+    <header class="mb-12">
+      <a
+        href={`/${lang}/blog`}
+        class="text-sm text-gray-dim hover:text-black dark:hover:text-white transition-colors mb-8 inline-block"
+      >
+        ← {lang === "es" ? "Volver al blog" : "Back to blog"}
+      </a>
+
+      <h1 class="text-3xl font-medium mb-4">{post.metadata.title}</h1>
+      <div class="flex gap-4 mono-small opacity-50">
+        <span>{post.metadata.date}</span>
+        <div class="flex gap-2">
+          {post.metadata.tags.map((tag: string) => <span>#{tag}</span>)}
+        </div>
+      </div>
+    </header>
+
+    <article class="prose prose-minimal dark:prose-invert max-w-none">
+      <div set:html={post.content} />
+    </article>
+  </main>
+  <Footer lang={lang} />
+</Layout>
+
+<style is:global>
+  /* Minimal prose styles */
+  .prose-minimal {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .prose-minimal p {
+    margin-bottom: 1.5rem;
+  }
+  .prose-minimal h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-light-text);
+  }
+  .dark .prose-minimal h2 {
+    color: var(--color-dark-text);
+  }
+  .prose-minimal ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .prose-minimal li {
+    margin-bottom: 0.5rem;
+  }
+  .prose-minimal code {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+  }
+  .dark .prose-minimal code {
+    background: rgba(255, 255, 255, 0.1);
+  }
+</style>

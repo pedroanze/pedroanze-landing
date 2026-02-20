@@ -1,0 +1,93 @@
+import { Client } from "@notionhq/client";
+import { NotionToMarkdown } from "notion-to-md";
+import { marked } from "marked";
+
+const notion = new Client({ auth: import.meta.env.NOTION_TOKEN });
+const n2m = new NotionToMarkdown({ notionClient: notion });
+
+const DATABASE_ID = import.meta.env.NOTION_DATABASE_ID;
+
+export interface Post {
+  id: string;
+  title: string;
+  slug: string;
+  date: string;
+  tags: string[];
+  status: string;
+}
+
+export const getPosts = async (): Promise<Post[]> => {
+  if (!DATABASE_ID) {
+    console.error("NOTION_DATABASE_ID is not defined in .env");
+    return [];
+  }
+
+  try {
+    const response = await notion.databases.query({
+      database_id: DATABASE_ID,
+      filter: {
+        property: "Status",
+        select: {
+          equals: "Active",
+        },
+      },
+      sorts: [
+        {
+          property: "PublicationDate",
+          direction: "descending",
+        },
+      ],
+    });
+
+    return response.results.map((page: any) => ({
+      id: page.id,
+      title: page.properties.Title?.title[0]?.plain_text || "Untitled",
+      slug: page.properties.Slug?.rich_text[0]?.plain_text || "",
+      date: page.properties.PublicationDate?.date?.start || "",
+      tags:
+        page.properties.Tags?.multi_select.map(
+          (t: { name: string }) => t.name,
+        ) || [],
+      status: page.properties.Status?.select?.name || "Inactive",
+    }));
+  } catch (error) {
+    console.error("Error fetching posts from Notion:", error);
+    return [];
+  }
+};
+
+export const getPostBySlug = async (slug: string) => {
+  if (!DATABASE_ID) return null;
+
+  try {
+    const response = await notion.databases.query({
+      database_id: DATABASE_ID,
+      filter: {
+        property: "Slug",
+        rich_text: {
+          equals: slug,
+        },
+      },
+    });
+
+    if (response.results.length === 0) return null;
+
+    const page = response.results[0] as any;
+    const mdblocks = await n2m.pageToMarkdown(page.id);
+    const mdString = n2m.toMarkdownString(mdblocks);
+    const htmlContent = await marked(mdString.parent);
+
+    return {
+      metadata: {
+        id: page.id,
+        title: page.properties.Title?.title[0]?.plain_text || "Untitled",
+        date: page.properties.PublicationDate?.date?.start || "",
+        tags: page.properties.Tags?.multi_select.map((t: any) => t.name) || [],
+      },
+      content: htmlContent,
+    };
+  } catch (error) {
+    console.error(`Error fetching post with slug ${slug}:`, error);
+    return null;
+  }
+};
