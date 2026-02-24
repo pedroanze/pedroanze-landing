@@ -9,7 +9,7 @@ export const ui = {
   en: {
     "site.name": "Pedro Anze",
     "site.bio.p1":
-      'I’m a software engineer and technical leader. Currently, I focus on building polished web products with a refined user experience. I was the CTO and co-founder of Favorcito, where I helped scale a platform to over 20,000 users. Drawing from that journey, I share my wins and setbacks as a developer, leader, and founder on my <a href="/en/blog" class="text-black dark:text-white border-b border-gray-dim/30 hover:border-gray-dim transition-colors">blog</a>.',
+      'I’m a software engineer and technical leader. Currently, I focus on building polished web products with a refined user experience. I was the CTO and co-founder of Favorcito, where I helped scale a platform to over 50,000 users. Drawing from that journey, I share my wins and setbacks as a developer, leader, and founder on my <a href="/en/blog" class="text-black dark:text-white border-b border-gray-dim/30 hover:border-gray-dim transition-colors">blog</a>.',
     "site.bio.p2":
       'I’ve spent the last few years working within the startup ecosystem and academia, facing the challenge of delivering high-quality software at a fast pace. I specialize in Frontend development, but my vision is always on the complete product and how technology can optimize real-world processes. If you want to learn more about my trajectory and the challenges I’ve solved, you can check out my <a href="/en/about" class="text-black dark:text-white border-b border-gray-dim/30 hover:border-gray-dim transition-colors">professional experience</a>.',
     "site.bio.p3":
@@ -28,7 +28,7 @@ export const ui = {
   es: {
     "site.name": "Pedro Anze",
     "site.bio.p1":
-      'Soy ingeniero de software y líder técnico. Actualmente, me enfoco en construir productos web con una experiencia de usuario refinada. Fui CTO y co-fundador de Favorcito, donde ayudé a escalar una plataforma para más de 20,000 personas. Basándome en ese recorrido, me gusta compartir mis victorias y derrotas como desarrollador, líder y founder en mi <a href="/es/blog" class="text-black dark:text-white border-b border-gray-dim/30 hover:border-gray-dim transition-colors">blog</a>.',
+      'Soy ingeniero de software y líder técnico. Actualmente, me enfoco en construir productos web con una experiencia de usuario refinada. Fui CTO y co-fundador de Favorcito, donde ayudé a escalar una plataforma para más de 50,000 personas. Basándome en ese recorrido, me gusta compartir mis victorias y derrotas como desarrollador, líder y founder en mi <a href="/es/blog" class="text-black dark:text-white border-b border-gray-dim/30 hover:border-gray-dim transition-colors">blog</a>.',
     "site.bio.p2":
       'He pasado los últimos años trabajando en el ecosistema de startups y en la academia, enfrentando el desafío de entregar software de calidad en tiempos récord. Me especializo en el desarrollo Frontend, pero mi visión siempre está en el producto completo y en cómo la tecnología puede optimizar procesos reales. Si quieres conocer más sobre mi trayectoria y los retos que he resuelto, puedes revisar mi <a href="/es/about" class="text-black dark:text-white border-b border-gray-dim/30 hover:border-gray-dim transition-colors">experiencia profesional</a>.',
     "site.bio.p3":
