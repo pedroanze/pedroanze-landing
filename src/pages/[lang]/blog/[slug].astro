@@ -140,6 +140,7 @@ const { lang, slug } = Astro.params;
     if (container.dataset.fetching === "true") return;
     container.dataset.fetching = "true";
 
+    const lang = container.getAttribute("data-lang") || "en";
     const slug = container.getAttribute("data-slug");
 
     if (!slug) return;
@@ -216,6 +217,18 @@ const { lang, slug } = Astro.params;
         // Update content
         const contentEl = document.getElementById("post-content");
         if (contentEl) contentEl.innerHTML = post.content;
+
+        // Track page view in Mixpanel
+        import("mixpanel-browser")
+          .then(({ default: mixpanel }) => {
+            mixpanel.track("Article View", {
+              "Article Title": post.metadata.title,
+              Slug: slug,
+              Language: lang,
+              Author: post.metadata.author || "Unknown",
+            });
+          })
+          .catch((e) => console.error("Mixpanel error", e));
       })
       .catch((err) => {
         console.error("Error loading post:", err);
