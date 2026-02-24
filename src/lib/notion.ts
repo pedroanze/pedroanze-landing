@@ -14,6 +14,7 @@ export interface Post {
   date: string;
   tags: string[];
   status: string;
+  bannerImage?: string;
 }
 
 export const getPosts = async (): Promise<Post[]> => {
@@ -49,6 +50,15 @@ export const getPosts = async (): Promise<Post[]> => {
           (t: { name: string }) => t.name,
         ) || [],
       status: page.properties.Status?.select?.name || "Inactive",
+      bannerImage:
+        page.properties.BannerImage?.url ||
+        page.properties.BannerImage?.rich_text?.[0]?.plain_text ||
+        page.properties.BannerImage?.rich_text?.[0]?.href ||
+        page.properties.BannerImage?.files?.[0]?.file?.url ||
+        page.properties.BannerImage?.files?.[0]?.external?.url ||
+        page.cover?.file?.url ||
+        page.cover?.external?.url ||
+        "",
     }));
   } catch (error) {
     console.error("Error fetching posts from Notion:", error);
@@ -83,6 +93,24 @@ export const getPostBySlug = async (slug: string) => {
         title: page.properties.Title?.title[0]?.plain_text || "Untitled",
         date: page.properties.PublicationDate?.date?.start || "",
         tags: page.properties.Tags?.multi_select.map((t: any) => t.name) || [],
+        author:
+          page.properties.Author?.rich_text?.[0]?.plain_text ||
+          page.properties.Author?.people?.[0]?.name ||
+          page.properties.CreatedBy?.created_by?.name ||
+          "Pedro Anze",
+        authorImage:
+          page.properties.Author?.people?.[0]?.avatar_url ||
+          page.properties.CreatedBy?.created_by?.avatar_url ||
+          "",
+        bannerImage:
+          page.properties.BannerImage?.url ||
+          page.properties.BannerImage?.rich_text?.[0]?.plain_text ||
+          page.properties.BannerImage?.rich_text?.[0]?.href ||
+          page.properties.BannerImage?.files?.[0]?.file?.url ||
+          page.properties.BannerImage?.files?.[0]?.external?.url ||
+          page.cover?.file?.url ||
+          page.cover?.external?.url ||
+          "",
       },
       content: htmlContent,
     };
