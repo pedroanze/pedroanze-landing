@@ -9,7 +9,9 @@ const t = useTranslations(lang);
   <!-- Header & Bio -->
   <header class="space-y-6">
     <div class="text-base font-medium">{t("site.name")}</div>
-    <div class="text-base text-gray-600 leading-relaxed max-w-2xl space-y-4">
+    <div
+      class="text-base text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl space-y-4"
+    >
       <p set:html={t("site.bio.p1")} />
       <p set:html={t("site.bio.p2")} />
       <p set:html={t("site.bio.p3")} />
