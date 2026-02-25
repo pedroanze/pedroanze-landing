@@ -11,11 +11,10 @@ const t = useTranslations(lang);
     <div class="text-base font-medium">{t("site.name")}</div>
     <div
       class="text-base text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl space-y-4"
-    >
-      <p set:html={t("site.bio.p1")} />
-      <p set:html={t("site.bio.p2")} />
-      <p set:html={t("site.bio.p3")} />
-      <p set:html={t("site.bio.p4")} />
-    </div>
+      <p
+      set:html={t("site.bio.p1")}
+    />
+    <p set:html={t("site.bio.p2")} />
+    <p set:html={t("site.bio.p3")} />
   </header>
 </div>

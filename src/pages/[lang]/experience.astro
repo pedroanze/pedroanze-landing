@@ -10,27 +10,250 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 const t = useTranslations(lang);
+
+const isEs = lang === "es";
+
+const experience = [
+  {
+    role: "CTO & Co-Founder",
+    company: "Favorcito",
+    location: "Remote",
+    period: isEs ? "Enero 2024 — Presente" : "January 2024 — Present",
+    bullets: isEs
+      ? [
+          "Como CTO, transformo visiones de negocio en plataformas escalables. Lidero un equipo de 10 desarrolladores enfocado en automatización e inteligencia artificial.",
+          "Escalabilidad: Llevé la plataforma a más de 50,000 usuarios y logré una expansión regional en LATAM.",
+          "IA y Automatización: Diseñé agentes operacionales con Vertex AI y n8n para optimizar el matching operativo.",
+          "Estrategia: Defino la arquitectura de sistemas priorizando la confiabilidad y la velocidad de entrega.",
+        ]
+      : [
+          "As CTO, I transform business visions into scalable platforms. I lead a team of 10 developers focused on automation and artificial intelligence.",
+          "Scalability: Scaled the platform to over 50,000 users and achieved a regional expansion in LATAM.",
+          "AI & Automation: Designed operational agents with Vertex AI and n8n to optimize operational matching.",
+          "Strategy: Defining system architecture while prioritizing reliability and delivery speed.",
+        ],
+    tech: ["Flutter", "React", "Google Cloud", "Firebase", "Vertex AI", "n8n"],
+  },
+  {
+    role: "Software Engineer & AI Developer",
+    company: "Universidad Católica Boliviana",
+    location: "Cochabamba",
+    period: isEs ? "Abril 2024 — Diciembre 2024" : "April 2024 — December 2024",
+    bullets: isEs
+      ? [
+          "Lideré la modernización del sistema documental académico incorporando optimización avanzada y desarrollo de inteligencia artificial.",
+          "Optimización e IA: Gestioné un repositorio de 10,000+ documentos, reduciendo el tiempo de búsqueda de 1 minuto a 10 segundos.",
+          "Impacto: Automaticé procesos de recuperación de información, mejorando drásticamente la eficiencia administrativa.",
+        ]
+      : [
+          "Led the modernization of the academic document system, incorporating advanced optimization and AI development.",
+          "Optimization & AI: Managed a repository of 10,000+ documents, reducing search time from 1 minute to 10 seconds.",
+          "Impact: Automated information retrieval processes, drastically improving administrative efficiency.",
+        ],
+    tech: [
+      "React",
+      "Tailwind CSS",
+      "Spring Boot",
+      "PostgreSQL",
+      "Nginx",
+      "Ubuntu",
+    ],
+  },
+  {
+    role: isEs ? "Desarrollador Web Freelance" : "Freelance Web Developer",
+    company: "Independent",
+    location: "Remote",
+    period: isEs ? "Enero 2023 — Presente" : "January 2023 — Present",
+    bullets: isEs
+      ? [
+          "Soluciones digitales personalizadas para empresas, con foco en rendimiento y posicionamiento.",
+          "Desarrollo y SEO: Creación de sitios responsivos que mejoraron la retención de usuarios gracias a una reducción del 40% en tiempos de carga.",
+        ]
+      : [
+          "Custom digital solutions for businesses, focusing on performance and SEO.",
+          "Development & SEO: Creation of responsive sites that improved user retention through a 40% reduction in loading times.",
+        ],
+    tech: ["React", "Astro", "Tailwind CSS", "WordPress", "Vercel"],
+  },
+];
+
+const awards = isEs
+  ? [
+      {
+        title: "Premio Joven Emprendedor (2025)",
+        description:
+          "Otorgado por la ciudad de Tarija por el impacto social y mérito alcanzado con Favorcito.",
+      },
+      {
+        title: "ACM ICPC / Strong Byte (2020 — 2024)",
+        description:
+          "3 veces clasificado a las Finales Sudamericanas de programación competitiva.",
+      },
+    ]
+  : [
+      {
+        title: "Youth Entrepreneur Award (2025)",
+        description:
+          "Awarded by the city of Tarija for the social impact and merit achieved with Favorcito.",
+      },
+      {
+        title: "ACM ICPC / Strong Byte (2020 — 2024)",
+        description:
+          "Qualified 3 times for the South American Regional Finals in competitive programming.",
+      },
+    ];
+
+const volunteer = [
+  {
+    role: isEs ? "Organizador" : "Organizer",
+    company: "Google Developer Group Tarija",
+    period: isEs ? "2022 — Presente" : "2022 — Present",
+    description: isEs
+      ? "Impulso el ecosistema tecnológico local liderando la organización de hackatones, talleres y eventos de gran escala. Mi labor se centra en fomentar el desarrollo de software y la adopción de tecnologías emergentes, creando espacios donde la innovación y el talento conectan para resolver retos actuales. (ᵔᵕᵔ)"
+      : "Boosting the local tech ecosystem by leading the organization of large-scale hackathons, workshops, and events. My work focuses on fostering software development and the adoption of emerging technologies, creating spaces where innovation and talent connect to solve modern challenges. (ᵔᵕᵔ)",
+  },
+];
+
+const skills = [
+  "JavaScript",
+  "TypeScript",
+  "Dart",
+  "Java",
+  "C++",
+  "PHP",
+  "Python",
+  "React",
+  "Next JS",
+  "Astro",
+  "Tailwind CSS",
+  "Flutter",
+  "Google Cloud",
+  "SQL",
+  "PostgreSQL",
+  "Spring Boot",
+  "Firebase",
+  "n8n",
+  "Vertex AI",
+  "Figma",
+  "GitHub",
+];
 ---
 
 <Layout title={`${t("nav.experience")} | Pedro Anze`} lang={lang}>
-  <main class="container-minimal space-y-16">
-    <header>
-      <div class="text-base font-medium mb-4">{t("nav.experience")}</div>
-      <p class="text-base text-gray-dim leading-relaxed max-w-lg">
+  <main class="container-minimal space-y-16 pb-24">
+    <!-- Header -->
+    <header class="space-y-4">
+      <div class="text-base font-medium">{t("nav.experience")}</div>
+      <p class="text-base text-gray-dim leading-relaxed max-w-2xl">
         {
-          lang === "es"
-            ? "Próximamente: Un detalle cronológico de mi experiencia profesional."
-            : "Coming soon: A chronological detail of my professional experience."
+          isEs
+            ? "Mi enfoque está en construir productos de alto rendimiento que resuelvan problemas reales. Desde la programación competitiva hasta el liderazgo en startups, mi prioridad siempre ha sido la misma: diseñar software escalable, iterar con rapidez y generar un impacto medible en la experiencia del usuario. ^ ^"
+            : "My focus is on building high-performance products that solve real problems. From competitive programming to startup leadership, my priority has always been the same: designing scalable software, iterating fast, and generating a measurable impact on user experience. ^ ^"
         }
       </p>
     </header>
 
-    <nav class="flex flex-col gap-4 text-sm">
+    <!-- Work Experience -->
+    <section class="space-y-10">
+      <h2 class="mono-small">{isEs ? "Experiencia" : "Experience"}</h2>
+      <ul class="space-y-12">
+        {
+          experience.map((item) => (
+            <li class="space-y-4">
+              <div class="flex justify-between items-start gap-4 flex-col sm:flex-row">
+                <div>
+                  <div class="text-sm font-medium">
+                    {item.company} <span class="opacity-50 mx-1">/</span>{" "}
+                    {item.role}
+                  </div>
+                </div>
+                <div class="mono-small opacity-30 text-left sm:text-right whitespace-nowrap shrink-0 mt-1 sm:mt-0">
+                  {item.period}
+                </div>
+              </div>
+              <ul class="space-y-3 pt-2">
+                {item.bullets.map((bullet) => (
+                  <li class="text-sm text-gray-dim leading-relaxed flex gap-3">
+                    <span class="opacity-30 shrink-0 mt-[0.35rem] h-1.5 w-1.5 rounded-full bg-current" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="flex flex-wrap gap-2 pt-3">
+                {item.tech.map((t) => (
+                  <span class="text-xs px-2 py-0.5 border border-gray-dim/20 rounded text-gray-dim">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Awards -->
+    <section class="space-y-6">
+      <h2 class="mono-small">
+        {isEs ? "Premios y Reconocimientos" : "Awards & Recognitions"}
+      </h2>
+      <ul class="space-y-6">
+        {
+          awards.map((item) => (
+            <li class="space-y-1">
+              <div class="text-sm font-medium">{item.title}</div>
+              <div class="text-sm text-gray-dim leading-relaxed">
+                {item.description}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Volunteer -->
+    <section class="space-y-6">
+      <h2 class="mono-small">
+        {isEs ? "Voluntariado & Comunidad" : "Volunteer & Community"}
+      </h2>
+      {
+        volunteer.map((item) => (
+          <div class="flex flex-col space-y-2">
+            <div>
+              <div class="text-sm font-medium">
+                {item.company} <span class="opacity-50 mx-1">/</span>{" "}
+                {item.role} <span class="opacity-50 ml-1">({item.period})</span>
+              </div>
+              <p class="text-sm text-gray-dim mt-3 leading-relaxed max-w-2xl">
+                {item.description}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <!-- Skills -->
+    <section class="space-y-6">
+      <h2 class="mono-small">{isEs ? "Skills" : "Skills"}</h2>
+      <div class="flex flex-wrap gap-2">
+        {
+          skills.map((skill) => (
+            <span class="text-xs px-2.5 py-1 border border-gray-dim/20 rounded text-gray-dim hover:border-gray-dim/50 transition-colors">
+              {skill}
+            </span>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Back -->
+    <nav class="pt-4">
       <a
         href={`/${lang}/`}
-        class="text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors"
+        class="text-sm text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors"
       >
-        ← {lang === "es" ? "Volver" : "Back"}
+        ← {isEs ? "Volver al inicio" : "Back to Home"}
       </a>
     </nav>
   </main>
