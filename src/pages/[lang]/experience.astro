@@ -35,7 +35,7 @@ const experience = [
     tech: ["Flutter", "React", "Google Cloud", "Firebase", "Vertex AI", "n8n"],
   },
   {
-    role: "Software Engineer & AI Developer",
+    role: "AI & Software Developer",
     company: "Universidad Católica Boliviana",
     location: "Cochabamba",
     period: isEs ? "Abril 2024 — Diciembre 2024" : "April 2024 — December 2024",
@@ -144,7 +144,9 @@ const skills = [
     <!-- Header -->
     <header class="space-y-4">
       <div class="text-base font-medium">{t("nav.experience")}</div>
-      <p class="text-base text-gray-dim leading-relaxed max-w-2xl">
+      <p
+        class="text-base text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl"
+      >
         {
           isEs
             ? "Mi enfoque está en construir productos de alto rendimiento que resuelvan problemas reales. Desde la programación competitiva hasta el liderazgo en startups, mi prioridad siempre ha sido la misma: diseñar software escalable, iterar con rapidez y generar un impacto medible en la experiencia del usuario. ^ ^"
@@ -167,13 +169,13 @@ const skills = [
                     {item.role}
                   </div>
                 </div>
-                <div class="mono-small opacity-30 text-left sm:text-right whitespace-nowrap shrink-0 mt-1 sm:mt-0">
+                <div class="font-mono text-xs text-gray-500 dark:text-gray-400 text-left sm:text-right whitespace-nowrap shrink-0 mt-1 sm:mt-0 uppercase tracking-widest">
                   {item.period}
                 </div>
               </div>
               <ul class="space-y-3 pt-2">
                 {item.bullets.map((bullet) => (
-                  <li class="text-sm text-gray-dim leading-relaxed flex gap-3">
+                  <li class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed flex gap-3">
                     <span class="opacity-30 shrink-0 mt-[0.35rem] h-1.5 w-1.5 rounded-full bg-current" />
                     <span>{bullet}</span>
                   </li>
@@ -202,7 +204,7 @@ const skills = [
           awards.map((item) => (
             <li class="space-y-1">
               <div class="text-sm font-medium">{item.title}</div>
-              <div class="text-sm text-gray-dim leading-relaxed">
+              <div class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
                 {item.description}
               </div>
             </li>
@@ -222,9 +224,12 @@ const skills = [
             <div>
               <div class="text-sm font-medium">
                 {item.company} <span class="opacity-50 mx-1">/</span>{" "}
-                {item.role} <span class="opacity-50 ml-1">({item.period})</span>
+                {item.role}{" "}
+                <span class="text-gray-500 dark:text-gray-400 font-normal ml-1">
+                  ({item.period})
+                </span>
               </div>
-              <p class="text-sm text-gray-dim mt-3 leading-relaxed max-w-2xl">
+              <p class="text-sm text-gray-700 dark:text-gray-300 mt-3 leading-relaxed max-w-2xl">
                 {item.description}
               </p>
             </div>
