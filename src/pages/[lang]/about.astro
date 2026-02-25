@@ -19,7 +19,7 @@ const content = isEs
       section1Text1:
         "Más que un ingeniero, soy un curioso empedernido. Me considero alguien apasionado por la tecnología, fan de cada nuevo lanzamiento y del liderazgo de equipos. Mi motor es aportar en proyectos que realmente muevan la aguja.",
       section1Text2:
-        'Cuando apago la terminal, soy un chef experimental en la cocina, un entusiasta del gimnasio y un melómano. Si buscas un buen "flow" para programar, mi recomendación obligatoria es [Daft Punk - Instant Crush]. También me verás disfrutando de la vida social, el levantamiento de jarras y una buena charla entre amigos. :)',
+        'Cuando apago la terminal, soy un chef experimental en la cocina, un entusiasta del gimnasio y un melómano. Si buscas un buen "flow" para programar, mi recomendación obligatoria es [Daft Punk - Touch]. También me verás disfrutando de la vida social, el levantamiento de jarras y una buena charla entre amigos. :)',
 
       section2Title: "Donde la lógica se puso a prueba",
       section2Text1:
@@ -53,7 +53,7 @@ const content = isEs
       section1Text1:
         "More than just an engineer, I’m a lifelong learner. I consider myself someone truly passionate about technology, a fan of every new product launch, and a firm believer in team leadership. My main driver is contributing to projects that actually move the needle.",
       section1Text2:
-        'When I turn off the terminal, I’m an experimental chef in the kitchen, a gym enthusiast, and a total melomaniac. If you’re looking for a good "flow" while coding, my mandatory recommendation is [Daft Punk - Instant Crush]. You’ll also find me enjoying social life, "lifting jars" (cheers!), and having great conversations with friends. :)',
+        'When I turn off the terminal, I’m an experimental chef in the kitchen, a gym enthusiast, and a total melomaniac. If you’re looking for a good "flow" while coding, my mandatory recommendation is [Daft Punk - Touch]. You’ll also find me enjoying social life, "lifting jars" (cheers!), and having great conversations with friends. :)',
 
       section2Title: "Where logic was put to the test",
       section2Text1:
@@ -104,7 +104,7 @@ const content = isEs
           {content.section1Text2}
         </p>
         <div
-          class="mt-8 rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-800"
+          class="mt-8 rounded-2xl overflow-hidden bg-gray-100 dark:bg-zinc-800/50 ring-1 ring-gray-200/50 dark:ring-white/10"
         >
           <iframe
             style="border-radius:12px"
@@ -131,14 +131,16 @@ const content = isEs
         <p class="text-base text-gray-dim leading-relaxed">
           {content.section2Text2}
         </p>
-        <figure class="mt-8 space-y-3">
+        <figure class="mt-8 space-y-4">
           <div
-            class="w-full aspect-video bg-gray-200 dark:bg-zinc-800 rounded-xl overflow-hidden flex items-center justify-center border border-gray-200 dark:border-zinc-800"
+            class="w-full bg-gray-100 dark:bg-zinc-800/50 rounded-2xl overflow-hidden ring-1 ring-gray-200/50 dark:ring-white/10"
           >
-            <!-- image placeholder -->
-            <span class="text-gray-400 dark:text-gray-500 font-mono text-sm"
-              >[ IMAGE PLACEHOLDER ]</span
-            >
+            <img
+              src="https://res.cloudinary.com/dkoqe8las/image/upload/v1771983630/pedroanze_icpc_rrc4zb.png"
+              alt={content.section2ImageAlt}
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
           </div>
           <figcaption class="mono-small opacity-50 text-center">
             {content.section2ImageCaption}
@@ -157,14 +159,16 @@ const content = isEs
         <p class="text-base text-gray-dim leading-relaxed">
           {content.section3Text2}
         </p>
-        <figure class="mt-8 space-y-3">
+        <figure class="mt-8 space-y-4">
           <div
-            class="w-full aspect-video bg-gray-200 dark:bg-zinc-800 rounded-xl overflow-hidden flex items-center justify-center border border-gray-200 dark:border-zinc-800"
+            class="w-full bg-gray-100 dark:bg-zinc-800/50 rounded-2xl overflow-hidden ring-1 ring-gray-200/50 dark:ring-white/10"
           >
-            <!-- image placeholder -->
-            <span class="text-gray-400 dark:text-gray-500 font-mono text-sm"
-              >[ IMAGE PLACEHOLDER ]</span
-            >
+            <img
+              src="https://res.cloudinary.com/dkoqe8las/image/upload/v1771983630/pedroanze_favorcito_psv8pt.png"
+              alt={content.section3ImageAlt}
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
           </div>
           <figcaption class="mono-small opacity-50 text-center">
             {content.section3ImageCaption}
@@ -183,14 +187,16 @@ const content = isEs
         <p class="text-base text-gray-dim leading-relaxed">
           {content.section4Text2}
         </p>
-        <figure class="mt-8 space-y-3">
+        <figure class="mt-8 space-y-4">
           <div
-            class="w-full aspect-video bg-gray-200 dark:bg-zinc-800 rounded-xl overflow-hidden flex items-center justify-center border border-gray-200 dark:border-zinc-800"
+            class="w-full bg-gray-100 dark:bg-zinc-800/50 rounded-2xl overflow-hidden ring-1 ring-gray-200/50 dark:ring-white/10"
           >
-            <!-- image placeholder -->
-            <span class="text-gray-400 dark:text-gray-500 font-mono text-sm"
-              >[ IMAGE PLACEHOLDER ]</span
-            >
+            <img
+              src="https://res.cloudinary.com/dkoqe8las/image/upload/v1771983631/pedroanze_charlas_sl3rgw.png"
+              alt={content.section4ImageAlt}
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
           </div>
           <figcaption class="mono-small opacity-50 text-center">
             {content.section4ImageCaption}
