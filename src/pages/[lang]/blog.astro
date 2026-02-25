@@ -50,7 +50,7 @@ const t = useTranslations(lang);
       {/* Dynamic Content */}
       <div id="dynamic-content" class="hidden">
         {/* Filters */}
-        <div class="flex flex-wrap gap-2 mb-10 hidden" id="tag-filters"></div>
+        <div class="hidden flex-wrap gap-2 mb-10" id="tag-filters"></div>
 
         {/* Posts */}
         <ul class="space-y-10" id="blog-posts"></ul>
@@ -162,6 +162,7 @@ const t = useTranslations(lang);
         ).sort();
         if (filtersContainer && tags.length > 0) {
           filtersContainer.classList.remove("hidden");
+          filtersContainer.classList.add("flex");
           filtersContainer.innerHTML = `
             <button class="tag-btn cursor-pointer py-1.5 px-4 rounded-full text-xs sm:text-sm font-medium transition-colors bg-gray-900 text-white dark:bg-white dark:text-black" data-tag="all">
               ${lang === "es" ? "Todos" : "All"}

@@ -17,7 +17,6 @@ export const ui = {
     "nav.about": "About me",
     "nav.blog": "Blog",
     "nav.experience": "Experience",
-    "nav.projects": "Projects",
 
     "404.title": "404 - Not Found",
     "404.message": "The page you're looking for doesn't exist.",
@@ -34,7 +33,6 @@ export const ui = {
     "nav.about": "Sobre mí",
     "nav.blog": "Blog",
     "nav.experience": "Experiencia",
-    "nav.projects": "Proyectos",
 
     "404.title": "404 - No Encontrado",
     "404.message": "La página que buscas no existe.",

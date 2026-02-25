@@ -91,9 +91,7 @@ const content = isEs
       <div class="text-base font-medium">{t("nav.about")}</div>
     </header>
 
-    <article
-      class="prose prose-minimal dark:prose-invert max-w-none space-y-16"
-    >
+    <article class="max-w-none space-y-16">
       <!-- Section 1: Intro -->
       <section class="space-y-6">
         <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0">
@@ -213,12 +211,3 @@ const content = isEs
   </main>
   <Footer lang={lang} />
 </Layout>
-
-<style is:global>
-  .prose-minimal p {
-    margin-bottom: 0;
-  }
-  .prose-minimal figure {
-    margin: 0;
-  }
-</style>
