@@ -12,7 +12,13 @@ const { lang } = Astro.params;
 const t = useTranslations(lang);
 ---
 
-<Layout title={`${t("nav.blog")} | Pedro Anze`} lang={lang}>
+<Layout
+  title={`${t("nav.blog")} | Pedro Anze`}
+  description={lang === "es"
+    ? "Blog de Pedro Anze — Artículos sobre ingeniería de software, liderazgo técnico, UI/UX y desarrollo de productos."
+    : "Pedro Anze's blog — Articles on software engineering, technical leadership, UI/UX, and product development."}
+  lang={lang}
+>
   <main class="container-minimal space-y-12">
     <header>
       <div class="text-base font-medium mb-4">{t("nav.blog")}</div>

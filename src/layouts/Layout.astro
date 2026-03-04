@@ -2,28 +2,35 @@
 import { ViewTransitions } from "astro:transitions";
 import "../styles/global.css";
 import Loader from "../components/Loader.astro";
+import SEO from "../components/SEO.astro";
 
 interface Props {
   title: string;
   description?: string;
   lang?: string;
+  image?: string;
 }
 
-const {
-  title,
-  description = "Systems Engineer & UI/UX Specialist - Portfolio",
-  lang = "en",
-} = Astro.props;
+const { title, description, lang = "en", image } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
+    <!-- SEO -->
+    <SEO
+      title={title}
+      description={description}
+      lang={lang}
+      image={image}
+      canonicalUrl={Astro.url.href}
+    />
 
     <!-- Fonts: Inter + Mono fallback for Geist -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +40,6 @@ const {
       rel="stylesheet"
     />
 
-    <title>{title}</title>
     <ViewTransitions />
   </head>
   <body>

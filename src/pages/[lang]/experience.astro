@@ -139,7 +139,13 @@ const skills = [
 ];
 ---
 
-<Layout title={`${t("nav.experience")} | Pedro Anze`} lang={lang}>
+<Layout
+  title={`${t("nav.experience")} | Pedro Anze`}
+  description={isEs
+    ? "Experiencia de Pedro Anze: CTO en Favorcito, desarrollador y freelance. Liderazgo en equipos, IA, Flutter, React y Google Cloud."
+    : "Pedro Anze's experience: CTO at Favorcito, developer and freelancer. Team leadership, AI, Flutter, React, and Google Cloud."}
+  lang={lang}
+>
   <main class="container-minimal space-y-16 pb-24">
     <!-- Header -->
     <header class="space-y-4">

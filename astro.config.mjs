@@ -1,12 +1,29 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwind from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://pedroanze.com',
   output: 'static',
   integrations: [
     react(),
+    sitemap({
+      filter: (page) => !page.includes('/api/'),
+      customPages: [
+        'https://pedroanze.com/es/',
+        'https://pedroanze.com/en/',
+        'https://pedroanze.com/es/about/',
+        'https://pedroanze.com/en/about/',
+        'https://pedroanze.com/es/blog/',
+        'https://pedroanze.com/en/blog/',
+        'https://pedroanze.com/es/experience/',
+        'https://pedroanze.com/en/experience/',
+        'https://pedroanze.com/es/projects/',
+        'https://pedroanze.com/en/projects/',
+      ],
+    }),
   ],
   vite: {
     plugins: [tailwind()],
