@@ -4,36 +4,93 @@
 
 <div
   id="loader"
-  class="fixed inset-0 z-[100] flex items-center justify-center bg-light-bg dark:bg-dark-bg transition-opacity duration-700 pointer-events-none"
+  class="fixed inset-0 z-100 flex items-center justify-center bg-light-bg dark:bg-dark-bg transition-opacity duration-700 pointer-events-none"
 >
-  <div class="flex flex-col items-center gap-4">
-    <div class="text-sm font-medium tracking-[0.2em] uppercase animate-pulse">
-      Pedro Anze
-    </div>
-    <div class="w-12 h-[1px] bg-gray-ultra-dim overflow-hidden relative">
-      <div
-        class="absolute inset-0 bg-light-text dark:bg-dark-text translate-x-[-100%] animate-loading-bar"
-      >
-      </div>
-    </div>
+  <div class="loader-ring-wrapper">
+    <!-- Texto circular rotando -->
+    <svg
+      class="circular-text"
+      viewBox="0 0 200 200"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <path
+          id="textCircle"
+          d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0"></path>
+      </defs>
+      <text class="ring-text">
+        <textPath href="#textCircle" startOffset="0%">
+          Pedro Anze · Pedro Anze · Pedro Anze · Pedro Anze ·
+        </textPath>
+      </text>
+    </svg>
+
+    <!-- Logo centrado con pulso -->
+    <img
+      src="https://res.cloudinary.com/dkoqe8las/image/upload/q_auto,f_auto,w_200/v1772665384/logo_pedro_Anze_qyuqfo.png"
+      alt="Pedro Anze"
+      width="100"
+      height="100"
+      class="loader-logo animate-pulse-logo"
+    />
   </div>
 </div>
 
 <style>
-  @keyframes loading-bar {
-    0% {
-      transform: translateX(-100%);
+  .loader-ring-wrapper {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .circular-text {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: spin 8s linear infinite;
+  }
+
+  .ring-text {
+    font-size: 11.5px;
+    font-family: inherit;
+    font-weight: 500;
+    letter-spacing: 0.27em;
+    fill: currentColor;
+    opacity: 0.45;
+  }
+
+  .loader-logo {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
     }
-    50% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(100%);
+    to {
+      transform: rotate(360deg);
     }
   }
 
-  .animate-loading-bar {
-    animation: loading-bar 2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  @keyframes pulse-logo {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .animate-pulse-logo {
+    animation: pulse-logo 2.5s ease-in-out infinite;
   }
 </style>
 
@@ -42,25 +99,15 @@
     const loader = document.getElementById("loader");
     if (!loader) return;
 
-    // Reset visibility if it was hidden (for view transitions)
     loader.style.opacity = "1";
     loader.style.pointerEvents = "auto";
 
     setTimeout(() => {
       loader.style.opacity = "0";
       loader.style.pointerEvents = "none";
-
-      // Remove from DOM after transition to avoid any interaction issues
-      setTimeout(() => {
-        // We only hide it to keep the DOM structure stable during view transitions if needed
-        // but pointer-events-none is enough.
-      }, 700);
     }, 2000);
   }
 
-  // Initial load
   initLoader();
-
-  // Handle View Transitions
   document.addEventListener("astro:after-swap", initLoader);
 </script>
