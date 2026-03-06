@@ -1,6 +1,21 @@
+---
+import SEO from "../components/SEO.astro";
+---
+
 <!doctype html>
-<html>
+<html lang="es">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <SEO
+      title="Pedro Anze | Ingeniero de Sistemas"
+      description="Portfolio de Pedro Anze — Ingeniero de Sistemas, CTO en Favorcito y especialista en UI/UX. Más de 50,000 usuarios, expansión en LATAM."
+      lang="es"
+      canonicalUrl="https://pedroanze.com/"
+    />
+
     <script is:inline>
       const getInitialLang = () => {
         // 1. Check persistence
