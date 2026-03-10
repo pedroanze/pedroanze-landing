@@ -1,0 +1,93 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+// Central dictionary mapping slugs to Notion (or any other) URLs
+export function getStaticPaths() {
+  const templates = {
+    "post-mortem": "https://anze.notion.site/Post-Mortem-31f97cf93c3c80db8d63ebcfe6a7aefd?source=copy_link",
+    // Agrega más plantillas aquí usando el formato:
+    // "nombre-de-ruta": "url-de-notion",
+  };
+
+  return Object.entries(templates).map(([slug, url]) => ({
+    params: { slug },
+    props: { url, name: slug },
+  }));
+}
+
+const { url, name } = Astro.props;
+const { slug } = Astro.params;
+---
+
+<Layout title={`Redirigiendo a ${name}... | Pedro Anze`}>
+  <main
+    id="redirect-container"
+    data-url={url}
+    data-name={name}
+    data-slug={slug}
+    class="fixed inset-0 flex flex-col items-center justify-center text-center px-6 gap-8 bg-light-bg dark:bg-dark-bg"
+  >
+    <h1 class="text-2xl font-medium animate-pulse">
+      Redirigiendo a la plantilla...
+    </h1>
+    <div
+      class="animate-spin h-8 w-8 border-4 border-black dark:border-white border-t-transparent rounded-full mx-auto"
+    >
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import mixpanel from "mixpanel-browser";
+
+  const container = document.getElementById("redirect-container");
+  
+  if (container) {
+    const redirectUrl = container.dataset.url;
+    const templateName = container.dataset.name;
+    const templateSlug = container.dataset.slug;
+    
+    const token = import.meta.env.PUBLIC_MIXPANEL_TOKEN;
+
+    // Function to perform the redirect
+    const doRedirect = () => {
+      if (redirectUrl) window.location.replace(redirectUrl);
+    };
+
+    if (token) {
+      // Ensuring mixpanel is initialized
+      mixpanel.init(token, {
+        autocapture: true,
+        record_sessions_percent: 100,
+      });
+
+      let hasRedirected = false;
+      const safeRedirect = () => {
+        if (!hasRedirected) {
+          hasRedirected = true;
+          doRedirect();
+        }
+      };
+
+      try {
+        // Track the specific redirect event
+        mixpanel.track(
+          "Template Redirect",
+          {
+            template_name: templateName,
+            source: `/template/${templateSlug}`,
+          },
+          safeRedirect,
+        );
+
+        // Fallback in case Mixpanel is blocked or slow
+        setTimeout(safeRedirect, 800);
+      } catch (e) {
+        doRedirect();
+      }
+    } else {
+      // If no token, redirect immediately
+      doRedirect();
+    }
+  }
+</script>

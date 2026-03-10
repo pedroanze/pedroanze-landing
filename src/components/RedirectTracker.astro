@@ -1,0 +1,110 @@
+---
+export interface Props {
+  url: string;
+  eventName: string;
+  title?: string;
+  message?: string;
+}
+const { 
+  url, 
+  eventName, 
+  title = "Redirecting...",
+  message = "Redirigiendo..."
+} = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <!-- Fallback redirect if JS fails -->
+    <noscript>
+      <meta http-equiv="refresh" content={`0;url=${url}`} />
+    </noscript>
+    <script is:inline>
+      // Apply theme to avoid Flash of Unstyled Content (FOUC)
+      const theme = (() => {
+        if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
+          return localStorage.getItem("theme");
+        }
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      })();
+      if (theme === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </head>
+  <body class="bg-white dark:bg-[#111] text-black dark:text-gray-200 flex items-center justify-center min-h-screen font-sans">
+    <div class="text-center" id="redirect-data" data-url={url} data-event={eventName}>
+      <p class="text-lg opacity-70 mb-4">{message}</p>
+      <div class="w-6 h-6 border-2 border-black/20 dark:border-white/20 border-t-black dark:border-white rounded-full animate-spin mx-auto"></div>
+    </div>
+    
+    <script>
+      import mixpanel from "mixpanel-browser";
+      
+      const setupRedirect = () => {
+        const dataEl = document.getElementById('redirect-data');
+        if (!dataEl) return;
+        
+        // Prevent double execution in view transitions
+        if (dataEl.dataset.redirecting === 'true') return;
+        dataEl.dataset.redirecting = 'true';
+        
+        const url = dataEl.dataset.url || '/';
+        const eventName = dataEl.dataset.event || 'Redirect';
+        const token = import.meta.env.PUBLIC_MIXPANEL_TOKEN;
+        
+        let redirectDone = false;
+        const doRedirect = () => {
+          if (!redirectDone) {
+            redirectDone = true;
+            window.location.replace(url);
+          }
+        };
+
+        try {
+          if (token) {
+            // Mixpanel initialization is idempotent
+            mixpanel.init(token, {
+              autocapture: true,
+              record_sessions_percent: 100,
+            });
+
+            mixpanel.track(eventName, {
+              destination: url,
+              type: "Redirect Link"
+            }, () => {
+               doRedirect();
+            });
+            
+            // Fallback in case the network request is blocked (adblockers) or hangs
+            setTimeout(doRedirect, 500);
+          } else {
+            console.warn("Mixpanel token missing, redirecting immediately");
+            doRedirect();
+          }
+        } catch (e) {
+          console.error("Tracking error", e);
+          doRedirect();
+        }
+      };
+
+      // Run immediately
+      setupRedirect();
+      // Also attach to Astro ViewTransitions event in case of client-side navigation
+      document.addEventListener('astro:page-load', setupRedirect);
+    </script>
+    <style>
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      .animate-spin {
+        animation: spin 1s linear infinite;
+      }
+    </style>
+  </body>
+</html>
