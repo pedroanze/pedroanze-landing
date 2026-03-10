@@ -1,4 +1,7 @@
 ---
+import "../styles/global.css";
+import Loader from "./Loader.astro";
+
 export interface Props {
   url: string;
   eventName: string;
@@ -9,7 +12,6 @@ const {
   url, 
   eventName, 
   title = "Redirecting...",
-  message = "Redirigiendo..."
 } = Astro.props;
 ---
 <!doctype html>
@@ -37,11 +39,9 @@ const {
       }
     </script>
   </head>
-  <body class="bg-white dark:bg-[#111] text-black dark:text-gray-200 flex items-center justify-center min-h-screen font-sans">
-    <div class="text-center" id="redirect-data" data-url={url} data-event={eventName}>
-      <p class="text-lg opacity-70 mb-4">{message}</p>
-      <div class="w-6 h-6 border-2 border-black/20 dark:border-white/20 border-t-black dark:border-white rounded-full animate-spin mx-auto"></div>
-    </div>
+  <body class="bg-light-bg dark:bg-dark-bg text-black dark:text-gray-200 min-h-screen font-sans m-0 overflow-hidden">
+    <Loader />
+    <div id="redirect-data" data-url={url} data-event={eventName}></div>
     
     <script>
       import mixpanel from "mixpanel-browser";
@@ -98,13 +98,5 @@ const {
       // Also attach to Astro ViewTransitions event in case of client-side navigation
       document.addEventListener('astro:page-load', setupRedirect);
     </script>
-    <style>
-      @keyframes spin {
-        to { transform: rotate(360deg); }
-      }
-      .animate-spin {
-        animation: spin 1s linear infinite;
-      }
-    </style>
   </body>
 </html>
