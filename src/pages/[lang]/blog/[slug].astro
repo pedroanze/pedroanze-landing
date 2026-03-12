@@ -25,7 +25,7 @@ export async function getStaticPaths() {
 const { lang, slug } = Astro.params;
 ---
 
-<Layout title={`Blog | Pedro Anze`} lang={lang || "en"}>
+<Layout title={`Blog | Pedro Anze`} lang={lang || "en"} hideLoader={true}>
   <main
     class="container-minimal pb-24"
     id="post-container"

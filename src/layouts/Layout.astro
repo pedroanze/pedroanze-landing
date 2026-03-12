@@ -9,9 +9,10 @@ interface Props {
   description?: string;
   lang?: string;
   image?: string;
+  hideLoader?: boolean;
 }
 
-const { title, description, lang = "en", image } = Astro.props;
+const { title, description, lang = "en", image, hideLoader = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -43,7 +44,7 @@ const { title, description, lang = "en", image } = Astro.props;
     <ViewTransitions />
   </head>
   <body>
-    <Loader />
+    {!hideLoader && <Loader />}
     <div
       class="fixed top-0 left-0 right-0 h-24 z-40 bg-light-bg/60 dark:bg-dark-bg/60 backdrop-blur-md pointer-events-none"
       style="mask-image: linear-gradient(to bottom, black 0%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);"
