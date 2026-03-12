@@ -10,7 +10,12 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes('/api/'),
+      filter: (page) => 
+        !page.includes('/api/') && 
+        !page.includes('/template/') && 
+        !page.includes('/plantilla/') &&
+        page.replace(/\/$/, '') !== 'https://pedroanze.com/meet' &&
+        page.replace(/\/$/, '') !== 'https://pedroanze.com/post-mortem',
       customPages: [
         'https://pedroanze.com/es/',
         'https://pedroanze.com/en/',
