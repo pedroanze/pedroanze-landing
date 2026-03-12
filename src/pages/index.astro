@@ -18,56 +18,25 @@ import SEO from "../components/SEO.astro";
 
     <script is:inline>
       const getInitialLang = () => {
-        // 1. Check persistence
         const saved = localStorage.getItem("language");
         if (saved) return saved;
 
-        // 2. Check Timezone (Focus on LATAM & Spain)
         const spanishTimezones = [
-          "Europe/Madrid",
-          "Atlantic/Canary",
-          "America/Buenos_Aires",
-          "America/Catamarca",
-          "America/Cordoba",
-          "America/Jujuy",
-          "America/La_Rioja",
-          "America/Mendoza",
-          "America/Rio_Gallegos",
-          "America/Salta",
-          "America/San_Juan",
-          "America/San_Luis",
-          "America/Tucuman",
-          "America/Ushuaia",
-          "America/La_Paz",
-          "America/Santiago",
-          "Pacific/Easter",
-          "America/Bogota",
-          "America/Costa_Rica",
-          "America/Havana",
-          "America/Santo_Domingo",
-          "America/Guayaquil",
-          "Pacific/Galapagos",
-          "America/El_Salvador",
-          "America/Guatemala",
-          "America/Tegucigalpa",
-          "America/Mexico_City",
-          "America/Cancun",
-          "America/Merida",
-          "America/Monterrey",
-          "America/Mazatlan",
-          "America/Chihuahua",
-          "America/Ojinaga",
-          "America/Hermosillo",
-          "America/Tijuana",
-          "America/Santa_Isabel",
-          "America/Bahia_Banderas",
-          "America/Managua",
-          "America/Panama",
-          "America/Asuncion",
-          "America/Lima",
-          "America/Puerto_Rico",
-          "America/Montevideo",
-          "America/Caracas",
+          "Europe/Madrid", "Atlantic/Canary", "America/Buenos_Aires",
+          "America/Catamarca", "America/Cordoba", "America/Jujuy",
+          "America/La_Rioja", "America/Mendoza", "America/Rio_Gallegos",
+          "America/Salta", "America/San_Juan", "America/San_Luis",
+          "America/Tucuman", "America/Ushuaia", "America/La_Paz",
+          "America/Santiago", "Pacific/Easter", "America/Bogota",
+          "America/Costa_Rica", "America/Havana", "America/Santo_Domingo",
+          "America/Guayaquil", "Pacific/Galapagos", "America/El_Salvador",
+          "America/Guatemala", "America/Tegucigalpa", "America/Mexico_City",
+          "America/Cancun", "America/Merida", "America/Monterrey",
+          "America/Mazatlan", "America/Chihuahua", "America/Ojinaga",
+          "America/Hermosillo", "America/Tijuana", "America/Santa_Isabel",
+          "America/Bahia_Banderas", "America/Managua", "America/Panama",
+          "America/Asuncion", "America/Lima", "America/Puerto_Rico",
+          "America/Montevideo", "America/Caracas",
         ];
 
         try {
@@ -75,14 +44,15 @@ import SEO from "../components/SEO.astro";
           if (spanishTimezones.includes(userTZ)) return "es";
         } catch (e) {}
 
-        // 3. Fallback to Browser Language
         const browserLang = navigator.language || navigator.userLanguage;
         if (browserLang && browserLang.startsWith("es")) return "es";
 
         return "en";
       };
-
-      window.location.replace(`/${getInitialLang()}/`);
+      
+      const lang = getInitialLang();
+      window.location.replace(`/${lang}/`);
     </script>
+    <meta http-equiv="refresh" content="0;url=/en/" />
   </head>
 </html>
