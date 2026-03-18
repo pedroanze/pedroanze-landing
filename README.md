@@ -78,6 +78,13 @@ npm run build
 - **Evaluaciones** (`/evaluaciones`) - Cuestionario y proyecto final
 - **Contacto** (`/contacto`) - Formulario de contacto con el instructor
 
+## 🔗 Enlaces Cortos (Redirecciones rastreadas en Mixpanel)
+
+- **Post Mortem** (`/post-mortem`) - Redirige a Notion.
+- **Llamada / Meet** (`/meet`) - Redirige a Google Calendar.
+- **CV Español** (`/cv/es`) - Redirige al currículum en Google Docs (Español).
+- **CV Inglés** (`/cv/en`) - Redirige al currículum en Google Docs (Inglés).
+
 ## 📝 Personalización
 
 Puedes personalizar:
