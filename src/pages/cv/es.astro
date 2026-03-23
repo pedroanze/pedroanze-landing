@@ -1,12 +1,15 @@
 ---
 import RedirectTracker from "../../components/RedirectTracker.astro";
 
-const destinationUrl = "https://docs.google.com/document/d/1nKeWl2tLwVty-3I5n8dt4TXyymtbYsg8z8ydKCWqSBA/edit?usp=sharing";
+const destinationUrl =
+  "https://docs.google.com/document/d/1nKeWl2tLwVty-3I5n8dt4TXyymtbYsg8z8ydKCWqSBA/edit?usp=sharing";
 ---
 
-<RedirectTracker 
-  url={destinationUrl} 
-  eventName="CV ES Redirect Accessed" 
+<RedirectTracker
+  url={destinationUrl}
+  eventName="CV ES Redirect Accessed"
   title="Mi CV | Pedro Anze"
   message="Llevándote a mi CV..."
+  description="Revisa mi experiencia profesional, habilidades y trayectoria como software engineer y CTO."
+  lang="es"
 />

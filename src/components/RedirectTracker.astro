@@ -1,25 +1,33 @@
 ---
 import "../styles/global.css";
 import Loader from "./Loader.astro";
+import SEO from "./SEO.astro";
 
 export interface Props {
   url: string;
   eventName: string;
   title?: string;
   message?: string;
+  description?: string;
+  image?: string;
+  lang?: string;
 }
 const { 
   url, 
   eventName, 
   title = "Redirecting...",
+  description = "Pedro Anze - Systems Engineer & CTO at Favorcito. Building products that scale.",
+  image,
+  lang = "es",
 } = Astro.props;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <SEO title={title} description={description} image={image} lang={lang} />
     <!-- Fallback redirect if JS fails -->
     <noscript>
       <meta http-equiv="refresh" content={`0;url=${url}`} />
