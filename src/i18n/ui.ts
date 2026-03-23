@@ -60,7 +60,8 @@ export const ui = {
     "experience.items": [
       {
         role: "CTO & Co-Founder",
-        company: "Favorcito",
+        company:
+          '<a href="https://tufavorcito.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Favorcito</a>',
         location: "Remote",
         period: "January 2024 — Present",
         bullets: [
@@ -80,7 +81,8 @@ export const ui = {
       },
       {
         role: "AI & Software Developer",
-        company: "Universidad Católica Boliviana",
+        company:
+          '<a href="https://cba.ucb.edu.bo/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Universidad Católica Boliviana</a>',
         location: "Cochabamba",
         period: "April 2024 — December 2024",
         bullets: [
@@ -99,7 +101,8 @@ export const ui = {
       },
       {
         role: "Software Developer",
-        company: "Ciudatos Bolivia",
+        company:
+          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos Bolivia</a>',
         location: "Remote",
         period: "January 2024 — September 2024",
         bullets: [
@@ -202,7 +205,8 @@ export const ui = {
     "experience.items": [
       {
         role: "CTO & Co-Founder",
-        company: "Favorcito",
+        company:
+          '<a href="https://tufavorcito.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Favorcito</a>',
         location: "Remote",
         period: "Enero 2024 — Presente",
         bullets: [
@@ -222,7 +226,8 @@ export const ui = {
       },
       {
         role: "AI & Software Developer",
-        company: "Universidad Católica Boliviana",
+        company:
+          '<a href="https://cba.ucb.edu.bo/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Universidad Católica Boliviana</a>',
         location: "Cochabamba",
         period: "Abril 2024 — Diciembre 2024",
         bullets: [
@@ -241,7 +246,8 @@ export const ui = {
       },
       {
         role: "Software Developer",
-        company: "Ciudatos Bolivia",
+        company:
+          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos Bolivia</a>',
         location: "Remote",
         period: "Enero 2024 — Septiembre 2024",
         bullets: [

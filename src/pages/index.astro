@@ -11,7 +11,7 @@ import SEO from "../components/SEO.astro";
 
     <SEO
       title="Pedro Anze | Ingeniero de Sistemas"
-      description="Portfolio de Pedro Anze — Ingeniero de Sistemas, CTO en Favorcito y especialista en UI/UX. Más de 50,000 usuarios, expansión en LATAM."
+      description="Portfolio de Pedro Anze — Ingeniero de Sistemas, CTO en Favorcito y especialista en UI/UX. Más de 50k usuarios, expansión en LATAM."
       lang="es"
       canonicalUrl="https://pedroanze.com/"
     />
@@ -22,21 +22,50 @@ import SEO from "../components/SEO.astro";
         if (saved) return saved;
 
         const spanishTimezones = [
-          "Europe/Madrid", "Atlantic/Canary", "America/Buenos_Aires",
-          "America/Catamarca", "America/Cordoba", "America/Jujuy",
-          "America/La_Rioja", "America/Mendoza", "America/Rio_Gallegos",
-          "America/Salta", "America/San_Juan", "America/San_Luis",
-          "America/Tucuman", "America/Ushuaia", "America/La_Paz",
-          "America/Santiago", "Pacific/Easter", "America/Bogota",
-          "America/Costa_Rica", "America/Havana", "America/Santo_Domingo",
-          "America/Guayaquil", "Pacific/Galapagos", "America/El_Salvador",
-          "America/Guatemala", "America/Tegucigalpa", "America/Mexico_City",
-          "America/Cancun", "America/Merida", "America/Monterrey",
-          "America/Mazatlan", "America/Chihuahua", "America/Ojinaga",
-          "America/Hermosillo", "America/Tijuana", "America/Santa_Isabel",
-          "America/Bahia_Banderas", "America/Managua", "America/Panama",
-          "America/Asuncion", "America/Lima", "America/Puerto_Rico",
-          "America/Montevideo", "America/Caracas",
+          "Europe/Madrid",
+          "Atlantic/Canary",
+          "America/Buenos_Aires",
+          "America/Catamarca",
+          "America/Cordoba",
+          "America/Jujuy",
+          "America/La_Rioja",
+          "America/Mendoza",
+          "America/Rio_Gallegos",
+          "America/Salta",
+          "America/San_Juan",
+          "America/San_Luis",
+          "America/Tucuman",
+          "America/Ushuaia",
+          "America/La_Paz",
+          "America/Santiago",
+          "Pacific/Easter",
+          "America/Bogota",
+          "America/Costa_Rica",
+          "America/Havana",
+          "America/Santo_Domingo",
+          "America/Guayaquil",
+          "Pacific/Galapagos",
+          "America/El_Salvador",
+          "America/Guatemala",
+          "America/Tegucigalpa",
+          "America/Mexico_City",
+          "America/Cancun",
+          "America/Merida",
+          "America/Monterrey",
+          "America/Mazatlan",
+          "America/Chihuahua",
+          "America/Ojinaga",
+          "America/Hermosillo",
+          "America/Tijuana",
+          "America/Santa_Isabel",
+          "America/Bahia_Banderas",
+          "America/Managua",
+          "America/Panama",
+          "America/Asuncion",
+          "America/Lima",
+          "America/Puerto_Rico",
+          "America/Montevideo",
+          "America/Caracas",
         ];
 
         try {
@@ -49,7 +78,7 @@ import SEO from "../components/SEO.astro";
 
         return "en";
       };
-      
+
       const lang = getInitialLang();
       window.location.replace(`/${lang}/`);
     </script>
