@@ -9,7 +9,7 @@ export function getLangFromUrl(url: URL) {
 export function useTranslations(lang: string | undefined) {
   const validLang =
     lang && lang in ui ? (lang as keyof typeof ui) : defaultLang;
-  return function t(key: keyof (typeof ui)[typeof defaultLang]) {
-    return ui[validLang][key] || ui[defaultLang][key];
+  return function t<K extends keyof typeof ui[typeof defaultLang]>(key: K) {
+    return (ui[validLang][key] || ui[defaultLang][key]) as typeof ui[typeof defaultLang][K];
   };
 }

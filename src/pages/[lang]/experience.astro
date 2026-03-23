@@ -11,108 +11,6 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const t = useTranslations(lang);
 
-const isEs = lang === "es";
-
-const experience = [
-  {
-    role: "CTO & Co-Founder",
-    company: "Favorcito",
-    location: "Remote",
-    period: isEs ? "Enero 2024 — Presente" : "January 2024 — Present",
-    bullets: isEs
-      ? [
-          "Como CTO, transformo visiones de negocio en plataformas escalables. Lidero un equipo de 10 desarrolladores enfocado en automatización e inteligencia artificial.",
-          "Escalabilidad: Llevé la plataforma a más de 50,000 usuarios y logré una expansión regional en LATAM.",
-          "IA y Automatización: Diseñé agentes operacionales con Vertex AI y n8n para optimizar el matching operativo.",
-          "Estrategia: Defino la arquitectura de sistemas priorizando la confiabilidad y la velocidad de entrega.",
-        ]
-      : [
-          "As CTO, I transform business visions into scalable platforms. I lead a team of 10 developers focused on automation and artificial intelligence.",
-          "Scalability: Scaled the platform to over 50,000 users and achieved a regional expansion in LATAM.",
-          "AI & Automation: Designed operational agents with Vertex AI and n8n to optimize operational matching.",
-          "Strategy: Defining system architecture while prioritizing reliability and delivery speed.",
-        ],
-    tech: ["Flutter", "React", "Google Cloud", "Firebase", "Vertex AI", "n8n"],
-  },
-  {
-    role: "AI & Software Developer",
-    company: "Universidad Católica Boliviana",
-    location: "Cochabamba",
-    period: isEs ? "Abril 2024 — Diciembre 2024" : "April 2024 — December 2024",
-    bullets: isEs
-      ? [
-          "Lideré la modernización del sistema documental académico incorporando optimización avanzada y desarrollo de inteligencia artificial.",
-          "Optimización e IA: Gestioné un repositorio de 10,000+ documentos, reduciendo el tiempo de búsqueda de 1 minuto a 10 segundos.",
-          "Impacto: Automaticé procesos de recuperación de información, mejorando drásticamente la eficiencia administrativa.",
-        ]
-      : [
-          "Led the modernization of the academic document system, incorporating advanced optimization and AI development.",
-          "Optimization & AI: Managed a repository of 10,000+ documents, reducing search time from 1 minute to 10 seconds.",
-          "Impact: Automated information retrieval processes, drastically improving administrative efficiency.",
-        ],
-    tech: [
-      "React",
-      "Tailwind CSS",
-      "Spring Boot",
-      "PostgreSQL",
-      "Nginx",
-      "Ubuntu",
-    ],
-  },
-  {
-    role: isEs ? "Desarrollador Web Freelance" : "Freelance Web Developer",
-    company: "Independent",
-    location: "Remote",
-    period: isEs ? "Enero 2023 — Presente" : "January 2023 — Present",
-    bullets: isEs
-      ? [
-          "Soluciones digitales personalizadas para empresas, con foco en rendimiento y posicionamiento.",
-          "Desarrollo y SEO: Creación de sitios responsivos que mejoraron la retención de usuarios gracias a una reducción del 40% en tiempos de carga.",
-        ]
-      : [
-          "Custom digital solutions for businesses, focusing on performance and SEO.",
-          "Development & SEO: Creation of responsive sites that improved user retention through a 40% reduction in loading times.",
-        ],
-    tech: ["React", "Astro", "Tailwind CSS", "WordPress", "Vercel"],
-  },
-];
-
-const awards = isEs
-  ? [
-      {
-        title: "Premio Joven Emprendedor (2025)",
-        description:
-          "Otorgado por la ciudad de Tarija por el impacto social y mérito alcanzado con Favorcito.",
-      },
-      {
-        title: "ACM ICPC / Strong Byte (2020 — 2024)",
-        description:
-          "3 veces clasificado a las Finales Sudamericanas de programación competitiva.",
-      },
-    ]
-  : [
-      {
-        title: "Youth Entrepreneur Award (2025)",
-        description:
-          "Awarded by the city of Tarija for the social impact and merit achieved with Favorcito.",
-      },
-      {
-        title: "ACM ICPC / Strong Byte (2020 — 2024)",
-        description:
-          "Qualified 3 times for the South American Regional Finals in competitive programming.",
-      },
-    ];
-
-const volunteer = [
-  {
-    role: isEs ? "Organizador" : "Organizer",
-    company: "Google Developer Group Tarija",
-    period: isEs ? "2022 — Presente" : "2022 — Present",
-    description: isEs
-      ? "Impulso el ecosistema tecnológico local liderando la organización de hackatones, talleres y eventos de gran escala. Mi labor se centra en fomentar el desarrollo de software y la adopción de tecnologías emergentes, creando espacios donde la innovación y el talento conectan para resolver retos actuales. (ᵔᵕᵔ)"
-      : "Boosting the local tech ecosystem by leading the organization of large-scale hackathons, workshops, and events. My work focuses on fostering software development and the adoption of emerging technologies, creating spaces where innovation and talent connect to solve modern challenges. (ᵔᵕᵔ)",
-  },
-];
 
 const skills = [
   "JavaScript",
@@ -141,9 +39,7 @@ const skills = [
 
 <Layout
   title={`${t("nav.experience")} | Pedro Anze`}
-  description={isEs
-    ? "Experiencia de Pedro Anze: CTO en Favorcito, desarrollador y freelance. Liderazgo en equipos, IA, Flutter, React y Google Cloud."
-    : "Pedro Anze's experience: CTO at Favorcito, developer and freelancer. Team leadership, AI, Flutter, React, and Google Cloud."}
+  description={t("experience.meta.description")}
   lang={lang}
 >
   <main class="container-minimal space-y-16 pb-24">
@@ -153,20 +49,16 @@ const skills = [
       <p
         class="text-base text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl"
       >
-        {
-          isEs
-            ? "Mi enfoque está en construir productos de alto rendimiento que resuelvan problemas reales. Desde la programación competitiva hasta el liderazgo en startups, mi prioridad siempre ha sido la misma: diseñar software escalable, iterar con rapidez y generar un impacto medible en la experiencia del usuario. ^ ^"
-            : "My focus is on building high-performance products that solve real problems. From competitive programming to startup leadership, my priority has always been the same: designing scalable software, iterating fast, and generating a measurable impact on user experience. ^ ^"
-        }
+        {t("experience.header.subtitle")}
       </p>
     </header>
 
     <!-- Work Experience -->
     <section class="space-y-10">
-      <h2 class="mono-small">{isEs ? "Experiencia" : "Experience"}</h2>
+      <h2 class="mono-small">{t("experience.title")}</h2>
       <ul class="space-y-12">
         {
-          experience.map((item) => (
+          t("experience.items").map((item: any) => (
             <li class="space-y-4">
               <div class="flex justify-between items-start gap-4 flex-col sm:flex-row">
                 <div>
@@ -180,7 +72,7 @@ const skills = [
                 </div>
               </div>
               <ul class="space-y-3 pt-2">
-                {item.bullets.map((bullet) => (
+                {item.bullets.map((bullet: string) => (
                   <li class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed flex gap-3">
                     <span class="opacity-30 shrink-0 mt-[0.35rem] h-1.5 w-1.5 rounded-full bg-current" />
                     <span>{bullet}</span>
@@ -188,9 +80,9 @@ const skills = [
                 ))}
               </ul>
               <div class="flex flex-wrap gap-2 pt-3">
-                {item.tech.map((t) => (
+                {item.tech.map((techItem: string) => (
                   <span class="text-xs px-2 py-0.5 border border-gray-dim/20 rounded text-gray-dim">
-                    {t}
+                    {techItem}
                   </span>
                 ))}
               </div>
@@ -202,12 +94,10 @@ const skills = [
 
     <!-- Awards -->
     <section class="space-y-6">
-      <h2 class="mono-small">
-        {isEs ? "Premios y Reconocimientos" : "Awards & Recognitions"}
-      </h2>
+      <h2 class="mono-small">{t("awards.title")}</h2>
       <ul class="space-y-6">
         {
-          awards.map((item) => (
+          t("awards.items").map((item: any) => (
             <li class="space-y-1">
               <div class="text-sm font-medium">{item.title}</div>
               <div class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
@@ -221,11 +111,9 @@ const skills = [
 
     <!-- Volunteer -->
     <section class="space-y-6">
-      <h2 class="mono-small">
-        {isEs ? "Voluntariado & Comunidad" : "Volunteer & Community"}
-      </h2>
+      <h2 class="mono-small">{t("volunteer.title")}</h2>
       {
-        volunteer.map((item) => (
+        t("volunteer.items").map((item: any) => (
           <div class="flex flex-col space-y-2">
             <div>
               <div class="text-sm font-medium">
@@ -246,7 +134,7 @@ const skills = [
 
     <!-- Skills -->
     <section class="space-y-6">
-      <h2 class="mono-small">{isEs ? "Skills" : "Skills"}</h2>
+      <h2 class="mono-small">{t("skills.title")}</h2>
       <div class="flex flex-wrap gap-2">
         {
           skills.map((skill) => (
@@ -264,7 +152,7 @@ const skills = [
         href={`/${lang}/`}
         class="text-sm text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors"
       >
-        ← {isEs ? "Volver al inicio" : "Back to Home"}
+        ← {t("back.home")}
       </a>
     </nav>
   </main>

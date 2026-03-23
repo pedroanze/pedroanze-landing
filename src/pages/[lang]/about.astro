@@ -12,76 +12,6 @@ const { lang } = Astro.params;
 const t = useTranslations(lang);
 
 const isEs = lang === "es";
-
-const content = isEs
-  ? {
-      section1Title: "Un poco sobre mí o/",
-      section1Text1:
-        "Más que un ingeniero, soy un curioso empedernido. Me considero alguien apasionado por la tecnología, fan de cada nuevo lanzamiento y del liderazgo de equipos. Mi motor es aportar en proyectos que realmente muevan la aguja.",
-      section1Text2:
-        "Cuando me desconecto del trabajo, soy un chef experimental en la cocina y un entusiasta del gimnasio. Me encanta estar con música mientras trabajo; si quieres disfrutar de lo que escucho, puedes darle play al tema que te dejo aquí abajo. También me gusta compartir con mis amigos, salir a pasear y aprovechar al 100% los fines de semana para recargar energías y desconectar. :)",
-
-      section2Title: "Donde la lógica se puso a prueba",
-      section2Text1:
-        "Mi base viene de la programación competitiva. Participé en la ICPC durante 4 años seguidos. Los primeros dos años nos fue... bueno, horrible. No clasificamos y aprendimos a lidiar con la frustración de la manera dura. ¯\\_(ツ)_/¯",
-      section2Text2:
-        "Pero la persistencia paga: los últimos dos años logramos clasificar a las finales Sudamericanas, representando a Tarija como el mejor equipo de la ciudad en La Paz y Cochabamba. Esa etapa fue clave para entender que antes de liderar, hay que saber fallar y levantarse. Durante la carrera, siempre me enfoqué en el liderazgo y la gestión de proyectos.",
-      section2ImageAlt: "Foto con el equipo de la ICPC (Strong Byte)",
-      section2ImageCaption:
-        "// ICPC South America Regional Finals. Persistence > Luck.",
-
-      section3Title: "Construyendo y escalando productos",
-      section3Text1:
-        "Mi carrera se ha centrado en el desarrollo Full Stack, pero mi fuerte es el Frontend. He pasado por la Universidad Católica Boliviana y proyectos de impacto social, hasta mi rol actual como CTO en Favorcito.",
-      section3Text2:
-        "En Favorcito logramos hitos importantes: escalamos a más de 50,000 usuarios, nos expandimos a Perú y lideramos un cambio estratégico de modelo B2B a B2C. Lo más valioso para mí fue dirigir y coordinar a un equipo de 10 desarrolladores, asegurando la calidad y el ritmo de ejecución en un entorno de alto crecimiento. ^ ^",
-      section3ImageAlt: "Pedro con su equipo de desarrollo (10 devs)",
-      section3ImageCaption:
-        "// Leading the dev team at Favorcito. 10 developers, one goal.",
-
-      section4Title: "El valor de compartir lo aprendido",
-      section4Text1:
-        "Para mí, las comunidades son el alma de la tecnología. He formado parte de grupos de Google, Angular y Notion, pero donde más he disfrutado es como Organizer en GDG Tarija. He tenido la suerte de dar charlas y talleres en varias ciudades de Bolivia, compartiendo lo que sé.",
-      section4Text2:
-        "Creo que si uno no comparte lo que aprende, no hay retroalimentación para la sociedad. Me encanta aprender de todos y devolver lo que el ecosistema me ha dado. Al final del día, el conocimiento solo vale si ayuda a otros a crecer. \\o/",
-      section4ImageAlt: "Pedro dando una charla en un evento del GDG",
-      section4ImageCaption:
-        "// Sharing at GDG events. Knowledge is meant to be shared.",
-    }
-  : {
-      section1Title: "A bit about myself o/",
-      section1Text1:
-        "More than just an engineer, I’m a lifelong learner. I consider myself someone truly passionate about technology, a fan of every new product launch, and a firm believer in team leadership. My main driver is contributing to projects that actually move the needle.",
-      section1Text2:
-        "When I disconnect from work, I’m an experimental chef in the kitchen and a gym enthusiast. I love listening to music while I work; if you want to enjoy what I'm currently listening to, check out the track I’ve linked below. I also enjoy spending time with my friends, going out for walks, and making the most of my weekends to recharge and unwind. :)",
-
-      section2Title: "Where logic was put to the test",
-      section2Text1:
-        "My foundation comes from competitive programming. I participated in the ICPC for 4 consecutive years. The first two years were... well, horrible. We didn’t qualify, and we learned how to deal with frustration the hard way. ¯\\_(ツ)_/¯",
-      section2Text2:
-        "But persistence pays off: during the last two years, we qualified for the South American Regional Finals, representing Tarija as the best team in the city in La Paz and Cochabamba. That stage was key to understanding that before leading, you must know how to fail and get back up. Throughout my studies, I always focused on leadership and project management.",
-      section2ImageAlt: "Photo with the ICPC team (Strong Byte)",
-      section2ImageCaption:
-        "// ICPC South America Regional Finals. Persistence > Luck.",
-
-      section3Title: "Building and scaling products",
-      section3Text1:
-        "My career has focused on Full Stack development, but my forte is definitely Frontend. I’ve worked at the Universidad Católica Boliviana and on various social impact projects, leading up to my current role as CTO at Favorcito.",
-      section3Text2:
-        "At Favorcito, we reached some significant milestones: we scaled to over 50,000 users, expanded to Peru, and led a strategic shift from a B2B to a B2C model. The most valuable part for me was leading and coordinating a team of 10 developers, ensuring quality and execution speed in a high-growth environment. ^ ^",
-      section3ImageAlt: "Pedro with his development team (10 devs)",
-      section3ImageCaption:
-        "// Leading the dev team at Favorcito. 10 developers, one goal.",
-
-      section4Title: "The value of sharing what’s learned",
-      section4Text1:
-        "For me, communities are the soul of technology. I’ve been part of Google, Angular, and Notion groups, but where I’ve enjoyed myself the most is as an Organizer at GDG Tarija. I’ve had the chance to give talks and workshops in several cities across Bolivia, sharing what I know.",
-      section4Text2:
-        "I firmly believe that if you don’t share what you learn, there’s no feedback for society. I love learning from everyone and giving back what the ecosystem has given me. At the end of the day, knowledge is only valuable if it helps others grow. \\o/",
-      section4ImageAlt: "Pedro giving a talk at a GDG event",
-      section4ImageCaption:
-        "// Sharing at GDG events. Knowledge is meant to be shared.",
-    };
 ---
 
 <Layout
@@ -100,14 +30,16 @@ const content = isEs
     <article class="max-w-none space-y-16">
       <!-- Section 1: Intro -->
       <section class="space-y-6">
-        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0">
-          {content.section1Title}
+        <h2
+          class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0 pb-2"
+        >
+          {t("about.title")}
         </h2>
         <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-          {content.section1Text1}
+          {t("about.intro.p1")}
         </p>
         <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-          {content.section1Text2}
+          {t("about.intro.p2")}
         </p>
         <div
           class="mt-8 rounded-2xl overflow-hidden bg-gray-100 dark:bg-zinc-800/50 ring-1 ring-gray-200/50 dark:ring-white/10"
@@ -128,14 +60,16 @@ const content = isEs
 
       <!-- Section 2: ICPC -->
       <section class="space-y-6">
-        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0">
-          {content.section2Title}
+        <h2
+          class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0 pb-2"
+        >
+          {t("about.icpc.title")}
         </h2>
         <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-          {content.section2Text1}
+          {t("about.icpc.p1")}
         </p>
         <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-          {content.section2Text2}
+          {t("about.icpc.p2")}
         </p>
         <figure class="mt-8 space-y-4">
           <div
@@ -143,27 +77,29 @@ const content = isEs
           >
             <img
               src="https://res.cloudinary.com/dkoqe8las/image/upload/v1771983630/pedroanze_icpc_rrc4zb.png"
-              alt={content.section2ImageAlt}
+              alt={t("about.icpc.imgAlt")}
               class="w-full h-auto object-cover"
               loading="lazy"
             />
           </div>
           <figcaption class="mono-small opacity-50 text-center">
-            {content.section2ImageCaption}
+            {t("about.icpc.imgCaption")}
           </figcaption>
         </figure>
       </section>
 
       <!-- Section 3: Favorcito -->
       <section class="space-y-6">
-        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0">
-          {content.section3Title}
+        <h2
+          class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0 pb-2"
+        >
+          {t("about.product.title")}
         </h2>
         <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-          {content.section3Text1}
+          {t("about.product.p1")}
         </p>
         <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-          {content.section3Text2}
+          {t("about.product.p2")}
         </p>
         <figure class="mt-8 space-y-4">
           <div
@@ -171,27 +107,29 @@ const content = isEs
           >
             <img
               src="https://res.cloudinary.com/dkoqe8las/image/upload/v1771983630/pedroanze_favorcito_psv8pt.png"
-              alt={content.section3ImageAlt}
+              alt={t("about.product.imgAlt")}
               class="w-full h-auto object-cover"
               loading="lazy"
             />
           </div>
           <figcaption class="mono-small opacity-50 text-center">
-            {content.section3ImageCaption}
+            {t("about.product.imgCaption")}
           </figcaption>
         </figure>
       </section>
 
       <!-- Section 4: GDG -->
       <section class="space-y-6">
-        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0">
-          {content.section4Title}
+        <h2
+          class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0 pb-2"
+        >
+          {t("about.community.title")}
         </h2>
         <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-          {content.section4Text1}
+          {t("about.community.p1")}
         </p>
         <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-          {content.section4Text2}
+          {t("about.community.p2")}
         </p>
         <figure class="mt-8 space-y-4">
           <div
@@ -199,13 +137,13 @@ const content = isEs
           >
             <img
               src="https://res.cloudinary.com/dkoqe8las/image/upload/v1771983631/pedroanze_charlas_sl3rgw.png"
-              alt={content.section4ImageAlt}
+              alt={t("about.community.imgAlt")}
               class="w-full h-auto object-cover"
               loading="lazy"
             />
           </div>
           <figcaption class="mono-small opacity-50 text-center">
-            {content.section4ImageCaption}
+            {t("about.community.imgCaption")}
           </figcaption>
         </figure>
       </section>
