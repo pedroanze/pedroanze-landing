@@ -138,7 +138,7 @@ export const ui = {
           "3-time qualifier for the South American Regional Finals in competitive programming.",
       },
     ],
-    "volunteer.title": "Volunteer & Community",
+    "volunteer.title": "Community",
     "volunteer.items": [
       {
         role: "Organizer",
@@ -283,7 +283,7 @@ export const ui = {
           "3 veces clasificado a las Finales Sudamericanas de programación competitiva.",
       },
     ],
-    "volunteer.title": "Voluntariado & Comunidad",
+    "volunteer.title": "Comunidad",
     "volunteer.items": [
       {
         role: "Organizador",
