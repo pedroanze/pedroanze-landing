@@ -12,29 +12,7 @@ const { lang } = Astro.params;
 const t = useTranslations(lang);
 
 
-const skills = [
-  "JavaScript",
-  "TypeScript",
-  "Dart",
-  "Java",
-  "C++",
-  "PHP",
-  "Python",
-  "React",
-  "Next JS",
-  "Astro",
-  "Tailwind CSS",
-  "Flutter",
-  "Google Cloud",
-  "SQL",
-  "PostgreSQL",
-  "Spring Boot",
-  "Firebase",
-  "n8n",
-  "Vertex AI",
-  "Figma",
-  "GitHub",
-];
+
 ---
 
 <Layout
@@ -60,32 +38,63 @@ const skills = [
         {
           t("experience.items").map((item: any) => (
             <li class="space-y-4">
+              <!-- Encabezado: empresa y rol/periodo (para roles únicos) -->
               <div class="flex justify-between items-start gap-4 flex-col sm:flex-row">
-                <div>
-                  <div class="text-sm font-medium">
-                    <span set:html={item.company} /> <span class="opacity-50 mx-1">/</span>{" "}
-                    {item.role}
+                <div class="text-sm font-medium">
+                  <span set:html={item.company} />
+                  {item.role && (
+                    <>
+                      {" "}<span class="opacity-50 mx-1">/</span>{" "}{item.role}
+                    </>
+                  )}
+                </div>
+                {item.period && (
+                  <div class="font-mono text-xs text-gray-500 dark:text-gray-400 text-left sm:text-right whitespace-nowrap shrink-0 mt-1 sm:mt-0 uppercase tracking-widest">
+                    {item.period}
                   </div>
-                </div>
-                <div class="font-mono text-xs text-gray-500 dark:text-gray-400 text-left sm:text-right whitespace-nowrap shrink-0 mt-1 sm:mt-0 uppercase tracking-widest">
-                  {item.period}
-                </div>
+                )}
               </div>
-              <ul class="space-y-3 pt-2">
-                {item.bullets.map((bullet: string) => (
-                  <li class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed flex gap-3">
-                    <span class="opacity-30 shrink-0 mt-[0.35rem] h-1.5 w-1.5 rounded-full bg-current" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-              <div class="flex flex-wrap gap-2 pt-3">
-                {item.tech.map((techItem: string) => (
-                  <span class="text-xs px-2 py-0.5 border border-gray-dim/20 rounded text-gray-dim">
-                    {techItem}
-                  </span>
-                ))}
-              </div>
+
+              <!-- Párrafo introductorio de la empresa/rol -->
+              {item.intro && (
+                <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{item.intro}</p>
+              )}
+
+              <!-- Múltiples sub-roles (ej. Favorcito) -->
+              {item.subroles && (
+                <div class="space-y-7">
+                  {item.subroles.map((subrole: any) => (
+                    <div class="space-y-3">
+                      <div class="flex justify-between items-start gap-4 flex-col sm:flex-row">
+                        <div class="text-sm font-medium opacity-80">{subrole.role}</div>
+                        <div class="font-mono text-xs text-gray-500 dark:text-gray-400 text-left sm:text-right whitespace-nowrap shrink-0 uppercase tracking-widest">
+                          {subrole.period}
+                        </div>
+                      </div>
+                      <ul class="space-y-3">
+                        {subrole.bullets.map((bullet: string) => (
+                          <li class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed flex gap-3">
+                            <span class="opacity-30 shrink-0 mt-[0.35rem] h-1.5 w-1.5 rounded-full bg-current" />
+                            <span set:html={bullet} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <!-- Bullets para roles únicos -->
+              {item.bullets && (
+                <ul class="space-y-3 pt-2">
+                  {item.bullets.map((bullet: string) => (
+                    <li class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed flex gap-3">
+                      <span class="opacity-30 shrink-0 mt-[0.35rem] h-1.5 w-1.5 rounded-full bg-current" />
+                      <span set:html={bullet} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))
         }
@@ -103,6 +112,34 @@ const skills = [
               <div class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
                 {item.description}
               </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Education -->
+    <section class="space-y-6">
+      <h2 class="mono-small">{t("education.title")}</h2>
+      <ul class="space-y-6">
+        {
+          t("education.items").map((item: any) => (
+            <li class="space-y-1">
+              <div class="flex justify-between items-start gap-4 flex-col sm:flex-row">
+                <div class="text-sm font-medium">
+                  {item.institution}
+                  <span class="opacity-50 mx-1">/</span>{" "}
+                  {item.degree}
+                </div>
+                <div class="font-mono text-xs text-gray-500 dark:text-gray-400 text-left sm:text-right whitespace-nowrap shrink-0 uppercase tracking-widest">
+                  {item.period}
+                </div>
+              </div>
+              {item.description && (
+                <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed pt-1">
+                  {item.description}
+                </p>
+              )}
             </li>
           ))
         }
@@ -135,12 +172,21 @@ const skills = [
     <!-- Skills -->
     <section class="space-y-6">
       <h2 class="mono-small">{t("skills.title")}</h2>
-      <div class="flex flex-wrap gap-2">
+      <div class="space-y-4">
         {
-          skills.map((skill) => (
-            <span class="text-xs px-2.5 py-1 border border-gray-dim/20 rounded text-gray-dim hover:border-gray-dim/50 transition-colors">
-              {skill}
-            </span>
+          t("skills.categories").map((category: any) => (
+            <div class="space-y-2">
+              <div class="font-mono text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest">
+                {category.name}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                {category.items.map((skill: string) => (
+                  <span class="text-xs px-2.5 py-1 border border-gray-dim/20 rounded text-gray-dim hover:border-gray-dim/50 transition-colors">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))
         }
       </div>

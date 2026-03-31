@@ -53,84 +53,128 @@ export const ui = {
       "// Sharing at GDG events. Knowledge is meant to be shared.",
 
     "experience.meta.description":
-      "Pedro Anze's experience: CTO at Favorcito, developer and freelancer. Team leadership, AI, Flutter, React, and Google Cloud.",
+      "Pedro Anze's professional experience: CTO at Favorcito, software developer, and technical leader. Team leadership, AI, Flutter, React, and Google Cloud.",
     "experience.header.subtitle":
-      "I have 3+ years of experience building high-performance products. I navigate between technical development in startups and team leadership, always prioritizing scalability and execution speed.",
+      "Systems Engineer with 3+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
     "experience.title": "Experience",
     "experience.items": [
       {
-        role: "CTO & Co-Founder",
         company:
           '<a href="https://tufavorcito.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Favorcito</a>',
-        location: "Remote",
-        period: "January 2024 — Present",
-        bullets: [
-          "As CTO, I turn business vision into scalable platforms. I lead a team of 10 devs focused on automation and AI.",
-          "Scalability: Scaled the platform to 50k+ users and achieved regional expansion in LATAM.",
-          "AI & Automation: Designed operational agents using Vertex AI and n8n to optimize operational matching.",
-          "Strategy: I define system architecture prioritizing reliability and shipping speed.",
+        intro:
+          "In just over a year, I transitioned from building the initial MVP to leading the technological strategy. My challenge was transforming an idea into a robust platform, integrating AI to automate key B2B workflows.",
+        subroles: [
+          {
+            role: "Chief Technology Officer (CTO) & Co-founder",
+            period: "August 2025 — Present",
+            bullets: [
+              "Scaled the platform to 50k+ users by leading the technical expansion to Peru and standardizing the architecture for LATAM.",
+              "Drove 60 B2B enterprise contracts by aligning our technology strategy with strict corporate operational requirements.",
+              "Slashed talent matching time from 6 hours to 10 minutes by designing and deploying a multi-agent AI system.",
+            ],
+          },
+          {
+            role: "Front-end Lead",
+            period: "May 2025 — August 2025",
+            bullets: [
+              "Directed the front-end engineering team (3 developers), coordinating sprints and ensuring code quality.",
+              "Led the development of dashboards and back-office tools to optimize operational management.",
+              "Implemented technical improvements focused on increasing conversion rates and product scalability.",
+            ],
+          },
+          {
+            role: "Product Developer",
+            period: "January 2025 — May 2025",
+            bullets: [
+              "Developed mobile and web applications using Flutter and React, playing a key role in the MVP launch.",
+              "Optimized internal automation tools to reduce initial operational friction.",
+            ],
+          },
         ],
         tech: [
           "Flutter",
           "React",
-          "Google Cloud",
-          "Firebase",
+          "Node.js",
+          "Google Cloud Platform (GCP)",
           "Vertex AI",
           "n8n",
+          "Firebase",
         ],
       },
       {
-        role: "AI & Software Developer",
+        role: "Software Developer",
         company:
           '<a href="https://cba.ucb.edu.bo/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Universidad Católica Boliviana</a>',
-        location: "Cochabamba",
         period: "April 2024 — December 2024",
+        intro:
+          "Responsible for leading the modernization of the university's academic repository. The goal was to transform a legacy document management system into a fast, efficient digital ecosystem powered by AI.",
         bullets: [
-          "Led the modernization of the academic document system, incorporating advanced optimization and AI development.",
-          "Optimization: Managed a repository of 10,000+ documents. Reduced search time from 1 minute down to 10 seconds.",
-          "Impact: Automated information retrieval processes to drastically improve administrative efficiency.",
+          "Led the development of a centralized digital repository, managing 10k+ academic documents.",
+          "Developed an OCR model in Python to digitize historical files and enable plain text searches.",
+          "Reduced search time from 1 minute to 10 seconds, optimizing operational efficiency with Streamlit.",
+          "Integrated backend services and relational databases to improve overall system performance.",
         ],
         tech: [
           "React",
           "Tailwind CSS",
           "Spring Boot",
           "PostgreSQL",
+          "Python",
+          "Streamlit",
           "Nginx",
-          "Ubuntu",
         ],
       },
       {
-        role: "Software Developer",
+        role: "Full-stack Developer",
         company:
-          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos Bolivia</a>',
-        location: "Remote",
-        period: "January 2024 — September 2024",
+          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Laboratorio de Tecnologías Sociales</a>',
+        period: "March 2023 — May 2024",
+        intro:
+          "Spearheaded the technical development of multiple high-impact civic-tech products. Delivered platforms capable of processing and visualizing massive volumes of public data without compromising speed or UX.",
         bullets: [
-          "Contributed to the development of Ciudatos Bolivia's web platform, collaborating with design and data analysis teams.",
-          "Visualization: Implemented key features for complex data management and visualization.",
-          "Frontend: Developed responsive interfaces using Astro, React, and Tailwind to ensure a seamless experience.",
-          "Performance: Supported backend integration and overall system optimization.",
+          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos</a>: Achieved a 100% Lighthouse performance score and optimized SEO by leading web development with Astro and React.',
+          '<a href="https://contratosabiertos-bo.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Contratos Abiertos</a>: Automated manual workflows by developing APIs and dashboards, allowing instant queries of 20k+ government documents.',
+          '<a href="https://arbu.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Arbu</a>: Built a high-impact search engine using Redux and Tailwind CSS, ensuring a seamless UX and robust state management.',
         ],
-        tech: ["Astro", "React", "Tailwind CSS"],
+        tech: [
+          "Astro",
+          "React",
+          "Redux",
+          "Python",
+          "Node.js",
+          "Fly.io",
+          "Tailwind CSS",
+          "REST APIs",
+          "SEO",
+        ],
       },
       {
-        role: "Freelance Web Developer",
-        company: "Independent",
-        location: "Remote",
-        period: "January 2023 — Present",
+        role: "Web Developer",
+        company: "Freelancer",
+        period: "January 2023 — December 2024",
+        intro:
+          "Working independently, I delivered custom SaaS platforms and corporate landing pages. My primary focus has always been web performance and building scalable architectures.",
         bullets: [
-          "Custom digital solutions with a focus on performance and SEO.",
-          "Performance: Building responsive sites that improved user retention by reducing load times by 40%.",
+          "Boosted B2B sales and client retention by slashing web load times by 40% through modern serverless architectures.",
+          "Automated CI/CD pipelines using React, Supabase, and Vercel to deliver scalable solutions rapidly.",
         ],
-        tech: ["React", "Astro", "Tailwind CSS", "WordPress", "Vercel"],
+        tech: [
+          "React",
+          "Supabase",
+          "Vercel",
+          "Astro",
+          "Tailwind CSS",
+          "SEO",
+          "WordPress",
+        ],
       },
     ],
-    "awards.title": "Awards & Recognitions",
+    "awards.title": "Awards & Recognition",
     "awards.items": [
       {
         title: "Young Entrepreneur Award (2025)",
         description:
-          "Granted by the city of Tarija for social impact and merit with Favorcito.",
+          "Granted by the city of Tarija for social impact and merit achieved with Favorcito.",
       },
       {
         title: "ACM ICPC / Strong Byte (2020 — 2024)",
@@ -138,17 +182,82 @@ export const ui = {
           "3-time qualifier for the South American Regional Finals in competitive programming.",
       },
     ],
-    "volunteer.title": "Community",
+    "volunteer.title": "Community & Leadership",
     "volunteer.items": [
       {
-        role: "Organizer",
+        role: "Lead Organizer",
         company: "Google Developer Groups Tarija",
-        period: "2022 — Present",
+        period: "May 2022 — Present",
         description:
-          "Boosting the local tech ecosystem by organizing hackathons and workshops. I focus on software development and the adoption of emerging technologies to bridge the gap between talent and current challenges.",
+          "As the Lead Organizer, I drive the local tech ecosystem by managing large-scale events, workshops, and hackathons. My work focuses on connecting emerging talent with current industry challenges, fostering software development, and promoting the adoption of Artificial Intelligence.",
+      },
+    ],
+    "education.title": "Education",
+    "education.items": [
+      {
+        institution: "Universidad Católica Boliviana",
+        degree: "Systems Engineering",
+        period: "2020 — 2024",
+        description:
+          "Active member of the degree's scientific society and course instructor. Academic GPA: 85/100.",
       },
     ],
     "skills.title": "Skills",
+    "skills.categories": [
+      {
+        name: "Languages",
+        items: [
+          "JavaScript (ES6+)",
+          "TypeScript",
+          "Java",
+          "Python",
+          "C++",
+          "HTML5",
+          "CSS3",
+        ],
+      },
+      {
+        name: "Frameworks & Libraries",
+        items: [
+          "React",
+          "Next.js",
+          "Flutter",
+          "Astro",
+          "Redux",
+          "Zustand",
+          "Tailwind CSS",
+        ],
+      },
+      {
+        name: "Backend & Databases",
+        items: ["Node.js", "Spring Boot", "PostgreSQL", "Firebase", "Supabase"],
+      },
+      {
+        name: "Cloud & DevOps",
+        items: [
+          "Google Cloud Platform (GCP)",
+          "Vercel",
+          "Fly.io",
+          "Nginx",
+          "CI/CD",
+        ],
+      },
+      {
+        name: "Management & Tools",
+        items: [
+          "Agile (Scrum/Kanban)",
+          "MVP Design",
+          "Figma (UX/UI)",
+          "Jira",
+          "GitHub",
+          "n8n",
+        ],
+      },
+      {
+        name: "Spoken Languages",
+        items: ["Spanish (Native)", "English (B2 - Professional/Technical)"],
+      },
+    ],
     "back.home": "Back to Home",
   },
   es: {
@@ -198,76 +307,120 @@ export const ui = {
       "// Sharing at GDG events. Knowledge is meant to be shared.",
 
     "experience.meta.description":
-      "Experiencia de Pedro Anze: CTO en Favorcito, desarrollador y freelance. Liderazgo en equipos, IA, Flutter, React y Google Cloud.",
+      "Experiencia profesional de Pedro Anze: CTO en Favorcito, desarrollador de software y líder técnico. Liderazgo de equipos, IA, Flutter, React y Google Cloud.",
     "experience.header.subtitle":
-      "Tengo +3 años de experiencia construyendo productos de alto rendimiento. Me muevo entre el desarrollo técnico en startups y el liderazgo de equipos, priorizando siempre la escalabilidad y la velocidad de ejecución.",
+      "Ingeniero de Sistemas con +3 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
     "experience.title": "Experiencia",
     "experience.items": [
       {
-        role: "CTO & Co-Founder",
         company:
           '<a href="https://tufavorcito.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Favorcito</a>',
-        location: "Remote",
-        period: "Enero 2024 — Presente",
-        bullets: [
-          "Como CTO, transformo la visión de negocio en plataformas que aguantan el crecimiento. Lidero un equipo de 10 devs enfocado en automatización e IA.",
-          "Escalabilidad: Llevé la plataforma a más de 50k usuarios y logramos la expansión regional en LATAM.",
-          "IA y Automatización: Diseñé agentes operacionales con Vertex AI y n8n para optimizar el matching operativo.",
-          "Estrategia: Defino la arquitectura del sistema priorizando la confiabilidad y la velocidad de delivery.",
+        intro:
+          "En poco más de un año, pasé de construir el MVP inicial como desarrollador a liderar la estrategia tecnológica. Mi reto fue transformar una idea en una plataforma robusta, integrando IA para automatizar procesos clave B2B.",
+        subroles: [
+          {
+            role: "Chief Technology Officer (CTO) & Co-founder",
+            period: "Agosto 2025 — Presente",
+            bullets: [
+              "Estandaricé la arquitectura para LATAM y lideré la expansión técnica a Perú, escalando la plataforma a +50k usuarios.",
+              "Impulsé el cierre de 60 contratos B2B alineando la estrategia tecnológica con los requerimientos operativos corporativos.",
+              "Reduje el tiempo de matching de talento de 6 horas a 10 minutos diseñando un sistema de IA multiagente.",
+            ],
+          },
+          {
+            role: "Front-end Lead",
+            period: "Mayo 2025 — Agosto 2025",
+            bullets: [
+              "Dirigí al equipo de front-end (3 desarrolladores), coordinando los sprints y asegurando la calidad del código.",
+              "Lideré el desarrollo de dashboards y herramientas de back-office para optimizar la gestión operativa.",
+              "Implementé mejoras técnicas enfocadas en aumentar las tasas de conversión y la escalabilidad del producto.",
+            ],
+          },
+          {
+            role: "Product Developer",
+            period: "Enero 2025 — Mayo 2025",
+            bullets: [
+              "Desarrollé aplicaciones móviles y web utilizando Flutter y React, colaborando en el lanzamiento del MVP.",
+              "Optimicé herramientas de automatización internas para reducir la fricción operativa inicial.",
+            ],
+          },
         ],
         tech: [
           "Flutter",
           "React",
-          "Google Cloud",
-          "Firebase",
+          "Node.js",
+          "Google Cloud Platform (GCP)",
           "Vertex AI",
           "n8n",
+          "Firebase",
         ],
       },
       {
-        role: "AI & Software Developer",
+        role: "Software Developer",
         company:
           '<a href="https://cba.ucb.edu.bo/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Universidad Católica Boliviana</a>',
-        location: "Cochabamba",
         period: "Abril 2024 — Diciembre 2024",
+        intro:
+          "Fui responsable de liderar la modernización y digitalización del repositorio académico de la universidad. El objetivo era transformar un sistema de gestión documental tradicional en un ecosistema digital rápido, eficiente y potenciado por herramientas de IA.",
         bullets: [
-          "Lideré la modernización del sistema documental académico incorporando optimización avanzada y desarrollo de IA.",
-          "Optimización: Gestioné un repositorio de más de 10,000 documentos. Redujimos el tiempo de búsqueda de 1 minuto a solo 10 segundos.",
-          "Impacto: Automaticé procesos de recuperación de información para mejorar la eficiencia administrativa.",
+          "Lideré el desarrollo de un repositorio digital centralizado, gestionando +10k documentos académicos.",
+          "Desarrollé un modelo de OCR en Python para digitalizar archivos históricos y habilitar búsquedas de texto plano.",
+          "Reduje el tiempo de búsqueda de 1 minuto a 10 segundos, optimizando la eficiencia operativa con Streamlit.",
+          "Integré servicios backend y bases de datos relacionales para mejorar el rendimiento general del sistema.",
         ],
         tech: [
           "React",
           "Tailwind CSS",
           "Spring Boot",
           "PostgreSQL",
+          "Python",
+          "Streamlit",
           "Nginx",
-          "Ubuntu",
         ],
       },
       {
-        role: "Software Developer",
+        role: "Full-stack Developer",
         company:
-          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos Bolivia</a>',
-        location: "Remote",
-        period: "Enero 2024 — Septiembre 2024",
+          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Laboratorio de Tecnologías Sociales</a>',
+        period: "Marzo 2023 — Mayo 2024",
+        intro:
+          "Lideré el desarrollo técnico de múltiples productos cívico-tecnológicos de alto impacto. Entregué plataformas capaces de procesar y visualizar grandes volúmenes de datos públicos sin comprometer la velocidad ni la UX.",
         bullets: [
-          "Colaboré en el desarrollo de la plataforma web de Ciudatos trabajando con equipos de diseño y análisis de datos.",
-          "Visualización: Implementé funcionalidades clave para la gestión y visualización de datos complejos.",
-          "Frontend: Desarrollé interfaces responsivas con Astro, React y Tailwind para asegurar una experiencia fluida.",
-          "Performance: Apoyé en la integración de servicios backend y optimización general del sistema.",
+          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos</a>: Logré un 100% de rendimiento en Lighthouse y optimicé el SEO liderando el desarrollo web con Astro y React.',
+          '<a href="https://contratosabiertos-bo.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Contratos Abiertos</a>: Automaticé procesos manuales desarrollando APIs y dashboards para consultar +20k documentos gubernamentales al instante.',
+          '<a href="https://arbu.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Arbu</a>: Construí un motor de búsqueda de alto impacto con Redux y Tailwind CSS, garantizando una UX fluida y gestión de estado robusta.',
         ],
-        tech: ["Astro", "React", "Tailwind CSS"],
+        tech: [
+          "Astro",
+          "React",
+          "Redux",
+          "Python",
+          "Node.js",
+          "Fly.io",
+          "Tailwind CSS",
+          "REST APIs",
+          "SEO",
+        ],
       },
       {
-        role: "Desarrollador Freelance",
-        company: "Independent",
-        location: "Remote",
-        period: "Enero 2023 — Presente",
+        role: "Web Developer",
+        company: "Freelancer",
+        period: "Enero 2023 — Diciembre 2024",
+        intro:
+          "Trabajando de manera independiente, entregué soluciones SaaS y landing pages corporativas a medida. Mi enfoque principal siempre ha sido el rendimiento web y la creación de arquitecturas escalables.",
         bullets: [
-          "Soluciones digitales personalizadas con foco en rendimiento y SEO.",
-          "Performance: Desarrollo sitios responsivos que mejoraron la retención de usuarios con una reducción del 40% en tiempos de carga.",
+          "Aumenté las ventas y retención B2B reduciendo los tiempos de carga web en un 40% mediante arquitecturas serverless.",
+          "Automaticé flujos de despliegue (CI/CD) con React, Supabase y Vercel para entregar soluciones escalables rápidamente.",
         ],
-        tech: ["React", "Astro", "Tailwind CSS", "WordPress", "Vercel"],
+        tech: [
+          "React",
+          "Supabase",
+          "Vercel",
+          "Astro",
+          "Tailwind CSS",
+          "SEO",
+          "WordPress",
+        ],
       },
     ],
     "awards.title": "Premios y Reconocimientos",
@@ -275,7 +428,7 @@ export const ui = {
       {
         title: "Premio Joven Emprendedor (2025)",
         description:
-          "Otorgado por la ciudad de Tarija por el impacto social y mérito con Favorcito.",
+          "Otorgado por la ciudad de Tarija por el impacto social y mérito alcanzado con Favorcito.",
       },
       {
         title: "ACM ICPC / Strong Byte (2020 — 2024)",
@@ -283,17 +436,82 @@ export const ui = {
           "3 veces clasificado a las Finales Sudamericanas de programación competitiva.",
       },
     ],
-    "volunteer.title": "Comunidad",
+    "volunteer.title": "Comunidad y Liderazgo",
     "volunteer.items": [
       {
-        role: "Organizador",
+        role: "Organizador Principal",
         company: "Google Developer Groups Tarija",
-        period: "2022 — Presente",
+        period: "Mayo 2022 — Presente",
         description:
-          "Impulso el ecosistema tech local organizando hackatones y talleres. Mi foco es fomentar el desarrollo de software y la adopción de tecnologías emergentes para conectar el talento con retos actuales.",
+          "Como organizador principal, impulso el ecosistema tecnológico local gestionando eventos de gran escala, talleres y hackatones. Mi labor se centra en conectar el talento emergente con retos actuales de la industria, fomentando el desarrollo de software y la adopción de Inteligencia Artificial.",
+      },
+    ],
+    "education.title": "Educación",
+    "education.items": [
+      {
+        institution: "Universidad Católica Boliviana",
+        degree: "Ingeniería de Sistemas",
+        period: "2020 — 2024",
+        description:
+          "Miembro activo de la sociedad científica e instructor de cursos de la carrera. Promedio académico: 85/100.",
       },
     ],
     "skills.title": "Skills",
+    "skills.categories": [
+      {
+        name: "Lenguajes",
+        items: [
+          "JavaScript (ES6+)",
+          "TypeScript",
+          "Java",
+          "Python",
+          "C++",
+          "HTML5",
+          "CSS3",
+        ],
+      },
+      {
+        name: "Frameworks & Librerías",
+        items: [
+          "React",
+          "Next.js",
+          "Flutter",
+          "Astro",
+          "Redux",
+          "Zustand",
+          "Tailwind CSS",
+        ],
+      },
+      {
+        name: "Backend & Bases de Datos",
+        items: ["Node.js", "Spring Boot", "PostgreSQL", "Firebase", "Supabase"],
+      },
+      {
+        name: "Cloud & DevOps",
+        items: [
+          "Google Cloud Platform (GCP)",
+          "Vercel",
+          "Fly.io",
+          "Nginx",
+          "CI/CD",
+        ],
+      },
+      {
+        name: "Gestión & Herramientas",
+        items: [
+          "Agile (Scrum/Kanban)",
+          "MVP Design",
+          "Figma (UX/UI)",
+          "Jira",
+          "GitHub",
+          "n8n",
+        ],
+      },
+      {
+        name: "Idiomas",
+        items: ["Español (Nativo)", "Inglés (B2 - Profesional/Técnico)"],
+      },
+    ],
     "back.home": "Volver al inicio",
   },
 } as const;
