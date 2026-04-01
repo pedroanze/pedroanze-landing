@@ -14,7 +14,7 @@ Plataforma personal, portfolio y blog, desarrollada con enfoque en rendimiento, 
 
 ### Requisitos Previos
 - Node.js (versión 18 o superior recomendada)
-- Variables de entorno configuradas (crear un archivo `.env` basado en `.env.example` o configurar las claves necesarias `NOTION_TOKEN`, `NOTION_DATABASE_ID`, `PUBLIC_MIXPANEL_TOKEN`).
+- Variables de entorno configuradas (`NOTION_TOKEN`, `NOTION_DATABASE_ID`, `PUBLIC_MIXPANEL_TOKEN`).
 
 ### Instalación y Ejecución
 
@@ -25,37 +25,64 @@ npm install
 # Iniciar el servidor local
 npm run dev
 
-# Generar versión de producción
+# Generar versión de producción estática
 npm run build
 ```
 
-La aplicación estará disponible de forma predeterminada en `http://localhost:4321`.
+La aplicación estará disponible en `http://localhost:4321`.
 
-## Estructura del Proyecto
+## Arquitectura y Rutas Exactas
+
+El proyecto sigue una estructura estricta orientada a Astro, separando lógicas de página, componentes compartidos e integraciones en `src/lib`.
 
 ```text
 /
-├── public/                 # Assets públicos y estáticos (imágenes, favicons)
-├── src/
-│   ├── components/         # Componentes UI reutilizables (.astro)
-│   ├── i18n/               # Diccionarios y utilidades de internacionalización (ui.ts)
-│   ├── layouts/            # Plantillas maestras de diseño estructurado
-│   ├── lib/                # Configuración de servicios externos (API de Notion)
-│   ├── pages/              # Sistema de enrutamiento basado en archivos
-│   │   ├── [lang]/         # Rutas de navegación internacionalizadas (Páginas core)
-│   │   ├── api/            # Endpoints generadores de JSON (API del blog)
-│   │   └── cv/             # Sistema de redirecciones cortas para currículums
-│   └── styles/             # Archivos CSS base y configuración global
-├── astro.config.mjs        # Archivo de configuración principal de Astro
-├── package.json            # Configuración de dependencias y scripts de NPM
-└── vercel.json             # Configuración y directivas de despliegue para Vercel
+├── .env                    # Configuración sensible (API Keys)
+├── astro.config.mjs        # Configuración principal y de integraciones
+├── package.json            # Dependencias
+├── vercel.json             # Directivas de enrutamiento y headers para Vercel
+└── src/
+    ├── components/         # Interfaz de Usuario
+    │   ├── Footer.astro
+    │   ├── Hero.astro
+    │   ├── Loader.astro
+    │   ├── RedirectTracker.astro  # Componente para analíticas previas al salto de URL
+    │   └── SEO.astro              # Inyección de meta-tags y OpenGraph
+    ├── i18n/               # Internacionalización
+    │   └── ui.ts           # Literales y descripciones (es/en)
+    ├── layouts/
+    │   └── Layout.astro    # Envoltorio maestro del HTML (<head>, <body>, navbar)
+    ├── lib/
+    │   └── notion.ts       # Cliente y transformador de Notion a Markdown/HTML
+    ├── styles/
+    │   └── global.css      # Reglas base de Tailwind v4 y variables CSS
+    └── pages/
+        ├── index.astro     # Redirecciona al idioma raíz detectado o por defecto
+        ├── 404.astro       # Vista de error
+        ├── meet.astro      # Enlace rastreado hacia agendamiento de llamadas
+        ├── post-mortem.astro # Enlace largo de post-mortem redirigido
+        ├── cv/             # Redirecciones a CVs en Google Docs
+        │   ├── en.astro
+        │   └── es.astro
+        ├── api/            # API REST interna para hidratar cliente o debugging
+        │   ├── posts.json.ts
+        │   └── posts/
+        │       └── [slug].json.ts
+        └── [lang]/         # Rutas Multi-Idioma (es/en generadas estáticamente)
+            ├── index.astro       # Página de Inicio
+            ├── about.astro       # Sobre Mí // Creador de Soluciones
+            ├── experience.astro  # Historial Profesional Moderno
+            ├── projects.astro    # Portfolio / Casos de Éxito
+            ├── blog.astro        # Interfaz de Directorio del Blog
+            └── blog/
+                └── [slug].astro  # Ruta dinámica que consume el contenido de Notion
 ```
 
 ## Reglas Base del Proyecto
 
 - **Filosofía**: Legibilidad y orden por encima de velocidad e interconexiones complejas.
 - **Tipado Fuerte**: Todo nuevo código TypeScript debe respetar las reglas de tipado y evitar el uso de `any`.
-- **Estilos**: Se utiliza exclusivamente Tailwind CSS v4 para la estilización global de UI.
-- **Componentes**: Deben ser de responsabilidad única, manteniendo un diseño limpio e independiente.
-- **Manejo de Errores y Logs**: Se requiere implementar logs estructurados y de baja cardinalidad en caso de manejar lógicas complejas o consumos de API (ejemplo: `logger.error({ contexto }, 'Mensaje')`).
-- **Commits y PRs**: Seguir un formato de convención convencional en el control de versiones y describir explícitamente el "por qué" de las refactorizaciones.
+- **Estilos**: Uso exclusivo de Tailwind CSS v4 para UI. Configurado en `global.css` como hoja principal.
+- **Componentes Pequeños**: Cada componente `.astro` o layout debe tener un propósito singular y claro.
+- **Manejo de Logs**: Uso de registro estructurado y baja cardinalidad si se agregan integraciones complejas (ejemplo: `logger.error({ id }, 'Mensaje')`).
+- **Idiomas Centralizados**: No usar código "quemado" (hardcoded). Transiciones y traducciones van estrictamente hacia `src/i18n/ui.ts`.
