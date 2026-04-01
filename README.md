@@ -1,146 +1,61 @@
-# Plataforma de Curso - Desarrollo de Software Comercial Web
+# Pedro Anze - Landing Page & Portfolio
 
-Plataforma educativa desarrollada con Astro, Tailwind CSS 4 y Motion para el curso de Desarrollo de Software Comercial Web.
+Plataforma personal, portfolio y blog, desarrollada con enfoque en rendimiento, internacionalización y diseño limpio.
 
-> **Instructor:** Lic. Pedro Anze
+## Stack Tecnológico
 
-## 🚀 Características
+- **Astro 4** - Framework web y generador de sitios estáticos
+- **Tailwind CSS v4** - Motor de estilos integrado vía Vite
+- **TypeScript** - Tipado estricto en toda la aplicación
+- **Notion API** - Headless CMS para la gestión de artículos del blog
+- **Mixpanel** - Sistema de recolección de métricas y analíticas de uso
 
-- ⚡ **Astro** - Framework web moderno y rápido
-- 🎨 **Tailwind CSS 4** - Framework de utilidades CSS de última generación
-- 🎬 **Motion** - Biblioteca de animaciones suaves y fluidas
-- 📱 **Responsive Design** - Totalmente adaptable a todos los dispositivos
-- 🌞 **Light Mode** - Interfaz limpia y moderna en modo claro
-- ⚛️ **React Components** - Componentes interactivos con React
+## Inicio Rápido
 
-## 🛠️ Instalación
+### Requisitos Previos
+- Node.js (versión 18 o superior recomendada)
+- Variables de entorno configuradas (crear un archivo `.env` basado en `.env.example` o configurar las claves necesarias `NOTION_TOKEN`, `NOTION_DATABASE_ID`, `PUBLIC_MIXPANEL_TOKEN`).
+
+### Instalación y Ejecución
 
 ```bash
+# Instalar dependencias
 npm install
-```
 
-## 🎯 Desarrollo
-
-Inicia el servidor de desarrollo:
-
-```bash
+# Iniciar el servidor local
 npm run dev
-```
 
-La aplicación estará disponible en `http://localhost:4321`
-
-## 📦 Build
-
-Para crear una versión de producción:
-
-```bash
+# Generar versión de producción
 npm run build
 ```
 
-## 🔧 Estructura del Proyecto
+La aplicación estará disponible de forma predeterminada en `http://localhost:4321`.
 
-```
+## Estructura del Proyecto
+
+```text
 /
-├── public/
-│   └── favicon.svg
+├── public/                 # Assets públicos y estáticos (imágenes, favicons)
 ├── src/
-│   ├── components/
-│   │   ├── Navigation.astro
-│   │   ├── Hero.tsx
-│   │   ├── MisionCurso.tsx
-│   │   ├── ResumenCurso.tsx
-│   │   ├── CompetenciaCentral.tsx
-│   │   ├── DirigidoA.tsx
-│   │   ├── ComoUsar.tsx
-│   │   ├── AccesosRapidos.tsx
-│   │   └── Footer.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   ├── pages/
-│   │   ├── index.astro
-│   │   ├── temas.astro
-│   │   ├── recursos.astro
-│   │   ├── evaluaciones.astro
-│   │   └── contacto.astro
-│   ├── styles/
-│   │   └── global.css
-│   └── env.d.ts
-├── astro.config.mjs
-├── tsconfig.json
-└── package.json
+│   ├── components/         # Componentes UI reutilizables (.astro)
+│   ├── i18n/               # Diccionarios y utilidades de internacionalización (ui.ts)
+│   ├── layouts/            # Plantillas maestras de diseño estructurado
+│   ├── lib/                # Configuración de servicios externos (API de Notion)
+│   ├── pages/              # Sistema de enrutamiento basado en archivos
+│   │   ├── [lang]/         # Rutas de navegación internacionalizadas (Páginas core)
+│   │   ├── api/            # Endpoints generadores de JSON (API del blog)
+│   │   └── cv/             # Sistema de redirecciones cortas para currículums
+│   └── styles/             # Archivos CSS base y configuración global
+├── astro.config.mjs        # Archivo de configuración principal de Astro
+├── package.json            # Configuración de dependencias y scripts de NPM
+└── vercel.json             # Configuración y directivas de despliegue para Vercel
 ```
 
-## 📝 Páginas Disponibles
+## Reglas Base del Proyecto
 
-- **Inicio** (`/`) - Página principal con información del curso
-- **Temas** (`/temas`) - Contenidos y unidades del curso
-- **Recursos** (`/recursos`) - Materiales y documentos de apoyo
-- **Evaluaciones** (`/evaluaciones`) - Cuestionario y proyecto final
-- **Contacto** (`/contacto`) - Formulario de contacto con el instructor
-
-## 🔗 Enlaces Cortos (Redirecciones rastreadas en Mixpanel)
-
-- **Post Mortem** (`/post-mortem`) - Redirige a Notion.
-- **Llamada / Meet** (`/meet`) - Redirige a Google Calendar.
-- **CV Español** (`/cv/es`) - Redirige al currículum en Google Docs (Español).
-- **CV Inglés** (`/cv/en`) - Redirige al currículum en Google Docs (Inglés).
-
-## 📝 Personalización
-
-Puedes personalizar:
-
-- **Contenido del curso**: Edita los componentes en `src/components/` y las páginas en `src/pages/`
-- **Colores**: Modifica las variables en `src/styles/global.css` dentro de `@theme`
-- **Información del instructor**: Actualiza los datos en los componentes correspondientes
-
-## 🌐 Deployment
-
-### Opción 1: Vercel (Recomendado)
-
-1. Instala Vercel CLI (opcional):
-   ```bash
-   npm i -g vercel
-   ```
-
-2. Despliega directamente:
-   ```bash
-   vercel
-   ```
-
-3. O conecta tu repositorio GitHub a [Vercel](https://vercel.com):
-   - Ve a vercel.com y crea una cuenta
-   - Importa tu proyecto desde GitHub
-   - Vercel detectará automáticamente Astro y desplegará
-
-### Opción 2: Netlify
-
-1. Instala Netlify CLI:
-   ```bash
-   npm i -g netlify-cli
-   ```
-
-2. Despliega:
-   ```bash
-   netlify deploy --prod
-   ```
-
-3. O conecta tu repositorio en [Netlify](https://netlify.com)
-
-### Opción 3: Cloudflare Pages
-
-1. Conecta tu repositorio en [Cloudflare Pages](https://pages.cloudflare.com)
-2. Configuración de build:
-   - Build command: `npm run build`
-   - Build output: `dist`
-
-Este proyecto se puede desplegar fácilmente en:
-
-- **Vercel** ⭐ (Recomendado)
-- **Netlify**
-- **Cloudflare Pages**
-- **Astro Hosting**
-
-## 📄 Licencia
-
-MIT
-
+- **Filosofía**: Legibilidad y orden por encima de velocidad e interconexiones complejas.
+- **Tipado Fuerte**: Todo nuevo código TypeScript debe respetar las reglas de tipado y evitar el uso de `any`.
+- **Estilos**: Se utiliza exclusivamente Tailwind CSS v4 para la estilización global de UI.
+- **Componentes**: Deben ser de responsabilidad única, manteniendo un diseño limpio e independiente.
+- **Manejo de Errores y Logs**: Se requiere implementar logs estructurados y de baja cardinalidad en caso de manejar lógicas complejas o consumos de API (ejemplo: `logger.error({ contexto }, 'Mensaje')`).
+- **Commits y PRs**: Seguir un formato de convención convencional en el control de versiones y describir explícitamente el "por qué" de las refactorizaciones.
