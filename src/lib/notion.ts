@@ -69,6 +69,13 @@ export const getPosts = async (): Promise<Post[]> => {
 export const getPostBySlug = async (slug: string) => {
   if (!DATABASE_ID) return null;
 
+  // Validar formato de slug para evitar valores malformados en la query
+  const slugRegex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  if (!slugRegex.test(slug)) {
+    console.error({ slug }, 'Slug con formato inválido recibido');
+    return null;
+  }
+
   try {
     const response = await notion.databases.query({
       database_id: DATABASE_ID,

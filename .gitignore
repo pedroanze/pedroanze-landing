@@ -29,4 +29,3 @@ pnpm-debug.log*
 *.swo
 *~
 .vercel
-.env
