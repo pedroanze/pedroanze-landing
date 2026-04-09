@@ -1,6 +1,9 @@
 import type { APIRoute } from "astro";
 import { getPosts } from "../../lib/notion";
 
+// SSR: no prerenderizar para que el listado refleje siempre el estado actual de Notion
+export const prerender = false;
+
 export const GET: APIRoute = async () => {
   try {
     const posts = await getPosts();

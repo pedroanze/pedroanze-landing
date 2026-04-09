@@ -1,11 +1,14 @@
 import { defineConfig } from 'astro/config';
+import vercel from '@astrojs/vercel/serverless';
 import tailwind from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://pedroanze.com',
-  output: 'static',
+  // hybrid: páginas estáticas por defecto, pero permite rutas SSR con prerender = false
+  output: 'hybrid',
+  adapter: vercel(),
   integrations: [
     sitemap({
       filter: (page) => 

@@ -1,12 +1,9 @@
 import type { APIRoute } from "astro";
-import { getPosts, getPostBySlug } from "../../../lib/notion";
+import { getPostBySlug } from "../../../lib/notion";
 
-export async function getStaticPaths() {
-  const posts = await getPosts();
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-  }));
-}
+// SSR: no prerenderizar — Notion devuelve URLs firmadas que expiran en ~1 hora.
+// Con prerender = false, cada request obtiene URLs frescas directamente de la API.
+export const prerender = false;
 
 export const GET: APIRoute = async ({ params }) => {
   const { slug } = params;
@@ -30,7 +27,12 @@ export const GET: APIRoute = async ({ params }) => {
 
     return new Response(JSON.stringify(post), {
       status: 200,
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        // Permite que Vercel cachee la respuesta 60s en el edge,
+        // pero revalida en background para mantener el contenido fresco
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      },
     });
   } catch (error) {
     return new Response(JSON.stringify({ error: "Failed to fetch post" }), {
