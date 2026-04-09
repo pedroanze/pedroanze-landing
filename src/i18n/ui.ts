@@ -11,7 +11,7 @@ export const ui = {
     "site.bio.p1":
       'I’m a software engineer and community leader. I focus on building high-performance digital products with a refined user experience, ranging from web and mobile to AI-driven solutions. If you’re curious about who I am outside of code and my take on technology, you can <a href="/en/about" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
     "site.bio.p2":
-      'I’ve spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. As CTO at Favorcito, I led the team to scale to 50k+ users and achieve regional expansion in LATAM. To dive deeper into the technical and management challenges I’ve tackled, check out my <a href="/en/experience" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
+      'I’ve spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. In my recent role as CTO at Favorcito, I led the team to scale to 50k+ users and achieve regional expansion in LATAM. To dive deeper into the technical and management challenges I’ve tackled, check out my <a href="/en/experience" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Drop me a line</a> if you want to talk leadership, dev, or collaborate on impactful projects. In my free time, I also write about my experiences and lessons learned in the tech world on my <a href="/en/blog" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
     "nav.about": "About me",
@@ -42,7 +42,7 @@ export const ui = {
       "At Favorcito, we hit major milestones. We scaled to over 50k users, expanded to Peru, and led a strategic pivot from B2B to B2C. The most valuable part for me was leading a team of 10 devs, ensuring quality and execution pace in a high-growth environment ^^",
     "about.product.imgAlt": "Pedro with his development team (10 devs)",
     "about.product.imgCaption":
-      "// Leading the dev team at Favorcito. 10 developers, one goal.",
+      "// Leading the dev team at Favorcito. 6 developers, one goal.",
     "about.community.title": "Sharing as a core value",
     "about.community.p1":
       "For me, communities are the soul of tech. I’ve been part of Google, Angular, and Notion groups, but my favorite role has been as an Organizer at GDG Tarija. I’ve had the chance to give talks and workshops across several cities in Bolivia, sharing what I know.",
@@ -66,7 +66,7 @@ export const ui = {
         subroles: [
           {
             role: "Chief Technology Officer (CTO) & Co-founder",
-            period: "August 2025 — Present",
+            period: "August 2025 — February 2026",
             bullets: [
               "Scaled the platform to 50k+ users by leading the technical expansion to Peru and standardizing the architecture for LATAM.",
               "Drove 60 B2B enterprise contracts by aligning our technology strategy with strict corporate operational requirements.",
@@ -265,7 +265,7 @@ export const ui = {
     "site.bio.p1":
       'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales con una experiencia de usuario refinada y de alto rendimiento, integrando desde web y mobile hasta soluciones con IA. Si tienes curiosidad sobre quién soy fuera del código y cómo entiendo la tecnología, puedes <a href="/es/about" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
     "site.bio.p2":
-      'He pasado los últimos años entre startups y el mundo corporativo, enfrentando el reto de entregar software de calidad con deadlines encima. Como CTO de Favorcito, lideré al equipo para escalar a más de 50k usuarios y lograr la expansión regional en LATAM. Si quieres profundizar en los desafíos técnicos y de gestión que he manejado, puedes revisar mi <a href="/es/experience" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
+      'He pasado los últimos años entre startups y el mundo corporativo, enfrentando el reto de entregar software de calidad con deadlines encima. En mi reciente etapa como CTO de Favorcito, lideré al equipo para escalar a más de 50k usuarios y lograr la expansión regional en LATAM. Si quieres profundizar en los desafíos técnicos y de gestión que he manejado, puedes revisar mi <a href="/es/experience" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o colaborar en proyectos de impacto. En mis ratos libres, también escribo sobre mis experiencias y aprendizajes en el mundo tech en mi <a href="/es/blog" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
     "nav.about": "Sobre mí",
@@ -296,7 +296,7 @@ export const ui = {
       "En Favorcito logramos hitos importantes. Escalamos a más de 50k usuarios, nos expandimos a Perú y lideramos un cambio estratégico de modelo B2B a B2C. Lo más valioso para mí fue dirigir a un equipo de 10 devs, asegurando la calidad y el ritmo de ejecución en un entorno de alto crecimiento ^^",
     "about.product.imgAlt": "Pedro con su equipo de desarrollo (10 devs)",
     "about.product.imgCaption":
-      "// Leading the dev team at Favorcito. 10 developers, one goal.",
+      "// Leading the dev team at Favorcito. 6 developers, one goal.",
     "about.community.title": "Compartir para no estancarse",
     "about.community.p1":
       "Para mí, las comunidades son el alma de la tecnología. He formado parte de grupos de Google, Angular y Notion, pero donde más he disfrutado es como Organizer en GDG Tarija. He dado charlas y talleres en varias ciudades de Bolivia compartiendo lo que sé.",
@@ -320,7 +320,7 @@ export const ui = {
         subroles: [
           {
             role: "Chief Technology Officer (CTO) & Co-founder",
-            period: "Agosto 2025 — Presente",
+            period: "Agosto 2025 — Febrero 2026",
             bullets: [
               "Estandaricé la arquitectura para LATAM y lideré la expansión técnica a Perú, escalando la plataforma a +50k usuarios.",
               "Impulsé el cierre de 60 contratos B2B alineando la estrategia tecnológica con los requerimientos operativos corporativos.",
