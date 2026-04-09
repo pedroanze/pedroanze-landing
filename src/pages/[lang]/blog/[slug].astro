@@ -216,7 +216,69 @@ const { lang, slug } = Astro.params;
 
         // Update content
         const contentEl = document.getElementById("post-content");
-        if (contentEl) contentEl.innerHTML = post.content;
+        if (contentEl) {
+          contentEl.innerHTML = post.content;
+
+          // If the user pasted the embed HTML in a Notion Code block, unwrap it
+          const codeBlocks = contentEl.querySelectorAll("pre code.language-html, pre code");
+          codeBlocks.forEach((block) => {
+            const text = block.textContent || "";
+            if (text.includes('<blockquote class="twitter-tweet"')) {
+              const wrapper = document.createElement("div");
+              wrapper.innerHTML = text;
+              const pre = block.closest("pre");
+              if (pre && pre.parentNode) {
+                pre.parentNode.replaceChild(wrapper, pre);
+              }
+            }
+          });
+
+          // Fix corrupted Notion links inside twitter blockquotes
+          // Notion sometimes turns raw URLs in HTML into markdown links inside the href attribute!
+          const twitterQuotes = contentEl.querySelectorAll('.twitter-tweet');
+          twitterQuotes.forEach((quote) => {
+            // Force center alignment for the rendered widget
+            quote.setAttribute("data-align", "center");
+
+            const links = quote.querySelectorAll('a');
+            links.forEach((link) => {
+              const href = link.getAttribute("href");
+              if (href && href.startsWith("[")) {
+                // Extract the URL inside the parentheses (...) at the end of the markdown link
+                const match = href.match(/\]\((.*?)\)$/);
+                if (match && match[1]) {
+                  link.setAttribute("href", match[1]);
+                }
+              }
+            });
+          });
+
+          // Re-execute any scripts injected via innerHTML (e.g. Twitter widget script)
+          const scripts = Array.from(contentEl.querySelectorAll("script"));
+          scripts.forEach((oldScript) => {
+            const newScript = document.createElement("script");
+            Array.from(oldScript.attributes).forEach((attr) => {
+              let value = attr.value;
+              // Fix corrupted Notion URL inside script src
+              if (attr.name === "src" && value && value.startsWith("[")) {
+                const match = value.match(/\]\((.*?)\)$/);
+                if (match && match[1]) {
+                  value = match[1];
+                }
+              }
+              newScript.setAttribute(attr.name, value);
+            });
+            newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+            oldScript.parentNode?.replaceChild(newScript, oldScript);
+          });
+
+          // If the Twitter object is already in window, explicitly tell it to load the new elements
+          // @ts-ignore
+          if (window.twttr && window.twttr.widgets && window.twttr.widgets.load) {
+            // @ts-ignore
+            window.twttr.widgets.load(contentEl);
+          }
+        }
 
         // Track page view in Mixpanel
         import("mixpanel-browser")
@@ -365,7 +427,8 @@ const { lang, slug } = Astro.params;
   /* Images inside content */
   .prose-minimal img {
     border-radius: 0.5rem;
-    margin-bottom: 1.5rem;
+    display: block;
+    margin: 0 auto 1.5rem auto;
     max-width: 100%;
     height: auto;
   }
