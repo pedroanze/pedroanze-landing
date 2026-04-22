@@ -53,7 +53,7 @@ export const ui = {
       "// Sharing at GDG events. Knowledge is meant to be shared.",
 
     "experience.meta.description":
-      "Pedro Anze's professional experience: CTO at Favorcito, software developer, and technical leader. Team leadership, AI, Flutter, React, and Google Cloud.",
+      "Pedro Anze's professional experience: software developer, and technical leader. Team leadership, AI, Flutter, React, and Google Cloud.",
     "experience.header.subtitle":
       "Systems Engineer with 3+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
     "experience.title": "Experience",
@@ -307,7 +307,7 @@ export const ui = {
       "// Sharing at GDG events. Knowledge is meant to be shared.",
 
     "experience.meta.description":
-      "Experiencia profesional de Pedro Anze: CTO en Favorcito, desarrollador de software y líder técnico. Liderazgo de equipos, IA, Flutter, React y Google Cloud.",
+      "Experiencia profesional de Pedro Anze: desarrollador de software y líder técnico. Liderazgo de equipos, IA, Flutter, React y Google Cloud.",
     "experience.header.subtitle":
       "Ingeniero de Sistemas con +3 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
     "experience.title": "Experiencia",

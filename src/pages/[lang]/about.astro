@@ -16,9 +16,9 @@ const isEs = lang === "es";
 
 <Layout
   title={`${t("nav.about")} | Pedro Anze`}
-  description={isEs
-    ? "Conoce a Pedro Anze: Ingeniero de Sistemas, CTO en Favorcito, organizador GDG Tarija y finalista ICPC. Apasionado por la tecnología, el liderazgo y las comunidades."
-    : "Meet Pedro Anze: Systems Engineer, CTO at Favorcito, GDG Tarija organizer, and ICPC finalist. Passionate about technology, leadership, and communities."}
+  description={lang === "es"
+    ? "Conoce a Pedro Anze: Ingeniero de Sistemas, organizador GDG Tarija y finalista ICPC. Apasionado por la tecnología, el liderazgo y las comunidades."
+    : "Meet Pedro Anze: Systems Engineer, GDG Tarija organizer, and ICPC finalist. Passionate about technology, leadership, and communities."}
   lang={lang}
 >
   <main class="container-minimal space-y-16 pb-24">
