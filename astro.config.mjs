@@ -15,8 +15,9 @@ export default defineConfig({
         !page.includes('/api/') && 
         !page.includes('/template/') && 
         !page.includes('/plantilla/') &&
-        page.replace(/\/$/, '') !== 'https://pedroanze.com/meet' &&
-        page.replace(/\/$/, '') !== 'https://pedroanze.com/post-mortem',
+        !page.includes('/post-mortem') &&
+        !page.includes('/cv/') &&
+        page.replace(/\/$/, '') !== 'https://pedroanze.com/meet',
       customPages: [
         'https://pedroanze.com/es/',
         'https://pedroanze.com/en/',
