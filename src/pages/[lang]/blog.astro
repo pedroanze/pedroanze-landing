@@ -95,6 +95,19 @@ const t = useTranslations(lang);
 
     const lang = container.getAttribute("data-lang") || "en";
 
+    const getFormattedDate = (dateString: string) => {
+      if (!dateString) return "";
+      const [year, month, day] = dateString.split("-").map(Number);
+      if (!year || !month || !day) return dateString;
+      const date = new Date(year, month - 1, day);
+      const locale = lang === "es" ? "es-MX" : "en-US";
+      return date.toLocaleDateString(locale, {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+    };
+
     // Fetch posts
     fetch("/api/posts.json")
       .then((res) => res.json())
@@ -138,7 +151,7 @@ const t = useTranslations(lang);
                       ${post.title}
                     </h2>
                     <span class="text-sm text-gray-500 dark:text-gray-400 mt-1 block">
-                      ${post.date}
+                      ${getFormattedDate(post.date)}
                     </span>
                   </div>
                 </div>

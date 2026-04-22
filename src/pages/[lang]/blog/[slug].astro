@@ -3,6 +3,7 @@ import Layout from "../../../layouts/Layout.astro";
 import Footer from "../../../components/Footer.astro";
 import { languages } from "../../../i18n/ui";
 import { getPosts } from "../../../lib/notion";
+import { Link as LinkIcon, Twitter, Linkedin, MessageCircle, Check, Share2 } from "lucide-astro";
 
 // Only fetch paths at build time, not content
 export async function getStaticPaths() {
@@ -93,24 +94,53 @@ const { lang, slug } = Astro.params;
         >
         </h1>
 
-        <div
-          class="flex flex-wrap items-center gap-5 text-base text-gray-500 dark:text-gray-400 mt-2"
-        >
-          <div class="flex items-center gap-3">
-            <img
-              id="post-author-img"
-              src=""
-              alt="Author"
-              class="hidden w-8 h-8 rounded-full object-cover shrink-0 bg-gray-200 dark:bg-zinc-700 shadow-sm"
-            />
-            <span
-              id="post-author"
-              class="hidden font-medium text-gray-800 dark:text-gray-200"
-            ></span>
-            <span id="post-author-dot" class="hidden opacity-50">•</span>
-            <span id="post-date"></span>
+        <div class="flex flex-col gap-3 mt-4 pt-4 border-t border-gray-100 dark:border-zinc-800/50">
+          <div class="flex flex-row items-center justify-between gap-2 w-full">
+            {/* Author & Date */}
+            <div class="flex items-center gap-3 text-sm sm:text-base text-gray-500 dark:text-gray-400">
+              <img
+                id="post-author-img"
+                src=""
+                alt="Author"
+                class="hidden w-8 h-8 rounded-full object-cover shrink-0 bg-gray-200 dark:bg-zinc-700 shadow-sm"
+              />
+              <span
+                id="post-author"
+                class="hidden font-medium text-gray-800 dark:text-gray-200"
+              ></span>
+              <span id="post-author-dot" class="hidden opacity-50">•</span>
+              <span id="post-date"></span>
+            </div>
+            
+            {/* Share Section - Inline Minimal */}
+            <div id="share-section" class="hidden flex items-center gap-3">
+              
+              {/* Mobile Share Button */}
+              <button id="mobile-share-btn" class="sm:hidden p-1.5 rounded-full border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-900/50 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors" title={lang === "es" ? "Compartir" : "Share"}>
+                <Share2 size={16} strokeWidth={1.5} />
+              </button>
+
+              {/* Individual Icons (Desktop default, Mobile fallback) */}
+              <div id="share-icons-container" class="hidden sm:flex items-center gap-4">
+                <button id="share-copy" class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors" title={lang === "es" ? "Copiar enlace" : "Copy link"}>
+                  <span id="copy-icon"><LinkIcon size={18} strokeWidth={1.5} /></span>
+                  <span id="check-icon" class="hidden text-light-text dark:text-dark-text"><Check size={18} strokeWidth={2} /></span>
+                </button>
+                <a id="share-twitter" href="#" target="_blank" rel="noopener noreferrer" class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors" title="Twitter / X">
+                  <Twitter size={18} strokeWidth={1.5} />
+                </a>
+                <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors" title="LinkedIn">
+                  <Linkedin size={18} strokeWidth={1.5} />
+                </a>
+                <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors" title="WhatsApp">
+                  <MessageCircle size={18} strokeWidth={1.5} />
+                </a>
+              </div>
+            </div>
           </div>
-          <div id="post-tags" class="flex gap-2"></div>
+          
+          {/* Tags */}
+          <div id="post-tags" class="flex flex-wrap gap-2"></div>
         </div>
       </header>
 
@@ -119,6 +149,8 @@ const { lang, slug } = Astro.params;
         class="prose prose-minimal dark:prose-invert max-w-none"
       >
       </article>
+
+
 
       {/* Latest Posts */}
       <div id="latest-posts-section" class="hidden border-t border-gray-200 dark:border-zinc-800 pt-12 mt-16">
@@ -142,6 +174,21 @@ const { lang, slug } = Astro.params;
 </Layout>
 
 <script>
+  const getFormattedDate = (dateString: string, lang: string) => {
+    if (!dateString) return "";
+    // Adjust timezone issues by explicitly creating date if needed, or rely on Date parsing
+    // Notion dates are usually YYYY-MM-DD
+    const [year, month, day] = dateString.split("-").map(Number);
+    if (!year || !month || !day) return dateString;
+    const date = new Date(year, month - 1, day);
+    const locale = lang === "es" ? "es-MX" : "en-US";
+    return date.toLocaleDateString(locale, {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  };
+
   const initPost = () => {
     const container = document.getElementById("post-container");
     if (!container) return;
@@ -207,7 +254,7 @@ const { lang, slug } = Astro.params;
         }
 
         const dateEl = document.getElementById("post-date");
-        if (dateEl) dateEl.textContent = post.metadata.date;
+        if (dateEl) dateEl.textContent = getFormattedDate(post.metadata.date, lang);
 
         // Update tags
         const tagsEl = document.getElementById("post-tags");
@@ -300,6 +347,72 @@ const { lang, slug } = Astro.params;
           }
         }
 
+        // Setup share section
+        const shareSection = document.getElementById("share-section");
+        if (shareSection) {
+          shareSection.classList.remove("hidden");
+          
+          // Force production origin if on localhost to allow LinkedIn/Twitter to scrape OG tags correctly (if post exists)
+          const origin = window.location.hostname.includes("localhost") 
+            ? "https://pedroanze.com" 
+            : window.location.origin;
+          const shareUrl = encodeURIComponent(origin + window.location.pathname);
+          const title = encodeURIComponent(post.metadata.title);
+          
+          const twitterBtn = document.getElementById("share-twitter") as HTMLAnchorElement;
+          if (twitterBtn) twitterBtn.href = `https://twitter.com/intent/tweet?url=${shareUrl}&text=${title}`;
+          
+          const linkedinBtn = document.getElementById("share-linkedin") as HTMLAnchorElement;
+          // share-offsite uses open graph tags to preview correctly on LinkedIn
+          if (linkedinBtn) linkedinBtn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
+          
+          const whatsappBtn = document.getElementById("share-whatsapp") as HTMLAnchorElement;
+          if (whatsappBtn) whatsappBtn.href = `https://api.whatsapp.com/send?text=${title}%20${shareUrl}`;
+
+          const copyBtn = document.getElementById("share-copy");
+          const copyIcon = document.getElementById("copy-icon");
+          const checkIcon = document.getElementById("check-icon");
+          if (copyBtn && copyIcon && checkIcon) {
+            copyBtn.addEventListener("click", () => {
+              // Copy the actual current URL, not the forced production one
+              navigator.clipboard.writeText(window.location.href).then(() => {
+                copyIcon.classList.add("hidden");
+                checkIcon.classList.remove("hidden");
+                setTimeout(() => {
+                  checkIcon.classList.add("hidden");
+                  copyIcon.classList.remove("hidden");
+                }, 2000);
+              });
+            });
+          }
+
+          // Mobile Share Button Logic
+          const mobileShareBtn = document.getElementById("mobile-share-btn");
+          const shareIconsContainer = document.getElementById("share-icons-container");
+          if (mobileShareBtn && shareIconsContainer) {
+            mobileShareBtn.addEventListener("click", async () => {
+              // If the native Web Share API is available (iOS/Android), use it for an authentic UX
+              if (navigator.share) {
+                try {
+                  await navigator.share({
+                    title: decodeURIComponent(title),
+                    url: window.location.href
+                  });
+                } catch (err) {
+                  // User cancelled or share failed
+                  console.log("Share cancelled or failed", err);
+                }
+              } else {
+                // Fallback: visually unfold the icons container
+                shareIconsContainer.classList.toggle("hidden");
+                shareIconsContainer.classList.toggle("flex");
+                // Optional: hide the share button itself
+                mobileShareBtn.classList.add("hidden");
+              }
+            });
+          }
+        }
+
         // Track page view in Mixpanel
         import("mixpanel-browser")
           .then(({ default: mixpanel }) => {
@@ -330,8 +443,10 @@ const { lang, slug } = Astro.params;
                     <div class="flex flex-wrap gap-2 mb-2">
                       ${p.tags ? p.tags.slice(0, 2).map((t: string) => '<span class="text-xs font-medium px-2 py-0.5 rounded border border-gray-200 dark:border-zinc-800 text-gray-500 dark:text-gray-400">' + t + '</span>').join("") : ""}
                     </div>
-                    <h4 class="text-base font-semibold text-gray-900 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">${p.title}</h4>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">${p.date}</p>
+                    <h3 class="font-medium text-gray-900 dark:text-gray-100 group-hover:text-black dark:group-hover:text-white transition-colors line-clamp-2">
+                      ${p.title}
+                    </h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">${getFormattedDate(p.date, lang)}</p>
                   </a>
                 `).join("");
               }
