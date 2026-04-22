@@ -119,6 +119,15 @@ const { lang, slug } = Astro.params;
         class="prose prose-minimal dark:prose-invert max-w-none"
       >
       </article>
+
+      {/* Latest Posts */}
+      <div id="latest-posts-section" class="hidden border-t border-gray-200 dark:border-zinc-800 pt-12 mt-16">
+        <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-100">
+          {lang === "es" ? "Últimos artículos" : "Latest articles"}
+        </h3>
+        <div id="latest-posts-container" class="flex overflow-x-auto gap-6 pb-6 snap-x snap-mandatory hide-scrollbar">
+        </div>
+      </div>
     </div>
 
     <div id="post-error" class="hidden text-center py-20 text-gray-500">
@@ -219,6 +228,17 @@ const { lang, slug } = Astro.params;
         if (contentEl) {
           contentEl.innerHTML = post.content;
 
+          // Wrap tables for responsiveness
+          const tables = contentEl.querySelectorAll("table");
+          tables.forEach((table) => {
+            const wrapper = document.createElement("div");
+            wrapper.className = "table-wrapper";
+            if (table.parentNode) {
+              table.parentNode.insertBefore(wrapper, table);
+              wrapper.appendChild(table);
+            }
+          });
+
           // If the user pasted the embed HTML in a Notion Code block, unwrap it
           const codeBlocks = contentEl.querySelectorAll("pre code.language-html, pre code");
           codeBlocks.forEach((block) => {
@@ -291,6 +311,33 @@ const { lang, slug } = Astro.params;
             });
           })
           .catch((e) => console.error("Mixpanel error", e));
+
+        // Fetch related/latest posts
+        fetch("/api/posts.json")
+          .then((res) => res.json())
+          .then((allPosts) => {
+            const latestPosts = allPosts.filter((p: any) => p.slug !== slug).slice(0, 3);
+            if (latestPosts.length > 0) {
+              const latestSection = document.getElementById("latest-posts-section");
+              const latestContainer = document.getElementById("latest-posts-container");
+              if (latestSection && latestContainer) {
+                latestSection.classList.remove("hidden");
+                latestContainer.innerHTML = latestPosts.map((p: any) => `
+                  <a href="/${lang}/blog/${p.slug}" class="snap-start shrink-0 w-72 sm:w-80 group block">
+                    <div class="aspect-video w-full rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-800 mb-4">
+                      ${p.bannerImage ? '<img src="' + p.bannerImage + '" alt="' + p.title + '" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />' : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-2">
+                      ${p.tags ? p.tags.slice(0, 2).map((t: string) => '<span class="text-xs font-medium px-2 py-0.5 rounded border border-gray-200 dark:border-zinc-800 text-gray-500 dark:text-gray-400">' + t + '</span>').join("") : ""}
+                    </div>
+                    <h4 class="text-base font-semibold text-gray-900 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">${p.title}</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">${p.date}</p>
+                  </a>
+                `).join("");
+              }
+            }
+          })
+          .catch(console.error);
       })
       .catch((err) => {
         console.error("Error loading post:", err);
@@ -431,5 +478,56 @@ const { lang, slug } = Astro.params;
     margin: 0 auto 1.5rem auto;
     max-width: 100%;
     height: auto;
+  }
+
+  /* Tables - Balanced Modern */
+  .prose-minimal .table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 2rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  }
+  .dark .prose-minimal .table-wrapper {
+    border-color: #374151;
+    box-shadow: none;
+  }
+  .prose-minimal table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    margin: 0;
+    font-size: 0.9rem;
+    white-space: nowrap; /* Forces horizontal scroll on small screens */
+  }
+  .prose-minimal th,
+  .prose-minimal td {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .dark .prose-minimal th,
+  .dark .prose-minimal td {
+    border-bottom-color: #374151;
+  }
+  .prose-minimal th {
+    font-weight: 600;
+    color: #374151;
+    background-color: #f9fafb;
+  }
+  .dark .prose-minimal th {
+    color: #e5e7eb;
+    background-color: #1f2937;
+  }
+  .prose-minimal tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Utilities */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 </style>
