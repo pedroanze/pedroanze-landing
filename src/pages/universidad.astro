@@ -1,0 +1,68 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Footer from "../components/Footer.astro";
+import { ArrowLeft } from "lucide-astro";
+---
+
+<Layout
+  title="Pedro Anze | Experiencia Académica"
+  description="Conoce mi experiencia académica, estudios universitarios y formación continua en ingeniería y diseño."
+  lang="es"
+>
+  <main class="container-minimal space-y-16 relative z-0 min-h-[calc(100vh-100px)]">
+    <!-- Header -->
+    <header class="space-y-8">
+      <a
+        href="/es"
+        class="inline-flex items-center gap-2 text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors text-sm font-medium"
+      >
+        <ArrowLeft size={16} strokeWidth={2} />
+        Volver
+      </a>
+      <div class="space-y-4">
+        <h1 class="text-3xl font-semibold tracking-tight text-light-text dark:text-dark-text">Experiencia Académica</h1>
+        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl">
+          Mi recorrido por la universidad y mi formación continua, enfocada en la intersección entre la ingeniería de sistemas y el diseño centrado en el usuario.
+        </p>
+      </div>
+    </header>
+
+    <!-- Content List -->
+    <section class="space-y-16">
+      <!-- Item 1 -->
+      <article class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 border-b border-gray-200 dark:border-gray-800 pb-3">
+          <h2 class="text-xl font-medium text-light-text dark:text-dark-text">Ingeniería de Sistemas</h2>
+          <span class="mono-small">Universidad / 2019 - Presente</span>
+        </div>
+        
+        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl">
+          Formación integral en arquitectura de software, algoritmos, y bases de datos. Durante mis estudios me he especializado en el desarrollo de soluciones escalables, aplicando buenas prácticas de ingeniería y patrones de diseño modernos.
+        </p>
+        
+        <figure class="rounded-xl overflow-hidden relative aspect-video bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 group cursor-pointer">
+          <img 
+            src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=1200" 
+            alt="Campus Universitario" 
+            class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-500 ease-in-out"
+            loading="lazy"
+          />
+        </figure>
+      </article>
+
+      <!-- Item 2 -->
+      <article class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 border-b border-gray-200 dark:border-gray-800 pb-3">
+          <h2 class="text-xl font-medium text-light-text dark:text-dark-text">Especialización en UI/UX</h2>
+          <span class="mono-small">Formación Continua / 2022</span>
+        </div>
+        
+        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl">
+          Complementando mi perfil técnico, he realizado diversos cursos y talleres enfocados en la experiencia de usuario y el diseño de interfaces. Esto me permite no solo construir sistemas que funcionan de manera óptima, sino también crear interfaces intuitivas, accesibles y estéticamente atractivas.
+        </p>
+      </article>
+    </section>
+  </main>
+  
+  <Footer lang="es" />
+</Layout>
