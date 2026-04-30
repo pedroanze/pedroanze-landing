@@ -1,0 +1,173 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getPosts } from "../lib/notion";
+import { Github, Linkedin, Instagram, Mail } from "lucide-astro";
+
+// Obtenemos los posts desde Notion y tomamos los últimos 3
+const allPosts = await getPosts();
+const latestPosts = allPosts.slice(0, 3);
+---
+
+<Layout
+  title="Pedro Anze | Links"
+  description="Software Engineer & Community Leader. Enlaces y últimos artículos."
+  lang="es"
+  hideLoader={true}
+>
+  <main
+    class="max-w-[480px] mx-auto min-h-screen flex flex-col items-center pb-12 relative z-0"
+  >
+    <!-- 1. Header Photo with bottom fade -->
+    <div class="relative w-full mb-10 mt-14 px-18 animate-fade-up" style="animation-delay: 0ms">
+      <img
+        src="https://res.cloudinary.com/dkoqe8las/image/upload/v1777489737/Black_and_Gray_Minimalist_Real_Estate_Twitter_Header_1_1_gj7hji.png"
+        alt="Pedro Anze Header"
+        class="w-full h-auto block"
+      />
+      <!-- Degrade de desvanecimiento hacia arriba desde abajo -->
+      <div
+        class="absolute bottom-0 left-0 right-0 h-1/4 bg-linear-to-t from-light-bg to-transparent dark:from-dark-bg dark:to-transparent"
+      >
+      </div>
+    </div>
+
+    <!-- 2 & 3. Nombre y Subtítulo -->
+    <div class="text-center space-y-2 mb-8 px-6 -mt-8 relative z-10 animate-fade-up" style="animation-delay: 200ms">
+      <h1
+        class="text-2xl font-medium tracking-tight text-light-text dark:text-dark-text"
+      >
+        Pedro Anze
+      </h1>
+      <p class="text-sm text-gray-700 dark:text-gray-300">
+        Software Engineer | Community Leader
+      </p>
+    </div>
+
+    <!-- 4. Botones de Redes Sociales (Cards) -->
+    <div class="w-full flex flex-col gap-3 mb-16 px-6 animate-fade-up" style="animation-delay: 400ms">
+      <a
+        href="mailto:pedro2528anze@gmail.com"
+        class="w-full flex items-center justify-between p-4 rounded-xl bg-white/50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm text-light-text dark:text-dark-text border border-gray-200 dark:border-gray-800 group"
+      >
+        <span class="font-medium group-hover:opacity-80 transition-opacity"
+          >Contacto</span
+        >
+        <Mail size={20} strokeWidth={1.5} class="text-gray-dim" />
+      </a>
+      <a
+        href="https://www.linkedin.com/in/pedroanze/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full flex items-center justify-between p-4 rounded-xl bg-white/50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm text-light-text dark:text-dark-text border border-gray-200 dark:border-gray-800 group"
+      >
+        <span class="font-medium group-hover:opacity-80 transition-opacity"
+          >LinkedIn</span
+        >
+        <Linkedin size={20} strokeWidth={1.5} class="text-gray-dim" />
+      </a>
+      <a
+        href="https://www.instagram.com/pedroanze_/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full flex items-center justify-between p-4 rounded-xl bg-white/50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm text-light-text dark:text-dark-text border border-gray-200 dark:border-gray-800 group"
+      >
+        <span class="font-medium group-hover:opacity-80 transition-opacity"
+          >Instagram</span
+        >
+        <Instagram size={20} strokeWidth={1.5} class="text-gray-dim" />
+      </a>
+      <a
+        href="https://github.com/pedroanze/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full flex items-center justify-between p-4 rounded-xl bg-white/50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm text-light-text dark:text-dark-text border border-gray-200 dark:border-gray-800 group"
+      >
+        <span class="font-medium group-hover:opacity-80 transition-opacity"
+          >GitHub</span
+        >
+        <Github size={20} strokeWidth={1.5} class="text-gray-dim" />
+      </a>
+    </div>
+
+    <!-- 5. Últimos 3 Blogs -->
+    <div
+      class="w-full px-6 space-y-6 border-t border-gray-200 dark:border-gray-800 pt-10 animate-fade-up"
+      style="animation-delay: 600ms"
+    >
+      <h2 class="mono-small text-center mb-2 text-gray-dim">Últimos Posts</h2>
+
+      <div
+        class="flex overflow-x-auto gap-6 pb-6 snap-x snap-mandatory hide-scrollbar w-full"
+      >
+        {
+          latestPosts.map((post) => (
+            <a
+              href={`/es/blog/${post.slug}`}
+              class="snap-start shrink-0 w-[280px] sm:w-[320px] group block hover:-translate-y-1 transition-transform duration-300"
+            >
+              <div class="aspect-video w-full rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-900 mb-4 relative border border-gray-200/50 dark:border-gray-800/50 shadow-sm">
+                {post.bannerImage && (
+                  <img
+                    src={post.bannerImage}
+                    alt={post.title}
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                )}
+              </div>
+              <div class="flex flex-wrap gap-2 mb-2">
+                {post.tags &&
+                  post.tags
+                    .slice(0, 2)
+                    .map((t: string) => (
+                      <span class="text-xs font-medium px-2 py-0.5 rounded border border-gray-200 dark:border-gray-800 text-gray-dim">
+                        {t}
+                      </span>
+                    ))}
+              </div>
+              <h3 class="font-medium text-lg text-light-text dark:text-dark-text group-hover:opacity-80 transition-opacity line-clamp-2">
+                {post.title}
+              </h3>
+              <time
+                datetime={post.date}
+                class="text-sm text-gray-dim mt-1 block"
+              >
+                {new Date(post.date).toLocaleDateString("es-ES", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </time>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Extra: Volver al Inicio -->
+    <div class="mt-12 text-center px-6 animate-fade-up" style="animation-delay: 800ms">
+      <a
+        href="/es"
+        class="text-sm text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors inline-flex items-center gap-1"
+      >
+        Volver al inicio
+      </a>
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  .animate-fade-up {
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
