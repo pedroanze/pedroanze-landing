@@ -4,7 +4,7 @@
 
 <div
   id="loader"
-  class="fixed inset-0 z-100 flex items-center justify-center bg-light-bg dark:bg-dark-bg transition-opacity duration-700 pointer-events-none"
+  class="fixed inset-0 z-[100] flex items-center justify-center bg-light-bg dark:bg-dark-bg transition-opacity duration-700 pointer-events-none"
 >
   <div class="loader-ring-wrapper">
     <!-- Texto circular rotando -->
@@ -105,7 +105,7 @@
     setTimeout(() => {
       loader.style.opacity = "0";
       loader.style.pointerEvents = "none";
-    }, 2000);
+    }, 700);
   }
 
   initLoader();

@@ -257,13 +257,11 @@ const t = useTranslations(lang);
         }
 
         // Track page view in Mixpanel
-        import("mixpanel-browser")
-          .then(({ default: mixpanel }) => {
-            mixpanel.track("Blog Index View", {
-              Language: lang,
-            });
-          })
-          .catch((e) => console.error("Mixpanel error", e));
+        if (window.mixpanel) {
+          window.mixpanel.track("Blog Index View", {
+            Language: lang,
+          });
+        }
       })
       .catch((err) => {
         console.error("Error loading posts:", err);

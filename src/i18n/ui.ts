@@ -55,7 +55,7 @@ export const ui = {
     "experience.meta.description":
       "Pedro Anze's professional experience: software developer, and technical leader. Team leadership, AI, Flutter, React, and Google Cloud.",
     "experience.header.subtitle":
-      "Systems Engineer with 3+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
+      "Software Engineer with 3+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
     "experience.title": "Experience",
     "experience.items": [
       {
@@ -201,6 +201,13 @@ export const ui = {
         description:
           "Active member of the degree's scientific society and course instructor. Academic GPA: 85/100.",
       },
+      {
+        institution: "Universidad Católica Boliviana",
+        degree: "UI/UX Specialization",
+        period: "2022",
+        description:
+          "Specialized training in user experience and interface design, complementing my technical profile with skills in accessibility, visual design, and user-centered methodologies.",
+      },
     ],
     "skills.title": "Skills",
     "skills.categories": [
@@ -309,7 +316,7 @@ export const ui = {
     "experience.meta.description":
       "Experiencia profesional de Pedro Anze: desarrollador de software y líder técnico. Liderazgo de equipos, IA, Flutter, React y Google Cloud.",
     "experience.header.subtitle":
-      "Ingeniero de Sistemas con +3 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
+      "Software Engineer con +3 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
     "experience.title": "Experiencia",
     "experience.items": [
       {
@@ -454,6 +461,13 @@ export const ui = {
         period: "2020 — 2024",
         description:
           "Miembro activo de la sociedad científica e instructor de cursos de la carrera. Promedio académico: 85/100.",
+      },
+      {
+        institution: "Universidad Católica Boliviana",
+        degree: "Especialización en UI/UX",
+        period: "2022",
+        description:
+          "Formación especializada en experiencia de usuario y diseño de interfaces, complementando mi perfil técnico con habilidades en accesibilidad, diseño visual y metodologías centradas en el usuario.",
       },
     ],
     "skills.title": "Skills",

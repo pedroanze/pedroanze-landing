@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = "Systems Engineer. Building products that scale. UI/UX enthusiast and community leader.",
+  description = "Software Engineer. Building products that scale. UI/UX enthusiast and community leader.",
   lang = "en",
   image = "https://res.cloudinary.com/dkoqe8las/image/upload/q_auto,f_auto,w_1200/v1772665384/logo_pedro_Anze_qyuqfo.png",
   canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href,
@@ -49,7 +49,7 @@ const altLangUrl = isRoot
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={image} />
 <meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:locale" content={lang === "es" ? "es_BO" : "en_US"} />
 <meta
   property="og:locale:alternate"
@@ -64,7 +64,7 @@ const altLangUrl = isRoot
     "@type": "Person",
     name: "Pedro Anze",
     jobTitle:
-      lang === "es" ? "Ingeniero de Sistemas" : "Systems Engineer",
+      lang === "es" ? "Software Engineer" : "Software Engineer",
     url: "https://pedroanze.com",
     image:
       "https://res.cloudinary.com/dkoqe8las/image/upload/q_auto,f_auto,w_400/v1772665384/logo_pedro_Anze_qyuqfo.png",
@@ -75,9 +75,5 @@ const altLangUrl = isRoot
       "Full Stack Development",
       "Team Leadership",
     ],
-    worksFor: {
-      "@type": "Organization",
-      name: "Favorcito",
-    },
   })}
 />

@@ -100,6 +100,8 @@ const { title, description, lang = "en", image, hideLoader = false } = Astro.pro
         record_sessions_percent: 100,
       });
 
+      window.mixpanel = mixpanel;
+
       mixpanel.track("Page View", {
         type: "Landing Page",
       });
