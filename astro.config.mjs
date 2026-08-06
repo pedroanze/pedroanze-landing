@@ -8,7 +8,9 @@ export default defineConfig({
   site: 'https://pedroanze.com',
   // hybrid: páginas estáticas por defecto, pero permite rutas SSR con prerender = false
   output: 'hybrid',
-  adapter: vercel(),
+  adapter: vercel({
+    runtime: 'nodejs20.x'
+  }),
   integrations: [
     sitemap({
       filter: (page) => 
