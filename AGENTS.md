@@ -41,3 +41,10 @@ Personal portfolio + blog (Astro 4, TypeScript, Tailwind v4, Notion CMS, Vercel 
 - Small, single-purpose `.astro` components.
 - Structured low-cardinality logging if adding integrations (e.g. `logger.error({ id }, 'Mensaje')`).
 - Spanish is the primary author language; comments and copy can be in either es/en.
+
+## Writing style
+
+- **Skill de redacción**: `.opencode/skills/pedro-writing-style/SKILL.md` — asistente interactivo para crear y validar contenido. Cargar esta skill antes de redactar cualquier blog post, sección de landing o contenido público.
+- **Workflows incluidos**: Blog Post, Experiencia Profesional, Proyecto, Sección About, Award/Education
+- **Uso**: Cuando el usuario diga "quiero armar un blog" o "quiero agregar experiencia", la skill guía paso a paso, valida información y asegura consistencia con el estilo de Pedro.
+- Puntos clave rápidos: "Yo ocupo" (no "uso"), Spanglish técnico natural, apertura anecdótica, subtítulos creativos, cierre con pregunta/CTA, párrafos cortos, kaomojis (o/, \\o/, ^^).

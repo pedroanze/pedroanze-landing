@@ -11,7 +11,7 @@ export const ui = {
     "site.bio.p1":
       'I’m a software engineer and community leader. I focus on building high-performance digital products with a refined user experience, ranging from web and mobile to AI-driven solutions. If you’re curious about who I am outside of code and my take on technology, you can <a href="/en/about" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
     "site.bio.p2":
-      'I’ve spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. In my recent role as CTO at Favorcito, I led the team to scale to 50k+ users and achieve regional expansion in LATAM. To dive deeper into the technical and management challenges I’ve tackled, check out my <a href="/en/experience" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
+      "I've spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. Currently, I lead the SaaS development at Uplabs AI, deploying AI employees for corporates. Previously, as CTO at Favorcito, I scaled the platform to 50k+ users and achieved regional expansion in LATAM. To dive deeper into the technical and management challenges I've tackled, check out my <a href=\"/en/experience\" class=\"font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors\">professional experience</a>.",
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Drop me a line</a> if you want to talk leadership, dev, or collaborate on impactful projects. In my free time, I also write about my experiences and lessons learned in the tech world on my <a href="/en/blog" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
     "nav.about": "About me",
@@ -58,6 +58,20 @@ export const ui = {
       "Software Engineer with 3+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
     "experience.title": "Experience",
     "experience.items": [
+      {
+        company:
+          '<a href="https://uplabsai.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Uplabs AI</a>',
+        intro:
+          "I lead the development of Uplabs AI's SaaS, a platform that deploys AI employees to automate critical processes for corporates in banking, real estate, and insurance.",
+        role: "Software Engineer",
+        period: "March 2026 — Present",
+        bullets: [
+          "Lead the SaaS development as head of engineering, owning the architecture and technical roadmap.",
+          "Develop AI-first agentic systems that boost operational productivity by 90-95% in corporate environments.",
+          "Implement solutions that reduce operational costs by 20-80% while ensuring full process traceability.",
+        ],
+        tech: ["React", "n8n", "AI Agents", "B2B SaaS"],
+      },
       {
         company:
           '<a href="https://tufavorcito.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Favorcito</a>',
@@ -272,7 +286,7 @@ export const ui = {
     "site.bio.p1":
       'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales con una experiencia de usuario refinada y de alto rendimiento, integrando desde web y mobile hasta soluciones con IA. Si tienes curiosidad sobre quién soy fuera del código y cómo entiendo la tecnología, puedes <a href="/es/about" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
     "site.bio.p2":
-      'He pasado los últimos años entre startups y el mundo corporativo, enfrentando el reto de entregar software de calidad con deadlines encima. En mi reciente etapa como CTO de Favorcito, lideré al equipo para escalar a más de 50k usuarios y lograr la expansión regional en LATAM. Si quieres profundizar en los desafíos técnicos y de gestión que he manejado, puedes revisar mi <a href="/es/experience" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
+      'He pasado los últimos años entre startups y el mundo corporativo, enfrentando el reto de entregar software de calidad con deadlines encima. Actualmente lidero el desarrollo del SaaS en Uplabs AI, desplegando empleados de IA para corporativos. Antes, como CTO de Favorcito, escalé la plataforma a más de 50k usuarios y logré la expansión regional en LATAM. Si quieres profundizar en los desafíos técnicos y de gestión que he manejado, puedes revisar mi <a href="/es/experience" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o colaborar en proyectos de impacto. En mis ratos libres, también escribo sobre mis experiencias y aprendizajes en el mundo tech en mi <a href="/es/blog" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
     "nav.about": "Sobre mí",
@@ -319,6 +333,20 @@ export const ui = {
       "Software Engineer con +3 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
     "experience.title": "Experiencia",
     "experience.items": [
+      {
+        company:
+          '<a href="https://uplabsai.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Uplabs AI</a>',
+        intro:
+          "Lidero el desarrollo del SaaS de Uplabs AI, una plataforma que despliega empleados de inteligencia artificial para automatizar procesos críticos en corporativos de banca, bienes raíces y aseguradoras.",
+        role: "Software Engineer",
+        period: "Marzo 2026 — Presente",
+        bullets: [
+          "Dirijo el desarrollo del SaaS como head de ingeniería, liderando la arquitectura y el roadmap técnico del producto.",
+          "Desarrollo sistemas agénticos IA primero que incrementan la productividad operativa entre un 90-95% en corporativos.",
+          "Implemento soluciones que reducen costos operativos entre un 20-80% y garantizan trazabilidad completa de procesos.",
+        ],
+        tech: ["React", "n8n", "AI Agents", "B2B SaaS"],
+      },
       {
         company:
           '<a href="https://tufavorcito.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Favorcito</a>',
