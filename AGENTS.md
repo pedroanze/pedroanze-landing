@@ -4,7 +4,7 @@ Personal portfolio + blog (Astro 4, TypeScript, Tailwind v4, Notion CMS, Vercel 
 
 ## Commands
 
-- `npm install` — required deps (uses `package-lock.json`; Node 22.x per `engines`)
+- `npm install` — required deps (uses `package-lock.json`; Node 20.x per `engines`)
 - `npm run dev` — dev server at http://localhost:4321
 - `npm run build` — production build into `dist/`. This is the only verification step: no lint, no typecheck, no test script exists. Don't invent them.
 
