@@ -19,7 +19,6 @@ export default defineConfig({
         !page.includes('/plantilla/') &&
         !page.includes('/post-mortem') &&
         !page.includes('/cv/') &&
-        !page.includes('/projects/') &&
         page.replace(/\/$/, '') !== 'https://pedroanze.com/meet',
       customPages: [
         'https://pedroanze.com/es/',

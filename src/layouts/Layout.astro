@@ -12,7 +12,13 @@ interface Props {
   hideLoader?: boolean;
 }
 
-const { title, description, lang = "en", image, hideLoader = false } = Astro.props;
+const {
+  title,
+  description,
+  lang = "en",
+  image,
+  hideLoader = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -25,12 +31,7 @@ const { title, description, lang = "en", image, hideLoader = false } = Astro.pro
     <title>{title}</title>
 
     <!-- SEO -->
-    <SEO
-      title={title}
-      description={description}
-      lang={lang}
-      image={image}
-    />
+    <SEO title={title} description={description} lang={lang} image={image} />
 
     <!-- Fonts: Inter + Mono fallback for Geist -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,7 +46,7 @@ const { title, description, lang = "en", image, hideLoader = false } = Astro.pro
   <body>
     {!hideLoader && <Loader />}
     <div
-      class="fixed top-0 left-0 right-0 h-24 z-40 bg-light-bg/60 dark:bg-dark-bg/60 backdrop-blur-md pointer-events-none"
+      class="bg-light-bg/60 dark:bg-dark-bg/60 pointer-events-none fixed top-0 right-0 left-0 z-40 h-24 backdrop-blur-md"
       style="mask-image: linear-gradient(to bottom, black 0%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);"
     >
     </div>
@@ -97,7 +98,7 @@ const { title, description, lang = "en", image, hideLoader = false } = Astro.pro
       const token = import.meta.env.PUBLIC_MIXPANEL_TOKEN;
       mixpanel.init(token, {
         autocapture: true,
-        record_sessions_percent: 100,
+        record_sessions_percent: 20,
       });
 
       window.mixpanel = mixpanel;

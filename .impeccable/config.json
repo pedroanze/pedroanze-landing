@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-08-16T00:20:54.675Z",
+        "reason": "pre-existing site typography (Inter set up before this session, not a new choice); flagged only because Layout.astro was touched for an unrelated Mixpanel config edit"
+      }
+    ]
+  }
+}

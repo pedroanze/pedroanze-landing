@@ -4,7 +4,7 @@
 
 <div
   id="loader"
-  class="fixed inset-0 z-[100] flex items-center justify-center bg-light-bg dark:bg-dark-bg transition-opacity duration-700 pointer-events-none"
+  class="bg-light-bg dark:bg-dark-bg pointer-events-none fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-700"
 >
   <div class="loader-ring-wrapper">
     <!-- Texto circular rotando -->
@@ -99,6 +99,13 @@
     const loader = document.getElementById("loader");
     if (!loader) return;
 
+    // Solo mostrar el loader completo la primera vez que se entra al sitio
+    // en esta sesión. El resto de navegaciones usan los skeletons de cada página.
+    if (sessionStorage.getItem("loaderShown")) {
+      loader.style.display = "none";
+      return;
+    }
+
     loader.style.opacity = "1";
     loader.style.pointerEvents = "auto";
 
@@ -106,6 +113,8 @@
       loader.style.opacity = "0";
       loader.style.pointerEvents = "none";
     }, 700);
+
+    sessionStorage.setItem("loaderShown", "true");
   }
 
   initLoader();
