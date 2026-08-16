@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-16T00:00:00.000Z",
+  "title": "Design System: Pedro Anze — Portfolio & Blog",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Graphite Ink",
+        "canonical": "#111827",
+        "tonalRamp": [
+          "#0a0d12",
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Bone Paper",
+        "canonical": "#faf9f6",
+        "tonalRamp": [
+          "#1a1a18",
+          "#3a3a36",
+          "#6b6a63",
+          "#a8a69c",
+          "#d4d2c8",
+          "#ece9e0",
+          "#f5f3ee",
+          "#faf9f6"
+        ]
+      },
+      "ink-inverted": {
+        "role": "primary",
+        "displayName": "Graphite Ink (dark mode)",
+        "canonical": "#ededed",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#2b2b2b",
+          "#4a4a4a",
+          "#6e6e6e",
+          "#949494",
+          "#bdbdbd",
+          "#dedede",
+          "#ededed"
+        ]
+      },
+      "paper-inverted": {
+        "role": "neutral",
+        "displayName": "Near-Black Paper (dark mode)",
+        "canonical": "#121212",
+        "tonalRamp": [
+          "#000000",
+          "#0a0a0a",
+          "#121212",
+          "#1e1e1e",
+          "#2c2c2c",
+          "#3d3d3d",
+          "#525252",
+          "#6b6b6b"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite Dim",
+        "canonical": "#888888",
+        "tonalRamp": [
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#787878",
+          "#888888",
+          "#a3a3a3",
+          "#c2c2c2",
+          "#e0e0e0"
+        ]
+      },
+      "graphite-faint": {
+        "role": "neutral",
+        "displayName": "Graphite Faint",
+        "canonical": "rgba(136, 136, 136, 0.4)"
+      },
+      "neutral-surface-light": {
+        "role": "neutral",
+        "displayName": "Paper Surface (light)",
+        "canonical": "#f3f4f6"
+      },
+      "neutral-surface-dark": {
+        "role": "neutral",
+        "displayName": "Paper Surface (dark)",
+        "canonical": "#27272a"
+      },
+      "neutral-border-light": {
+        "role": "neutral",
+        "displayName": "Hairline Border (light)",
+        "canonical": "#e5e7eb"
+      },
+      "neutral-border-dark": {
+        "role": "neutral",
+        "displayName": "Hairline Border (dark)",
+        "canonical": "#374151"
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading size for bios, about copy, experience bullets."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Section titles and article headings, always medium weight with tight tracking."
+      },
+      "label": {
+        "displayName": "Label / Comment",
+        "purpose": "Mono, uppercase eyebrow used for section markers, dates, tags, and code-comment-style image captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "table-structural",
+        "value": "0 1px 2px 0 rgba(0,0,0,0.05)",
+        "purpose": "The one sanctioned shadow: blog content table wrapper, light mode only. Removed entirely in dark mode."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default transition easing (color/opacity fades on links, buttons)."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Icon/link hover color transitions."
+      },
+      {
+        "name": "duration-medium",
+        "value": "300ms",
+        "purpose": "Body-level theme/background transitions."
+      },
+      {
+        "name": "duration-image-hover",
+        "value": "500ms",
+        "purpose": "Card image scale-up on hover (scale-105)."
+      }
+    ],
+    "breakpoints": [{ "name": "sm", "value": "640px" }]
+  },
+  "components": [
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Theme toggle, social links, share icons — no fill or border, icon-only.",
+      "html": "<button class=\"ds-btn-icon\" aria-label=\"Toggle theme\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42\"/></svg></button>",
+      "css": ".ds-btn-icon { background: none; border: none; padding: 8px; color: #888888; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-icon:hover, .ds-btn-icon:focus-visible { color: #111827; } .ds-icon { width: 20px; height: 20px; }"
+    },
+    {
+      "name": "Pill Button (active)",
+      "kind": "button",
+      "refersTo": "chip-tag-active",
+      "description": "Selected state of the blog tag filter — inverted ink/paper fill, fully rounded.",
+      "html": "<button class=\"ds-pill-active\">All</button>",
+      "css": ".ds-pill-active { background: #111827; color: #faf9f6; border: none; border-radius: 9999px; padding: 6px 16px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 150ms cubic-bezier(0.4,0,0.2,1); }"
+    },
+    {
+      "name": "Pill Button (inactive)",
+      "kind": "button",
+      "refersTo": "chip-tag",
+      "description": "Unselected state of the blog tag filter.",
+      "html": "<button class=\"ds-pill\">Startups</button>",
+      "css": ".ds-pill { background: #f3f4f6; color: #888888; border: none; border-radius: 9999px; padding: 6px 16px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 150ms cubic-bezier(0.4,0,0.2,1); } .ds-pill:hover { background: #e5e7eb; }"
+    },
+    {
+      "name": "Skill Tag",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "Outlined, unfilled tag used for skills list — border only, no background.",
+      "html": "<span class=\"ds-tag-outline\">TypeScript</span>",
+      "css": ".ds-tag-outline { display: inline-block; font-size: 12px; padding: 4px 10px; border: 1px solid rgba(136,136,136,0.2); border-radius: 4px; color: #888888; transition: border-color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-tag-outline:hover { border-color: rgba(136,136,136,0.5); }"
+    },
+    {
+      "name": "Image Card",
+      "kind": "card",
+      "refersTo": "card-image",
+      "description": "Blog post thumbnail / latest-articles carousel card — rounded, surface-fill placeholder, tactile hover scale on the image.",
+      "html": "<a class=\"ds-card-image\" href=\"#\"><div class=\"ds-card-image__frame\"><img class=\"ds-card-image__img\" src=\"\" alt=\"\" /></div></a>",
+      "css": ".ds-card-image { display: block; text-decoration: none; } .ds-card-image__frame { aspect-ratio: 16/9; width: 100%; border-radius: 12px; overflow: hidden; background: #f3f4f6; } .ds-card-image__img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(0.4,0,0.2,1); } .ds-card-image:hover .ds-card-image__img { transform: scale(1.05); }"
+    },
+    {
+      "name": "Featured Photo Frame",
+      "kind": "custom",
+      "refersTo": "card-image",
+      "description": "Large about-page photo with ring border and a code-comment-style caption underneath — the signature 'Comment Caption' pattern.",
+      "html": "<figure class=\"ds-photo\"><div class=\"ds-photo__frame\"><img class=\"ds-photo__img\" src=\"\" alt=\"\" /></div><figcaption class=\"ds-photo__caption\">// Leading the dev team at Favorcito. 6 developers, one goal.</figcaption></figure>",
+      "css": ".ds-photo { margin: 0; } .ds-photo__frame { width: 100%; border-radius: 16px; overflow: hidden; background: #f3f4f6; box-shadow: 0 0 0 1px rgba(229,231,235,0.5); } .ds-photo__img { width: 100%; height: auto; object-fit: cover; display: block; } .ds-photo__caption { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #888888; opacity: 0.5; text-align: center; margin-top: 12px; }"
+    },
+    {
+      "name": "Section Label",
+      "kind": "custom",
+      "refersTo": "label-comment",
+      "description": "Mono uppercase eyebrow used as a section marker (e.g. above the Experience list).",
+      "html": "<h2 class=\"ds-label\">Experience</h2>",
+      "css": ".ds-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: #888888; margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Working Notebook",
+    "overview": "This is not a \"designed\" portfolio in the marketing-site sense — it reads like a well-kept engineer's notebook: functional labels, honest structure, zero chrome for chrome's sake. The canvas is monochrome (near-black ink on warm off-white paper, inverted for dark mode), with no accent color anywhere. Contrast and hierarchy come from weight, spacing, and the black/white invert — never from hue.\n\nThe system is warm despite its restraint. It's not a cold, corporate minimalism — kaomojis appear in body copy (o/, \\o/, ^^), image captions read like inline code comments (// ICPC South America Regional Finals. Persistence > Luck.), and interactive elements get small tactile touches (hover lift, subtle scale) rather than staying inert. The confirmed anti-reference is the corporate/stock portfolio: no stock photography, no polished corporate voice, no synergy-speak. Everything on the page is real — real photos, real numbers, real voice.",
+    "keyCharacteristics": [
+      "Monochrome-only palette; no primary/accent color exists or should be invented",
+      "Monospace (JetBrains Mono) reserved for metadata: dates, tags-as-labels, section eyebrows, image captions",
+      "Flat surfaces with subtle ring-borders instead of shadows; depth is rare and quiet",
+      "Warm, personal tone under a restrained visual system — not sterile minimalism",
+      "Tactile micro-interactions (hover lift/scale, opacity fades) signal life without adding visual noise"
+    ],
+    "rules": [
+      {
+        "name": "The No-Accent Rule",
+        "body": "This system has no primary/brand color. Every future component must express hierarchy through ink/paper contrast, weight, and spacing — never by introducing a new hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Comment Caption Rule",
+        "body": "Any featured image outside the blog gets a mono, muted caption prefixed with \"// \", styled exactly like a source-code comment. This is a confirmed signature pattern — reuse it for every future featured photo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ring-Not-Shadow Rule",
+        "body": "When a surface needs to be visually separated from its background, use a 1px ring at low opacity, never a drop shadow. Shadows are reserved for the rare case of tabular/structural content in light mode only.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do default every new surface to the monochrome ink/paper palette — resist the urge to add a \"just this once\" accent color.",
+      "Do use the \"// \" mono caption pattern on any new featured image (about, experience, future project case studies).",
+      "Do give interactive cards/images a warm, tactile hover (subtle scale/lift) — the system is minimalist, not cold.",
+      "Do keep the reading column capped at 640px; don't widen it for new content pages.",
+      "Do use rings, not shadows, when a surface needs separation from its background."
+    ],
+    "donts": [
+      "Don't introduce a brand/accent color without treating it as a scoped, documented exception.",
+      "Don't use stock photography or generic corporate imagery — every photo on the site is a real, specific moment.",
+      "Don't write corporate/marketing copy — the voice guide in the pedro-writing-style skill governs all new copy.",
+      "Don't add drop shadows for hierarchy; the system has deliberately opted out of them.",
+      "Don't break the single-column layout for main content; the 3-column footer utility bar is the one sanctioned exception."
+    ]
+  }
+}
