@@ -8,10 +8,11 @@ export const defaultLang = "en";
 export const ui = {
   en: {
     "site.name": "Pedro Anze",
+    "site.tagline": "Software Engineer | Community Leader",
     "site.bio.p1":
       'I’m a software engineer and community leader. I focus on building high-performance digital products with a refined user experience, ranging from web and mobile to AI-driven solutions. If you’re curious about who I am outside of code and my take on technology, you can <a href="/en/about" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
     "site.bio.p2":
-      "I've spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. Currently, I lead the SaaS development at Uplabs AI, deploying AI employees for corporates. Previously, as CTO at Favorcito, I scaled the platform to 50k+ users and achieved regional expansion in LATAM. To dive deeper into the technical and management challenges I've tackled, check out my <a href=\"/en/experience\" class=\"font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors\">professional experience</a>.",
+      'I\'ve spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. Currently, I lead the SaaS development at Uplabs AI, deploying AI employees for corporates. Previously, as CTO at Favorcito, I scaled the platform to 50k+ users and achieved regional expansion in LATAM. To dive deeper into the technical and management challenges I\'ve tackled, check out my <a href="/en/experience" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Drop me a line</a> if you want to talk leadership, dev, or collaborate on impactful projects. In my free time, I also write about my experiences and lessons learned in the tech world on my <a href="/en/blog" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
     "nav.about": "About me",
@@ -283,6 +284,7 @@ export const ui = {
   },
   es: {
     "site.name": "Pedro Anze",
+    "site.tagline": "Software Engineer | Community Leader",
     "site.bio.p1":
       'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales con una experiencia de usuario refinada y de alto rendimiento, integrando desde web y mobile hasta soluciones con IA. Si tienes curiosidad sobre quién soy fuera del código y cómo entiendo la tecnología, puedes <a href="/es/about" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
     "site.bio.p2":

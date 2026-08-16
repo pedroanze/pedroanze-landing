@@ -12,7 +12,9 @@ const {
   description = "Software Engineer. Building products that scale. UI/UX enthusiast and community leader.",
   lang = "en",
   image = "https://res.cloudinary.com/dkoqe8las/image/upload/q_auto,f_auto,w_1200/v1772665384/logo_pedro_Anze_qyuqfo.png",
-  canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href,
+  canonicalUrl = Astro.site
+    ? new URL(Astro.url.pathname, Astro.site).href
+    : Astro.url.href,
 } = Astro.props;
 
 const siteName = "Pedro Anze";
@@ -63,8 +65,7 @@ const altLangUrl = isRoot
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Pedro Anze",
-    jobTitle:
-      lang === "es" ? "Software Engineer" : "Software Engineer",
+    jobTitle: lang === "es" ? "Ingeniero de Software" : "Software Engineer",
     url: "https://pedroanze.com",
     image:
       "https://res.cloudinary.com/dkoqe8las/image/upload/q_auto,f_auto,w_400/v1772665384/logo_pedro_Anze_qyuqfo.png",
