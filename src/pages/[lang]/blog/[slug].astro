@@ -3,7 +3,14 @@ import Layout from "../../../layouts/Layout.astro";
 import Footer from "../../../components/Footer.astro";
 import { languages } from "../../../i18n/ui";
 import { getPosts } from "../../../lib/notion";
-import { Link as LinkIcon, Twitter, Linkedin, MessageCircle, Check, Share2 } from "lucide-astro";
+import {
+  Link as LinkIcon,
+  Twitter,
+  Linkedin,
+  MessageCircle,
+  Check,
+  Share2,
+} from "lucide-astro";
 
 // Only fetch paths at build time, not content
 export async function getStaticPaths() {
@@ -36,32 +43,32 @@ const { lang, slug } = Astro.params;
     {/* Skeletons Container */}
     <div id="post-skeletons" class="animate-pulse">
       <header class="mb-12">
-        <div class="mb-8 w-16 h-4 bg-gray-200 dark:bg-zinc-800 rounded"></div>
+        <div class="mb-8 h-4 w-16 rounded bg-gray-200 dark:bg-zinc-800"></div>
         <div
-          class="w-full aspect-video sm:aspect-21/9 bg-gray-200 dark:bg-zinc-800 rounded-2xl mb-8"
+          class="mb-8 aspect-video w-full rounded-2xl bg-gray-200 sm:aspect-21/9 dark:bg-zinc-800"
         >
         </div>
-        <div class="h-8 w-3/4 bg-gray-200 dark:bg-zinc-800 rounded mb-6"></div>
-        <div class="flex items-center gap-5 mt-2">
+        <div class="mb-6 h-8 w-3/4 rounded bg-gray-200 dark:bg-zinc-800"></div>
+        <div class="mt-2 flex items-center gap-5">
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 bg-gray-200 dark:bg-zinc-800 rounded-full">
+            <div class="h-8 w-8 rounded-full bg-gray-200 dark:bg-zinc-800">
             </div>
-            <div class="h-4 w-24 bg-gray-200 dark:bg-zinc-800 rounded"></div>
-            <div class="h-4 w-20 bg-gray-200 dark:bg-zinc-800 rounded"></div>
+            <div class="h-4 w-24 rounded bg-gray-200 dark:bg-zinc-800"></div>
+            <div class="h-4 w-20 rounded bg-gray-200 dark:bg-zinc-800"></div>
           </div>
           <div class="flex gap-2">
-            <div class="h-6 w-16 bg-gray-200 dark:bg-zinc-800 rounded-md"></div>
-            <div class="h-6 w-12 bg-gray-200 dark:bg-zinc-800 rounded-md"></div>
+            <div class="h-6 w-16 rounded-md bg-gray-200 dark:bg-zinc-800"></div>
+            <div class="h-6 w-12 rounded-md bg-gray-200 dark:bg-zinc-800"></div>
           </div>
         </div>
       </header>
-      <div class="space-y-4 max-w-none">
-        <div class="h-4 bg-gray-200 dark:bg-zinc-800 rounded w-full"></div>
-        <div class="h-4 bg-gray-200 dark:bg-zinc-800 rounded w-[90%]"></div>
-        <div class="h-4 bg-gray-200 dark:bg-zinc-800 rounded w-[95%]"></div>
-        <div class="h-4 bg-gray-200 dark:bg-zinc-800 rounded w-[80%]"></div>
-        <div class="h-4 bg-gray-200 dark:bg-zinc-800 rounded w-full mt-6"></div>
-        <div class="h-4 bg-gray-200 dark:bg-zinc-800 rounded w-[85%]"></div>
+      <div class="max-w-none space-y-4">
+        <div class="h-4 w-full rounded bg-gray-200 dark:bg-zinc-800"></div>
+        <div class="h-4 w-[90%] rounded bg-gray-200 dark:bg-zinc-800"></div>
+        <div class="h-4 w-[95%] rounded bg-gray-200 dark:bg-zinc-800"></div>
+        <div class="h-4 w-[80%] rounded bg-gray-200 dark:bg-zinc-800"></div>
+        <div class="mt-6 h-4 w-full rounded bg-gray-200 dark:bg-zinc-800"></div>
+        <div class="h-4 w-[85%] rounded bg-gray-200 dark:bg-zinc-800"></div>
       </div>
     </div>
 
@@ -70,39 +77,43 @@ const { lang, slug } = Astro.params;
       <header class="mb-12">
         <a
           href={`/${lang}/blog`}
-          class="text-sm text-gray-dim hover:text-black dark:hover:text-white transition-colors mb-8 inline-block"
+          class="text-gray-dim mb-8 inline-block text-sm transition-colors hover:text-black dark:hover:text-white"
         >
           ← {lang === "es" ? "Volver al blog" : "Back to blog"}
         </a>
 
         <div
           id="post-banner"
-          class="hidden w-full aspect-video sm:aspect-21/9 overflow-hidden rounded-2xl mb-8 bg-gray-100 dark:bg-zinc-800"
+          class="mb-8 hidden aspect-video w-full overflow-hidden rounded-2xl bg-gray-100 sm:aspect-21/9 dark:bg-zinc-800"
         >
           <img
             id="post-banner-img"
             src=""
             alt=""
-            class="w-full h-full object-cover"
+            class="h-full w-full object-cover"
             loading="eager"
           />
         </div>
 
         <h1
           id="post-title"
-          class="text-3xl font-bold mb-6 text-gray-900 dark:text-gray-100"
+          class="mb-6 text-3xl font-medium text-gray-900 dark:text-gray-100"
         >
         </h1>
 
-        <div class="flex flex-col gap-3 mt-4 pt-4 border-t border-gray-100 dark:border-zinc-800/50">
-          <div class="flex flex-row items-center justify-between gap-2 w-full">
+        <div
+          class="mt-4 flex flex-col gap-3 border-t border-gray-100 pt-4 dark:border-zinc-800/50"
+        >
+          <div class="flex w-full flex-row items-center justify-between gap-2">
             {/* Author & Date */}
-            <div class="flex items-center gap-3 text-sm sm:text-base text-gray-500 dark:text-gray-400">
+            <div
+              class="flex items-center gap-3 text-sm text-gray-500 sm:text-base dark:text-gray-400"
+            >
               <img
                 id="post-author-img"
                 src=""
                 alt="Author"
-                class="hidden w-8 h-8 rounded-full object-cover shrink-0 bg-gray-200 dark:bg-zinc-700 shadow-sm"
+                class="hidden h-8 w-8 shrink-0 rounded-full bg-gray-200 object-cover shadow-sm dark:bg-zinc-700"
               />
               <span
                 id="post-author"
@@ -111,34 +122,71 @@ const { lang, slug } = Astro.params;
               <span id="post-author-dot" class="hidden opacity-50">•</span>
               <span id="post-date"></span>
             </div>
-            
+
             {/* Share Section - Inline Minimal */}
-            <div id="share-section" class="hidden flex items-center gap-3">
-              
+            <div id="share-section" class="flex hidden items-center gap-3">
               {/* Mobile Share Button */}
-              <button id="mobile-share-btn" class="sm:hidden p-1.5 rounded-full border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-900/50 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors" title={lang === "es" ? "Compartir" : "Share"}>
+              <button
+                id="mobile-share-btn"
+                class="rounded-full border border-gray-200 bg-gray-50 p-1.5 text-gray-500 transition-colors hover:text-gray-900 sm:hidden dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-gray-400 dark:hover:text-gray-100"
+                title={lang === "es" ? "Compartir" : "Share"}
+              >
                 <Share2 size={16} strokeWidth={1.5} />
               </button>
 
               {/* Individual Icons (Desktop default, Mobile fallback) */}
-              <div id="share-icons-container" class="hidden sm:flex items-center gap-4">
-                <button id="share-copy" class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors" title={lang === "es" ? "Copiar enlace" : "Copy link"}>
-                  <span id="copy-icon"><LinkIcon size={18} strokeWidth={1.5} /></span>
-                  <span id="check-icon" class="hidden text-light-text dark:text-dark-text"><Check size={18} strokeWidth={2} /></span>
+              <div
+                id="share-icons-container"
+                class="hidden items-center gap-4 sm:flex"
+              >
+                <button
+                  id="share-copy"
+                  class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
+                  title={lang === "es" ? "Copiar enlace" : "Copy link"}
+                >
+                  <span id="copy-icon"
+                    ><LinkIcon size={18} strokeWidth={1.5} /></span
+                  >
+                  <span
+                    id="check-icon"
+                    class="text-light-text dark:text-dark-text hidden"
+                    ><Check size={18} strokeWidth={2} /></span
+                  >
                 </button>
-                <a id="share-twitter" href="#" target="_blank" rel="noopener noreferrer" class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors" title="Twitter / X">
+                <a
+                  id="share-twitter"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
+                  title="Twitter / X"
+                >
                   <Twitter size={18} strokeWidth={1.5} />
                 </a>
-                <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors" title="LinkedIn">
+                <a
+                  id="share-linkedin"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
+                  title="LinkedIn"
+                >
                   <Linkedin size={18} strokeWidth={1.5} />
                 </a>
-                <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors" title="WhatsApp">
+                <a
+                  id="share-whatsapp"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
+                  title="WhatsApp"
+                >
                   <MessageCircle size={18} strokeWidth={1.5} />
                 </a>
               </div>
             </div>
           </div>
-          
+
           {/* Tags */}
           <div id="post-tags" class="flex flex-wrap gap-2"></div>
         </div>
@@ -150,24 +198,36 @@ const { lang, slug } = Astro.params;
       >
       </article>
 
-
-
       {/* Latest Posts */}
-      <div id="latest-posts-section" class="hidden border-t border-gray-200 dark:border-zinc-800 pt-12 mt-16">
-        <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-100">
+      <div
+        id="latest-posts-section"
+        class="mt-16 hidden border-t border-gray-200 pt-12 dark:border-zinc-800"
+      >
+        <h3 class="mb-6 text-2xl font-medium text-gray-900 dark:text-gray-100">
           {lang === "es" ? "Últimos artículos" : "Latest articles"}
         </h3>
-        <div id="latest-posts-container" class="flex overflow-x-auto gap-6 pb-6 snap-x snap-mandatory hide-scrollbar">
+        <div
+          id="latest-posts-container"
+          class="hide-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6"
+        >
         </div>
       </div>
     </div>
 
-    <div id="post-error" class="hidden text-center py-20 text-gray-500">
-      {
-        lang === "es"
-          ? "Post no encontrado o error de carga."
-          : "Post not found or failed to load."
-      }
+    <div id="post-error" class="hidden py-20 text-center text-gray-500">
+      <p>
+        {
+          lang === "es"
+            ? "Post no encontrado o error de carga."
+            : "Post not found or failed to load."
+        }
+      </p>
+      <a
+        href={`/${lang}/blog`}
+        class="text-gray-dim hover:text-light-text dark:hover:text-dark-text mt-4 inline-block text-sm transition-colors"
+      >
+        ← {lang === "es" ? "Volver al blog" : "Back to blog"}
+      </a>
     </div>
   </main>
   <Footer lang={lang} />
@@ -254,7 +314,8 @@ const { lang, slug } = Astro.params;
         }
 
         const dateEl = document.getElementById("post-date");
-        if (dateEl) dateEl.textContent = getFormattedDate(post.metadata.date, lang);
+        if (dateEl)
+          dateEl.textContent = getFormattedDate(post.metadata.date, lang);
 
         // Update tags
         const tagsEl = document.getElementById("post-tags");
@@ -287,7 +348,9 @@ const { lang, slug } = Astro.params;
           });
 
           // If the user pasted the embed HTML in a Notion Code block, unwrap it
-          const codeBlocks = contentEl.querySelectorAll("pre code.language-html, pre code");
+          const codeBlocks = contentEl.querySelectorAll(
+            "pre code.language-html, pre code",
+          );
           codeBlocks.forEach((block) => {
             const text = block.textContent || "";
             if (text.includes('<blockquote class="twitter-tweet"')) {
@@ -302,12 +365,12 @@ const { lang, slug } = Astro.params;
 
           // Fix corrupted Notion links inside twitter blockquotes
           // Notion sometimes turns raw URLs in HTML into markdown links inside the href attribute!
-          const twitterQuotes = contentEl.querySelectorAll('.twitter-tweet');
+          const twitterQuotes = contentEl.querySelectorAll(".twitter-tweet");
           twitterQuotes.forEach((quote) => {
             // Force center alignment for the rendered widget
             quote.setAttribute("data-align", "center");
 
-            const links = quote.querySelectorAll('a');
+            const links = quote.querySelectorAll("a");
             links.forEach((link) => {
               const href = link.getAttribute("href");
               if (href && href.startsWith("[")) {
@@ -341,7 +404,11 @@ const { lang, slug } = Astro.params;
 
           // If the Twitter object is already in window, explicitly tell it to load the new elements
           // @ts-ignore
-          if (window.twttr && window.twttr.widgets && window.twttr.widgets.load) {
+          if (
+            window.twttr &&
+            window.twttr.widgets &&
+            window.twttr.widgets.load
+          ) {
             // @ts-ignore
             window.twttr.widgets.load(contentEl);
           }
@@ -351,23 +418,34 @@ const { lang, slug } = Astro.params;
         const shareSection = document.getElementById("share-section");
         if (shareSection) {
           shareSection.classList.remove("hidden");
-          
+
           // Force production origin if on localhost to allow LinkedIn/Twitter to scrape OG tags correctly (if post exists)
-          const origin = window.location.hostname.includes("localhost") 
-            ? "https://pedroanze.com" 
+          const origin = window.location.hostname.includes("localhost")
+            ? "https://pedroanze.com"
             : window.location.origin;
-          const shareUrl = encodeURIComponent(origin + window.location.pathname);
+          const shareUrl = encodeURIComponent(
+            origin + window.location.pathname,
+          );
           const title = encodeURIComponent(post.metadata.title);
-          
-          const twitterBtn = document.getElementById("share-twitter") as HTMLAnchorElement;
-          if (twitterBtn) twitterBtn.href = `https://twitter.com/intent/tweet?url=${shareUrl}&text=${title}`;
-          
-          const linkedinBtn = document.getElementById("share-linkedin") as HTMLAnchorElement;
+
+          const twitterBtn = document.getElementById(
+            "share-twitter",
+          ) as HTMLAnchorElement;
+          if (twitterBtn)
+            twitterBtn.href = `https://twitter.com/intent/tweet?url=${shareUrl}&text=${title}`;
+
+          const linkedinBtn = document.getElementById(
+            "share-linkedin",
+          ) as HTMLAnchorElement;
           // share-offsite uses open graph tags to preview correctly on LinkedIn
-          if (linkedinBtn) linkedinBtn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
-          
-          const whatsappBtn = document.getElementById("share-whatsapp") as HTMLAnchorElement;
-          if (whatsappBtn) whatsappBtn.href = `https://api.whatsapp.com/send?text=${title}%20${shareUrl}`;
+          if (linkedinBtn)
+            linkedinBtn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
+
+          const whatsappBtn = document.getElementById(
+            "share-whatsapp",
+          ) as HTMLAnchorElement;
+          if (whatsappBtn)
+            whatsappBtn.href = `https://api.whatsapp.com/send?text=${title}%20${shareUrl}`;
 
           const copyBtn = document.getElementById("share-copy");
           const copyIcon = document.getElementById("copy-icon");
@@ -388,7 +466,9 @@ const { lang, slug } = Astro.params;
 
           // Mobile Share Button Logic
           const mobileShareBtn = document.getElementById("mobile-share-btn");
-          const shareIconsContainer = document.getElementById("share-icons-container");
+          const shareIconsContainer = document.getElementById(
+            "share-icons-container",
+          );
           if (mobileShareBtn && shareIconsContainer) {
             mobileShareBtn.addEventListener("click", async () => {
               // If the native Web Share API is available (iOS/Android), use it for an authentic UX
@@ -396,7 +476,7 @@ const { lang, slug } = Astro.params;
                 try {
                   await navigator.share({
                     title: decodeURIComponent(title),
-                    url: window.location.href
+                    url: window.location.href,
                   });
                 } catch (err) {
                   // User cancelled or share failed
@@ -427,26 +507,48 @@ const { lang, slug } = Astro.params;
         fetch("/api/posts.json")
           .then((res) => res.json())
           .then((allPosts) => {
-            const latestPosts = allPosts.filter((p: any) => p.slug !== slug).slice(0, 3);
+            const latestPosts = allPosts
+              .filter((p: any) => p.slug !== slug)
+              .slice(0, 3);
             if (latestPosts.length > 0) {
-              const latestSection = document.getElementById("latest-posts-section");
-              const latestContainer = document.getElementById("latest-posts-container");
+              const latestSection = document.getElementById(
+                "latest-posts-section",
+              );
+              const latestContainer = document.getElementById(
+                "latest-posts-container",
+              );
               if (latestSection && latestContainer) {
                 latestSection.classList.remove("hidden");
-                latestContainer.innerHTML = latestPosts.map((p: any) => `
+                latestContainer.innerHTML = latestPosts
+                  .map(
+                    (p: any) => `
                   <a href="/${lang}/blog/${p.slug}" class="snap-start shrink-0 w-72 sm:w-80 group block">
                     <div class="aspect-video w-full rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-800 mb-4">
-                      ${p.bannerImage ? '<img src="' + p.bannerImage + '" alt="' + p.title + '" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />' : ''}
+                      ${p.bannerImage ? '<img src="' + p.bannerImage + '" alt="' + p.title + '" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />' : ""}
                     </div>
                     <div class="flex flex-wrap gap-2 mb-2">
-                      ${p.tags ? p.tags.slice(0, 2).map((t: string) => '<span class="text-xs font-medium px-2 py-0.5 rounded border border-gray-200 dark:border-zinc-800 text-gray-500 dark:text-gray-400">' + t + '</span>').join("") : ""}
+                      ${
+                        p.tags
+                          ? p.tags
+                              .slice(0, 2)
+                              .map(
+                                (t: string) =>
+                                  '<span class="text-xs font-medium px-2 py-0.5 rounded border border-gray-200 dark:border-zinc-800 text-gray-500 dark:text-gray-400">' +
+                                  t +
+                                  "</span>",
+                              )
+                              .join("")
+                          : ""
+                      }
                     </div>
                     <h3 class="font-medium text-gray-900 dark:text-gray-100 group-hover:text-black dark:group-hover:text-white transition-colors line-clamp-2">
                       ${p.title}
                     </h3>
                     <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">${getFormattedDate(p.date, lang)}</p>
                   </a>
-                `).join("");
+                `,
+                  )
+                  .join("");
               }
             }
           })
@@ -488,7 +590,7 @@ const { lang, slug } = Astro.params;
   .prose-minimal h3,
   .prose-minimal h4 {
     color: #111827;
-    font-weight: 600;
+    font-weight: 500;
     margin-top: 2rem;
     margin-bottom: 1rem;
     line-height: 1.3;
@@ -534,12 +636,12 @@ const { lang, slug } = Astro.params;
     border-left: 4px solid #e5e7eb;
     padding-left: 1rem;
     font-style: italic;
-    color: #4b5563;
+    color: var(--color-gray-dim, #888888);
     margin-bottom: 1.5rem;
   }
   .dark .prose-minimal blockquote {
     border-left-color: #374151;
-    color: #9ca3af;
+    color: var(--color-gray-dim, #888888);
   }
 
   /* Inline Code & Pre Code blocks */
@@ -563,25 +665,27 @@ const { lang, slug } = Astro.params;
     border-radius: 0;
   }
   .prose-minimal code {
-    background-color: rgba(0, 0, 0, 0.06);
-    color: #be185d; /* a distinct code color */
+    background-color: var(--color-gray-ultra-dim, rgba(136, 136, 136, 0.15));
+    color: var(--color-gray-dim, #888888);
     padding: 0.2em 0.4em;
     border-radius: 0.25rem;
     font-size: 0.875em;
   }
   .dark .prose-minimal code {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #f9a8d4;
+    background-color: var(--color-gray-ultra-dim, rgba(136, 136, 136, 0.15));
+    color: var(--color-gray-dim, #888888);
   }
 
   /* Links */
   .prose-minimal a {
-    color: #2563eb;
+    color: var(--color-light-text, #111827);
     text-decoration: underline;
+    text-decoration-color: var(--color-gray-dim, #888888);
     text-underline-offset: 2px;
   }
   .dark .prose-minimal a {
-    color: #60a5fa;
+    color: var(--color-dark-text, #ededed);
+    text-decoration-color: var(--color-gray-dim, #888888);
   }
 
   /* Images inside content */

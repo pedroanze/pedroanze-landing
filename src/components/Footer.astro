@@ -1,17 +1,21 @@
 ---
 import { Github, Linkedin, Instagram, Sun, Moon } from "lucide-astro";
 const { lang } = Astro.props;
+
+const newTabSuffix =
+  lang === "es" ? " (abre en pestaña nueva)" : " (opens in new tab)";
 ---
 
-<footer class="max-w-[640px] mx-auto px-6 relative z-10">
+<footer class="relative z-10 mx-auto max-w-[640px] px-6">
   <div
-    class="border-t border-gray-ultra-dim py-4 grid grid-cols-3 items-center text-[11px] font-medium tracking-tight text-gray-dim"
+    class="border-gray-ultra-dim text-gray-dim grid grid-cols-3 items-center border-t py-4 text-[11px] font-medium tracking-tight"
   >
     <!-- Left: Lang Switcher -->
-    <div class="flex gap-2 relative z-20">
+    <div class="relative z-20 flex gap-2">
       <a
         href="/en/"
         onclick="localStorage.setItem('language', 'en')"
+        aria-current={lang === "en" ? "page" : undefined}
         class={`${lang === "en" ? "text-light-text dark:text-white" : "text-gray-dim/30 dark:text-gray-dim/40"}`}
         >EN</a
       >
@@ -19,48 +23,49 @@ const { lang } = Astro.props;
       <a
         href="/es/"
         onclick="localStorage.setItem('language', 'es')"
+        aria-current={lang === "es" ? "page" : undefined}
         class={`${lang === "es" ? "text-light-text dark:text-white" : "text-gray-dim/30 dark:text-gray-dim/40"}`}
         >ES</a
       >
     </div>
 
     <!-- Center: Socials -->
-    <div class="flex justify-center gap-6 relative z-20">
+    <div class="relative z-20 flex justify-center gap-6">
       <a
         href="https://github.com/pedroanze/"
         target="_blank"
-        aria-label="GitHub"
-        class="hover:text-light-text dark:hover:text-dark-text transition-colors group p-2"
+        aria-label={`GitHub${newTabSuffix}`}
+        class="hover:text-light-text dark:hover:text-dark-text group p-2 transition-colors"
       >
         <Github size={20} strokeWidth={1.5} />
       </a>
       <a
         href="https://www.linkedin.com/in/pedroanze/"
         target="_blank"
-        aria-label="LinkedIn"
-        class="hover:text-light-text dark:hover:text-dark-text transition-colors p-2"
+        aria-label={`LinkedIn${newTabSuffix}`}
+        class="hover:text-light-text dark:hover:text-dark-text p-2 transition-colors"
       >
         <Linkedin size={20} strokeWidth={1.5} />
       </a>
       <a
         href="https://www.instagram.com/pedroanze_/"
         target="_blank"
-        aria-label="Instagram"
-        class="hover:text-light-text dark:hover:text-dark-text transition-colors p-2"
+        aria-label={`Instagram${newTabSuffix}`}
+        class="hover:text-light-text dark:hover:text-dark-text p-2 transition-colors"
       >
         <Instagram size={20} strokeWidth={1.5} />
       </a>
     </div>
 
     <!-- Right: Theme Toggle -->
-    <div class="flex justify-end relative z-20">
+    <div class="relative z-20 flex justify-end">
       <button
         id="theme-toggle"
-        class="flex items-center gap-2 hover:opacity-100 transition-opacity cursor-pointer p-2 -mr-2"
+        class="-mr-2 flex cursor-pointer items-center gap-2 p-2 transition-opacity hover:opacity-100"
         aria-label="Toggle theme"
       >
-        <Sun class="hidden dark:block w-5 h-5 text-white" strokeWidth={1.5} />
-        <Moon class="dark:hidden w-5 h-5 text-black" strokeWidth={1.5} />
+        <Sun class="hidden h-5 w-5 text-white dark:block" strokeWidth={1.5} />
+        <Moon class="h-5 w-5 text-black dark:hidden" strokeWidth={1.5} />
       </button>
     </div>
   </div>

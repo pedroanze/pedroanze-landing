@@ -14,13 +14,13 @@ colors:
   neutral-border-dark: "#374151"
 typography:
   body:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "General Sans, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "-0.011em"
   heading:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "General Sans, system-ui, sans-serif"
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: "-0.011em"
@@ -107,10 +107,10 @@ Effectively grayscale — the entire system runs on two ink/paper pairs (light a
 
 ## Typography
 
-**Body/Display Font:** Inter (with `system-ui, sans-serif` fallback)
+**Body/Display Font:** General Sans (with `system-ui, sans-serif` fallback)
 **Label/Mono Font:** JetBrains Mono (with `monospace` fallback)
 
-**Character:** Inter carries every reading surface at a slightly tightened tracking (`-0.011em`) for a crisp, engineered feel. JetBrains Mono is never used for reading — only for metadata that behaves like annotation: dates, tags, section eyebrows, image captions written as code comments.
+**Character:** General Sans replaces Inter as the reading/heading face — same tightened tracking (`-0.011em`) for a crisp, engineered feel, but with warmer, more humanist letterforms (open apertures, less mechanical curves) that better carry the "warm despite minimalism" tone than Inter's stricter grid-drawn geometry. Deliberately chosen over Inter/Geist/Roboto-class defaults, which read as generic SaaS/AI-tool wallpaper rather than a specific person's voice. JetBrains Mono is never used for reading — only for metadata that behaves like annotation: dates, tags, section eyebrows, image captions written as code comments.
 
 ### Hierarchy
 
@@ -119,6 +119,8 @@ Effectively grayscale — the entire system runs on two ink/paper pairs (light a
 - **Label** (500 weight, 11px, uppercase, `0.1em` tracking, mono): the signature "eyebrow" style (`.mono-small` in `global.css`) — used for section markers ("Experience", "Últimos Posts"), skill category names, and date/period stamps.
 
 ### Named Rules
+
+**The No-Default-Face Rule.** General Sans was chosen specifically to avoid the Inter/Geist/Roboto-class "default AI product" look. Never fall back to a system default or an over-used product-UI face for body/heading text — if General Sans is ever unavailable, choose another humanist sans deliberately rather than reaching for the nearest installed font.
 
 **The Comment Caption Rule.** Any featured image outside the blog gets a mono, muted caption prefixed with `// `, styled exactly like a source-code comment (e.g. `// Leading the dev team at Favorcito. 6 developers, one goal.`). This is a confirmed signature pattern — reuse it for every future featured photo (about, experience, future project case studies), not just the three that exist today.
 

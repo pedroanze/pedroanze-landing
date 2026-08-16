@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { getPosts } from "../lib/notion";
-import { Github, Linkedin, Instagram, Mail } from "lucide-astro";
+import { Github, Linkedin, Instagram, Mail, Check } from "lucide-astro";
 
 // Obtenemos los posts desde Notion y tomamos los últimos 3
 const allPosts = await getPosts();
@@ -15,61 +15,81 @@ const latestPosts = allPosts.slice(0, 3);
   hideLoader={true}
 >
   <main
-    class="max-w-[480px] mx-auto min-h-screen flex flex-col items-center pb-12 relative z-0"
+    class="relative z-0 mx-auto flex min-h-screen max-w-[480px] flex-col items-center pb-12"
   >
     <!-- 1. Header Photo with bottom fade -->
     <div
-      class="relative w-full mb-10 mt-16 px-20 animate-fade-up"
+      class="animate-fade-up relative mt-16 mb-10 w-full px-20"
       style="animation-delay: 0ms"
     >
       <img
         src="https://res.cloudinary.com/dkoqe8las/image/upload/v1777489737/Black_and_Gray_Minimalist_Real_Estate_Twitter_Header_1_1_gj7hji.png"
         alt="Pedro Anze Header"
-        class="w-full h-auto block"
+        class="block h-auto w-full"
       />
       <!-- Degrade de desvanecimiento hacia arriba desde abajo -->
       <div
-        class="absolute bottom-0 left-0 right-0 h-1/3 bg-linear-to-t from-light-bg to-transparent dark:from-dark-bg dark:to-transparent"
+        class="from-light-bg dark:from-dark-bg absolute right-0 bottom-0 left-0 h-1/3 bg-linear-to-t to-transparent dark:to-transparent"
       >
       </div>
     </div>
 
     <!-- 2 & 3. Nombre y Subtítulo -->
     <div
-      class="text-center space-y-2 mb-8 px-6 -mt-8 relative z-10 animate-fade-up"
-      style="animation-delay: 200ms"
+      class="animate-fade-up relative z-10 -mt-8 mb-8 space-y-2 px-6 text-center"
+      style="animation-delay: 100ms"
     >
       <h1
-        class="text-2xl font-medium tracking-tight text-light-text dark:text-dark-text"
+        class="text-light-text dark:text-dark-text text-2xl font-medium tracking-tight"
       >
         Pedro Anze
       </h1>
-      <p class="text-sm text-gray-700 dark:text-gray-300">
-        Software Engineer | Community Leader
-      </p>
+      <p class="text-gray-dim text-sm">Software Engineer | Community Leader</p>
     </div>
 
     <!-- 4. Botones de Redes Sociales (Cards) -->
     <div
-      class="w-full flex flex-col gap-3 mb-16 px-6 animate-fade-up"
-      style="animation-delay: 400ms"
+      class="animate-fade-up mb-16 flex w-full flex-col gap-3 px-6"
+      style="animation-delay: 200ms"
     >
       <a
         href="mailto:pedro2528anze@gmail.com"
-        class="w-full flex items-center justify-between p-4 rounded-xl bg-white/50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm text-light-text dark:text-dark-text border border-gray-200 dark:border-gray-800 group"
+        id="email-card"
+        data-email="pedro2528anze@gmail.com"
+        class="bg-light-bg/50 dark:bg-dark-bg/50 hover:ring-gray-dim/30 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border border-gray-200 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 hover:ring-1 dark:border-gray-700 dark:hover:bg-gray-800"
       >
-        <span class="font-medium group-hover:opacity-80 transition-opacity"
-          >Contacto</span
-        >
-        <Mail size={20} strokeWidth={1.5} class="text-gray-dim" />
+        <span class="flex flex-col">
+          <span
+            id="email-label"
+            class="font-medium transition-opacity group-hover:opacity-80"
+            >Contacto</span
+          >
+          <span id="email-copied-label" class="text-gray-dim hidden text-xs">
+            Email copiado ✓
+          </span>
+        </span>
+        <span class="relative flex items-center">
+          <Mail
+            id="email-icon"
+            size={20}
+            strokeWidth={1.5}
+            class="text-gray-dim"
+          />
+          <Check
+            id="email-check-icon"
+            size={20}
+            strokeWidth={2}
+            class="text-gray-dim hidden"
+          />
+        </span>
       </a>
       <a
         href="https://www.linkedin.com/in/pedroanze/"
         target="_blank"
         rel="noopener noreferrer"
-        class="w-full flex items-center justify-between p-4 rounded-xl bg-white/50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm text-light-text dark:text-dark-text border border-gray-200 dark:border-gray-800 group"
+        class="bg-light-bg/50 dark:bg-dark-bg/50 hover:ring-gray-dim/30 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border border-gray-200 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 hover:ring-1 dark:border-gray-700 dark:hover:bg-gray-800"
       >
-        <span class="font-medium group-hover:opacity-80 transition-opacity"
+        <span class="font-medium transition-opacity group-hover:opacity-80"
           >LinkedIn</span
         >
         <Linkedin size={20} strokeWidth={1.5} class="text-gray-dim" />
@@ -78,9 +98,9 @@ const latestPosts = allPosts.slice(0, 3);
         href="https://www.instagram.com/pedroanze_/"
         target="_blank"
         rel="noopener noreferrer"
-        class="w-full flex items-center justify-between p-4 rounded-xl bg-white/50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm text-light-text dark:text-dark-text border border-gray-200 dark:border-gray-800 group"
+        class="bg-light-bg/50 dark:bg-dark-bg/50 hover:ring-gray-dim/30 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border border-gray-200 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 hover:ring-1 dark:border-gray-700 dark:hover:bg-gray-800"
       >
-        <span class="font-medium group-hover:opacity-80 transition-opacity"
+        <span class="font-medium transition-opacity group-hover:opacity-80"
           >Instagram</span
         >
         <Instagram size={20} strokeWidth={1.5} class="text-gray-dim" />
@@ -89,9 +109,9 @@ const latestPosts = allPosts.slice(0, 3);
         href="https://github.com/pedroanze/"
         target="_blank"
         rel="noopener noreferrer"
-        class="w-full flex items-center justify-between p-4 rounded-xl bg-white/50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm text-light-text dark:text-dark-text border border-gray-200 dark:border-gray-800 group"
+        class="bg-light-bg/50 dark:bg-dark-bg/50 hover:ring-gray-dim/30 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border border-gray-200 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 hover:ring-1 dark:border-gray-700 dark:hover:bg-gray-800"
       >
-        <span class="font-medium group-hover:opacity-80 transition-opacity"
+        <span class="font-medium transition-opacity group-hover:opacity-80"
           >GitHub</span
         >
         <Github size={20} strokeWidth={1.5} class="text-gray-dim" />
@@ -100,46 +120,46 @@ const latestPosts = allPosts.slice(0, 3);
 
     <!-- 5. Últimos 3 Blogs -->
     <div
-      class="w-full px-6 space-y-6 border-t border-gray-200 dark:border-gray-800 pt-10 animate-fade-up"
-      style="animation-delay: 600ms"
+      class="animate-fade-up w-full space-y-6 border-t border-gray-200 px-6 pt-10 dark:border-gray-700"
+      style="animation-delay: 300ms"
     >
-      <h2 class="mono-small text-center mb-2 text-gray-dim">Últimos Posts</h2>
+      <h2 class="mono-small text-gray-dim mb-2 text-center">Últimos Posts</h2>
 
       <div
-        class="flex overflow-x-auto gap-6 pb-6 snap-x snap-mandatory hide-scrollbar w-full"
+        class="hide-scrollbar flex w-full snap-x snap-mandatory gap-6 overflow-x-auto pb-6"
       >
         {
           latestPosts.map((post) => (
             <a
               href={`/es/blog/${post.slug}`}
-              class="snap-start shrink-0 w-[280px] sm:w-[320px] group block hover:-translate-y-1 transition-transform duration-300"
+              class="group block w-[280px] shrink-0 snap-start transition-transform duration-300 hover:-translate-y-1 sm:w-[320px]"
             >
-              <div class="aspect-video w-full rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-900 mb-4 relative border border-gray-200/50 dark:border-gray-800/50 shadow-sm">
+              <div class="relative mb-4 aspect-video w-full overflow-hidden rounded-xl border border-gray-200/50 bg-gray-100 dark:border-gray-700/50 dark:bg-zinc-800">
                 {post.bannerImage && (
                   <img
                     src={post.bannerImage}
                     alt={post.title}
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
                 )}
               </div>
-              <div class="flex flex-wrap gap-2 mb-2">
+              <div class="mb-2 flex flex-wrap gap-2">
                 {post.tags &&
                   post.tags
                     .slice(0, 2)
                     .map((t: string) => (
-                      <span class="text-xs font-medium px-2 py-0.5 rounded border border-gray-200 dark:border-gray-800 text-gray-dim">
+                      <span class="text-gray-dim rounded border border-gray-200 px-2 py-0.5 text-xs font-medium dark:border-gray-700">
                         {t}
                       </span>
                     ))}
               </div>
-              <h3 class="font-medium text-lg text-light-text dark:text-dark-text group-hover:opacity-80 transition-opacity line-clamp-2">
+              <h3 class="text-light-text dark:text-dark-text line-clamp-2 text-lg font-medium transition-opacity group-hover:opacity-80">
                 {post.title}
               </h3>
               <time
                 datetime={post.date}
-                class="text-sm text-gray-dim mt-1 block"
+                class="text-gray-dim mt-1 block text-sm"
               >
                 {new Date(post.date).toLocaleDateString("es-MX", {
                   day: "numeric",
@@ -155,12 +175,12 @@ const latestPosts = allPosts.slice(0, 3);
 
     <!-- Extra: Volver al Inicio -->
     <div
-      class="mt-12 text-center px-6 animate-fade-up"
-      style="animation-delay: 800ms"
+      class="animate-fade-up mt-12 px-6 text-center"
+      style="animation-delay: 400ms"
     >
       <a
         href="/es"
-        class="text-sm text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors inline-flex items-center gap-1"
+        class="text-gray-dim hover:text-light-text dark:hover:text-dark-text inline-flex items-center gap-1 text-sm transition-colors"
       >
         Volver al inicio
       </a>
@@ -168,9 +188,49 @@ const latestPosts = allPosts.slice(0, 3);
   </main>
 </Layout>
 
+<script>
+  // Fallback para navegadores in-app (ej. Instagram) donde mailto: puede fallar
+  // en silencio: copiamos el email al portapapeles sin bloquear la navegación normal.
+  function setupEmailCopyFallback() {
+    const card = document.getElementById("email-card");
+    if (!card) return;
+
+    card.addEventListener("click", async () => {
+      const email = card.getAttribute("data-email");
+      if (!email || !navigator.clipboard) return;
+
+      try {
+        await navigator.clipboard.writeText(email);
+
+        const label = document.getElementById("email-label");
+        const copiedLabel = document.getElementById("email-copied-label");
+        const mailIcon = document.getElementById("email-icon");
+        const checkIcon = document.getElementById("email-check-icon");
+
+        label?.classList.add("hidden");
+        copiedLabel?.classList.remove("hidden");
+        mailIcon?.classList.add("hidden");
+        checkIcon?.classList.remove("hidden");
+
+        setTimeout(() => {
+          label?.classList.remove("hidden");
+          copiedLabel?.classList.add("hidden");
+          mailIcon?.classList.remove("hidden");
+          checkIcon?.classList.add("hidden");
+        }, 2500);
+      } catch {
+        // Clipboard no disponible: el mailto: sigue intentando abrir normalmente
+      }
+    });
+  }
+
+  setupEmailCopyFallback();
+  document.addEventListener("astro:page-load", setupEmailCopyFallback);
+</script>
+
 <style is:global>
   .animate-fade-up {
-    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   @keyframes fadeUp {
     0% {

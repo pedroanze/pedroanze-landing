@@ -23,7 +23,7 @@ const t = useTranslations(lang);
   <main class="container-minimal space-y-16 pb-24">
     <!-- Header -->
     <header class="space-y-4">
-      <div class="text-base font-medium">{t("nav.experience")}</div>
+      <h1 class="text-2xl">{t("nav.experience")}</h1>
       <p
         class="text-base text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl"
       >
@@ -174,31 +174,55 @@ const t = useTranslations(lang);
       <h2 class="mono-small">{t("skills.title")}</h2>
       <div class="space-y-4">
         {
-          t("skills.categories").map((category: any) => (
-            <div class="space-y-2">
-              <div class="font-mono text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest">
-                {category.name}
+          t("skills.categories").map((category: any) => {
+            const visible = category.items.slice(0, 4);
+            const rest = category.items.slice(4);
+            return (
+              <div class="space-y-2">
+                <div class="font-mono text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest">
+                  {category.name}
+                </div>
+                <div class="flex flex-wrap items-start gap-2">
+                  {visible.map((skill: string) => (
+                    <span class="text-xs px-2.5 py-1 border border-gray-dim/20 rounded text-gray-dim hover:border-gray-dim/50 transition-colors">
+                      {skill}
+                    </span>
+                  ))}
+                  {rest.length > 0 && (
+                    <details class="group">
+                      <summary class="marker:hidden [&::-webkit-details-marker]:hidden cursor-pointer text-xs px-2.5 py-1 border border-gray-dim/20 rounded text-gray-dim hover:border-gray-dim/50 transition-colors">
+                        +{rest.length} {lang === "es" ? "más" : "more"}
+                      </summary>
+                      <div class="flex flex-wrap gap-2 mt-2">
+                        {rest.map((skill: string) => (
+                          <span class="text-xs px-2.5 py-1 border border-gray-dim/20 rounded text-gray-dim hover:border-gray-dim/50 transition-colors">
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                </div>
               </div>
-              <div class="flex flex-wrap gap-2">
-                {category.items.map((skill: string) => (
-                  <span class="text-xs px-2.5 py-1 border border-gray-dim/20 rounded text-gray-dim hover:border-gray-dim/50 transition-colors">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))
+            );
+          })
         }
       </div>
     </section>
 
-    <!-- Back -->
-    <nav class="pt-4">
+    <!-- Nav -->
+    <nav class="flex flex-wrap items-center justify-between gap-4 pt-4">
       <a
         href={`/${lang}/`}
         class="text-sm text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors"
       >
         ← {t("back.home")}
+      </a>
+      <a
+        href="/meet"
+        class="text-sm text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors"
+      >
+        {lang === "es" ? "Agendar una llamada →" : "Book a call →"}
       </a>
     </nav>
   </main>

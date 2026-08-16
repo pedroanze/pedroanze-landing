@@ -10,11 +10,11 @@ export const ui = {
     "site.name": "Pedro Anze",
     "site.tagline": "Software Engineer | Community Leader",
     "site.bio.p1":
-      'I’m a software engineer and community leader. I focus on building high-performance digital products with a refined user experience, ranging from web and mobile to AI-driven solutions. If you’re curious about who I am outside of code and my take on technology, you can <a href="/en/about" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
+      'I’m a software engineer and community leader. I focus on building high-performance digital products with a refined user experience, ranging from web and mobile to AI-driven solutions. If you’re curious about who I am outside of code and my take on technology, you can <a href="/en/about" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
     "site.bio.p2":
-      'I\'ve spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. Currently, I lead the SaaS development at Uplabs AI, deploying AI employees for corporates. Previously, as CTO at Favorcito, I scaled the platform to 50k+ users and achieved regional expansion in LATAM. To dive deeper into the technical and management challenges I\'ve tackled, check out my <a href="/en/experience" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
+      'I\'ve spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. Currently, I lead the SaaS development at Uplabs AI, deploying AI employees for corporates. Previously, as CTO at Favorcito, I scaled the platform to 50k+ users and achieved regional expansion in LATAM. To dive deeper into the technical and management challenges I\'ve tackled, check out my <a href="/en/experience" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
     "site.bio.p3":
-      '<a href="mailto:pedro2528anze@gmail.com" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Drop me a line</a> if you want to talk leadership, dev, or collaborate on impactful projects. In my free time, I also write about my experiences and lessons learned in the tech world on my <a href="/en/blog" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
+      '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Drop me a line</a> if you want to talk leadership, dev, or collaborate on impactful projects. In my free time, I also write about my experiences and lessons learned in the tech world on my <a href="/en/blog" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
     "nav.about": "About me",
     "nav.blog": "Blog",
     "nav.experience": "Experience",
@@ -40,8 +40,8 @@ export const ui = {
     "about.product.p1":
       "My career balances Full Stack development and management. While my strength is Frontend, I equally enjoy leading technical execution and product strategy. I’ve gone from Universidad Católica Boliviana and social impact projects to my role as CTO at Favorcito.",
     "about.product.p2":
-      "At Favorcito, we hit major milestones. We scaled to over 50k users, expanded to Peru, and led a strategic pivot from B2B to B2C. The most valuable part for me was leading a team of 10 devs, ensuring quality and execution pace in a high-growth environment ^^",
-    "about.product.imgAlt": "Pedro with his development team (10 devs)",
+      "At Favorcito, we hit major milestones. We scaled to over 50k users, expanded to Peru, and led a strategic pivot from B2B to B2C. The most valuable part for me was leading a team of 6 devs, ensuring quality and execution pace in a high-growth environment ^^",
+    "about.product.imgAlt": "Pedro with his development team (6 devs)",
     "about.product.imgCaption":
       "// Leading the dev team at Favorcito. 6 developers, one goal.",
     "about.community.title": "Sharing as a core value",
@@ -61,7 +61,7 @@ export const ui = {
     "experience.items": [
       {
         company:
-          '<a href="https://uplabsai.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Uplabs AI</a>',
+          '<a href="https://uplabsai.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Uplabs AI</a>',
         intro:
           "I lead the development of Uplabs AI's SaaS, a platform that deploys AI employees to automate critical processes for corporates in banking, real estate, and insurance.",
         role: "Software Engineer",
@@ -75,7 +75,7 @@ export const ui = {
       },
       {
         company:
-          '<a href="https://tufavorcito.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Favorcito</a>',
+          '<a href="https://tufavorcito.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Favorcito</a>',
         intro:
           "In just over a year, I transitioned from building the initial MVP to leading the technological strategy. My challenge was transforming an idea into a robust platform, integrating AI to automate key B2B workflows.",
         subroles: [
@@ -119,7 +119,7 @@ export const ui = {
       {
         role: "Software Developer",
         company:
-          '<a href="https://cba.ucb.edu.bo/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Universidad Católica Boliviana</a>',
+          '<a href="https://cba.ucb.edu.bo/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Universidad Católica Boliviana</a>',
         period: "April 2024 — December 2024",
         intro:
           "Responsible for leading the modernization of the university's academic repository. The goal was to transform a legacy document management system into a fast, efficient digital ecosystem powered by AI.",
@@ -142,14 +142,14 @@ export const ui = {
       {
         role: "Full-stack Developer",
         company:
-          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Laboratorio de Tecnologías Sociales</a>',
+          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Laboratorio de Tecnologías Sociales</a>',
         period: "March 2023 — May 2024",
         intro:
           "Spearheaded the technical development of multiple high-impact civic-tech products. Delivered platforms capable of processing and visualizing massive volumes of public data without compromising speed or UX.",
         bullets: [
-          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos</a>: Achieved a 100% Lighthouse performance score and optimized SEO by leading web development with Astro and React.',
-          '<a href="https://contratosabiertos-bo.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Contratos Abiertos</a>: Automated manual workflows by developing APIs and dashboards, allowing instant queries of 20k+ government documents.',
-          '<a href="https://arbu.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Arbu</a>: Built a high-impact search engine using Redux and Tailwind CSS, ensuring a seamless UX and robust state management.',
+          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos</a>: Achieved a 100% Lighthouse performance score and optimized SEO by leading web development with Astro and React.',
+          '<a href="https://contratosabiertos-bo.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Contratos Abiertos</a>: Automated manual workflows by developing APIs and dashboards, allowing instant queries of 20k+ government documents.',
+          '<a href="https://arbu.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Arbu</a>: Built a high-impact search engine using Redux and Tailwind CSS, ensuring a seamless UX and robust state management.',
         ],
         tech: [
           "Astro",
@@ -251,8 +251,20 @@ export const ui = {
         ],
       },
       {
+        name: "AI & LLM",
+        items: ["LLM", "RAG", "Claude Code"],
+      },
+      {
         name: "Backend & Databases",
-        items: ["Node.js", "Spring Boot", "PostgreSQL", "Firebase", "Supabase"],
+        items: [
+          "Node.js",
+          "FastAPI",
+          "Spring Boot",
+          "PostgreSQL",
+          "Firebase",
+          "Supabase",
+          "WhatsApp API",
+        ],
       },
       {
         name: "Cloud & DevOps",
@@ -286,11 +298,11 @@ export const ui = {
     "site.name": "Pedro Anze",
     "site.tagline": "Software Engineer | Community Leader",
     "site.bio.p1":
-      'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales con una experiencia de usuario refinada y de alto rendimiento, integrando desde web y mobile hasta soluciones con IA. Si tienes curiosidad sobre quién soy fuera del código y cómo entiendo la tecnología, puedes <a href="/es/about" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
+      'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales con una experiencia de usuario refinada y de alto rendimiento, integrando desde web y mobile hasta soluciones con IA. Si tienes curiosidad sobre quién soy fuera del código y cómo entiendo la tecnología, puedes <a href="/es/about" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
     "site.bio.p2":
-      'He pasado los últimos años entre startups y el mundo corporativo, enfrentando el reto de entregar software de calidad con deadlines encima. Actualmente lidero el desarrollo del SaaS en Uplabs AI, desplegando empleados de IA para corporativos. Antes, como CTO de Favorcito, escalé la plataforma a más de 50k usuarios y logré la expansión regional en LATAM. Si quieres profundizar en los desafíos técnicos y de gestión que he manejado, puedes revisar mi <a href="/es/experience" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
+      'He pasado los últimos años entre startups y el mundo corporativo, enfrentando el reto de entregar software de calidad con deadlines encima. Actualmente lidero el desarrollo del SaaS en Uplabs AI, desplegando empleados de IA para corporativos. Antes, como CTO de Favorcito, escalé la plataforma a más de 50k usuarios y logré la expansión regional en LATAM. Si quieres profundizar en los desafíos técnicos y de gestión que he manejado, puedes revisar mi <a href="/es/experience" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
     "site.bio.p3":
-      '<a href="mailto:pedro2528anze@gmail.com" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o colaborar en proyectos de impacto. En mis ratos libres, también escribo sobre mis experiencias y aprendizajes en el mundo tech en mi <a href="/es/blog" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
+      '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o colaborar en proyectos de impacto. En mis ratos libres, también escribo sobre mis experiencias y aprendizajes en el mundo tech en mi <a href="/es/blog" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
     "nav.about": "Sobre mí",
     "nav.blog": "Blog",
     "nav.experience": "Experiencia",
@@ -311,15 +323,15 @@ export const ui = {
       "Pero la persistencia paga. Los últimos dos años logramos clasificar a las finales Sudamericanas representando a Tarija como el mejor equipo de la ciudad en La Paz y Cochabamba. Esa etapa fue clave para entender que antes de liderar hay que saber fallar y levantarse. Durante la carrera, siempre me enfoqué en el liderazgo y la gestión de proyectos.",
     "about.icpc.imgAlt": "Foto con el equipo de la ICPC (Strong Byte)",
     "about.icpc.imgCaption":
-      "// ICPC South America Regional Finals. Persistence > Luck.",
+      "// Finales Sudamericanas de la ICPC. Persistencia > Suerte.",
     "about.product.title": "Buildear y escalar productos",
     "about.product.p1":
       "Mi carrera se mueve entre el desarrollo Full Stack y el management. Aunque mi fuerte es el Frontend, disfruto igual liderando la ejecución técnica y la estrategia de producto. Pasé por la Universidad Católica Boliviana y proyectos de impacto social hasta mi rol como CTO en Favorcito.",
     "about.product.p2":
-      "En Favorcito logramos hitos importantes. Escalamos a más de 50k usuarios, nos expandimos a Perú y lideramos un cambio estratégico de modelo B2B a B2C. Lo más valioso para mí fue dirigir a un equipo de 10 devs, asegurando la calidad y el ritmo de ejecución en un entorno de alto crecimiento ^^",
-    "about.product.imgAlt": "Pedro con su equipo de desarrollo (10 devs)",
+      "En Favorcito logramos hitos importantes. Escalamos a más de 50k usuarios, nos expandimos a Perú y lideramos un cambio estratégico de modelo B2B a B2C. Lo más valioso para mí fue dirigir a un equipo de 6 devs, asegurando la calidad y el ritmo de ejecución en un entorno de alto crecimiento ^^",
+    "about.product.imgAlt": "Pedro con su equipo de desarrollo (6 devs)",
     "about.product.imgCaption":
-      "// Leading the dev team at Favorcito. 6 developers, one goal.",
+      "// Liderando el equipo de dev en Favorcito. 6 developers, un solo objetivo.",
     "about.community.title": "Compartir para no estancarse",
     "about.community.p1":
       "Para mí, las comunidades son el alma de la tecnología. He formado parte de grupos de Google, Angular y Notion, pero donde más he disfrutado es como Organizer en GDG Tarija. He dado charlas y talleres en varias ciudades de Bolivia compartiendo lo que sé.",
@@ -327,7 +339,7 @@ export const ui = {
       "Creo que si uno no comparte lo que aprende, no hay retroalimentación para la sociedad. Me encanta aprender de todos y devolver lo que el ecosistema me ha dado. Al final del día, el conocimiento solo vale si ayuda a otros a crecer \\o/",
     "about.community.imgAlt": "Pedro dando una charla en un evento del GDG",
     "about.community.imgCaption":
-      "// Sharing at GDG events. Knowledge is meant to be shared.",
+      "// Compartiendo en eventos del GDG. El conocimiento está para compartirse.",
 
     "experience.meta.description":
       "Experiencia profesional de Pedro Anze: desarrollador de software y líder técnico. Liderazgo de equipos, IA, Flutter, React y Google Cloud.",
@@ -337,7 +349,7 @@ export const ui = {
     "experience.items": [
       {
         company:
-          '<a href="https://uplabsai.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Uplabs AI</a>',
+          '<a href="https://uplabsai.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Uplabs AI</a>',
         intro:
           "Lidero el desarrollo del SaaS de Uplabs AI, una plataforma que despliega empleados de inteligencia artificial para automatizar procesos críticos en corporativos de banca, bienes raíces y aseguradoras.",
         role: "Software Engineer",
@@ -351,7 +363,7 @@ export const ui = {
       },
       {
         company:
-          '<a href="https://tufavorcito.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Favorcito</a>',
+          '<a href="https://tufavorcito.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Favorcito</a>',
         intro:
           "En poco más de un año, pasé de construir el MVP inicial como desarrollador a liderar la estrategia tecnológica. Mi reto fue transformar una idea en una plataforma robusta, integrando IA para automatizar procesos clave B2B.",
         subroles: [
@@ -395,7 +407,7 @@ export const ui = {
       {
         role: "Software Developer",
         company:
-          '<a href="https://cba.ucb.edu.bo/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Universidad Católica Boliviana</a>',
+          '<a href="https://cba.ucb.edu.bo/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Universidad Católica Boliviana</a>',
         period: "Abril 2024 — Diciembre 2024",
         intro:
           "Fui responsable de liderar la modernización y digitalización del repositorio académico de la universidad. El objetivo era transformar un sistema de gestión documental tradicional en un ecosistema digital rápido, eficiente y potenciado por herramientas de IA.",
@@ -418,14 +430,14 @@ export const ui = {
       {
         role: "Full-stack Developer",
         company:
-          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Laboratorio de Tecnologías Sociales</a>',
+          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Laboratorio de Tecnologías Sociales</a>',
         period: "Marzo 2023 — Mayo 2024",
         intro:
           "Lideré el desarrollo técnico de múltiples productos cívico-tecnológicos de alto impacto. Entregué plataformas capaces de procesar y visualizar grandes volúmenes de datos públicos sin comprometer la velocidad ni la UX.",
         bullets: [
-          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos</a>: Logré un 100% de rendimiento en Lighthouse y optimicé el SEO liderando el desarrollo web con Astro y React.',
-          '<a href="https://contratosabiertos-bo.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Contratos Abiertos</a>: Automaticé procesos manuales desarrollando APIs y dashboards para consultar +20k documentos gubernamentales al instante.',
-          '<a href="https://arbu.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Arbu</a>: Construí un motor de búsqueda de alto impacto con Redux y Tailwind CSS, garantizando una UX fluida y gestión de estado robusta.',
+          '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos</a>: Logré un 100% de rendimiento en Lighthouse y optimicé el SEO liderando el desarrollo web con Astro y React.',
+          '<a href="https://contratosabiertos-bo.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Contratos Abiertos</a>: Automaticé procesos manuales desarrollando APIs y dashboards para consultar +20k documentos gubernamentales al instante.',
+          '<a href="https://arbu.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Arbu</a>: Construí un motor de búsqueda de alto impacto con Redux y Tailwind CSS, garantizando una UX fluida y gestión de estado robusta.',
         ],
         tech: [
           "Astro",
@@ -527,8 +539,20 @@ export const ui = {
         ],
       },
       {
+        name: "IA & LLM",
+        items: ["LLM", "RAG", "Claude Code"],
+      },
+      {
         name: "Backend & Bases de Datos",
-        items: ["Node.js", "Spring Boot", "PostgreSQL", "Firebase", "Supabase"],
+        items: [
+          "Node.js",
+          "FastAPI",
+          "Spring Boot",
+          "PostgreSQL",
+          "Firebase",
+          "Supabase",
+          "WhatsApp API",
+        ],
       },
       {
         name: "Cloud & DevOps",

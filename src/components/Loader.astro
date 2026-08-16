@@ -2,6 +2,14 @@
 
 ---
 
+<noscript>
+  <style>
+    #loader {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
 <div
   id="loader"
   class="bg-light-bg dark:bg-dark-bg pointer-events-none fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-700"
@@ -12,6 +20,7 @@
       class="circular-text"
       viewBox="0 0 200 200"
       xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
     >
       <defs>
         <path
@@ -108,11 +117,27 @@
 
     loader.style.opacity = "1";
     loader.style.pointerEvents = "auto";
+    loader.style.cursor = "pointer";
 
-    setTimeout(() => {
+    let dismissed = false;
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
       loader.style.opacity = "0";
       loader.style.pointerEvents = "none";
-    }, 2000);
+    };
+
+    const timer = setTimeout(dismiss, 2000);
+
+    // Tap-to-dismiss: si alguien quiere saltarse la animación, no lo hacemos esperar
+    loader.addEventListener(
+      "click",
+      () => {
+        clearTimeout(timer);
+        dismiss();
+      },
+      { once: true },
+    );
 
     sessionStorage.setItem("loaderShown", "true");
   }

@@ -4,10 +4,40 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "overused-font",
-        "value": "inter",
-        "createdAt": "2026-08-16T00:20:54.675Z",
-        "reason": "pre-existing site typography (Inter set up before this session, not a new choice); flagged only because Layout.astro was touched for an unrelated Mixpanel config edit"
+        "rule": "design-system-font-size",
+        "value": "1.875rem",
+        "createdAt": "2026-08-16T01:24:42.365Z",
+        "reason": "DESIGN.md documents Heading as an 18-30px range (not a fixed token list); 1.875rem=30px is the top of that range for .prose-minimal h1"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "1.5rem",
+        "createdAt": "2026-08-16T01:24:42.414Z",
+        "reason": "24px, within DESIGN.md's documented 18-30px Heading range (.prose-minimal h2)"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "1.25rem",
+        "createdAt": "2026-08-16T01:24:42.465Z",
+        "reason": "20px, within DESIGN.md's documented 18-30px Heading range (.prose-minimal h3)"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "1.125rem",
+        "createdAt": "2026-08-16T01:24:42.519Z",
+        "reason": "18px, within DESIGN.md's documented 18-30px Heading range (.prose-minimal h4)"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "0.875rem",
+        "createdAt": "2026-08-16T01:25:50.081Z",
+        "reason": "pre-existing code-block font size (.prose-minimal pre), not part of the accent-color/weight fixes approved this session; out of scope"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "0.9rem",
+        "createdAt": "2026-08-16T01:25:50.137Z",
+        "reason": "pre-existing table font size (.prose-minimal table), not part of the accent-color/weight fixes approved this session; out of scope"
       }
     ]
   }

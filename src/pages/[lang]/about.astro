@@ -24,28 +24,26 @@ const isEs = lang === "es";
   <main class="container-minimal space-y-16 pb-24">
     <!-- Header -->
     <header class="space-y-4">
-      <div class="text-base font-medium">{t("nav.about")}</div>
+      <h1 class="text-2xl">{t("nav.about")}</h1>
     </header>
 
     <article class="max-w-none space-y-16">
       <!-- Section 1: Intro -->
       <section class="space-y-6">
-        <h2
-          class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0 pb-2"
-        >
+        <h2 class="m-0 pb-2 text-xl text-gray-900 dark:text-gray-100">
           {t("about.title")}
         </h2>
-        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">
           {t("about.intro.p1")}
         </p>
-        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">
           {t("about.intro.p2")}
         </p>
         <div
-          class="mt-8 rounded-2xl overflow-hidden bg-gray-100 dark:bg-zinc-800/50 ring-1 ring-gray-200/50 dark:ring-white/10"
+          class="mt-8 overflow-hidden rounded-2xl bg-gray-100 ring-1 ring-gray-200/50 dark:bg-zinc-800/50 dark:ring-white/10"
         >
           <iframe
-            style="border-radius:12px"
+            style="border-radius:16px"
             src="https://open.spotify.com/embed/track/7oaEjLP2dTJLJsITbAxTOz?utm_source=generator"
             width="100%"
             height="152"
@@ -60,29 +58,27 @@ const isEs = lang === "es";
 
       <!-- Section 2: ICPC -->
       <section class="space-y-6">
-        <h2
-          class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0 pb-2"
-        >
+        <h2 class="m-0 pb-2 text-xl text-gray-900 dark:text-gray-100">
           {t("about.icpc.title")}
         </h2>
-        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">
           {t("about.icpc.p1")}
         </p>
-        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">
           {t("about.icpc.p2")}
         </p>
         <figure class="mt-8 space-y-4">
           <div
-            class="w-full bg-gray-100 dark:bg-zinc-800/50 rounded-2xl overflow-hidden ring-1 ring-gray-200/50 dark:ring-white/10"
+            class="w-full overflow-hidden rounded-2xl bg-gray-100 ring-1 ring-gray-200/50 dark:bg-zinc-800/50 dark:ring-white/10"
           >
             <img
               src="https://res.cloudinary.com/dkoqe8las/image/upload/v1771983630/pedroanze_icpc_rrc4zb.png"
               alt={t("about.icpc.imgAlt")}
-              class="w-full h-auto object-cover"
+              class="h-auto w-full object-cover"
               loading="lazy"
             />
           </div>
-          <figcaption class="mono-small opacity-50 text-center">
+          <figcaption class="mono-small text-center opacity-50">
             {t("about.icpc.imgCaption")}
           </figcaption>
         </figure>
@@ -90,29 +86,27 @@ const isEs = lang === "es";
 
       <!-- Section 3: Favorcito -->
       <section class="space-y-6">
-        <h2
-          class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0 pb-2"
-        >
+        <h2 class="m-0 pb-2 text-xl text-gray-900 dark:text-gray-100">
           {t("about.product.title")}
         </h2>
-        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">
           {t("about.product.p1")}
         </p>
-        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">
           {t("about.product.p2")}
         </p>
         <figure class="mt-8 space-y-4">
           <div
-            class="w-full bg-gray-100 dark:bg-zinc-800/50 rounded-2xl overflow-hidden ring-1 ring-gray-200/50 dark:ring-white/10"
+            class="w-full overflow-hidden rounded-2xl bg-gray-100 ring-1 ring-gray-200/50 dark:bg-zinc-800/50 dark:ring-white/10"
           >
             <img
               src="https://res.cloudinary.com/dkoqe8las/image/upload/v1771983630/pedroanze_favorcito_psv8pt.png"
               alt={t("about.product.imgAlt")}
-              class="w-full h-auto object-cover"
+              class="h-auto w-full object-cover"
               loading="lazy"
             />
           </div>
-          <figcaption class="mono-small opacity-50 text-center">
+          <figcaption class="mono-small text-center opacity-50">
             {t("about.product.imgCaption")}
           </figcaption>
         </figure>
@@ -120,42 +114,46 @@ const isEs = lang === "es";
 
       <!-- Section 4: GDG -->
       <section class="space-y-6">
-        <h2
-          class="text-xl font-semibold text-gray-900 dark:text-gray-100 m-0 pb-2"
-        >
+        <h2 class="m-0 pb-2 text-xl text-gray-900 dark:text-gray-100">
           {t("about.community.title")}
         </h2>
-        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">
           {t("about.community.p1")}
         </p>
-        <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">
           {t("about.community.p2")}
         </p>
         <figure class="mt-8 space-y-4">
           <div
-            class="w-full bg-gray-100 dark:bg-zinc-800/50 rounded-2xl overflow-hidden ring-1 ring-gray-200/50 dark:ring-white/10"
+            class="w-full overflow-hidden rounded-2xl bg-gray-100 ring-1 ring-gray-200/50 dark:bg-zinc-800/50 dark:ring-white/10"
           >
             <img
               src="https://res.cloudinary.com/dkoqe8las/image/upload/v1771983631/pedroanze_charlas_sl3rgw.png"
               alt={t("about.community.imgAlt")}
-              class="w-full h-auto object-cover"
+              class="h-auto w-full object-cover"
               loading="lazy"
             />
           </div>
-          <figcaption class="mono-small opacity-50 text-center">
+          <figcaption class="mono-small text-center opacity-50">
             {t("about.community.imgCaption")}
           </figcaption>
         </figure>
       </section>
     </article>
 
-    <!-- Back -->
-    <nav class="pt-8">
+    <!-- Nav -->
+    <nav class="flex flex-wrap items-center justify-between gap-4 pt-8">
       <a
         href={`/${lang}/`}
-        class="text-sm text-gray-dim hover:text-light-text dark:hover:text-dark-text transition-colors inline-block"
+        class="text-gray-dim hover:text-light-text dark:hover:text-dark-text text-sm transition-colors"
       >
         ← {isEs ? "Volver" : "Back"}
+      </a>
+      <a
+        href={`/${lang}/experience`}
+        class="text-gray-dim hover:text-light-text dark:hover:text-dark-text text-sm transition-colors"
+      >
+        {isEs ? "Experiencia completa →" : "Full experience →"}
       </a>
     </nav>
   </main>
