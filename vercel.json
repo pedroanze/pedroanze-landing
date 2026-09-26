@@ -9,17 +9,6 @@
       "source": "/",
       "destination": "/es/",
       "permanent": true
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.pedroanze.com"
-        }
-      ],
-      "destination": "https://pedroanze.com/$1",
-      "permanent": true
     }
   ]
 }

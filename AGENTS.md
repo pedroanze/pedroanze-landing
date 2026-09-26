@@ -37,7 +37,8 @@ Personal portfolio + blog (Astro 4, TypeScript, Tailwind v4, Notion CMS, Vercel 
 ## Deploy (Vercel)
 
 - Adapter: `@astrojs/vercel/serverless`.
-- `vercel.json`: `cleanUrls: true`, `trailingSlash: true`, `www.pedroanze.com` → apex permanent redirect.
+- `vercel.json`: `cleanUrls: true`, `trailingSlash: true`, `/` → `/es/` permanent redirect.
+- `www.pedroanze.com` → apex 308 is configured in Vercel dashboard (Settings → Domains), not in `vercel.json` — domain-level redirects run first.
 - Per `VERCEL_CONFIG.md`: the Vercel project **Root Directory must be empty or `.`** (not `dist`); output dir is `dist`, build cmd `npm run build`.
 - `.vercelignore` excludes `node_modules`, `.astro`, `.git`, `.vercel`.
 
