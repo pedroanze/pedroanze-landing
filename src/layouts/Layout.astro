@@ -10,6 +10,7 @@ interface Props {
   lang?: string;
   image?: string;
   hideLoader?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -18,6 +19,7 @@ const {
   lang = "en",
   image,
   hideLoader = false,
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -31,7 +33,13 @@ const {
     <title>{title}</title>
 
     <!-- SEO -->
-    <SEO title={title} description={description} lang={lang} image={image} />
+    <SEO
+      title={title}
+      description={description}
+      lang={lang}
+      image={image}
+      noindex={noindex}
+    />
 
     <!-- Fonts: General Sans (body/headings) + JetBrains Mono (labels) -->
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />

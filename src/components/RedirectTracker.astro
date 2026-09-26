@@ -28,7 +28,13 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <SEO title={title} description={description} image={image} lang={lang} />
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      lang={lang}
+      noindex
+    />
     <!-- Fallback redirect if JS fails -->
     <noscript>
       <meta http-equiv="refresh" content={`0;url=${url}`} />
