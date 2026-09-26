@@ -33,6 +33,12 @@ export default defineConfig({
       ],
     }),
   ],
+  // Imágenes subidas a Notion: se descargan en build (sus URLs firmadas expiran en ~1h)
+  image: {
+    remotePatterns: [
+      { protocol: 'https', hostname: 'prod-files-secure.s3.us-west-2.amazonaws.com' },
+    ],
+  },
   vite: {
     plugins: [tailwind()],
   },

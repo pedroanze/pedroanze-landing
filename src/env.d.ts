@@ -4,5 +4,5 @@
 interface Window {
   mixpanel: any;
   toggleTheme: () => void;
+  twttr?: { widgets?: { load: (element?: Element) => void } };
 }
-

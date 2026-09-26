@@ -24,12 +24,12 @@ Pedro's differentiator, in his own words: **"liderazgo tech, gestión de equipos
 - `/cv` serves a static resume (es/en) for recruiters.
 - `/meet` redirects to a Google Calendar booking link for 30-min calls (projects, mentorship, tech).
 - `/links` is a link-in-bio style page (social links + latest 3 blog posts), used for social/Instagram-style traffic.
-- Publishing a new blog post in Notion does **not** go live automatically — blog post routes are statically generated at build time (`getStaticPaths`), so a new Notion post needs a manual Vercel redeploy before its `/[lang]/blog/[slug]` page exists. This is a known, accepted tradeoff (confirmed with Pedro), not a bug to silently fix.
+- Publishing or editing a blog post in Notion does **not** go live automatically — post pages (routes and content) are statically generated at build time, so any Notion change needs a manual Vercel redeploy. This is a known, accepted tradeoff (confirmed with Pedro), not a bug to silently fix.
 
 ## Capabilities and Constraints
 
 - Bilingual by design: every page/route lives under `/[lang]/` (es/en), with `src/i18n/ui.ts` as the single source of UI copy — no hardcoded strings elsewhere.
-- Blog listing and individual post pages render an empty static shell and hydrate content client-side via `fetch()` to `/api/posts.json` / `/api/posts/[slug].json.ts` (SSR routes hitting Notion live). Each post's `<title>` and meta/OG description are generated at build time from Notion, but the OG image stays the generic site one (Notion image URLs expire), so social previews show the post's title/description with the default image. Confirmed as an accepted tradeoff for now.
+- Individual post pages are fully rendered at build time (content in the HTML, so Google can index them); the blog listing still hydrates client-side via `fetch()` to `/api/posts.json`. Each post's `<title>` and meta/OG description are generated at build time from Notion, but the OG image stays the generic site one (Notion image URLs expire), so social previews show the post's title/description with the default image. Confirmed as an accepted tradeoff for now.
 - Notion is the source of truth for post content; slugs must match `^[a-z0-9]+(?:-[a-z0-9]+)*$`.
 - Mixpanel analytics run site-wide with autocapture at 100% and session recording at 20% (recently reduced from 100% — tracking-focused, session replay is a lighter sample, not the priority).
 - Dark mode is class-based, toggled via inline script, persisted to `localStorage`.
@@ -52,5 +52,5 @@ Pedro's differentiator, in his own words: **"liderazgo tech, gestión de equipos
 1. **No single dominant CTA.** The site deliberately serves three audiences (recruiters, collaborators, readers) at once — don't force a single funnel or hero CTA that crowds out the others.
 2. **Notion is content truth, code is presentation.** Never hardcode blog content in the repo; never bypass the `pedro-writing-style` voice guide when generating new copy for `ui.ts` or Notion.
 3. **Bilingual parity is non-negotiable.** Any new copy, section, or page ships in both `es` and `en` before it's considered done.
-4. **Known tradeoffs stay known tradeoffs.** The manual-redeploy-for-new-posts behavior and the client-side-fetch blog pattern (with its SEO/OG cost) are accepted for now — don't "fix" them unprompted; revisit only if Pedro raises it again.
+4. **Known tradeoffs stay known tradeoffs.** The manual-redeploy-for-new-posts behavior and the generic OG image on posts are accepted for now — don't "fix" them unprompted; revisit only if Pedro raises it again.
 5. **Leadership + builder + community, always together.** Any new positioning copy should reflect the combination (tech leadership, team management, community, AI-native building) rather than defaulting to a generic "software engineer" framing.

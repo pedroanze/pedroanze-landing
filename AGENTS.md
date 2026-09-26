@@ -18,9 +18,9 @@ Personal portfolio + blog (Astro 4, TypeScript, Tailwind v4, Notion CMS, Vercel 
 
 ## Architecture quirks worth knowing
 
-- **Hybrid output** (`astro.config.mjs`): pages prerender by default; API routes opt out with `export const prerender = false`. Don't omit it on Notion-backed endpoints — Notion returns ~1h-expiring signed URLs that must be fetched live (see `src/pages/api/posts/[slug].json.ts:4`).
-- **Blog post pattern**: `src/pages/[lang]/blog/[slug].astro` uses `getStaticPaths` only to generate routes at build time; content is hydrated client-side by fetching `/api/posts/[slug].json` (SSR). Mirror this split for any new Notion-driven route.
-- New Notion posts need a manual Vercel redeploy before `/[lang]/blog/[slug]` exists (routes come from `getStaticPaths`). Post `<title>`/description are baked at build from Notion (`Description` property, else first paragraph via `getPostDescription`); `og:image` stays generic because Notion image URLs expire. Both are accepted tradeoffs — don't "fix" them unprompted.
+- **Hybrid output** (`astro.config.mjs`): pages prerender by default; API routes opt out with `export const prerender = false` (e.g. `src/pages/api/posts.json.ts`, used client-side by the blog index).
+- **Blog post pattern**: `src/pages/[lang]/blog/[slug].astro` renders the full post (title, date, body, latest posts) at build time from Notion — no client fetch, so Googlebot sees the content (client-side hydration caused "Soft 404"s because `robots.txt` blocks `/api/`). Notion-uploaded images have ~1h-expiring signed URLs, so `src/lib/post-html.ts` downloads them at build via `getImage()` into `/_astro/` (host allowed in `image.remotePatterns`). Any new host that serves expiring URLs must be added to both.
+- Any Notion change (new post or edit to an existing one) needs a Vercel redeploy to go live. `og:image` stays generic. Both are accepted tradeoffs — don't "fix" them unprompted.
 - Notion slug must match `^[a-z0-9]+(?:-[a-z0-9]+)*$` or `getPostBySlug` returns null (`src/lib/notion.ts:73`).
 - **i18n**: langs hardcoded as `en`/`es` in `src/i18n/ui.ts`. Path is `/[lang]/...`; there is no page for `/`: `vercel.json` 308-redirects it to `/es/` (so `/` 404s in `npm run dev`). Internal links always end in `/` (Vercel `trailingSlash: true`); don't also set Astro `trailingSlash: 'always'` — the Vercel adapter flags that combo as a redirect loop and forces `'ignore'`. `defaultLang = "en"`.
 - All UI strings live in `src/i18n/ui.ts` (entries contain raw HTML + Tailwind classes — not plain strings). Don't add hardcoded copy.

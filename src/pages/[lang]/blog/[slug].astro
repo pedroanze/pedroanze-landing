@@ -1,8 +1,14 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import Layout from "../../../layouts/Layout.astro";
 import Footer from "../../../components/Footer.astro";
 import { languages } from "../../../i18n/ui";
-import { getPosts, getPostDescription } from "../../../lib/notion";
+import {
+  getPosts,
+  getPostBySlug,
+  getPostDescription,
+} from "../../../lib/notion";
+import { localizeNotionImage, preparePostHtml } from "../../../lib/post-html";
 import {
   Link as LinkIcon,
   Twitter,
@@ -12,32 +18,66 @@ import {
   Share2,
 } from "lucide-astro";
 
-// Only fetch paths + SEO metadata at build time; content is hydrated client-side
+// El post completo se renderiza en build (sin fetch en el cliente) para que
+// Googlebot vea el contenido en el HTML.
 export async function getStaticPaths() {
   const posts = (await getPosts()).filter((post) => post.slug);
-  const descriptions = await Promise.all(posts.map(getPostDescription));
-  const paths = [];
+  const entries = [];
 
-  for (const lang of Object.keys(languages)) {
-    posts.forEach((post, i) => {
-      paths.push({
-        params: { lang, slug: post.slug },
-        props: { title: post.title, description: descriptions[i] || undefined },
-      });
+  // Secuencial para no pasar el rate limit de la API de Notion (~3 req/s)
+  for (const post of posts) {
+    const fullPost = await getPostBySlug(post.slug);
+    if (!fullPost) {
+      throw new Error(`No se pudo cargar el post "${post.slug}" desde Notion`);
+    }
+    entries.push({
+      slug: post.slug,
+      post: fullPost,
+      description: (await getPostDescription(post)) || undefined,
+      latestPosts: posts.filter((p) => p.slug !== post.slug).slice(0, 3),
     });
   }
 
-  return paths;
+  return Object.keys(languages).flatMap((lang) =>
+    entries.map(({ slug, ...props }) => ({ params: { lang, slug }, props })),
+  );
 }
 
-const { lang, slug } = Astro.params;
-const { title, description } = Astro.props;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { lang = "en", slug } = Astro.params;
+const { post, description, latestPosts } = Astro.props;
+const { metadata } = post;
+
+const formatDate = (dateString: string) => {
+  // Notion guarda las fechas como YYYY-MM-DD
+  const [year, month, day] = dateString.split("-").map(Number);
+  if (!year || !month || !day) return dateString;
+  return new Date(year, month - 1, day).toLocaleDateString(
+    lang === "es" ? "es-MX" : "en-US",
+    { day: "numeric", month: "long", year: "numeric" },
+  );
+};
+
+const content = await preparePostHtml(post.content);
+const bannerImage = await localizeNotionImage(metadata.bannerImage);
+const latest = await Promise.all(
+  latestPosts.map(async (p) => ({
+    ...p,
+    bannerImage: p.bannerImage ? await localizeNotionImage(p.bannerImage) : "",
+  })),
+);
+
+const shareUrl = encodeURIComponent(
+  new URL(Astro.url.pathname, Astro.site).href,
+);
+const shareTitle = encodeURIComponent(metadata.title);
 ---
 
 <Layout
-  title={`${title} | Pedro Anze`}
+  title={`${metadata.title} | Pedro Anze`}
   description={description}
-  lang={lang || "en"}
+  lang={lang}
   hideLoader={true}
 >
   <main
@@ -45,534 +85,262 @@ const { title, description } = Astro.props;
     id="post-container"
     data-lang={lang}
     data-slug={slug}
+    data-title={metadata.title}
+    data-author={metadata.author}
   >
-    {/* Skeletons Container */}
-    <div id="post-skeletons" class="animate-pulse">
-      <header class="mb-12">
-        <div class="mb-8 h-4 w-16 rounded bg-gray-200 dark:bg-zinc-800"></div>
-        <div
-          class="mb-8 aspect-video w-full rounded-2xl bg-gray-200 sm:aspect-21/9 dark:bg-zinc-800"
-        >
-        </div>
-        <div class="mb-6 h-8 w-3/4 rounded bg-gray-200 dark:bg-zinc-800"></div>
-        <div class="mt-2 flex items-center gap-5">
-          <div class="flex items-center gap-3">
-            <div class="h-8 w-8 rounded-full bg-gray-200 dark:bg-zinc-800">
-            </div>
-            <div class="h-4 w-24 rounded bg-gray-200 dark:bg-zinc-800"></div>
-            <div class="h-4 w-20 rounded bg-gray-200 dark:bg-zinc-800"></div>
-          </div>
-          <div class="flex gap-2">
-            <div class="h-6 w-16 rounded-md bg-gray-200 dark:bg-zinc-800"></div>
-            <div class="h-6 w-12 rounded-md bg-gray-200 dark:bg-zinc-800"></div>
-          </div>
-        </div>
-      </header>
-      <div class="max-w-none space-y-4">
-        <div class="h-4 w-full rounded bg-gray-200 dark:bg-zinc-800"></div>
-        <div class="h-4 w-[90%] rounded bg-gray-200 dark:bg-zinc-800"></div>
-        <div class="h-4 w-[95%] rounded bg-gray-200 dark:bg-zinc-800"></div>
-        <div class="h-4 w-[80%] rounded bg-gray-200 dark:bg-zinc-800"></div>
-        <div class="mt-6 h-4 w-full rounded bg-gray-200 dark:bg-zinc-800"></div>
-        <div class="h-4 w-[85%] rounded bg-gray-200 dark:bg-zinc-800"></div>
-      </div>
-    </div>
-
-    {/* Dynamic Content */}
-    <div id="dynamic-post" class="hidden">
-      <header class="mb-12">
-        <a
-          href={`/${lang}/blog/`}
-          class="text-gray-dim mb-8 inline-block text-sm transition-colors hover:text-black dark:hover:text-white"
-        >
-          ← {lang === "es" ? "Volver al blog" : "Back to blog"}
-        </a>
-
-        <div
-          id="post-banner"
-          class="mb-8 hidden aspect-video w-full overflow-hidden rounded-2xl bg-gray-100 sm:aspect-21/9 dark:bg-zinc-800"
-        >
-          <img
-            id="post-banner-img"
-            src=""
-            alt=""
-            class="h-full w-full object-cover"
-            loading="eager"
-          />
-        </div>
-
-        <h1
-          id="post-title"
-          class="mb-6 text-3xl font-medium text-gray-900 dark:text-gray-100"
-        >
-        </h1>
-
-        <div
-          class="mt-4 flex flex-col gap-3 border-t border-gray-100 pt-4 dark:border-zinc-800/50"
-        >
-          <div class="flex w-full flex-row items-center justify-between gap-2">
-            {/* Author & Date */}
-            <div
-              class="flex items-center gap-3 text-sm text-gray-500 sm:text-base dark:text-gray-400"
-            >
-              <img
-                id="post-author-img"
-                src=""
-                alt="Author"
-                class="hidden h-8 w-8 shrink-0 rounded-full bg-gray-200 object-cover shadow-sm dark:bg-zinc-700"
-              />
-              <span
-                id="post-author"
-                class="hidden font-medium text-gray-800 dark:text-gray-200"
-              ></span>
-              <span id="post-author-dot" class="hidden opacity-50">•</span>
-              <span id="post-date"></span>
-            </div>
-
-            {/* Share Section - Inline Minimal */}
-            <div id="share-section" class="flex hidden items-center gap-3">
-              {/* Mobile Share Button */}
-              <button
-                id="mobile-share-btn"
-                class="rounded-full border border-gray-200 bg-gray-50 p-1.5 text-gray-500 transition-colors hover:text-gray-900 sm:hidden dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-gray-400 dark:hover:text-gray-100"
-                title={lang === "es" ? "Compartir" : "Share"}
-              >
-                <Share2 size={16} strokeWidth={1.5} />
-              </button>
-
-              {/* Individual Icons (Desktop default, Mobile fallback) */}
-              <div
-                id="share-icons-container"
-                class="hidden items-center gap-4 sm:flex"
-              >
-                <button
-                  id="share-copy"
-                  class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
-                  title={lang === "es" ? "Copiar enlace" : "Copy link"}
-                >
-                  <span id="copy-icon"
-                    ><LinkIcon size={18} strokeWidth={1.5} /></span
-                  >
-                  <span
-                    id="check-icon"
-                    class="text-light-text dark:text-dark-text hidden"
-                    ><Check size={18} strokeWidth={2} /></span
-                  >
-                </button>
-                <a
-                  id="share-twitter"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
-                  title="Twitter / X"
-                >
-                  <Twitter size={18} strokeWidth={1.5} />
-                </a>
-                <a
-                  id="share-linkedin"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
-                  title="LinkedIn"
-                >
-                  <Linkedin size={18} strokeWidth={1.5} />
-                </a>
-                <a
-                  id="share-whatsapp"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
-                  title="WhatsApp"
-                >
-                  <MessageCircle size={18} strokeWidth={1.5} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Tags */}
-          <div id="post-tags" class="flex flex-wrap gap-2"></div>
-        </div>
-      </header>
-
-      <article
-        id="post-content"
-        class="prose prose-minimal dark:prose-invert max-w-none"
-      >
-      </article>
-
-      {/* Latest Posts */}
-      <div
-        id="latest-posts-section"
-        class="mt-16 hidden border-t border-gray-200 pt-12 dark:border-zinc-800"
-      >
-        <h3 class="mb-6 text-2xl font-medium text-gray-900 dark:text-gray-100">
-          {lang === "es" ? "Últimos artículos" : "Latest articles"}
-        </h3>
-        <div
-          id="latest-posts-container"
-          class="hide-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6"
-        >
-        </div>
-      </div>
-    </div>
-
-    <div id="post-error" class="hidden py-20 text-center text-gray-500">
-      <p>
-        {
-          lang === "es"
-            ? "Post no encontrado o error de carga."
-            : "Post not found or failed to load."
-        }
-      </p>
+    <header class="mb-12">
       <a
         href={`/${lang}/blog/`}
-        class="text-gray-dim hover:text-light-text dark:hover:text-dark-text mt-4 inline-block text-sm transition-colors"
+        class="text-gray-dim mb-8 inline-block text-sm transition-colors hover:text-black dark:hover:text-white"
       >
         ← {lang === "es" ? "Volver al blog" : "Back to blog"}
       </a>
-    </div>
+
+      {
+        bannerImage && (
+          <div class="mb-8 aspect-video w-full overflow-hidden rounded-2xl bg-gray-100 sm:aspect-21/9 dark:bg-zinc-800">
+            <img
+              src={bannerImage}
+              alt={metadata.title}
+              class="h-full w-full object-cover"
+              loading="eager"
+            />
+          </div>
+        )
+      }
+
+      <h1 class="mb-6 text-3xl font-medium text-gray-900 dark:text-gray-100">
+        {metadata.title}
+      </h1>
+
+      <div
+        class="mt-4 flex flex-col gap-3 border-t border-gray-100 pt-4 dark:border-zinc-800/50"
+      >
+        <div class="flex w-full flex-row items-center justify-between gap-2">
+          {/* Author & Date */}
+          <div
+            class="flex items-center gap-3 text-sm text-gray-500 sm:text-base dark:text-gray-400"
+          >
+            {
+              metadata.authorImage && (
+                <img
+                  src={metadata.authorImage}
+                  alt="Author"
+                  class="h-8 w-8 shrink-0 rounded-full bg-gray-200 object-cover shadow-sm dark:bg-zinc-700"
+                />
+              )
+            }
+            {
+              metadata.author && (
+                <>
+                  <span class="font-medium text-gray-800 dark:text-gray-200">
+                    {metadata.author}
+                  </span>
+                  <span class="opacity-50">•</span>
+                </>
+              )
+            }
+            <time datetime={metadata.date}>{formatDate(metadata.date)}</time>
+          </div>
+
+          {/* Share Section - Inline Minimal */}
+          <div class="flex items-center gap-3">
+            {/* Mobile Share Button */}
+            <button
+              id="mobile-share-btn"
+              class="rounded-full border border-gray-200 bg-gray-50 p-1.5 text-gray-500 transition-colors hover:text-gray-900 sm:hidden dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-gray-400 dark:hover:text-gray-100"
+              title={lang === "es" ? "Compartir" : "Share"}
+            >
+              <Share2 size={16} strokeWidth={1.5} />
+            </button>
+
+            {/* Individual Icons (Desktop default, Mobile fallback) */}
+            <div
+              id="share-icons-container"
+              class="hidden items-center gap-4 sm:flex"
+            >
+              <button
+                id="share-copy"
+                class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
+                title={lang === "es" ? "Copiar enlace" : "Copy link"}
+              >
+                <span id="copy-icon"
+                  ><LinkIcon size={18} strokeWidth={1.5} /></span
+                >
+                <span
+                  id="check-icon"
+                  class="text-light-text dark:text-dark-text hidden"
+                  ><Check size={18} strokeWidth={2} /></span
+                >
+              </button>
+              <a
+                href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
+                title="Twitter / X"
+              >
+                <Twitter size={18} strokeWidth={1.5} />
+              </a>
+              {
+                /* share-offsite uses open graph tags to preview correctly on LinkedIn */
+              }
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
+                title="LinkedIn"
+              >
+                <Linkedin size={18} strokeWidth={1.5} />
+              </a>
+              <a
+                href={`https://api.whatsapp.com/send?text=${shareTitle}%20${shareUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
+                title="WhatsApp"
+              >
+                <MessageCircle size={18} strokeWidth={1.5} />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Tags */}
+        <div class="flex flex-wrap gap-2">
+          {
+            metadata.tags.map((tag: string) => (
+              <span class="rounded-md bg-gray-100 px-3 py-1.5 text-sm font-medium text-gray-600 dark:bg-zinc-800 dark:text-gray-300">
+                {tag}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </header>
+
+    <article
+      id="post-content"
+      class="prose prose-minimal dark:prose-invert max-w-none"
+      set:html={content}
+    />
+
+    {/* Latest Posts */}
+    {
+      latest.length > 0 && (
+        <div class="mt-16 border-t border-gray-200 pt-12 dark:border-zinc-800">
+          <h3 class="mb-6 text-2xl font-medium text-gray-900 dark:text-gray-100">
+            {lang === "es" ? "Últimos artículos" : "Latest articles"}
+          </h3>
+          <div class="hide-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6">
+            {latest.map((p) => (
+              <a
+                href={`/${lang}/blog/${p.slug}/`}
+                class="group block w-72 shrink-0 snap-start sm:w-80"
+              >
+                <div class="mb-4 aspect-video w-full overflow-hidden rounded-xl bg-gray-100 dark:bg-zinc-800">
+                  {p.bannerImage && (
+                    <img
+                      src={p.bannerImage}
+                      alt={p.title}
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+                <div class="mb-2 flex flex-wrap gap-2">
+                  {p.tags.slice(0, 2).map((t) => (
+                    <span class="rounded border border-gray-200 px-2 py-0.5 text-xs font-medium text-gray-500 dark:border-zinc-800 dark:text-gray-400">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <h3 class="line-clamp-2 font-medium text-gray-900 transition-colors group-hover:text-black dark:text-gray-100 dark:group-hover:text-white">
+                  {p.title}
+                </h3>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                  {formatDate(p.date)}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      )
+    }
   </main>
   <Footer lang={lang} />
 </Layout>
 
 <script>
-  const getFormattedDate = (dateString: string, lang: string) => {
-    if (!dateString) return "";
-    // Adjust timezone issues by explicitly creating date if needed, or rely on Date parsing
-    // Notion dates are usually YYYY-MM-DD
-    const [year, month, day] = dateString.split("-").map(Number);
-    if (!year || !month || !day) return dateString;
-    const date = new Date(year, month - 1, day);
-    const locale = lang === "es" ? "es-MX" : "en-US";
-    return date.toLocaleDateString(locale, {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    });
-  };
-
+  // Solo interactividad: el contenido ya viene en el HTML.
+  // astro:page-load corre en la carga inicial y tras cada navegación (view transitions)
   const initPost = () => {
     const container = document.getElementById("post-container");
     if (!container) return;
 
-    if (container.dataset.fetching === "true") return;
-    container.dataset.fetching = "true";
+    const {
+      lang = "en",
+      slug = "",
+      title = "",
+      author = "",
+    } = container.dataset;
 
-    const lang = container.getAttribute("data-lang") || "en";
-    const slug = container.getAttribute("data-slug");
+    // Embeds de Twitter: re-renderizar si widgets.js ya estaba cargado
+    const contentEl = document.getElementById("post-content");
+    if (contentEl) window.twttr?.widgets?.load(contentEl);
 
-    if (!slug) return;
-
-    fetch(`/api/posts/${slug}.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Not found");
-        return res.json();
-      })
-      .then((post) => {
-        const skeletons = document.getElementById("post-skeletons");
-        const dynamicContent = document.getElementById("dynamic-post");
-        const errorContainer = document.getElementById("post-error");
-
-        if (skeletons) skeletons.style.display = "none";
-        if (errorContainer) errorContainer.classList.add("hidden");
-        if (dynamicContent) dynamicContent.classList.remove("hidden");
-
-        // Update title
-        const titleEl = document.getElementById("post-title");
-        if (titleEl) titleEl.textContent = post.metadata.title;
-        document.title = `${post.metadata.title} | Pedro Anze`; // update window title
-
-        // Update banner
-        if (post.metadata.bannerImage) {
-          const bannerEl = document.getElementById("post-banner");
-          const bannerImg = document.getElementById(
-            "post-banner-img",
-          ) as HTMLImageElement;
-          if (bannerEl && bannerImg) {
-            bannerEl.classList.remove("hidden");
-            bannerImg.src = post.metadata.bannerImage;
-            bannerImg.alt = post.metadata.title;
-          }
-        }
-
-        // Update author and date
-        if (post.metadata.authorImage) {
-          const authorImg = document.getElementById(
-            "post-author-img",
-          ) as HTMLImageElement;
-          if (authorImg) {
-            authorImg.classList.remove("hidden");
-            authorImg.src = post.metadata.authorImage;
-          }
-        }
-        if (post.metadata.author) {
-          const authorEl = document.getElementById("post-author");
-          const dotEl = document.getElementById("post-author-dot");
-          if (authorEl) {
-            authorEl.classList.remove("hidden");
-            authorEl.textContent = post.metadata.author;
-          }
-          if (dotEl) dotEl.classList.remove("hidden");
-        }
-
-        const dateEl = document.getElementById("post-date");
-        if (dateEl)
-          dateEl.textContent = getFormattedDate(post.metadata.date, lang);
-
-        // Update tags
-        const tagsEl = document.getElementById("post-tags");
-        if (tagsEl && post.metadata.tags) {
-          tagsEl.innerHTML = post.metadata.tags
-            .map(
-              (tag: string) => `
-            <span class="px-3 py-1.5 rounded-md bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-gray-300 text-sm font-medium">
-              ${tag}
-            </span>
-          `,
-            )
-            .join("");
-        }
-
-        // Update content
-        const contentEl = document.getElementById("post-content");
-        if (contentEl) {
-          contentEl.innerHTML = post.content;
-
-          // Wrap tables for responsiveness
-          const tables = contentEl.querySelectorAll("table");
-          tables.forEach((table) => {
-            const wrapper = document.createElement("div");
-            wrapper.className = "table-wrapper";
-            if (table.parentNode) {
-              table.parentNode.insertBefore(wrapper, table);
-              wrapper.appendChild(table);
-            }
-          });
-
-          // If the user pasted the embed HTML in a Notion Code block, unwrap it
-          const codeBlocks = contentEl.querySelectorAll(
-            "pre code.language-html, pre code",
-          );
-          codeBlocks.forEach((block) => {
-            const text = block.textContent || "";
-            if (text.includes('<blockquote class="twitter-tweet"')) {
-              const wrapper = document.createElement("div");
-              wrapper.innerHTML = text;
-              const pre = block.closest("pre");
-              if (pre && pre.parentNode) {
-                pre.parentNode.replaceChild(wrapper, pre);
-              }
-            }
-          });
-
-          // Fix corrupted Notion links inside twitter blockquotes
-          // Notion sometimes turns raw URLs in HTML into markdown links inside the href attribute!
-          const twitterQuotes = contentEl.querySelectorAll(".twitter-tweet");
-          twitterQuotes.forEach((quote) => {
-            // Force center alignment for the rendered widget
-            quote.setAttribute("data-align", "center");
-
-            const links = quote.querySelectorAll("a");
-            links.forEach((link) => {
-              const href = link.getAttribute("href");
-              if (href && href.startsWith("[")) {
-                // Extract the URL inside the parentheses (...) at the end of the markdown link
-                const match = href.match(/\]\((.*?)\)$/);
-                if (match && match[1]) {
-                  link.setAttribute("href", match[1]);
-                }
-              }
-            });
-          });
-
-          // Re-execute any scripts injected via innerHTML (e.g. Twitter widget script)
-          const scripts = Array.from(contentEl.querySelectorAll("script"));
-          scripts.forEach((oldScript) => {
-            const newScript = document.createElement("script");
-            Array.from(oldScript.attributes).forEach((attr) => {
-              let value = attr.value;
-              // Fix corrupted Notion URL inside script src
-              if (attr.name === "src" && value && value.startsWith("[")) {
-                const match = value.match(/\]\((.*?)\)$/);
-                if (match && match[1]) {
-                  value = match[1];
-                }
-              }
-              newScript.setAttribute(attr.name, value);
-            });
-            newScript.appendChild(document.createTextNode(oldScript.innerHTML));
-            oldScript.parentNode?.replaceChild(newScript, oldScript);
-          });
-
-          // If the Twitter object is already in window, explicitly tell it to load the new elements
-          // @ts-ignore
-          if (
-            window.twttr &&
-            window.twttr.widgets &&
-            window.twttr.widgets.load
-          ) {
-            // @ts-ignore
-            window.twttr.widgets.load(contentEl);
-          }
-        }
-
-        // Setup share section
-        const shareSection = document.getElementById("share-section");
-        if (shareSection) {
-          shareSection.classList.remove("hidden");
-
-          // Force production origin if on localhost to allow LinkedIn/Twitter to scrape OG tags correctly (if post exists)
-          const origin = window.location.hostname.includes("localhost")
-            ? "https://pedroanze.com"
-            : window.location.origin;
-          const shareUrl = encodeURIComponent(
-            origin + window.location.pathname,
-          );
-          const title = encodeURIComponent(post.metadata.title);
-
-          const twitterBtn = document.getElementById(
-            "share-twitter",
-          ) as HTMLAnchorElement;
-          if (twitterBtn)
-            twitterBtn.href = `https://twitter.com/intent/tweet?url=${shareUrl}&text=${title}`;
-
-          const linkedinBtn = document.getElementById(
-            "share-linkedin",
-          ) as HTMLAnchorElement;
-          // share-offsite uses open graph tags to preview correctly on LinkedIn
-          if (linkedinBtn)
-            linkedinBtn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
-
-          const whatsappBtn = document.getElementById(
-            "share-whatsapp",
-          ) as HTMLAnchorElement;
-          if (whatsappBtn)
-            whatsappBtn.href = `https://api.whatsapp.com/send?text=${title}%20${shareUrl}`;
-
-          const copyBtn = document.getElementById("share-copy");
-          const copyIcon = document.getElementById("copy-icon");
-          const checkIcon = document.getElementById("check-icon");
-          if (copyBtn && copyIcon && checkIcon) {
-            copyBtn.addEventListener("click", () => {
-              // Copy the actual current URL, not the forced production one
-              navigator.clipboard.writeText(window.location.href).then(() => {
-                copyIcon.classList.add("hidden");
-                checkIcon.classList.remove("hidden");
-                setTimeout(() => {
-                  checkIcon.classList.add("hidden");
-                  copyIcon.classList.remove("hidden");
-                }, 2000);
-              });
-            });
-          }
-
-          // Mobile Share Button Logic
-          const mobileShareBtn = document.getElementById("mobile-share-btn");
-          const shareIconsContainer = document.getElementById(
-            "share-icons-container",
-          );
-          if (mobileShareBtn && shareIconsContainer) {
-            mobileShareBtn.addEventListener("click", async () => {
-              // If the native Web Share API is available (iOS/Android), use it for an authentic UX
-              if (navigator.share) {
-                try {
-                  await navigator.share({
-                    title: decodeURIComponent(title),
-                    url: window.location.href,
-                  });
-                } catch (err) {
-                  // User cancelled or share failed
-                  console.log("Share cancelled or failed", err);
-                }
-              } else {
-                // Fallback: visually unfold the icons container
-                shareIconsContainer.classList.toggle("hidden");
-                shareIconsContainer.classList.toggle("flex");
-                // Optional: hide the share button itself
-                mobileShareBtn.classList.add("hidden");
-              }
-            });
-          }
-        }
-
-        // Track page view in Mixpanel
-        if (window.mixpanel) {
-          window.mixpanel.track("Article View", {
-            "Article Title": post.metadata.title,
-            Slug: slug,
-            Language: lang,
-            Author: post.metadata.author || "Unknown",
-          });
-        }
-
-        // Fetch related/latest posts
-        fetch("/api/posts.json")
-          .then((res) => res.json())
-          .then((allPosts) => {
-            const latestPosts = allPosts
-              .filter((p: any) => p.slug !== slug)
-              .slice(0, 3);
-            if (latestPosts.length > 0) {
-              const latestSection = document.getElementById(
-                "latest-posts-section",
-              );
-              const latestContainer = document.getElementById(
-                "latest-posts-container",
-              );
-              if (latestSection && latestContainer) {
-                latestSection.classList.remove("hidden");
-                latestContainer.innerHTML = latestPosts
-                  .map(
-                    (p: any) => `
-                  <a href="/${lang}/blog/${p.slug}/" class="snap-start shrink-0 w-72 sm:w-80 group block">
-                    <div class="aspect-video w-full rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-800 mb-4">
-                      ${p.bannerImage ? '<img src="' + p.bannerImage + '" alt="' + p.title + '" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />' : ""}
-                    </div>
-                    <div class="flex flex-wrap gap-2 mb-2">
-                      ${
-                        p.tags
-                          ? p.tags
-                              .slice(0, 2)
-                              .map(
-                                (t: string) =>
-                                  '<span class="text-xs font-medium px-2 py-0.5 rounded border border-gray-200 dark:border-zinc-800 text-gray-500 dark:text-gray-400">' +
-                                  t +
-                                  "</span>",
-                              )
-                              .join("")
-                          : ""
-                      }
-                    </div>
-                    <h3 class="font-medium text-gray-900 dark:text-gray-100 group-hover:text-black dark:group-hover:text-white transition-colors line-clamp-2">
-                      ${p.title}
-                    </h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">${getFormattedDate(p.date, lang)}</p>
-                  </a>
-                `,
-                  )
-                  .join("");
-              }
-            }
-          })
-          .catch(console.error);
-      })
-      .catch((err) => {
-        console.error("Error loading post:", err);
-        const skeletons = document.getElementById("post-skeletons");
-        const errorContainer = document.getElementById("post-error");
-        if (skeletons) skeletons.style.display = "none";
-        if (errorContainer) errorContainer.classList.remove("hidden");
-      })
-      .finally(() => {
-        container.dataset.fetching = "false";
+    const copyBtn = document.getElementById("share-copy");
+    const copyIcon = document.getElementById("copy-icon");
+    const checkIcon = document.getElementById("check-icon");
+    if (copyBtn && copyIcon && checkIcon) {
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          copyIcon.classList.add("hidden");
+          checkIcon.classList.remove("hidden");
+          setTimeout(() => {
+            checkIcon.classList.add("hidden");
+            copyIcon.classList.remove("hidden");
+          }, 2000);
+        });
       });
+    }
+
+    // Mobile Share Button Logic
+    const mobileShareBtn = document.getElementById("mobile-share-btn");
+    const shareIconsContainer = document.getElementById(
+      "share-icons-container",
+    );
+    if (mobileShareBtn && shareIconsContainer) {
+      mobileShareBtn.addEventListener("click", async () => {
+        // If the native Web Share API is available (iOS/Android), use it for an authentic UX
+        if (navigator.share) {
+          try {
+            await navigator.share({ title, url: window.location.href });
+          } catch (err) {
+            // User cancelled or share failed
+            console.log("Share cancelled or failed", err);
+          }
+        } else {
+          // Fallback: visually unfold the icons container
+          shareIconsContainer.classList.toggle("hidden");
+          shareIconsContainer.classList.toggle("flex");
+          mobileShareBtn.classList.add("hidden");
+        }
+      });
+    }
+
+    // Track page view in Mixpanel
+    if (window.mixpanel) {
+      window.mixpanel.track("Article View", {
+        "Article Title": title,
+        Slug: slug,
+        Language: lang,
+        Author: author || "Unknown",
+      });
+    }
   };
 
-  initPost();
   document.addEventListener("astro:page-load", initPost);
 </script>
 
