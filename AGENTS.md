@@ -6,7 +6,10 @@ Personal portfolio + blog (Astro 4, TypeScript, Tailwind v4, Notion CMS, Vercel 
 
 - `npm install` — required deps (uses `package-lock.json`; Node 20.x per `engines`)
 - `npm run dev` — dev server at http://localhost:4321
-- `npm run build` — production build into `dist/`. This is the only verification step: no lint, no typecheck, no test script exists. Don't invent them.
+- `npm run build` — production build into `dist/`. Does **not** typecheck (no `@astrojs/check` installed).
+- `npm run lint` — ESLint (TS + Astro). `src/` has 14 pre-existing errors; lint only the files you touch: `npx eslint <file>`.
+- `npm run format` — Prettier (astro + tailwind class sorting). A PostToolUse hook in `.claude/settings.json` already runs it on every edited file.
+- No test or typecheck script exists. Don't invent them.
 
 ## Required env vars (`.env`)
 
@@ -17,6 +20,7 @@ Personal portfolio + blog (Astro 4, TypeScript, Tailwind v4, Notion CMS, Vercel 
 
 - **Hybrid output** (`astro.config.mjs`): pages prerender by default; API routes opt out with `export const prerender = false`. Don't omit it on Notion-backed endpoints — Notion returns ~1h-expiring signed URLs that must be fetched live (see `src/pages/api/posts/[slug].json.ts:4`).
 - **Blog post pattern**: `src/pages/[lang]/blog/[slug].astro` uses `getStaticPaths` only to generate routes at build time; content is hydrated client-side by fetching `/api/posts/[slug].json` (SSR). Mirror this split for any new Notion-driven route.
+- New Notion posts need a manual Vercel redeploy before `/[lang]/blog/[slug]` exists (routes come from `getStaticPaths`), and blog posts have no post-specific OG/SEO metadata (client-side hydration). Both are accepted tradeoffs — don't "fix" them unprompted.
 - Notion slug must match `^[a-z0-9]+(?:-[a-z0-9]+)*$` or `getPostBySlug` returns null (`src/lib/notion.ts:73`).
 - **i18n**: langs hardcoded as `en`/`es` in `src/i18n/ui.ts`. Path is `/[lang]/...`; `src/pages/index.astro` is a pure client-side language redirect to `/es/` or `/en/`. `defaultLang = "en"`.
 - All UI strings live in `src/i18n/ui.ts` (entries contain raw HTML + Tailwind classes — not plain strings). Don't add hardcoded copy.
@@ -24,9 +28,10 @@ Personal portfolio + blog (Astro 4, TypeScript, Tailwind v4, Notion CMS, Vercel 
 
 ## Style constraints
 
-- `tsconfig.json`: `strict`, `noUnusedLocals`, `noUnusedParameters` — these fail the build. Avoid `any` (per `README.md`).
+- `tsconfig.json`: `strict`, `noUnusedLocals`, `noUnusedParameters` — not enforced by `astro build`; ESLint (`no-unused-vars`, `no-explicit-any`) catches them. Avoid `any`.
 - Path alias `@/*` → `./src/*` available.
 - Tailwind v4 is wired via `@tailwindcss/vite` (not PostCSS). Custom theme tokens are defined in `src/styles/global.css` under `@theme` (e.g. `light-bg`, `light-text`, `gray-dim`, `gray-ultra-dim`). Use them as `text-gray-dim`, not arbitrary hex.
+- Read `DESIGN.md` before any visual/UI change (palette, General Sans + JetBrains Mono, component rules). Audience/positioning context is in `PRODUCT.md`; `DESIGN.slides.md` is the off-web variant for decks.
 - Dark mode is class-based (`.dark`) toggled by an inline script in `src/layouts/Layout.astro` and persisted to `localStorage("theme")`. Don't rely on `prefers-color-scheme` alone.
 
 ## Deploy (Vercel)
@@ -45,6 +50,4 @@ Personal portfolio + blog (Astro 4, TypeScript, Tailwind v4, Notion CMS, Vercel 
 ## Writing style
 
 - **Skill de redacción**: `.claude/skills/pedro-writing-style/SKILL.md` — asistente interactivo para crear y validar contenido. Se invoca automáticamente o vía `/pedro-writing-style` antes de redactar cualquier blog post, sección de landing o contenido público.
-- **Workflows incluidos**: Blog Post, Experiencia Profesional, Proyecto, Sección About, Award/Education
-- **Uso**: Cuando el usuario diga "quiero armar un blog" o "quiero agregar experiencia", la skill guía paso a paso, valida información y asegura consistencia con el estilo de Pedro.
 - Puntos clave rápidos: "Yo ocupo" (no "uso"), Spanglish técnico natural, apertura anecdótica, subtítulos creativos, cierre con pregunta/CTA, párrafos cortos, kaomojis (o/, \\o/, ^^).
