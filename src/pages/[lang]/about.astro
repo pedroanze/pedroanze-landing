@@ -16,9 +16,7 @@ const isEs = lang === "es";
 
 <Layout
   title={`${t("nav.about")} | Pedro Anze`}
-  description={lang === "es"
-    ? "Conoce a Pedro Anze: Software Engineer, organizador GDG Tarija y finalista ICPC. Apasionado por la tecnología, el liderazgo y las comunidades."
-    : "Meet Pedro Anze: Software Engineer, GDG Tarija organizer, and ICPC finalist. Passionate about technology, leadership, and communities."}
+  description={t("about.meta.description")}
   lang={lang}
 >
   <main class="container-minimal space-y-16 pb-24">
@@ -150,7 +148,7 @@ const isEs = lang === "es";
         ← {isEs ? "Volver" : "Back"}
       </a>
       <a
-        href={`/${lang}/experience`}
+        href={`/${lang}/experience/`}
         class="text-gray-dim hover:text-light-text dark:hover:text-dark-text text-sm transition-colors"
       >
         {isEs ? "Experiencia completa →" : "Full experience →"}

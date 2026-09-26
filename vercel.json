@@ -6,6 +6,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

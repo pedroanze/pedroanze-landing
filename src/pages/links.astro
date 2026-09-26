@@ -131,7 +131,7 @@ const latestPosts = allPosts.slice(0, 3);
         {
           latestPosts.map((post) => (
             <a
-              href={`/es/blog/${post.slug}`}
+              href={`/es/blog/${post.slug}/`}
               class="group block w-[280px] shrink-0 snap-start transition-transform duration-300 hover:-translate-y-1 sm:w-[320px]"
             >
               <div class="relative mb-4 aspect-video w-full overflow-hidden rounded-xl border border-gray-200/50 bg-gray-100 dark:border-gray-700/50 dark:bg-zinc-800">
@@ -179,7 +179,7 @@ const latestPosts = allPosts.slice(0, 3);
       style="animation-delay: 400ms"
     >
       <a
-        href="/es"
+        href="/es/"
         class="text-gray-dim hover:text-light-text dark:hover:text-dark-text inline-flex items-center gap-1 text-sm transition-colors"
       >
         Volver al inicio

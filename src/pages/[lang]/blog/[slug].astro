@@ -2,7 +2,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import Footer from "../../../components/Footer.astro";
 import { languages } from "../../../i18n/ui";
-import { getPosts } from "../../../lib/notion";
+import { getPosts, getPostDescription } from "../../../lib/notion";
 import {
   Link as LinkIcon,
   Twitter,
@@ -12,28 +12,34 @@ import {
   Share2,
 } from "lucide-astro";
 
-// Only fetch paths at build time, not content
+// Only fetch paths + SEO metadata at build time; content is hydrated client-side
 export async function getStaticPaths() {
-  const posts = await getPosts();
+  const posts = (await getPosts()).filter((post) => post.slug);
+  const descriptions = await Promise.all(posts.map(getPostDescription));
   const paths = [];
 
   for (const lang of Object.keys(languages)) {
-    for (const post of posts) {
-      if (post.slug) {
-        paths.push({
-          params: { lang, slug: post.slug },
-        });
-      }
-    }
+    posts.forEach((post, i) => {
+      paths.push({
+        params: { lang, slug: post.slug },
+        props: { title: post.title, description: descriptions[i] || undefined },
+      });
+    });
   }
 
   return paths;
 }
 
 const { lang, slug } = Astro.params;
+const { title, description } = Astro.props;
 ---
 
-<Layout title={`Blog | Pedro Anze`} lang={lang || "en"} hideLoader={true}>
+<Layout
+  title={`${title} | Pedro Anze`}
+  description={description}
+  lang={lang || "en"}
+  hideLoader={true}
+>
   <main
     class="container-minimal pb-24"
     id="post-container"
@@ -76,7 +82,7 @@ const { lang, slug } = Astro.params;
     <div id="dynamic-post" class="hidden">
       <header class="mb-12">
         <a
-          href={`/${lang}/blog`}
+          href={`/${lang}/blog/`}
           class="text-gray-dim mb-8 inline-block text-sm transition-colors hover:text-black dark:hover:text-white"
         >
           ← {lang === "es" ? "Volver al blog" : "Back to blog"}
@@ -223,7 +229,7 @@ const { lang, slug } = Astro.params;
         }
       </p>
       <a
-        href={`/${lang}/blog`}
+        href={`/${lang}/blog/`}
         class="text-gray-dim hover:text-light-text dark:hover:text-dark-text mt-4 inline-block text-sm transition-colors"
       >
         ← {lang === "es" ? "Volver al blog" : "Back to blog"}
@@ -278,7 +284,7 @@ const { lang, slug } = Astro.params;
         // Update title
         const titleEl = document.getElementById("post-title");
         if (titleEl) titleEl.textContent = post.metadata.title;
-        document.title = `${post.metadata.title} | Blog`; // update window title
+        document.title = `${post.metadata.title} | Pedro Anze`; // update window title
 
         // Update banner
         if (post.metadata.bannerImage) {
@@ -522,7 +528,7 @@ const { lang, slug } = Astro.params;
                 latestContainer.innerHTML = latestPosts
                   .map(
                     (p: any) => `
-                  <a href="/${lang}/blog/${p.slug}" class="snap-start shrink-0 w-72 sm:w-80 group block">
+                  <a href="/${lang}/blog/${p.slug}/" class="snap-start shrink-0 w-72 sm:w-80 group block">
                     <div class="aspect-video w-full rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-800 mb-4">
                       ${p.bannerImage ? '<img src="' + p.bannerImage + '" alt="' + p.title + '" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />' : ""}
                     </div>

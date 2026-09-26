@@ -29,7 +29,7 @@ Pedro's differentiator, in his own words: **"liderazgo tech, gestión de equipos
 ## Capabilities and Constraints
 
 - Bilingual by design: every page/route lives under `/[lang]/` (es/en), with `src/i18n/ui.ts` as the single source of UI copy — no hardcoded strings elsewhere.
-- Blog listing and individual post pages render an empty static shell and hydrate content client-side via `fetch()` to `/api/posts.json` / `/api/posts/[slug].json.ts` (SSR routes hitting Notion live). This means individual blog posts do not get post-specific SEO/OG metadata (title, image) on first paint — social link previews (Twitter/X, LinkedIn, WhatsApp) show generic site metadata instead of the post's own. Confirmed as an accepted tradeoff for now.
+- Blog listing and individual post pages render an empty static shell and hydrate content client-side via `fetch()` to `/api/posts.json` / `/api/posts/[slug].json.ts` (SSR routes hitting Notion live). Each post's `<title>` and meta/OG description are generated at build time from Notion, but the OG image stays the generic site one (Notion image URLs expire), so social previews show the post's title/description with the default image. Confirmed as an accepted tradeoff for now.
 - Notion is the source of truth for post content; slugs must match `^[a-z0-9]+(?:-[a-z0-9]+)*$`.
 - Mixpanel analytics run site-wide with autocapture at 100% and session recording at 20% (recently reduced from 100% — tracking-focused, session replay is a lighter sample, not the priority).
 - Dark mode is class-based, toggled via inline script, persisted to `localStorage`.

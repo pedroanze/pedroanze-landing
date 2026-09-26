@@ -1,4 +1,6 @@
 ---
+import { useTranslations } from "../i18n/utils";
+
 interface Props {
   title: string;
   description?: string;
@@ -9,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = "Software Engineer. Building products that scale. UI/UX enthusiast and community leader.",
+  description = useTranslations(Astro.props.lang)("home.meta.description"),
   lang = "en",
   image = "https://res.cloudinary.com/dkoqe8las/image/upload/q_auto,f_auto,w_1200/v1772665384/logo_pedro_Anze_qyuqfo.png",
   canonicalUrl = Astro.site
@@ -19,29 +21,18 @@ const {
 
 const siteName = "Pedro Anze";
 const altLang = lang === "es" ? "en" : "es";
-
-// Fix hreflang URLs for the root index page so they don't overlap
-const isRoot =
-  canonicalUrl === "https://pedroanze.com" ||
-  canonicalUrl === "https://pedroanze.com/";
-const currentLangUrl = isRoot ? `https://pedroanze.com/${lang}/` : canonicalUrl;
-const altLangUrl = isRoot
-  ? `https://pedroanze.com/${altLang}/`
-  : canonicalUrl.replace(`/${lang}/`, `/${altLang}/`);
+const altLangUrl = canonicalUrl.replace(`/${lang}/`, `/${altLang}/`);
 ---
 
 <!-- SEO básico -->
+<meta name="description" content={description} />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href={canonicalUrl} />
 
 <!-- hreflang para i18n -->
-<link rel="alternate" hreflang={lang} href={currentLangUrl} />
+<link rel="alternate" hreflang={lang} href={canonicalUrl} />
 <link rel="alternate" hreflang={altLang} href={altLangUrl} />
-<link
-  rel="alternate"
-  hreflang="x-default"
-  href={isRoot ? canonicalUrl : currentLangUrl}
-/>
+<link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 
 <!-- OpenGraph -->
 <meta property="og:type" content="website" />
@@ -65,11 +56,18 @@ const altLangUrl = isRoot
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Pedro Anze",
-    jobTitle: lang === "es" ? "Ingeniero de Software" : "Software Engineer",
+    alternateName: "Pedro Gustavo Anze Condori",
+    jobTitle: "Software Engineer",
+    worksFor: { "@type": "Organization", name: "Uplabs AI" },
     url: "https://pedroanze.com",
     image:
       "https://res.cloudinary.com/dkoqe8las/image/upload/q_auto,f_auto,w_400/v1772665384/logo_pedro_Anze_qyuqfo.png",
-    sameAs: ["https://www.linkedin.com/in/pedroanze"],
+    sameAs: [
+      "https://www.linkedin.com/in/pedroanze/",
+      "https://github.com/pedroanze",
+      "https://www.crunchbase.com/person/pedro-anze",
+      "https://www.instagram.com/pedroanze_/",
+    ],
     knowsAbout: [
       "Software Engineering",
       "UI/UX Design",

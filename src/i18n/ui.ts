@@ -10,11 +10,11 @@ export const ui = {
     "site.name": "Pedro Anze",
     "site.tagline": "Software Engineer | Community Leader",
     "site.bio.p1":
-      'I’m a software engineer and community leader. I focus on building high-performance digital products with a refined user experience, ranging from web and mobile to AI-driven solutions. If you’re curious about who I am outside of code and my take on technology, you can <a href="/en/about" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
+      'I’m a software engineer and community leader. I focus on building high-performance digital products with a refined user experience, ranging from web and mobile to AI-driven solutions. If you’re curious about who I am outside of code and my take on technology, you can <a href="/en/about/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
     "site.bio.p2":
-      'I\'ve spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. Currently, I lead the SaaS development at Uplabs AI, deploying AI employees for corporates. Previously, as CTO at Favorcito, I scaled the platform to 50k+ users and achieved regional expansion in LATAM. To dive deeper into the technical and management challenges I\'ve tackled, check out my <a href="/en/experience" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
+      'I\'ve spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. Currently, I lead the SaaS development at Uplabs AI, deploying AI employees for corporates. Previously, as CTO at Favorcito, I scaled the platform to 50k+ users and achieved regional expansion in LATAM. To dive deeper into the technical and management challenges I\'ve tackled, check out my <a href="/en/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
     "site.bio.p3":
-      '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Drop me a line</a> if you want to talk leadership, dev, or collaborate on impactful projects. In my free time, I also write about my experiences and lessons learned in the tech world on my <a href="/en/blog" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
+      '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Drop me a line</a> if you want to talk leadership, dev, or collaborate on impactful projects. In my free time, I also write about my experiences and lessons learned in the tech world on my <a href="/en/blog/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
     "nav.about": "About me",
     "nav.blog": "Blog",
     "nav.experience": "Experience",
@@ -53,8 +53,14 @@ export const ui = {
     "about.community.imgCaption":
       "// Sharing at GDG events. Knowledge is meant to be shared.",
 
+    "home.meta.description":
+      "Pedro Anze, software engineer at Uplabs AI. I build AI employees for companies and organize Google Developer Groups Tarija.",
+    "about.meta.description":
+      "Who I am outside the code: startups, community and what drives me.",
+    "blog.meta.description":
+      "What I learn building products, AI and communities.",
     "experience.meta.description":
-      "Pedro Anze's professional experience: software developer, and technical leader. Team leadership, AI, Flutter, React, and Google Cloud.",
+      "My experience: Uplabs AI, CTO at Favorcito (50k+ users) and earlier projects.",
     "experience.header.subtitle":
       "Software Engineer with 3+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
     "experience.title": "Experience",
@@ -298,11 +304,11 @@ export const ui = {
     "site.name": "Pedro Anze",
     "site.tagline": "Software Engineer | Community Leader",
     "site.bio.p1":
-      'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales con una experiencia de usuario refinada y de alto rendimiento, integrando desde web y mobile hasta soluciones con IA. Si tienes curiosidad sobre quién soy fuera del código y cómo entiendo la tecnología, puedes <a href="/es/about" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
+      'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales con una experiencia de usuario refinada y de alto rendimiento, integrando desde web y mobile hasta soluciones con IA. Si tienes curiosidad sobre quién soy fuera del código y cómo entiendo la tecnología, puedes <a href="/es/about/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
     "site.bio.p2":
-      'He pasado los últimos años entre startups y el mundo corporativo, enfrentando el reto de entregar software de calidad con deadlines encima. Actualmente lidero el desarrollo del SaaS en Uplabs AI, desplegando empleados de IA para corporativos. Antes, como CTO de Favorcito, escalé la plataforma a más de 50k usuarios y logré la expansión regional en LATAM. Si quieres profundizar en los desafíos técnicos y de gestión que he manejado, puedes revisar mi <a href="/es/experience" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
+      'He pasado los últimos años entre startups y el mundo corporativo, enfrentando el reto de entregar software de calidad con deadlines encima. Actualmente lidero el desarrollo del SaaS en Uplabs AI, desplegando empleados de IA para corporativos. Antes, como CTO de Favorcito, escalé la plataforma a más de 50k usuarios y logré la expansión regional en LATAM. Si quieres profundizar en los desafíos técnicos y de gestión que he manejado, puedes revisar mi <a href="/es/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
     "site.bio.p3":
-      '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o colaborar en proyectos de impacto. En mis ratos libres, también escribo sobre mis experiencias y aprendizajes en el mundo tech en mi <a href="/es/blog" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
+      '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o colaborar en proyectos de impacto. En mis ratos libres, también escribo sobre mis experiencias y aprendizajes en el mundo tech en mi <a href="/es/blog/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
     "nav.about": "Sobre mí",
     "nav.blog": "Blog",
     "nav.experience": "Experiencia",
@@ -341,8 +347,14 @@ export const ui = {
     "about.community.imgCaption":
       "// Compartiendo en eventos del GDG. El conocimiento está para compartirse.",
 
+    "home.meta.description":
+      "Pedro Anze, software engineer en Uplabs AI. Construyo empleados de IA para empresas y organizo Google Developer Groups Tarija.",
+    "about.meta.description":
+      "Quién soy fuera del código: startups, comunidad y lo que me mueve.",
+    "blog.meta.description":
+      "Lo que aprendo construyendo productos, IA y comunidades.",
     "experience.meta.description":
-      "Experiencia profesional de Pedro Anze: desarrollador de software y líder técnico. Liderazgo de equipos, IA, Flutter, React y Google Cloud.",
+      "Mi experiencia: Uplabs AI, CTO en Favorcito (+50k usuarios) y proyectos anteriores.",
     "experience.header.subtitle":
       "Software Engineer con +3 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
     "experience.title": "Experiencia",

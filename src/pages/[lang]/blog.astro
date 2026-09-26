@@ -14,9 +14,7 @@ const t = useTranslations(lang);
 
 <Layout
   title={`${t("nav.blog")} | Pedro Anze`}
-  description={lang === "es"
-    ? "Blog de Pedro Anze — Artículos sobre ingeniería de software, liderazgo técnico, UI/UX y desarrollo de productos."
-    : "Pedro Anze's blog — Articles on software engineering, technical leadership, UI/UX, and product development."}
+  description={t("blog.meta.description")}
   lang={lang}
   hideLoader={true}
 >
@@ -137,7 +135,7 @@ const t = useTranslations(lang);
             .map(
               (post: any) => `
             <li class="blog-post group" data-tags="${post.tags.join(",")}">
-              <a href="/${lang}/blog/${post.slug}" class="flex flex-col-reverse sm:flex-row gap-6 sm:items-center justify-between">
+              <a href="/${lang}/blog/${post.slug}/" class="flex flex-col-reverse sm:flex-row gap-6 sm:items-center justify-between">
                 <div class="flex flex-col justify-center flex-1 space-y-3">
                   <div class="flex flex-wrap gap-2">
                     ${post.tags

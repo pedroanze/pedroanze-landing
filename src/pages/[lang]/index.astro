@@ -3,19 +3,19 @@ import Layout from "../../layouts/Layout.astro";
 import Hero from "../../components/Hero.astro";
 import Footer from "../../components/Footer.astro";
 import { languages } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
 }
 
 const { lang } = Astro.params;
+const t = useTranslations(lang);
 ---
 
 <Layout
   title={`${lang === "es" ? "Pedro Anze | Ingeniero de Software" : "Pedro Anze | Software Engineer"}`}
-  description={lang === "es"
-    ? "Portfolio de Pedro Anze — Software Engineer y especialista en UI/UX. Más de 50k usuarios, expansión en LATAM."
-    : "Pedro Anze's portfolio — Software Engineer, and UI/UX specialist. 50k+ users, LATAM expansion."}
+  description={t("home.meta.description")}
   lang={lang}
 >
   <Hero lang={lang} />

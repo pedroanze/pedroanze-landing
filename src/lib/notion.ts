@@ -14,6 +14,7 @@ export interface Post {
   date: string;
   tags: string[];
   status: string;
+  description?: string;
   bannerImage?: string;
 }
 
@@ -50,6 +51,10 @@ export const getPosts = async (): Promise<Post[]> => {
           (t: { name: string }) => t.name,
         ) || [],
       status: page.properties.Status?.select?.name || "Inactive",
+      description:
+        page.properties.Description?.rich_text
+          ?.map((t: { plain_text: string }) => t.plain_text)
+          .join("") || "",
       bannerImage:
         page.properties.BannerImage?.url ||
         page.properties.BannerImage?.rich_text?.[0]?.plain_text ||
@@ -66,13 +71,53 @@ export const getPosts = async (): Promise<Post[]> => {
   }
 };
 
+const MAX_DESCRIPTION_LENGTH = 155;
+
+const truncateAtWord = (text: string, max: number) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+};
+
+// Meta description del post: propiedad "Description" de Notion si existe,
+// si no, el primer párrafo del contenido. Solo para build (hace un request extra).
+export const getPostDescription = async (post: Post): Promise<string> => {
+  if (post.description)
+    return truncateAtWord(post.description, MAX_DESCRIPTION_LENGTH);
+
+  try {
+    const { results } = await notion.blocks.children.list({
+      block_id: post.id,
+      page_size: 10,
+    });
+    const firstParagraph = results
+      .map((block) =>
+        "type" in block && block.type === "paragraph"
+          ? block.paragraph.rich_text.map((t) => t.plain_text).join("")
+          : "",
+      )
+      .map((text) => text.replace(/\s+/g, " ").trim())
+      .find((text) => text && !text.startsWith("<"));
+
+    return firstParagraph
+      ? truncateAtWord(firstParagraph, MAX_DESCRIPTION_LENGTH)
+      : "";
+  } catch (error) {
+    console.error(
+      { id: post.id, error },
+      "Error obteniendo la descripción del post",
+    );
+    return "";
+  }
+};
+
 export const getPostBySlug = async (slug: string) => {
   if (!DATABASE_ID) return null;
 
   // Validar formato de slug para evitar valores malformados en la query
   const slugRegex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   if (!slugRegex.test(slug)) {
-    console.error({ slug }, 'Slug con formato inválido recibido');
+    console.error({ slug }, "Slug con formato inválido recibido");
     return null;
   }
 

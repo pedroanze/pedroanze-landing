@@ -13,8 +13,9 @@ export default defineConfig({
   }),
   integrations: [
     sitemap({
-      filter: (page) => 
-        !page.includes('/api/') && 
+      filter: (page) =>
+        page !== 'https://pedroanze.com/' &&
+        !page.includes('/api/') &&
         !page.includes('/template/') && 
         !page.includes('/plantilla/') &&
         !page.includes('/post-mortem') &&
