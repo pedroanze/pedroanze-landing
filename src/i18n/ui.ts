@@ -64,6 +64,15 @@ export const ui = {
     "experience.header.subtitle":
       "Software Engineer with 3+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
     "experience.title": "Experience",
+    "talks.title": "Talks",
+    "talks.meta.description": "Slides and material from my talks.",
+    "talks.subtitle": "Slides and material from my talks, ready to review or download.",
+    "talks.empty": "No talks published yet.",
+    "talks.files": "Files",
+    "talks.open": "Open",
+    "talks.download": "Download",
+    "talks.back": "Back to talks",
+    "talks.home": "Back home",
     "experience.items": [
       {
         company:
@@ -358,6 +367,15 @@ export const ui = {
     "experience.header.subtitle":
       "Software Engineer con +3 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
     "experience.title": "Experiencia",
+    "talks.title": "Charlas",
+    "talks.meta.description": "Slides y material de mis charlas.",
+    "talks.subtitle": "Slides y material de mis charlas, listos para revisar o descargar.",
+    "talks.empty": "Todavía no hay charlas publicadas.",
+    "talks.files": "Archivos",
+    "talks.open": "Abrir",
+    "talks.download": "Descargar",
+    "talks.back": "Volver a charlas",
+    "talks.home": "Volver al inicio",
     "experience.items": [
       {
         company:

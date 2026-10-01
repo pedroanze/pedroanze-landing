@@ -1,0 +1,69 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { useTranslations } from "../../i18n/utils";
+import { formatTalkDate, getTalks } from "../../lib/talks";
+
+const t = useTranslations("es");
+const talks = getTalks();
+---
+
+<Layout
+  title={`${t("talks.title")} | Pedro Anze`}
+  description={t("talks.meta.description")}
+  lang="es"
+  hideLoader={true}
+  noindex
+>
+  <main class="container-minimal space-y-12">
+    <header class="space-y-4">
+      <h1 class="text-2xl">{t("talks.title")}</h1>
+      <p class="text-gray-dim max-w-lg text-base leading-relaxed">
+        {t("talks.subtitle")}
+      </p>
+    </header>
+
+    {
+      talks.length === 0 ? (
+        <p class="text-gray-dim text-sm">{t("talks.empty")}</p>
+      ) : (
+        <ul class="space-y-8">
+          {talks.map((talk) => (
+            <li>
+              <a href={`/talks/${talk.slug}/`} class="group block space-y-2">
+                {(talk.date || talk.event) && (
+                  <p class="mono-small">
+                    {[talk.date && formatTalkDate(talk.date), talk.event]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
+                <h2 class="text-lg">{talk.title}</h2>
+                {talk.description && (
+                  <p class="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+                    {talk.description}
+                  </p>
+                )}
+                <div class="flex gap-2">
+                  {talk.files.map((file) => (
+                    <span class="text-gray-dim rounded border border-gray-200 px-2 py-0.5 font-mono text-[11px] uppercase dark:border-zinc-800">
+                      {file.format}
+                    </span>
+                  ))}
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <nav class="pt-8">
+      <a
+        href="/es/"
+        class="text-gray-dim hover:text-light-text dark:hover:text-dark-text text-sm transition-colors"
+      >
+        ← {t("talks.home")}
+      </a>
+    </nav>
+  </main>
+</Layout>

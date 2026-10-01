@@ -1,0 +1,93 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import { useTranslations } from "../../i18n/utils";
+import { formatTalkDate, getTalks } from "../../lib/talks";
+
+export function getStaticPaths() {
+  return getTalks().map((talk) => ({
+    params: { slug: talk.slug },
+    props: { talk },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { talk } = Astro.props;
+const t = useTranslations("es");
+
+const formatSize = (bytes: number) =>
+  bytes < 1024 * 1024
+    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+    : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+---
+
+<Layout
+  title={`${talk.title} | Pedro Anze`}
+  description={talk.description || t("talks.meta.description")}
+  lang="es"
+  hideLoader={true}
+  noindex
+>
+  <main class="container-minimal space-y-12">
+    <header class="space-y-4">
+      <a
+        href="/talks/"
+        class="text-gray-dim hover:text-light-text dark:hover:text-dark-text mb-4 inline-block text-sm transition-colors"
+      >
+        ← {t("talks.back")}
+      </a>
+      {
+        (talk.date || talk.event) && (
+          <p class="mono-small">
+            {[talk.date && formatTalkDate(talk.date), talk.event]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        )
+      }
+      <h1 class="text-2xl">{talk.title}</h1>
+      {
+        talk.description && (
+          <p class="max-w-lg text-base leading-relaxed text-gray-700 dark:text-gray-300">
+            {talk.description}
+          </p>
+        )
+      }
+    </header>
+
+    <section class="space-y-6">
+      <h2 class="mono-small">{t("talks.files")}</h2>
+      <ul class="divide-y divide-gray-200 dark:divide-zinc-800">
+        {
+          talk.files.map((file) => {
+            // pptx no se puede ver en el navegador: se descarga
+            const isDownload = file.format === "pptx";
+            return (
+              <li>
+                <a
+                  href={file.url}
+                  {...(isDownload
+                    ? { download: file.name }
+                    : { target: "_blank", rel: "noopener" })}
+                  class="flex items-center justify-between gap-4 py-4"
+                >
+                  <span class="flex min-w-0 items-center gap-3">
+                    <span class="text-gray-dim w-10 shrink-0 font-mono text-[11px] uppercase">
+                      {file.format}
+                    </span>
+                    <span class="truncate text-sm">{file.name}</span>
+                  </span>
+                  <span class="text-gray-dim shrink-0 font-mono text-xs">
+                    {formatSize(file.size)} ·{" "}
+                    {isDownload ? t("talks.download") : t("talks.open")}
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+  </main>
+</Layout>

@@ -10,5 +10,16 @@
       "destination": "/es/",
       "permanent": true
     }
+  ],
+  "headers": [
+    {
+      "source": "/talks/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
