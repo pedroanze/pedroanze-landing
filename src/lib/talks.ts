@@ -65,8 +65,24 @@ const readTalk = (slug: string): Talk => {
 
   const files = fs
     .readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .flatMap((entry) => {
+    .flatMap((entry): TalkFile[] => {
+      // Deck HTML con assets relativos: va en su propia carpeta como index.html,
+      // así "assets/..." resuelve dentro de esa carpeta sin tocar el HTML.
+      // Se enlaza a index.html explícito porque `astro dev` no sirve el index
+      // de una carpeta de public/; en Vercel, cleanUrls lo redirige a ".../".
+      if (entry.isDirectory()) {
+        const deckPath = path.join(dir, entry.name, "index.html");
+        if (!fs.existsSync(deckPath)) return [];
+        return [
+          {
+            name: entry.name,
+            format: "html",
+            url: `/talks/${slug}/${encodeURIComponent(entry.name)}/index.html`,
+            size: fs.statSync(deckPath).size,
+          },
+        ];
+      }
+      if (!entry.isFile()) return [];
       const format = getFormat(entry.name);
       if (!format) return [];
       return [
