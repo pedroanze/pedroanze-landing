@@ -4,7 +4,7 @@ Personal portfolio + blog (Astro 4, TypeScript, Tailwind v4, Notion CMS, Vercel 
 
 ## Commands
 
-- `npm install` — required deps (uses `package-lock.json`; Node 20.x per `engines`)
+- `npm install` — required deps (uses `package-lock.json`; Node 24.x per `engines`)
 - `npm run dev` — dev server at http://localhost:4321
 - `npm run build` — production build into `dist/`. Does **not** typecheck (no `@astrojs/check` installed).
 - `npm run lint` — ESLint (TS + Astro). `src/` has 14 pre-existing errors; lint only the files you touch: `npx eslint <file>`.
@@ -36,7 +36,7 @@ Personal portfolio + blog (Astro 4, TypeScript, Tailwind v4, Notion CMS, Vercel 
 
 ## Deploy (Vercel)
 
-- Adapter: `@astrojs/vercel/serverless`.
+- Adapter: `@astrojs/vercel/serverless` 7.x, which only knows Node 18/20 and would emit a retired `nodejs18.x` runtime; `npm run build` runs `scripts/fix-vercel-runtime.mjs` to rewrite it to `nodejs24.x`. Keep it in sync with `engines`.
 - `vercel.json`: `cleanUrls: true`, `trailingSlash: true`, `/` → `/es/` permanent redirect.
 - `www.pedroanze.com` → apex 308 is configured in Vercel dashboard (Settings → Domains), not in `vercel.json` — domain-level redirects run first.
 - Per `VERCEL_CONFIG.md`: the Vercel project **Root Directory must be empty or `.`** (not `dist`); output dir is `dist`, build cmd `npm run build`.

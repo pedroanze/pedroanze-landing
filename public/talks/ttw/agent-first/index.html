@@ -60,6 +60,14 @@
   @keyframes blink { 50% { opacity: 0; } }
   .prompt { font-family: var(--cs-font-mono); font-size: 28px; color: rgba(255,255,255,.7); margin-top: 40px; }
 
+  /* 01 portada con flota */
+  .cv-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: center; }
+  .cv-svg { width: 100%; height: auto; overflow: visible; }
+  .cv-name { font-family: var(--cs-font-mono); font-size: 26px; fill: rgba(255,255,255,.72); }
+  .cv-lane { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 3; stroke-linecap: round; }
+  .cv-pk { fill: #fff; }
+  .cv-merge { fill: none; stroke: #fff; stroke-width: 3; }
+  .cv-merge-t { font-family: var(--cs-font-mono); font-size: 24px; fill: #fff; }
   /* 02 speaker */
   .hello { font-size: 112px; line-height: 1; letter-spacing: -0.03em; font-weight: 500; color: var(--cs-black); margin: 0; }
   .roles { list-style: none; margin: 56px 0 0; padding: 0; }
@@ -940,12 +948,23 @@
 
   <!-- 01 Cover -->
   <section class="grad" data-label="01 Cover" data-steps="1" data-current-step="1">
-    <div class="pad center">
-      <div class="eyebrow">Tarija Tech Week · 1 oct 2026</div>
-      <h1 class="cover">Agent First<span class="cursor"></span></h1>
-      <div class="subtitle">Desarrollo en tiempos de AI</div>
+    <div class="pad mid">
+      <div class="cv-grid">
+        <div>
+          <div class="eyebrow" style="margin-bottom:44px">Tarija Tech Week · 1 oct 2026</div>
+          <h1 class="cover" style="font-size:176px;line-height:.95">Agent<br>First<span class="cursor"></span></h1>
+          <div class="subtitle" style="margin-top:44px">Desarrollo en tiempos de AI</div>
+        </div>
+        <svg class="cv-svg" viewBox="0 0 860 540" aria-hidden="true">
+          <defs><path id="cv0" d="M 170 90 L 560 90 C 660 90, 660 270, 744 270"/><path id="cv1" d="M 170 210 L 560 210 C 660 210, 660 270, 744 270"/><path id="cv2" d="M 170 330 L 560 330 C 660 330, 660 270, 744 270"/><path id="cv3" d="M 170 450 L 560 450 C 660 450, 660 270, 744 270"/></defs>
+          <text class="cv-name" x="0" y="98">claude</text><path class="cv-lane" d="M 170 90 L 560 90 C 660 90, 660 270, 744 270"/><text class="cv-name" x="0" y="218">codex</text><path class="cv-lane" d="M 170 210 L 560 210 C 660 210, 660 270, 744 270"/><text class="cv-name" x="0" y="338">gemini</text><path class="cv-lane" d="M 170 330 L 560 330 C 660 330, 660 270, 744 270"/><text class="cv-name" x="0" y="458">agy</text><path class="cv-lane" d="M 170 450 L 560 450 C 660 450, 660 270, 744 270"/>
+          <circle class="cv-merge" cx="800" cy="270" r="56"/>
+          <text class="cv-merge-t" x="800" y="278" text-anchor="middle">merge</text>
+          <g visibility="hidden"><set attributeName="visibility" to="visible" begin="0.00s"/><rect class="cv-pk" x="-24" y="-8" width="48" height="16" rx="5"/><animateMotion dur="4.2s" begin="0.00s" repeatCount="indefinite"><mpath href="#cv0"/></animateMotion></g><g visibility="hidden"><set attributeName="visibility" to="visible" begin="2.10s"/><rect class="cv-pk" x="-24" y="-8" width="48" height="16" rx="5"/><animateMotion dur="4.2s" begin="2.10s" repeatCount="indefinite"><mpath href="#cv0"/></animateMotion></g><g visibility="hidden"><set attributeName="visibility" to="visible" begin="0.60s"/><rect class="cv-pk" x="-24" y="-8" width="48" height="16" rx="5"/><animateMotion dur="4.2s" begin="0.60s" repeatCount="indefinite"><mpath href="#cv1"/></animateMotion></g><g visibility="hidden"><set attributeName="visibility" to="visible" begin="2.70s"/><rect class="cv-pk" x="-24" y="-8" width="48" height="16" rx="5"/><animateMotion dur="4.2s" begin="2.70s" repeatCount="indefinite"><mpath href="#cv1"/></animateMotion></g><g visibility="hidden"><set attributeName="visibility" to="visible" begin="1.20s"/><rect class="cv-pk" x="-24" y="-8" width="48" height="16" rx="5"/><animateMotion dur="4.2s" begin="1.20s" repeatCount="indefinite"><mpath href="#cv2"/></animateMotion></g><g visibility="hidden"><set attributeName="visibility" to="visible" begin="3.30s"/><rect class="cv-pk" x="-24" y="-8" width="48" height="16" rx="5"/><animateMotion dur="4.2s" begin="3.30s" repeatCount="indefinite"><mpath href="#cv2"/></animateMotion></g><g visibility="hidden"><set attributeName="visibility" to="visible" begin="1.80s"/><rect class="cv-pk" x="-24" y="-8" width="48" height="16" rx="5"/><animateMotion dur="4.2s" begin="1.80s" repeatCount="indefinite"><mpath href="#cv3"/></animateMotion></g><g visibility="hidden"><set attributeName="visibility" to="visible" begin="3.90s"/><rect class="cv-pk" x="-24" y="-8" width="48" height="16" rx="5"/><animateMotion dur="4.2s" begin="3.90s" repeatCount="indefinite"><mpath href="#cv3"/></animateMotion></g>
+        </svg>
+      </div>
     </div>
-    <aside class="notes"><p>Buenas buenas, gracias por estar acá. Hoy no vengo a hablarles de un framework ni de un lenguaje: vengo a hablar de cómo cambió la forma en la que se construye software en el último año.</p><p>Agent First es la idea de diseñar tu forma de trabajar pensando primero en que un agente va a ser parte del equipo.</p></aside>
+    <aside class="notes"><p>Buenas buenas, gracias por estar acá. Hoy no vengo a hablarles de un framework ni de un lenguaje: vengo a hablar de cómo cambió la forma en la que se construye software en el último año.</p><p>Agent First es la idea de diseñar tu forma de trabajar pensando primero en que un agente va a ser parte del equipo. Eso que se mueve a la derecha es a donde vamos a llegar al final: varios agentes trabajando en paralelo.</p></aside>
     <div class="footer"><div class="left"></div><div class="who"><img src="assets/logos/logo-pedro-anze.png" alt="">@pedroanze · <span class="num">01</span></div></div>
   </section>
 
@@ -1338,7 +1357,7 @@
             <text class="fl-name" x="830" y="128">claude · wt-1</text><path class="fl-path reveal" data-step="3" pathLength="1" d="M 1010 120 L 1420 120 C 1500 120, 1500 300, 1560 300" style="--d:0ms"/><text class="fl-name" x="830" y="248">codex · wt-2</text><path class="fl-path reveal" data-step="3" pathLength="1" d="M 1010 240 L 1420 240 C 1500 240, 1500 300, 1560 300" style="--d:120ms"/><text class="fl-name" x="830" y="368">gemini · wt-3</text><path class="fl-path reveal" data-step="3" pathLength="1" d="M 1010 360 L 1420 360 C 1500 360, 1500 300, 1560 300" style="--d:240ms"/><text class="fl-name" x="830" y="488">agy · wt-4</text><path class="fl-path reveal" data-step="3" pathLength="1" d="M 1010 480 L 1420 480 C 1500 480, 1500 300, 1560 300" style="--d:360ms"/>
             <circle class="fl-merge" cx="1600" cy="300" r="56"/>
             <text class="fl-merge-t" x="1600" y="308" text-anchor="middle">merge</text>
-            <g style="opacity:.95"><g><rect class="fl-pk" x="-26" y="-10" width="52" height="20" rx="6"/><animateMotion dur="3.2s" begin="0.00s" repeatCount="indefinite"><mpath href="#lane0"/></animateMotion></g><g><rect class="fl-pk" x="-26" y="-10" width="52" height="20" rx="6"/><animateMotion dur="3.2s" begin="0.55s" repeatCount="indefinite"><mpath href="#lane1"/></animateMotion></g><g><rect class="fl-pk" x="-26" y="-10" width="52" height="20" rx="6"/><animateMotion dur="3.2s" begin="1.10s" repeatCount="indefinite"><mpath href="#lane2"/></animateMotion></g><g><rect class="fl-pk" x="-26" y="-10" width="52" height="20" rx="6"/><animateMotion dur="3.2s" begin="1.65s" repeatCount="indefinite"><mpath href="#lane3"/></animateMotion></g></g>
+            <g style="opacity:.95"><g visibility="hidden"><set attributeName="visibility" to="visible" begin="0.00s"/><rect class="fl-pk" x="-26" y="-10" width="52" height="20" rx="6"/><animateMotion dur="3.2s" begin="0.00s" repeatCount="indefinite"><mpath href="#lane0"/></animateMotion></g><g visibility="hidden"><set attributeName="visibility" to="visible" begin="0.55s"/><rect class="fl-pk" x="-26" y="-10" width="52" height="20" rx="6"/><animateMotion dur="3.2s" begin="0.55s" repeatCount="indefinite"><mpath href="#lane1"/></animateMotion></g><g visibility="hidden"><set attributeName="visibility" to="visible" begin="1.10s"/><rect class="fl-pk" x="-26" y="-10" width="52" height="20" rx="6"/><animateMotion dur="3.2s" begin="1.10s" repeatCount="indefinite"><mpath href="#lane2"/></animateMotion></g><g visibility="hidden"><set attributeName="visibility" to="visible" begin="1.65s"/><rect class="fl-pk" x="-26" y="-10" width="52" height="20" rx="6"/><animateMotion dur="3.2s" begin="1.65s" repeatCount="indefinite"><mpath href="#lane3"/></animateMotion></g></g>
           </g>
         </svg>
       </div>
