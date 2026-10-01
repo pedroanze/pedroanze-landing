@@ -1,0 +1,29 @@
+{
+  "_comment": "Design system personal de Pedro Anze, adaptado a slizdeck. Pack base de composición: paper-white.",
+  "basePack": "paper-white",
+  "colors": {
+    "primary": "#111827",
+    "accent": "#888888",
+    "cream": "#faf9f6",
+    "surface": "#f3f4f6",
+    "black": "#111827",
+    "body": "#111827",
+    "muted": "#7A7A7A",
+    "white": "#FFFFFF"
+  },
+  "typography": {
+    "headingFont": "'General Sans', system-ui, sans-serif",
+    "bodyFont": "'General Sans', system-ui, sans-serif",
+    "monoFont": "'JetBrains Mono', ui-monospace, monospace",
+    "headingFontUrl": "https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap",
+    "monoFontUrl": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap",
+    "_note": "General Sans no esta en Google Fonts (verificado, HTTP 400). apply-style-pack.mjs asume fonts.googleapis.com; el link de Fontshare hay que insertarlo a mano en build, no via --font."
+  },
+  "composition": {
+    "noAccentRule": "Acento (#888888) reservado a un elemento por slide como mucho, igual que el resto de packs. No es un color de marca inventado: es el unico otro tono del sistema monocromo real de Pedro.",
+    "mutedAdjustment": "graphite real es #888888; #7A7A7A es una version oscurecida SOLO para el rol atenuado (contraste 3.37:1 no llegaba al minimo 3.5:1 del validador). El graphite original no se toca en ningun otro uso.",
+    "ringNotShadow": "Preferir un ring de 1px baja opacidad para separar superficies, en vez de box-shadow (ver DESIGN.md original de Pedro).",
+    "commentCaption": "Captions de imagenes destacadas en mono, con prefijo '// ', estilo comentario de codigo.",
+    "warmBackgroundAccepted": "check-style-pack.mjs marca #faf9f6 como 'fondo crema/tintado' (zona atractora de IA). Aceptado explicitamente: es la marca real de Pedro, no un cliche generico. Ver el aviso al validar y no tratarlo como fallo."
+  }
+}
