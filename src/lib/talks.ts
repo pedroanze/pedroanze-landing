@@ -8,6 +8,7 @@ const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FORMATS = ["html", "pdf", "pptx"] as const;
 // Metadata opcional dentro de cada carpeta
 const META_FILE = "talk.json";
+const COVER_FILE = "cover.jpg";
 
 export type TalkFormat = (typeof FORMATS)[number];
 
@@ -24,6 +25,8 @@ export interface Talk {
   event?: string;
   date?: string;
   description?: string;
+  // Portada para compartir (og:image), generada con `npm run talks:covers`
+  cover?: string;
   files: TalkFile[];
 }
 
@@ -97,7 +100,10 @@ const readTalk = (slug: string): Talk => {
     .sort((a, b) => FORMATS.indexOf(a.format) - FORMATS.indexOf(b.format));
 
   const meta = readMeta(dir);
-  return { slug, ...meta, title: meta.title || humanize(slug), files };
+  const cover = fs.existsSync(path.join(dir, COVER_FILE))
+    ? `/talks/${slug}/${COVER_FILE}`
+    : undefined;
+  return { slug, ...meta, title: meta.title || humanize(slug), cover, files };
 };
 
 export const getTalks = (): Talk[] => {

@@ -60,6 +60,15 @@ const defaultLangUrl = canonicalUrl.replace(`/${lang}/`, "/es/");
   property="og:locale:alternate"
   content={lang === "es" ? "en_US" : "es_BO"}
 />
+{
+  /* Imagen propia de la página (p. ej. portada de una charla): tarjeta grande en X */
+  Astro.props.image && (
+    <>
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content={image} />
+    </>
+  )
+}
 
 <!-- JSON-LD Person schema -->
 <script

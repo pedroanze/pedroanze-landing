@@ -25,6 +25,7 @@ const formatSize = (bytes: number) =>
 <Layout
   title={`${talk.title} | Pedro Anze`}
   description={talk.description || t("talks.meta.description")}
+  image={talk.cover ? new URL(talk.cover, Astro.site).href : undefined}
   lang="es"
   hideLoader={true}
   noindex
