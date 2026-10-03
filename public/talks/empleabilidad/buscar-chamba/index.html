@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buscar chamba · Pedro Anze</title>
+<title>40 rechazos después · Pedro Anze</title>
 <style>
 /* General Sans incrustado como data URI: el CSS de Fontshare usa URLs
    protocol-relative (//cdn.fontshare.com/...), que resuelven a file://
@@ -92,6 +92,29 @@
   .metricas .m { border-top: 1px solid var(--cs-border); padding-top: 24px; }
   .metricas .n { font-family: var(--cs-font-heading); font-size: 96px; line-height: 1; color: var(--cs-black); font-variant-numeric: tabular-nums; }
   .metricas .l { font-size: 24px; color: var(--cs-muted); margin-top: 14px; }
+
+  /* 01 portada: bandeja de postulaciones en loop + contador de rechazos */
+  @property --rej { syntax: '<integer>'; initial-value: 0; inherits: false; }
+  .cv-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 88px; align-items: center; }
+  .inbox { border-radius: var(--cs-radius-lg); background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); overflow: hidden; }
+  .inbox-head { display: flex; justify-content: space-between; align-items: center; padding: 26px 36px; border-bottom: 1px solid rgba(255,255,255,.1); font-family: var(--cs-font-mono); font-size: 22px; color: rgba(255,255,255,.62); letter-spacing: .06em; }
+  .inbox-count { color: #fff; font-weight: 500; animation: rej-count 2.4s cubic-bezier(.22,1,.36,1) .6s forwards; counter-reset: rej var(--rej); }
+  .inbox-count::after { content: counter(rej); }
+  .cv-num { display: block; font-size: 2.2em; line-height: .82; letter-spacing: -0.05em; margin-bottom: 24px; }
+  @media print { .inbox-count { animation: none; --rej: 40; } }
+  @keyframes rej-count { to { --rej: 40; } }
+  .inbox-view { height: 620px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+  .inbox-feed { animation: inbox-scroll 30s linear infinite; }
+  @keyframes inbox-scroll { to { transform: translateY(-50%); } }
+  .mail { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 24px 36px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .mail b { font-weight: 500; font-size: 28px; color: #fff; }
+  .mail span { grid-column: 1; font-size: 22px; color: rgba(255,255,255,.62); }
+  .mail i { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-family: var(--cs-font-mono); font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.62); padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+  .mail.ok { background: #fff; }
+  .mail.ok b { color: #111827; }
+  .mail.ok span { color: #4b5563; }
+  .mail.ok i { color: #111827; box-shadow: inset 0 0 0 1px #111827; }
+  @media (prefers-reduced-motion: reduce) { .inbox-feed { animation: none; } .inbox-count { animation: none; --rej: 40; } }
 
   /* 11 meses de colchón */
   .months { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 64px; }
@@ -748,12 +771,20 @@
 
   <!-- 01 Cover -->
   <section class="grad" data-label="01 Cover" data-steps="1" data-current-step="1">
-    <div class="pad center">
-      <div class="eyebrow" style="margin-bottom:44px">Empleabilidad · Charla breve</div>
-      <h1 class="cover" style="font-size:176px;line-height:.98">Buscar chamba<span class="cursor"></span></h1>
-      <div class="subtitle" style="margin-top:44px">Lo que aprendí de 50 postulaciones y 2 ofertas</div>
+    <div class="pad mid">
+      <div class="cv-grid">
+        <div>
+          <div class="eyebrow" style="margin-bottom:44px">Empleabilidad · Charla breve</div>
+          <h1 class="cover" data-overlap-ok style="font-size:150px;line-height:.95"><span class="cv-num">40</span>rechazos<br>después<span class="cursor"></span></h1>
+          <div class="subtitle" style="margin-top:44px">Lo que nadie te cuenta de buscar chamba</div>
+        </div>
+        <div class="inbox" aria-hidden="true">
+          <div class="inbox-head"><span>inbox · postulaciones</span><span>rechazos: <span class="inbox-count"></span></span></div>
+          <div class="inbox-view" data-overlap-ok><div class="inbox-feed"><div class="mail"><b>Corpo · Developer</b><span>Gracias por tu interés, en esta ocasión…</span><i>rechazo</i></div><div class="mail"><b>Startup · Product Manager</b><span>Decidimos avanzar con otros perfiles</span><i>rechazo</i></div><div class="mail"><b>Remoto · Scrum Master</b><span>(sin respuesta)</span><i>silencio</i></div><div class="mail"><b>Corpo · Frontend Developer</b><span>Tu perfil no se ajusta a lo que buscamos</span><i>rechazo</i></div><div class="mail"><b>Startup · Full-stack Developer</b><span>Agradecemos tu tiempo en el proceso</span><i>rechazo</i></div><div class="mail"><b>Remoto · Developer</b><span>(sin respuesta)</span><i>silencio</i></div><div class="mail ok"><b>Startup · Software Engineer</b><span>Queremos que seas parte del equipo</span><i>oferta</i></div><div class="mail"><b>Corpo · Project Manager</b><span>Seguiremos en contacto para futuras…</span><i>rechazo</i></div><div class="mail"><b>Presencial · Scrum Master</b><span>La posición ya fue cubierta</span><i>rechazo</i></div><div class="mail"><b>Remoto · Product Manager</b><span>(sin respuesta)</span><i>silencio</i></div><div class="mail"><b>Corpo · Developer</b><span>Gracias por tu interés, en esta ocasión…</span><i>rechazo</i></div><div class="mail"><b>Startup · Product Manager</b><span>Decidimos avanzar con otros perfiles</span><i>rechazo</i></div><div class="mail"><b>Remoto · Scrum Master</b><span>(sin respuesta)</span><i>silencio</i></div><div class="mail"><b>Corpo · Frontend Developer</b><span>Tu perfil no se ajusta a lo que buscamos</span><i>rechazo</i></div><div class="mail"><b>Startup · Full-stack Developer</b><span>Agradecemos tu tiempo en el proceso</span><i>rechazo</i></div><div class="mail"><b>Remoto · Developer</b><span>(sin respuesta)</span><i>silencio</i></div><div class="mail ok"><b>Startup · Software Engineer</b><span>Queremos que seas parte del equipo</span><i>oferta</i></div><div class="mail"><b>Corpo · Project Manager</b><span>Seguiremos en contacto para futuras…</span><i>rechazo</i></div><div class="mail"><b>Presencial · Scrum Master</b><span>La posición ya fue cubierta</span><i>rechazo</i></div><div class="mail"><b>Remoto · Product Manager</b><span>(sin respuesta)</span><i>silencio</i></div></div></div>
+        </div>
+      </div>
     </div>
-    <aside class="notes"><p>Buenas buenas, gracias por estar acá. Hoy no les vengo a hablar de código: les vengo a contar cómo fue buscar chamba, las veces que me tocó, y lo que aprendí en el camino.</p></aside>
+    <aside class="notes"><p>Buenas buenas, gracias por estar acá. Cuarenta rechazos: así fue mi última búsqueda de chamba. Hoy no les vengo a hablar de código, les vengo a contar cómo fue, las veces que me tocó y lo que aprendí en el camino.</p></aside>
     <div class="footer"><div class="left"></div><div class="who"><img src="assets/logos/logo-pedro-anze.png" alt="">@pedroanze · <span class="num">01</span></div></div>
   </section>
 
@@ -815,8 +846,13 @@
   <!-- 06 El lab -->
   <section data-label="06 El lab" data-steps="2" data-current-step="0">
     <div class="pad mid">
-      <div class="eyebrow reveal" data-step="1">Laboratorio de Tecnologías Sociales</div>
-      <h2 class="title reveal r-rise" data-step="1" style="--d:80ms">Una pasantía que todavía no me tocaba</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:64px">
+        <div>
+          <div class="eyebrow reveal" data-step="1">Laboratorio de Tecnologías Sociales</div>
+          <h2 class="title reveal r-rise" data-step="1" style="--d:80ms;margin-bottom:0">Una pasantía que no me tocaba</h2>
+        </div>
+        <img class="reveal r-blur" data-step="1" src="assets/logos/lab-tecnosocial.png" alt="Lab TecnoSocial" style="height:150px;display:block">
+      </div>
       <div class="metricas stagger" style="margin-top:72px">
         <div class="m reveal r-scale" data-step="2"><div class="n">5to</div><div class="l">Semestre cuando entré</div></div>
         <div class="m reveal r-scale" data-step="2"><div class="n">0 Bs</div><div class="l">De sueldo</div></div>
@@ -860,7 +896,7 @@
         </div>
         <div class="half dark reveal r-rise" data-step="3">
           <div class="k">03 · Elegí esta</div>
-          <div><h3>Una startup boliviana</h3><p>Favorcito.</p></div>
+          <div><h3>Una startup boliviana</h3><img src="assets/logos/favorcito.svg" alt="Favorcito" style="height:40px;display:block;margin-top:24px;filter:brightness(0) invert(1)"></div>
         </div>
       </div>
     </div>
@@ -873,7 +909,8 @@
     <div class="pad mid">
       <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:88px;align-items:center">
         <div>
-          <div class="eyebrow reveal" data-step="1">2025 · Favorcito</div>
+          <img class="reveal" data-step="1" src="assets/logos/favorcito.svg" alt="Favorcito" style="height:60px;display:block;margin-bottom:44px">
+          <div class="eyebrow reveal" data-step="1">2025 · Founding engineer</div>
           <h2 class="title reveal r-rise" data-step="1" style="--d:80ms;margin-bottom:0">Donde escalé</h2>
           <ul class="roles reveal r-left" data-step="2" style="margin-top:48px">
             <li>Product Developer<span>Ene 2025</span></li>
@@ -947,7 +984,7 @@
         </div>
         <div class="half dark reveal r-rise" data-step="3">
           <div class="k">Opción 02 · Elegí esta</div>
-          <div><h3>Una startup</h3><p>Hoy: UpLabs AI \o/</p></div>
+          <div><h3>Una startup</h3><p style="display:flex;align-items:center;gap:18px">Hoy: <img src="assets/logos/uplabs-ai.svg" alt="UpLabs AI" style="height:28px;filter:brightness(0) invert(1)"> \o/</p></div>
         </div>
       </div>
     </div>
