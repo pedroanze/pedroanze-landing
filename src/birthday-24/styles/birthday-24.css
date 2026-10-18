@@ -1,0 +1,82 @@
+@import "tailwindcss" source(none);
+@source "../**/*.{astro,ts}";
+
+@theme {
+  /* vacío a propósito: tokens de color y fuentes = fase 3 (impeccable) */
+}
+
+@layer base {
+  /* Base mínima de usabilidad, sin decisiones de diseño */
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  main {
+    max-width: 32rem;
+    margin-inline: auto;
+    padding: 1rem max(1rem, env(safe-area-inset-right)) 2rem
+      max(1rem, env(safe-area-inset-left));
+  }
+  section,
+  footer {
+    margin-block: 2rem;
+  }
+  form > div,
+  form > fieldset {
+    margin-block-end: 1rem;
+  }
+  label {
+    display: block;
+    margin-block-end: 0.25rem;
+  }
+  fieldset {
+    border: 1px solid currentColor;
+    padding: 0.75rem 1rem;
+  }
+  fieldset legend {
+    padding-inline: 0.25rem;
+  }
+  fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-inline-end: 1rem;
+    margin-block-end: 0;
+    cursor: pointer;
+  }
+  input,
+  button {
+    font: inherit;
+    font-size: max(16px, 1rem);
+  }
+  input[type="text"] {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid currentColor;
+    padding: 0.5rem 0.75rem;
+    background: transparent;
+    color: inherit;
+  }
+  button {
+    border: 1px solid currentColor;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  button,
+  [data-cta],
+  input[type="text"] {
+    min-height: 44px;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}

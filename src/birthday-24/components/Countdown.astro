@@ -1,0 +1,82 @@
+---
+import { event, copy } from "@/birthday-24/lib/content";
+---
+
+<time
+  datetime={event.startsAt}
+  data-countdown
+  data-target={event.startsAtMs}
+  data-live-text={copy.countdownLive}
+  data-over-text={copy.countdownOver}>{copy.countdownFallback}</time
+>
+
+<script>
+  function initCountdown() {
+    const el = document.querySelector<HTMLTimeElement>("[data-countdown]");
+    if (!el) return;
+
+    const targetStr = el.dataset.target;
+    if (!targetStr) return;
+    const target = Number(targetStr);
+    const liveText = el.dataset.liveText || "";
+    const overText = el.dataset.overText || "";
+
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const EIGHT_HOURS_MS = 8 * 60 * 60 * 1000;
+
+    function render() {
+      if (!el) return;
+      const diff = target - Date.now();
+
+      if (diff > 0) {
+        el.dataset.state = "before";
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+
+        let dSpan = el.querySelector<HTMLSpanElement>('[data-unit="d"]');
+        let hSpan = el.querySelector<HTMLSpanElement>('[data-unit="h"]');
+        let mSpan = el.querySelector<HTMLSpanElement>('[data-unit="m"]');
+        let sSpan = el.querySelector<HTMLSpanElement>('[data-unit="s"]');
+
+        if (!dSpan || !hSpan || !mSpan || !sSpan) {
+          el.textContent = "";
+          dSpan = document.createElement("span");
+          dSpan.dataset.unit = "d";
+          const dLabel = document.createTextNode("d ");
+
+          hSpan = document.createElement("span");
+          hSpan.dataset.unit = "h";
+          const hLabel = document.createTextNode("h ");
+
+          mSpan = document.createElement("span");
+          mSpan.dataset.unit = "m";
+          const mLabel = document.createTextNode("m ");
+
+          sSpan = document.createElement("span");
+          sSpan.dataset.unit = "s";
+          const sLabel = document.createTextNode("s");
+
+          el.append(dSpan, dLabel, hSpan, hLabel, mSpan, mLabel, sSpan, sLabel);
+        }
+
+        dSpan.textContent = pad(d);
+        hSpan.textContent = pad(h);
+        mSpan.textContent = pad(m);
+        sSpan.textContent = pad(s);
+      } else if (diff > -EIGHT_HOURS_MS) {
+        el.dataset.state = "live";
+        el.textContent = liveText;
+      } else {
+        el.dataset.state = "after";
+        el.textContent = overText;
+      }
+    }
+
+    render();
+    setInterval(render, 1000);
+  }
+
+  initCountdown();
+</script>

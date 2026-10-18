@@ -24,6 +24,7 @@ Pedro's differentiator, in his own words: **"liderazgo tech, gestión de equipos
 - `/cv` serves a static resume (es/en) for recruiters.
 - `/meet` redirects to a Google Calendar booking link for 30-min calls (projects, mentorship, tech).
 - `/links` is a link-in-bio style page (social links + latest 3 blog posts), used for social/Instagram-style traffic.
+- `/birthday-24/` is **not** part of this product: a temporary, Spanish-only birthday invite with its own `src/birthday-24/PRODUCT.md`. The bilingual-parity and copy-in-`ui.ts` rules here don't apply to it.
 - Publishing or editing a blog post in Notion does **not** go live automatically — post pages (routes and content) are statically generated at build time, so any Notion change needs a manual Vercel redeploy. This is a known, accepted tradeoff (confirmed with Pedro), not a bug to silently fix.
 
 ## Capabilities and Constraints

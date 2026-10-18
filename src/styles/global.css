@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../birthday-24";
 
 @theme {
   --color-light-bg: #faf9f6;

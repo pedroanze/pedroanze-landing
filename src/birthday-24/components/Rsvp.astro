@@ -1,0 +1,361 @@
+---
+import { event, copy } from "@/birthday-24/lib/content";
+---
+
+<h2>{copy.rsvp.title}</h2>
+
+<form id="rsvp-form" novalidate>
+  <div>
+    <label for="rsvp-name">{copy.rsvp.name}</label>
+    <input
+      type="text"
+      id="rsvp-name"
+      name="name"
+      required
+      minlength="2"
+      maxlength="60"
+      autocomplete="name"
+    />
+  </div>
+
+  <fieldset>
+    <legend>{copy.rsvp.plusOne}</legend>
+    <div>
+      <label>
+        <input
+          type="radio"
+          id="rsvp-plus-yes"
+          name="plusOne"
+          value="yes"
+          required
+        />
+        Sí
+      </label>
+      <label>
+        <input
+          type="radio"
+          id="rsvp-plus-no"
+          name="plusOne"
+          value="no"
+          required
+        />
+        No
+      </label>
+    </div>
+    <p>
+      <a href={event.whatsappPlusTwoUrl} target="_blank" rel="noopener">
+        {copy.rsvp.plusTwo}
+      </a>
+    </p>
+  </fieldset>
+
+  <div>
+    <label for="rsvp-song">{copy.rsvp.song}</label>
+    <input type="text" id="rsvp-song" name="song" maxlength="120" />
+  </div>
+
+  <div style="position: absolute; left: -9999px;" aria-hidden="true">
+    <label for="rsvp-website">Website</label>
+    <input
+      type="text"
+      id="rsvp-website"
+      name="website"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+
+  <button type="submit" id="rsvp-submit">{copy.rsvp.submit}</button>
+</form>
+
+<p id="rsvp-status" role="status" aria-live="polite">
+  <span data-status-text></span>
+  <a data-status-link target="_blank" rel="noopener" hidden></a>
+</p>
+
+<div data-rsvp-done hidden>
+  <p data-rsvp-done-title></p>
+  <p data-rsvp-done-zone></p>
+  <p data-rsvp-done-ref></p>
+  <p>
+    <a data-maps target="_blank" rel="noopener">{copy.rsvp.mapsCta}</a>
+  </p>
+  <button type="button" data-rsvp-change>{copy.rsvp.change}</button>
+  <p>{copy.rsvp.changeHint}</p>
+</div>
+
+<script>
+  import { event, copy } from "@/birthday-24/lib/content";
+
+  interface SavedRsvp {
+    v: 1;
+    name: string;
+    plusOne: boolean;
+    song: string;
+    venue: {
+      zone: string;
+      reference: string;
+      mapsUrl: string;
+    };
+  }
+
+  function isValidSavedRsvp(obj: unknown): obj is SavedRsvp {
+    if (!obj || typeof obj !== "object") return false;
+    const o = obj as Record<string, unknown>;
+    if (o.v !== 1) return false;
+    if (typeof o.name !== "string" || o.name.length < 2) return false;
+    if (typeof o.plusOne !== "boolean") return false;
+    if (typeof o.song !== "string") return false;
+    if (!o.venue || typeof o.venue !== "object") return false;
+    const v = o.venue as Record<string, unknown>;
+    if (typeof v.zone !== "string" || !v.zone) return false;
+    if (typeof v.reference !== "string" || !v.reference) return false;
+    if (typeof v.mapsUrl !== "string" || !v.mapsUrl) return false;
+    return true;
+  }
+
+  function initRsvp() {
+    const form = document.querySelector<HTMLFormElement>("#rsvp-form");
+    const doneContainer =
+      document.querySelector<HTMLDivElement>("[data-rsvp-done]");
+    if (!form || !doneContainer) return;
+
+    const nameInput = form.querySelector<HTMLInputElement>("#rsvp-name");
+    const radioYes = form.querySelector<HTMLInputElement>("#rsvp-plus-yes");
+    const radioNo = form.querySelector<HTMLInputElement>("#rsvp-plus-no");
+    const songInput = form.querySelector<HTMLInputElement>("#rsvp-song");
+    const websiteInput = form.querySelector<HTMLInputElement>("#rsvp-website");
+    const submitBtn = form.querySelector<HTMLButtonElement>("#rsvp-submit");
+    const statusText = document.querySelector<HTMLSpanElement>(
+      "#rsvp-status [data-status-text]",
+    );
+    const statusLink = document.querySelector<HTMLAnchorElement>(
+      "#rsvp-status [data-status-link]",
+    );
+
+    const doneTitle = doneContainer.querySelector<HTMLParagraphElement>(
+      "[data-rsvp-done-title]",
+    );
+    const doneZone = doneContainer.querySelector<HTMLParagraphElement>(
+      "[data-rsvp-done-zone]",
+    );
+    const doneRef = doneContainer.querySelector<HTMLParagraphElement>(
+      "[data-rsvp-done-ref]",
+    );
+    const mapsLink =
+      doneContainer.querySelector<HTMLAnchorElement>("[data-maps]");
+    const changeBtn =
+      doneContainer.querySelector<HTMLButtonElement>("[data-rsvp-change]");
+
+    let currentSaved: SavedRsvp | null = null;
+
+    function clearStatus() {
+      if (statusText) statusText.textContent = "";
+      if (statusLink) {
+        statusLink.textContent = "";
+        statusLink.removeAttribute("href");
+        statusLink.hidden = true;
+      }
+    }
+
+    function showFieldErrorMessage(
+      msg: string,
+      inputElement: HTMLElement | null,
+    ) {
+      if (statusText) statusText.textContent = msg;
+      if (statusLink) statusLink.hidden = true;
+      inputElement?.focus();
+    }
+
+    function showGenericError() {
+      if (statusText) statusText.textContent = `${copy.rsvp.errorGeneric} `;
+      if (statusLink) {
+        statusLink.textContent = "WhatsApp";
+        statusLink.href = event.whatsappQuestionUrl;
+        statusLink.hidden = false;
+      }
+    }
+
+    function showDoneState(saved: SavedRsvp) {
+      currentSaved = saved;
+      form.hidden = true;
+      clearStatus();
+      doneContainer.hidden = false;
+
+      if (doneTitle) {
+        doneTitle.textContent = copy.rsvp.done.replace("{nombre}", saved.name);
+      }
+      if (doneZone) {
+        doneZone.textContent = saved.venue.zone;
+      }
+      if (doneRef) {
+        doneRef.textContent = saved.venue.reference;
+      }
+      if (mapsLink) {
+        if (
+          saved.venue.mapsUrl.startsWith("https://maps.app.goo.gl/") ||
+          saved.venue.mapsUrl.startsWith("https://www.google.com/maps")
+        ) {
+          mapsLink.href = saved.venue.mapsUrl;
+          mapsLink.hidden = false;
+        } else {
+          mapsLink.removeAttribute("href");
+          mapsLink.hidden = true;
+        }
+      }
+
+      const heroCta = document.querySelector<HTMLAnchorElement>("[data-cta]");
+      if (heroCta) {
+        heroCta.textContent = copy.ctaSeeLocation;
+      }
+    }
+
+    // 1. Check existing localStorage on mount
+    try {
+      const raw = localStorage.getItem("birthday24:rsvp");
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (isValidSavedRsvp(parsed)) {
+          showDoneState(parsed);
+        }
+      }
+    } catch {
+      // Storage unavailable or corrupted; ignore
+    }
+
+    // Change button handler
+    changeBtn?.addEventListener("click", () => {
+      doneContainer.hidden = true;
+      form.hidden = false;
+      clearStatus();
+
+      if (currentSaved) {
+        if (nameInput) nameInput.value = currentSaved.name;
+        if (radioYes && radioNo) {
+          radioYes.checked = currentSaved.plusOne === true;
+          radioNo.checked = currentSaved.plusOne === false;
+        }
+        if (songInput) songInput.value = currentSaved.song;
+      }
+      nameInput?.focus();
+    });
+
+    // Form submit handler
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearStatus();
+
+      const rawName = nameInput?.value ?? "";
+      const rawSong = songInput?.value ?? "";
+      const website = websiteInput?.value ?? "";
+
+      const name = rawName
+        .replace(/[\u0000-\u001f\u007f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      const song = rawSong
+        .replace(/[\u0000-\u001f\u007f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      const selectedPlusOne = form.querySelector<HTMLInputElement>(
+        'input[name="plusOne"]:checked',
+      );
+
+      // Client-side validations
+      if (!name || name.length < 2) {
+        showFieldErrorMessage(copy.rsvp.errorName, nameInput);
+        return;
+      }
+
+      if (!selectedPlusOne) {
+        showFieldErrorMessage(copy.rsvp.errorPlusOne, radioYes);
+        return;
+      }
+
+      const plusOne = selectedPlusOne.value === "yes";
+
+      if (!submitBtn) return;
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = copy.rsvp.sending;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+      try {
+        const res = await fetch("/api/birthday-24/rsvp.json", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, plusOne, song, website }),
+          signal: controller.signal,
+        });
+        clearTimeout(timeoutId);
+
+        let data: unknown = null;
+        try {
+          data = await res.json();
+        } catch {
+          // not json
+        }
+
+        if (
+          res.status === 200 &&
+          data &&
+          typeof data === "object" &&
+          "venue" in data
+        ) {
+          const respObj = data as {
+            ok: boolean;
+            updated?: boolean;
+            venue: { zone: string; reference: string; mapsUrl: string };
+          };
+          const savedData: SavedRsvp = {
+            v: 1,
+            name,
+            plusOne,
+            song,
+            venue: respObj.venue,
+          };
+          try {
+            localStorage.setItem("birthday24:rsvp", JSON.stringify(savedData));
+          } catch {
+            // Storage quota or disabled; proceed
+          }
+          showDoneState(savedData);
+        } else if (res.status === 200) {
+          // Honeypot: OK sin venue
+          form.hidden = true;
+          if (statusText)
+            statusText.textContent = "Listo. Recibimos tu respuesta.";
+        } else if (
+          res.status === 400 &&
+          data &&
+          typeof data === "object" &&
+          "error" in data
+        ) {
+          const err = (data as { error: string }).error;
+          if (err === "name") {
+            showFieldErrorMessage(copy.rsvp.errorName, nameInput);
+          } else if (err === "plusOne") {
+            showFieldErrorMessage(copy.rsvp.errorPlusOne, radioYes);
+          } else {
+            showGenericError();
+          }
+        } else if (res.status === 410) {
+          if (statusText) statusText.textContent = copy.rsvp.closed;
+        } else {
+          showGenericError();
+        }
+      } catch {
+        clearTimeout(timeoutId);
+        showGenericError();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    });
+  }
+
+  initRsvp();
+</script>

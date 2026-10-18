@@ -1,47 +1,50 @@
-import { defineConfig } from 'astro/config';
-import vercel from '@astrojs/vercel/serverless';
-import tailwind from '@tailwindcss/vite';
-import sitemap from '@astrojs/sitemap';
+import { defineConfig } from "astro/config";
+import vercel from "@astrojs/vercel/serverless";
+import tailwind from "@tailwindcss/vite";
+import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://pedroanze.com',
+  site: "https://pedroanze.com",
   // hybrid: páginas estáticas por defecto, pero permite rutas SSR con prerender = false
-  output: 'hybrid',
+  output: "hybrid",
   adapter: vercel({
-    runtime: 'nodejs20.x'
+    runtime: "nodejs20.x",
   }),
   integrations: [
     sitemap({
       filter: (page) =>
-        page !== 'https://pedroanze.com/' &&
-        !page.includes('/api/') &&
-        !page.includes('/template/') && 
-        !page.includes('/plantilla/') &&
-        !page.includes('/post-mortem') &&
-        !page.includes('/cv/') &&
-        !page.includes('/talks/') &&
-        page.replace(/\/$/, '') !== 'https://pedroanze.com/meet',
+        page !== "https://pedroanze.com/" &&
+        !page.includes("/api/") &&
+        !page.includes("/template/") &&
+        !page.includes("/plantilla/") &&
+        !page.includes("/post-mortem") &&
+        !page.includes("/cv/") &&
+        !page.includes("/talks/") &&
+        !page.includes("/birthday-24") &&
+        page.replace(/\/$/, "") !== "https://pedroanze.com/meet",
       customPages: [
-        'https://pedroanze.com/es/',
-        'https://pedroanze.com/en/',
-        'https://pedroanze.com/es/about/',
-        'https://pedroanze.com/en/about/',
-        'https://pedroanze.com/es/blog/',
-        'https://pedroanze.com/en/blog/',
-        'https://pedroanze.com/es/experience/',
-        'https://pedroanze.com/en/experience/',
+        "https://pedroanze.com/es/",
+        "https://pedroanze.com/en/",
+        "https://pedroanze.com/es/about/",
+        "https://pedroanze.com/en/about/",
+        "https://pedroanze.com/es/blog/",
+        "https://pedroanze.com/en/blog/",
+        "https://pedroanze.com/es/experience/",
+        "https://pedroanze.com/en/experience/",
       ],
     }),
   ],
   // Imágenes subidas a Notion: se descargan en build (sus URLs firmadas expiran en ~1h)
   image: {
     remotePatterns: [
-      { protocol: 'https', hostname: 'prod-files-secure.s3.us-west-2.amazonaws.com' },
+      {
+        protocol: "https",
+        hostname: "prod-files-secure.s3.us-west-2.amazonaws.com",
+      },
     ],
   },
   vite: {
     plugins: [tailwind()],
   },
 });
-

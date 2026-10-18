@@ -105,6 +105,8 @@ Effectively grayscale — the entire system runs on two ink/paper pairs (light a
 
 **The No-Accent Rule.** This system has no primary/brand color. Every future component must express hierarchy through ink/paper contrast, weight, and spacing — never by introducing a new hue. If a future surface genuinely needs an accent (e.g. a status/error state), treat it as an explicit, scoped exception and document it here rather than letting it become a de facto brand color.
 
+**Scoped exception: `/birthday-24/`.** The birthday invite route (`src/birthday-24/`) is outside this design system entirely: its own palette, accent, and fonts, documented in `src/birthday-24/DESIGN.md`. Nothing from it carries over to the professional site, and nothing here applies to it.
+
 ## Typography
 
 **Body/Display Font:** General Sans (with `system-ui, sans-serif` fallback)

@@ -1,0 +1,135 @@
+---
+import "./styles/birthday-24.css";
+import { event, copy } from "@/birthday-24/lib/content";
+import Countdown from "@/birthday-24/components/Countdown.astro";
+import Rsvp from "@/birthday-24/components/Rsvp.astro";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Birthday 24 · Pedro</title>
+    <meta
+      name="description"
+      content="Domingo 1 de noviembre, 21:00. Es con traje. Confirma y te llega la ubicación."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Birthday 24 · Pedro" />
+    <meta
+      property="og:description"
+      content="Domingo 1 de noviembre, 21:00. Es con traje. Confirma y te llega la ubicación."
+    />
+    <meta property="og:url" content="https://pedroanze.com/birthday-24/" />
+    <meta property="og:locale" content="es_BO" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Birthday 24 · Pedro" />
+    <meta
+      name="twitter:description"
+      content="Domingo 1 de noviembre, 21:00. Es con traje. Confirma y te llega la ubicación."
+    />
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <main>
+      <section id="hero" data-section="hero">
+        <p>{copy.kicker}</p>
+        <h1>{copy.title}</h1>
+        <p>{copy.when}</p>
+        <p>
+          <a href="#rsvp" data-cta>{copy.ctaConfirm}</a>
+        </p>
+      </section>
+
+      <section id="countdown" data-section="countdown">
+        <Countdown />
+      </section>
+
+      <section id="info" data-section="info">
+        <dl>
+          <dt>Fecha</dt>
+          <dd>{copy.info.date}</dd>
+          <dt>Hora</dt>
+          <dd>{copy.info.time}</dd>
+          <dt>Lugar</dt>
+          <dd>{copy.info.place}</dd>
+          <dt>Dress code</dt>
+          <dd>{copy.info.dress}</dd>
+        </dl>
+      </section>
+
+      <section id="traje" data-section="traje">
+        <h2>{copy.traje.title}</h2>
+        <p>{copy.traje.body}</p>
+      </section>
+
+      <section id="notes" data-section="notes">
+        <ul>
+          {
+            copy.notes.map((note) => (
+              <li>
+                {note === "Cualquier duda, con Pedro" ? (
+                  <a
+                    href={event.whatsappQuestionUrl}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {note}
+                  </a>
+                ) : (
+                  note
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="playlist" data-section="playlist">
+        <h2>{copy.playlist.title}</h2>
+        <p>{copy.playlist.body}</p>
+        {
+          event.playlistUrl ? (
+            <a
+              href={event.playlistUrl}
+              target="_blank"
+              rel="noopener"
+              role="button"
+            >
+              Abrir playlist
+            </a>
+          ) : (
+            <p>{copy.playlist.pending}</p>
+          )
+        }
+      </section>
+
+      <section id="rsvp" data-section="rsvp">
+        <Rsvp />
+      </section>
+
+      {
+        event.dynamic !== null && (
+          <section id="dynamic" data-section="dynamic">
+            <h2>{event.dynamic.title}</h2>
+            <p>{event.dynamic.body}</p>
+          </section>
+        )
+      }
+
+      <footer id="footer" data-section="footer">
+        <p>
+          <a href={event.whatsappQuestionUrl} target="_blank" rel="noopener">
+            {copy.footer}
+          </a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
