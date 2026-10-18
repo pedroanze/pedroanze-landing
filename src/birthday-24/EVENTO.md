@@ -61,9 +61,11 @@ En el código, la ubicación privada vive **solo** en `lib/venue.server.ts`, que
 ## Notion: lista de confirmados
 
 - Base: **`Birthday 24 · RSVP`**, nueva y separada de la del blog.
-- Estado: **pendiente de crear** (ver "Pasos manuales").
-- URL: _(pendiente)_
-- Database ID (`NOTION_RSVP_DATABASE_ID`): _(pendiente: es el ID de 32 caracteres que sale en la URL, no el `collection://`)_
+- Estado: **creada y conectada** (18-oct-2026). Es la base inline dentro de la página "Cumpleaños Lista", conectada a la integración `blog_pedroanze` (leer, insertar y actualizar).
+- Página: `https://app.notion.com/p/anze/Cumplea-os-Lista-3fd97cf93c3c8082b640ef5ec86a26a5`
+- Base: `https://app.notion.com/p/3fd97cf93c3c80ee842ef763fa061686`
+- Database ID (`NOTION_RSVP_DATABASE_ID`): `3fd97cf93c3c80ee842ef763fa061686`
+- Probada de punta a punta en dev: crea la fila, el upsert actualiza sin duplicar y la API devuelve la ubicación. La fila de prueba se archivó.
 
 Schema. **No renombrar columnas**, porque el código depende de estos nombres:
 
@@ -80,8 +82,9 @@ Total de personas = filas + filas con `+1` marcado.
 
 ## Pendientes
 
-- [ ] Crear la base de Notion y conectarle la integración (ver "Pasos manuales")
-- [ ] Agregar `NOTION_RSVP_DATABASE_ID` al `.env` y a Vercel
+- [x] Crear la base de Notion y conectarle la integración
+- [x] Agregar `NOTION_RSVP_DATABASE_ID` al `.env` local
+- [ ] Agregar `NOTION_RSVP_DATABASE_ID` en Vercel (Production y Preview) antes del deploy
 - [ ] Crear la playlist colaborativa de Spotify y pasar el link
 - [ ] Elegir una dinámica (opcional, ideas abajo)
 - [ ] Diseño con impeccable (fase 3), incluida la og:image de 1200×630
@@ -96,11 +99,9 @@ Total de personas = filas + filas con `+1` marcado.
 
 ## Pasos manuales de Pedro
 
-1. **Crear la base de Notion.** El conector de Notion de Claude respondió 401 (token vencido), y la integración del sitio (`blog_pedroanze`) solo ve la base del blog, así que no puede crear páginas. Hay dos caminos:
-   - **A (recomendado):** crea una página vacía "Birthday 24" en Notion → ••• → Connections → agrega **blog_pedroanze** → pásale el link a Claude. Claude crea la base adentro con la API del sitio, y la integración queda con acceso automáticamente.
-   - **B:** reconecta Notion en claude.ai (Settings → Connectors) y Claude la crea con el MCP. Después igual hay que conectar **blog_pedroanze** a la base.
-2. En la integración (notion.so/profile/integrations → blog_pedroanze → Capabilities), activa **Insert content** y **Update content**. Hoy probablemente es solo de lectura, y el RSVP daría 403.
-3. Agrega `NOTION_RSVP_DATABASE_ID=<id>` al `.env` y en Vercel (Production **y** Preview). Después, redeploy.
+1. ~~Crear la base de Notion y conectar `blog_pedroanze`~~ ✅ Hecho (Claude, vía control remoto + API).
+2. ~~Activar Insert/Update content en la integración~~ ✅ Ya los tenía.
+3. Agrega `NOTION_RSVP_DATABASE_ID=3fd97cf93c3c80ee842ef763fa061686` en Vercel (Production **y** Preview). Ya está en el `.env` local. Después, redeploy.
 4. **Playlist:** crea la playlist en Spotify → "Invitar colaboradores" → copia el link. Ojo: el link de invitación puede expirar, así que conviene generarlo cerca de la fecha y actualizarlo si hace falta.
 5. **No compartas el link** hasta que el preview (og:image) esté en vivo. WhatsApp lo cachea; si hay que re-compartir, usa `?v=2`.
 
