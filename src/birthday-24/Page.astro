@@ -1,6 +1,7 @@
 ---
 import "./styles/birthday-24.css";
 import { event, copy } from "@/birthday-24/lib/content";
+import Sea from "@/birthday-24/components/Sea.astro";
 import Countdown from "@/birthday-24/components/Countdown.astro";
 import Rsvp from "@/birthday-24/components/Rsvp.astro";
 ---
@@ -19,7 +20,9 @@ import Rsvp from "@/birthday-24/components/Rsvp.astro";
       content="Domingo 1 de noviembre, 21:00. Es con traje. Confirma y te llega la ubicación."
     />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#040A06" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Birthday 24 · Pedro" />
     <meta
@@ -28,108 +31,239 @@ import Rsvp from "@/birthday-24/components/Rsvp.astro";
     />
     <meta property="og:url" content="https://pedroanze.com/birthday-24/" />
     <meta property="og:locale" content="es_BO" />
+    <meta
+      property="og:image"
+      content="https://pedroanze.com/birthday-24/og.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Birthday 24 · Pedro" />
     <meta
       name="twitter:description"
       content="Domingo 1 de noviembre, 21:00. Es con traje. Confirma y te llega la ubicación."
     />
+    <meta
+      name="twitter:image"
+      content="https://pedroanze.com/birthday-24/og.jpg"
+    />
+
     <link rel="icon" href="/favicon.ico" />
+
+    <!-- Typography: Unbounded (display 800/900) + Archivo (cuerpo 500-700), Google Fonts, display=swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Archivo:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
-    <main>
-      <section id="hero" data-section="hero">
-        <p>{copy.kicker}</p>
-        <h1>{copy.title}</h1>
-        <p>{copy.when}</p>
-        <p>
-          <a href="#rsvp" data-cta>{copy.ctaConfirm}</a>
-        </p>
+  <body class="b24-body">
+    <!-- Canvas de plancton y corrientes oceánicas -->
+    <Sea />
+
+    <main class="b24-main">
+      <!-- FIRST VIEWPORT: título, countdown y CTA que lleva al form (sin nada fijo) -->
+      <section id="hero" data-section="hero" class="b24-hero-section">
+        <div class="b24-hero-content">
+          <p class="b24-kicker">{copy.kicker}</p>
+
+          <h1 class="b24-title-group">
+            <span class="b24-title-word">{copy.title}</span>
+            <span class="b24-title-huge">{copy.number}</span>
+          </h1>
+
+          <p class="b24-when-line">{copy.when}</p>
+
+          <!-- Countdown en bloques de neón -->
+          <div
+            id="countdown"
+            data-section="countdown"
+            class="b24-countdown-wrapper"
+          >
+            <Countdown />
+          </div>
+
+          <!-- CTA principal: baja al form con scroll suave -->
+          <div class="b24-hero-cta-wrapper">
+            <a href="#rsvp" data-cta class="b24-hero-cta">{copy.ctaConfirm}</a>
+          </div>
+        </div>
       </section>
 
-      <section id="countdown" data-section="countdown">
-        <Countdown />
-      </section>
+      <!-- SECCIONES DEBAJO: DATOS DE LA FIESTA Y, AL FINAL, EL RSVP EN FLUJO -->
+      <div class="b24-stream-content">
+        <!-- INFO -->
+        <section id="info" data-section="info" class="b24-card b24-info-card">
+          <div class="b24-card-header">
+            <span class="b24-card-tag">DETALLES</span>
+            <h2 class="b24-card-title">Coordenadas de la noche</h2>
+          </div>
 
-      <section id="info" data-section="info">
-        <dl>
-          <dt>Fecha</dt>
-          <dd>{copy.info.date}</dd>
-          <dt>Hora</dt>
-          <dd>{copy.info.time}</dd>
-          <dt>Lugar</dt>
-          <dd>{copy.info.place}</dd>
-          <dt>Dress code</dt>
-          <dd>{copy.info.dress}</dd>
-        </dl>
-      </section>
+          <dl class="b24-dl">
+            <div class="b24-dl-row">
+              <dt class="b24-dt">Fecha</dt>
+              <dd class="b24-dd">{copy.info.date}</dd>
+            </div>
+            <div class="b24-dl-row">
+              <dt class="b24-dt">Hora</dt>
+              <dd class="b24-dd">{copy.info.time}</dd>
+            </div>
+            <div class="b24-dl-row">
+              <dt class="b24-dt">Lugar</dt>
+              <dd class="b24-dd">{copy.info.place}</dd>
+            </div>
+            <div class="b24-dl-row">
+              <dt class="b24-dt">Dress code</dt>
+              <dd class="b24-dd">{copy.info.dress}</dd>
+            </div>
+          </dl>
+        </section>
 
-      <section id="traje" data-section="traje">
-        <h2>{copy.traje.title}</h2>
-        <p>{copy.traje.body}</p>
-      </section>
+        <!-- ES CON TRAJE: EL ÚNICO DESTELLO FUERTE -->
+        <section
+          id="traje"
+          data-section="traje"
+          class="b24-card b24-traje-card"
+        >
+          <div class="b24-traje-inner">
+            <div class="b24-traje-badge">IMPORTANTE</div>
+            <h2 class="b24-traje-title">{copy.traje.title}</h2>
+            <p class="b24-traje-body">{copy.traje.body}</p>
+          </div>
+        </section>
 
-      <section id="notes" data-section="notes">
-        <ul>
-          {
-            copy.notes.map((note) => (
-              <li>
-                {note === "Cualquier duda, con Pedro" ? (
-                  <a
-                    href={event.whatsappQuestionUrl}
-                    target="_blank"
-                    rel="noopener"
+        <!-- COSAS A SABER -->
+        <section
+          id="notes"
+          data-section="notes"
+          class="b24-card b24-notes-card"
+        >
+          <div class="b24-card-header">
+            <span class="b24-card-tag">CLAVES</span>
+            <h2 class="b24-card-title">Cosas a saber</h2>
+          </div>
+
+          <ul class="b24-notes-list">
+            {
+              copy.notes.map((note) => (
+                <li class="b24-note-item">
+                  <span class="b24-note-dot" aria-hidden="true" />
+                  {note === "Cualquier duda, con Pedro" ? (
+                    <a
+                      href={event.whatsappQuestionUrl}
+                      target="_blank"
+                      rel="noopener"
+                      class="b24-link-accent"
+                    >
+                      {note}
+                    </a>
+                  ) : (
+                    <span>{note}</span>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <!-- PON TU MÚSICA -->
+        <section
+          id="playlist"
+          data-section="playlist"
+          class="b24-card b24-playlist-card"
+        >
+          <div class="b24-card-header">
+            <span class="b24-card-tag">PLAYLIST</span>
+            <h2 class="b24-card-title">{copy.playlist.title}</h2>
+          </div>
+          <p class="b24-playlist-body">{copy.playlist.body}</p>
+
+          <div class="b24-playlist-action">
+            {
+              event.playlistUrl ? (
+                <a
+                  href={event.playlistUrl}
+                  target="_blank"
+                  rel="noopener"
+                  class="b24-playlist-btn"
+                >
+                  <svg
+                    class="b24-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
                   >
-                    {note}
-                  </a>
-                ) : (
-                  note
-                )}
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                  </svg>
+                  <span>Abrir playlist colaborativa</span>
+                </a>
+              ) : (
+                <div class="b24-pending-chip">
+                  <span class="b24-pending-dot" aria-hidden="true" />
+                  <span>{copy.playlist.pending}</span>
+                </div>
+              )
+            }
+          </div>
+        </section>
 
-      <section id="playlist" data-section="playlist">
-        <h2>{copy.playlist.title}</h2>
-        <p>{copy.playlist.body}</p>
+        <!-- RSVP: form en flujo normal, después de la info. Lo alcanza el CTA del hero -->
+        <section id="rsvp" data-section="rsvp" class="b24-rsvp-section">
+          <Rsvp />
+        </section>
+
         {
-          event.playlistUrl ? (
-            <a
-              href={event.playlistUrl}
-              target="_blank"
-              rel="noopener"
-              role="button"
+          event.dynamic !== null && (
+            <section
+              id="dynamic"
+              data-section="dynamic"
+              class="b24-card b24-dynamic-card"
             >
-              Abrir playlist
-            </a>
-          ) : (
-            <p>{copy.playlist.pending}</p>
+              <h2 class="b24-card-title">{event.dynamic.title}</h2>
+              <p class="b24-dynamic-body">{event.dynamic.body}</p>
+            </section>
           )
         }
-      </section>
 
-      <section id="rsvp" data-section="rsvp">
-        <Rsvp />
-      </section>
-
-      {
-        event.dynamic !== null && (
-          <section id="dynamic" data-section="dynamic">
-            <h2>{event.dynamic.title}</h2>
-            <p>{event.dynamic.body}</p>
-          </section>
-        )
-      }
-
-      <footer id="footer" data-section="footer">
-        <p>
-          <a href={event.whatsappQuestionUrl} target="_blank" rel="noopener">
-            {copy.footer}
+        <!-- CIERRE CON WHATSAPP -->
+        <footer id="footer" data-section="footer" class="b24-footer">
+          <a
+            href={event.whatsappQuestionUrl}
+            target="_blank"
+            rel="noopener"
+            class="b24-footer-link"
+          >
+            <svg
+              class="b24-footer-icon"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+              ></path>
+            </svg>
+            <span>{copy.footer}</span>
           </a>
-        </p>
-      </footer>
+        </footer>
+      </div>
     </main>
   </body>
 </html>

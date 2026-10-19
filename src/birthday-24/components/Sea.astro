@@ -1,0 +1,521 @@
+---
+// Sea.astro — Canvas de partículas neón (luz UV de pista)
+// Interacción firma: estela táctil de luz y convergencia al confirmar.
+---
+
+<canvas id="sea-canvas" class="b24-sea-canvas" aria-hidden="true"></canvas>
+
+<script>
+  interface SavedRsvp {
+    v: 1;
+    name: string;
+    plusOne: boolean;
+    song: string;
+    venue: {
+      zone: string;
+      reference: string;
+      mapsUrl: string;
+    };
+  }
+
+  function initSea() {
+    const canvas = document.querySelector<HTMLCanvasElement>("#sea-canvas");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    // Estado del mar: no mapeado o mapeado
+    let isMapped = false;
+    let revealProgress = 0; // 0 = inactivo, 0..1 = animando convergencia, 1 = completado
+
+    // Verificar si ya existe RSVP guardado al cargar
+    try {
+      const raw = localStorage.getItem("birthday24:rsvp");
+      if (raw) {
+        const parsed = JSON.parse(raw) as SavedRsvp;
+        if (parsed && parsed.v === 1 && parsed.venue) {
+          isMapped = true;
+          revealProgress = 1;
+        }
+      }
+    } catch {
+      // Ignorar fallo de storage
+    }
+
+    // Partículas ambientales de plancton
+    interface AmbientParticle {
+      x: number;
+      y: number;
+      radius: number;
+      baseAlpha: number;
+      pulseSpeed: number;
+      pulseOffset: number;
+      vx: number;
+      vy: number;
+      color: string;
+    }
+
+    const ambientParticles: AmbientParticle[] = [];
+
+    // Partículas de estela táctil (wake)
+    interface WakeParticle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      radius: number;
+      alpha: number;
+      maxLife: number;
+      life: number;
+      color: string;
+    }
+
+    let wakeParticles: WakeParticle[] = [];
+
+    // Partículas de convergencia (cuando confirma)
+    interface ConvergenceParticle {
+      startX: number;
+      startY: number;
+      cpX: number;
+      cpY: number;
+      targetX: number;
+      targetY: number;
+      progress: number;
+      speed: number;
+      radius: number;
+      alpha: number;
+      color: string;
+    }
+
+    let convergenceParticles: ConvergenceParticle[] = [];
+
+    // Punto de destino del waypoint (ubicación en el mar)
+    function getWaypoint() {
+      // Ubicación en el cuadrante superior-derecho del viewport, en agua despejada
+      const wx = width > 768 ? width * 0.7 : width * 0.74;
+      const wy = width > 768 ? height * 0.36 : height * 0.18;
+      return { x: wx, y: wy };
+    }
+
+    function resize() {
+      if (!canvas) return;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+
+      ctx?.scale(dpr, dpr);
+
+      initAmbient();
+      if (reducedMotion) {
+        drawStaticFrame();
+      }
+    }
+
+    function initAmbient() {
+      ambientParticles.length = 0;
+      const count = width < 768 ? 70 : 120;
+      // Verde neón domina, violeta de apoyo, lima como choque (1 de cada 5)
+      const colors = ["#39FF14", "#39FF14", "#B45CFF", "#7B2BFF", "#C6FF00"];
+
+      for (let i = 0; i < count; i++) {
+        ambientParticles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: 0.8 + Math.random() * 1.6,
+          baseAlpha: 0.12 + Math.random() * 0.45,
+          pulseSpeed: 0.001 + Math.random() * 0.002,
+          pulseOffset: Math.random() * Math.PI * 2,
+          vx: 0.08 + Math.random() * 0.18,
+          vy: -0.04 + (Math.random() - 0.5) * 0.08,
+          color: colors[Math.floor(Math.random() * colors.length)] ?? "#39FF14",
+        });
+      }
+    }
+
+    // Interacción táctil: emitir estela
+    let lastPointerX = -1;
+    let lastPointerY = -1;
+
+    function emitWake(px: number, py: number) {
+      if (reducedMotion) return;
+      const dx = px - lastPointerX;
+      const dy = py - lastPointerY;
+      const dist = Math.hypot(dx, dy);
+
+      if (lastPointerX >= 0 && dist < 6) return;
+
+      lastPointerX = px;
+      lastPointerY = py;
+
+      const colors = ["#39FF14", "#A6FF8A", "#C6FF00"];
+      const burst = Math.min(4, Math.max(2, Math.floor(dist / 12)));
+
+      for (let i = 0; i < burst; i++) {
+        if (wakeParticles.length > 120) {
+          wakeParticles.shift();
+        }
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.3 + Math.random() * 1.4;
+        wakeParticles.push({
+          x: px + (Math.random() - 0.5) * 8,
+          y: py + (Math.random() - 0.5) * 8,
+          vx: Math.cos(angle) * speed + (dx > 0 ? 0.2 : -0.2),
+          vy: Math.sin(angle) * speed + (dy > 0 ? 0.2 : -0.2),
+          radius: 1.4 + Math.random() * 2.2,
+          alpha: 0.85 + Math.random() * 0.15,
+          maxLife: 60 + Math.random() * 45,
+          life: 0,
+          color: colors[Math.floor(Math.random() * colors.length)] ?? "#39FF14",
+        });
+      }
+    }
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        emitWake(e.clientX, e.clientY);
+      },
+      { passive: true },
+    );
+
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0];
+          if (t) emitWake(t.clientX, t.clientY);
+        }
+      },
+      { passive: true },
+    );
+
+    // Disparar convergencia cuando confirman el RSVP
+    function startConvergence() {
+      isMapped = true;
+      revealProgress = 0.01;
+      convergenceParticles.length = 0;
+
+      const wp = getWaypoint();
+      const originY = height - 120;
+      const count = width < 768 ? 60 : 90;
+      const colors = ["#39FF14", "#C6FF00", "#A46BFF"];
+
+      for (let i = 0; i < count; i++) {
+        const startX = width * 0.5 + (Math.random() - 0.5) * 220;
+        const startY = originY + (Math.random() - 0.5) * 60;
+        // Punto de control de curva Bezier para darle dinámica de remolino
+        const cpX = (startX + wp.x) * 0.5 + (Math.random() - 0.5) * 160;
+        const cpY = (startY + wp.y) * 0.5 - 60 - Math.random() * 80;
+
+        convergenceParticles.push({
+          startX,
+          startY,
+          cpX,
+          cpY,
+          targetX: wp.x,
+          targetY: wp.y,
+          progress: -(i * 0.012), // escalonadas en el tiempo
+          speed: 0.016 + Math.random() * 0.008,
+          radius: 1.6 + Math.random() * 2.2,
+          alpha: 0.9,
+          color: colors[i % colors.length] ?? "#39FF14",
+        });
+      }
+    }
+
+    window.addEventListener("birthday24:reveal", () => {
+      startConvergence();
+    });
+
+    window.addEventListener("birthday24:mapped", () => {
+      isMapped = true;
+      revealProgress = 1;
+    });
+
+    // Dibujar líneas de corriente oceánicas (bathymetric currents)
+    function drawCurrents(time: number) {
+      if (!ctx) return;
+      ctx.save();
+      ctx.lineWidth = 1;
+
+      const lineCount = 3;
+      for (let i = 0; i < lineCount; i++) {
+        const yOffset = height * (0.28 + i * 0.26);
+        ctx.strokeStyle =
+          i % 2 === 0 ? "rgba(57, 255, 20, 0.12)" : "rgba(123, 43, 255, 0.16)";
+        ctx.beginPath();
+        ctx.moveTo(0, yOffset);
+
+        for (let x = 0; x <= width; x += 40) {
+          const wave =
+            Math.sin(x * 0.004 + time * 0.0006 + i * 1.5) * 18 +
+            Math.cos(x * 0.008 - time * 0.0004) * 8;
+          ctx.lineTo(x, yOffset + wave);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Dibujar la ruta mapeada y el waypoint del destino
+    function drawMappedRoute(time: number) {
+      if (!ctx || !isMapped) return;
+      const wp = getWaypoint();
+
+      ctx.save();
+
+      // 1. Línea de corriente mapeada hacia el waypoint
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(198, 255, 0, 0.5)";
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+
+      const startX = width * 0.15;
+      const startY = height * 0.85;
+      const cp1X = width * 0.35;
+      const cp1Y = height * 0.55;
+      const cp2X = wp.x - 60;
+      const cp2Y = wp.y + 40;
+
+      ctx.moveTo(startX, startY);
+      ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, wp.x, wp.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 2. Anillo de pulso radar del waypoint
+      const pulseT = (time % 2400) / 2400; // 0..1
+      const pulseRadius = 8 + pulseT * 26;
+      const pulseAlpha = (1 - pulseT) * 0.6;
+
+      ctx.strokeStyle = `rgba(198, 255, 0, ${pulseAlpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(wp.x, wp.y, pulseRadius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 3. Círculo exterior fijo del waypoint
+      ctx.strokeStyle = "rgba(198, 255, 0, 0.85)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(wp.x, wp.y, 8, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 4. Núcleo de luz lima
+      ctx.fillStyle = "#C6FF00";
+      ctx.shadowColor = "#39FF14";
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(wp.x, wp.y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // 5. Etiqueta de zona (sin coordenadas)
+      ctx.font = "700 11px 'Archivo', system-ui, sans-serif";
+      ctx.fillStyle = "rgba(198, 255, 0, 0.9)";
+      ctx.fillText("ALTO SENAC", wp.x + 14, wp.y + 4);
+
+      ctx.restore();
+    }
+
+    // Marco estático para prefers-reduced-motion
+    function drawStaticFrame() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      drawCurrents(0);
+
+      // Partículas estáticas
+      for (const p of ambientParticles) {
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.baseAlpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (isMapped) {
+        drawMappedRoute(0);
+      }
+    }
+
+    let animationFrameId = 0;
+    let isRunning = false;
+
+    function render(time: number) {
+      if (!ctx) return;
+
+      // Limpieza con rastro suave para fluidez
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Líneas de corriente
+      drawCurrents(time);
+
+      // 2. Partículas ambientales
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < ambientParticles.length; i++) {
+        const p = ambientParticles[i];
+        if (!p) continue;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // Rebote en bordes
+        if (p.x > width + 10) p.x = -10;
+        if (p.x < -10) p.x = width + 10;
+        if (p.y > height + 10) p.y = -10;
+        if (p.y < -10) p.y = height + 10;
+
+        const pulse =
+          Math.sin(time * p.pulseSpeed + p.pulseOffset) * 0.25 + 0.75;
+        const currentAlpha = p.baseAlpha * pulse;
+
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = currentAlpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Partículas de estela táctil
+      for (let i = wakeParticles.length - 1; i >= 0; i--) {
+        const wp = wakeParticles[i];
+        if (!wp) continue;
+        wp.life++;
+        wp.x += wp.vx;
+        wp.y += wp.vy;
+        wp.vx *= 0.96;
+        wp.vy *= 0.96;
+
+        const progress = wp.life / wp.maxLife;
+        if (progress >= 1) {
+          wakeParticles.splice(i, 1);
+          continue;
+        }
+
+        const alpha = (1 - progress) * wp.alpha;
+        ctx.fillStyle = wp.color;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(wp.x, wp.y, wp.radius * (1 - progress * 0.4), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Partículas de convergencia al confirmar
+      if (convergenceParticles.length > 0) {
+        let activeCount = 0;
+        for (let i = 0; i < convergenceParticles.length; i++) {
+          const cp = convergenceParticles[i];
+          if (!cp) continue;
+          cp.progress += cp.speed;
+
+          if (cp.progress < 0) {
+            activeCount++;
+            continue;
+          }
+
+          if (cp.progress >= 1) {
+            continue; // ya llegó al destino
+          }
+
+          activeCount++;
+          const t = cp.progress;
+          // Curva Bézier cuadrática
+          const oneMinusT = 1 - t;
+          const px =
+            oneMinusT * oneMinusT * cp.startX +
+            2 * oneMinusT * t * cp.cpX +
+            t * t * cp.targetX;
+          const py =
+            oneMinusT * oneMinusT * cp.startY +
+            2 * oneMinusT * t * cp.cpY +
+            t * t * cp.targetY;
+
+          ctx.fillStyle = cp.color;
+          ctx.globalAlpha = Math.sin(t * Math.PI) * cp.alpha;
+          ctx.beginPath();
+          ctx.arc(px, py, cp.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (activeCount === 0 && revealProgress < 1) {
+          revealProgress = 1;
+        }
+      }
+
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+
+      // 5. Mapeado del mar
+      if (isMapped) {
+        drawMappedRoute(time);
+      }
+
+      animationFrameId = requestAnimationFrame(render);
+    }
+
+    function startLoop() {
+      if (reducedMotion) {
+        drawStaticFrame();
+        return;
+      }
+      if (!isRunning) {
+        isRunning = true;
+        animationFrameId = requestAnimationFrame(render);
+      }
+    }
+
+    function stopLoop() {
+      if (isRunning) {
+        isRunning = false;
+        cancelAnimationFrame(animationFrameId);
+      }
+    }
+
+    // Manejo de visibilidad (pausar en pestaña oculta)
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    });
+
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 150);
+    });
+
+    resize();
+    startLoop();
+  }
+
+  // Inicializar al cargar el script
+  initSea();
+</script>
+
+<style>
+  .b24-sea-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 0;
+    pointer-events: none;
+    background: transparent;
+  }
+</style>

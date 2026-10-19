@@ -1,82 +1,1099 @@
 @import "tailwindcss" source(none);
 @source "../**/*.{astro,ts}";
 
+/* Sistema de fiesta: fondo casi negro + neón de boliche/UV.
+   Verde neón domina, lima es el choque, violeta da soporte. Nunca pastel ni blanco. */
 @theme {
-  /* vacío a propósito: tokens de color y fuentes = fase 3 (impeccable) */
+  --color-b24-bg: #040a06;
+  --color-b24-surface: #0a1a10;
+  --color-b24-surface-2: #10261a;
+  --color-b24-neon: #39ff14;
+  --color-b24-neon-glow: #a6ff8a;
+  --color-b24-lime: #c6ff00;
+  --color-b24-violet: #7b2bff;
+  --color-b24-violet-light: #a46bff;
+  --color-b24-text: #ddefe3;
+  --color-b24-text-muted: #a9c4b2;
+  --color-b24-text-dim: #7f9a88;
+  --color-b24-error: #ff5a4e;
+
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-body: "Archivo", system-ui, -apple-system, sans-serif;
 }
 
-@layer base {
-  /* Base mínima de usabilidad, sin decisiones de diseño */
-  html {
-    -webkit-text-size-adjust: 100%;
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* El atributo hidden tiene que ganarle a los display de cada componente */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-b24-bg);
+  color: var(--color-b24-text);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: var(--color-b24-neon);
+  color: var(--color-b24-bg);
+}
+
+input {
+  caret-color: var(--color-b24-lime);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-b24-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-b24-violet);
+  border-radius: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-b24-lime);
+  outline-offset: 3px;
+}
+
+astro-dev-toolbar {
+  display: none !important;
+}
+
+body.b24-body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-b24-bg);
+  color: var(--color-b24-text);
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.b24-main {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  position: relative;
+  z-index: 10;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+  padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .b24-main {
+    max-width: 480px;
   }
-  body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
+}
+
+/* ==========================================================================
+   HERO (primera pantalla)
+   Flyer: texto pesado, alineado a la izquierda, CTA grande.
+   ========================================================================== */
+
+.b24-hero-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: max(2.5rem, env(safe-area-inset-top));
+  padding-bottom: 2.5rem;
+  position: relative;
+}
+
+.b24-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+}
+
+/* Etiqueta de flyer en lima, levemente girada. Escala con el viewport: ~27px a 390 px (2x el tamaño anterior de 13px) */
+.b24-kicker {
+  display: inline-block;
+  margin: 0 0 1rem 0;
+  padding: 0.35rem 0.7rem 0.3rem;
+  background-color: var(--color-b24-lime);
+  color: var(--color-b24-bg);
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 7vw, 2.375rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
+
+/* h1: BIRTHDAY pesado sobre un 24 gigante */
+.b24-title-group {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.b24-title-word {
+  display: block;
+  font-size: min(12.6vw, 3.75rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--color-b24-text);
+  white-space: nowrap;
+}
+
+.b24-title-huge {
+  display: block;
+  margin-left: -0.04em;
+  font-size: min(46vw, 13rem);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  color: var(--color-b24-neon);
+  text-shadow:
+    0 0 18px rgba(57, 255, 20, 0.6),
+    0 0 52px rgba(57, 255, 20, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+.b24-when-line {
+  margin: 1rem 0 1.25rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-b24-text);
+}
+
+/* Countdown: bloques duros con dígitos lima */
+.b24-countdown-wrapper {
+  margin: 0 0 2rem 0;
+}
+
+.b24-countdown-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.b24-countdown-time {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: stretch;
+  font-variant-numeric: tabular-nums;
+}
+
+.b24-countdown-time[data-state="live"],
+.b24-countdown-time[data-state="after"] {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-b24-lime);
+  align-items: center;
+}
+
+.b24-countdown-block {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 4.25rem;
+  padding: 0.5rem 0.5rem 0.4rem 0.5rem;
+  background-color: var(--color-b24-surface);
+  border: 2px solid var(--color-b24-violet);
+}
+
+.b24-digit {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-b24-lime);
+  text-shadow: 0 0 12px rgba(198, 255, 0, 0.45);
+  min-width: 2ch;
+  text-align: center;
+}
+
+.b24-unit-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-b24-text-muted);
+}
+
+/* CTA principal del hero: bloque verde neón con sombra dura lima y glow que pulsa.
+   ::before = halo exterior que respira; background-image = brillo que barre el botón;
+   ::after = flecha. Con reduced-motion queda solo el glow estático (ver al final). */
+.b24-hero-cta-wrapper {
+  width: 100%;
+}
+
+.b24-hero-cta {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 64px;
+  padding: 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-b24-bg);
+  background-color: var(--color-b24-neon);
+  background-image: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 60%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  background-position: 100% 0;
+  box-shadow:
+    6px 6px 0 var(--color-b24-lime),
+    0 0 14px rgba(57, 255, 20, 0.8),
+    0 0 34px rgba(57, 255, 20, 0.5);
+  animation: b24-cta-sheen 4.5s ease-in-out infinite;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.b24-hero-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow:
+    0 0 22px 4px rgba(57, 255, 20, 0.6),
+    0 0 52px 12px rgba(57, 255, 20, 0.35);
+  animation: b24-cta-pulse 2.6s ease-in-out infinite;
+}
+
+.b24-hero-cta::after {
+  content: "→";
+  font-size: 1.5rem;
+  line-height: 1;
+  animation: b24-cta-arrow 2.6s ease-in-out infinite;
+}
+
+@keyframes b24-cta-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
   }
-  main {
-    max-width: 32rem;
-    margin-inline: auto;
-    padding: 1rem max(1rem, env(safe-area-inset-right)) 2rem
-      max(1rem, env(safe-area-inset-left));
+  50% {
+    opacity: 1;
   }
-  section,
-  footer {
-    margin-block: 2rem;
+}
+
+@keyframes b24-cta-arrow {
+  0%,
+  100% {
+    transform: translateX(0);
   }
-  form > div,
-  form > fieldset {
-    margin-block-end: 1rem;
+  50% {
+    transform: translateX(4px);
   }
-  label {
-    display: block;
-    margin-block-end: 0.25rem;
+}
+
+@keyframes b24-cta-sheen {
+  0%,
+  100% {
+    background-position: 100% 0;
   }
-  fieldset {
-    border: 1px solid currentColor;
-    padding: 0.75rem 1rem;
+  35%,
+  95% {
+    background-position: 0% 0;
   }
-  fieldset legend {
-    padding-inline: 0.25rem;
+}
+
+.b24-hero-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    8px 8px 0 var(--color-b24-lime),
+    0 0 18px rgba(57, 255, 20, 0.95),
+    0 0 46px rgba(57, 255, 20, 0.6);
+}
+
+.b24-hero-cta:hover::after {
+  animation-duration: 0.9s;
+}
+
+.b24-hero-cta:active {
+  transform: translate(4px, 4px);
+  box-shadow:
+    2px 2px 0 var(--color-b24-lime),
+    0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+.b24-hero-cta:active::before {
+  animation: none;
+  opacity: 0.3;
+}
+
+.b24-hero-cta:focus-visible {
+  outline: 3px solid var(--color-b24-text);
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   SECCIONES DE INFO (debajo del hero)
+   ========================================================================== */
+
+.b24-stream-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+/* Tarjetas: superficie oscura semitransparente, borde violeta duro.
+   Semitransparente para que el plancton siga viéndose detrás. */
+.b24-card {
+  position: relative;
+  background-color: rgba(10, 26, 16, 0.82);
+  border: 2px solid var(--color-b24-violet);
+  padding: 1.25rem;
+}
+
+.b24-card-header {
+  margin-bottom: 1rem;
+}
+
+.b24-card-tag {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.45rem;
+  background-color: var(--color-b24-neon);
+  color: var(--color-b24-bg);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.b24-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--color-b24-text);
+}
+
+/* Definiciones */
+.b24-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.b24-dl-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid rgba(123, 43, 255, 0.5);
+}
+
+.b24-dl-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.b24-dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-b24-lime);
+}
+
+.b24-dd {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-b24-text);
+}
+
+/* "ES CON TRAJE": el único destello sólido (verde neón con texto oscuro) */
+.b24-traje-card {
+  background-color: var(--color-b24-neon);
+  border-color: var(--color-b24-neon);
+  box-shadow: 8px 8px 0 var(--color-b24-lime);
+  padding: 1.5rem 1.25rem;
+  color: var(--color-b24-bg);
+}
+
+.b24-traje-badge {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  background-color: var(--color-b24-bg);
+  color: var(--color-b24-neon);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.b24-traje-title {
+  margin: 0 0 0.5rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 9vw, 2.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--color-b24-bg);
+}
+
+.b24-traje-body {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-b24-bg);
+}
+
+/* Cosas a saber */
+.b24-notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.b24-note-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-b24-text);
+}
+
+.b24-note-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-b24-lime);
+  transform: rotate(45deg);
+}
+
+.b24-link-accent {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-b24-lime);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Playlist */
+.b24-playlist-body {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-b24-text);
+}
+
+.b24-pending-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-b24-text-muted);
+  border: 2px dashed var(--color-b24-violet);
+}
+
+.b24-pending-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-b24-neon);
+}
+
+.b24-playlist-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0 1.1rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-b24-text);
+  background-color: var(--color-b24-violet);
+  box-shadow: 4px 4px 0 var(--color-b24-neon);
+  text-decoration: none;
+}
+
+.b24-dynamic-body {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-b24-text);
+}
+
+/* ==========================================================================
+   RSVP (sección en flujo, sin dock)
+   ========================================================================== */
+
+.b24-rsvp-section {
+  position: relative;
+  margin-top: 2.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.b24-rsvp-card {
+  position: relative;
+  background-color: var(--color-b24-surface);
+  border: 2px solid var(--color-b24-neon);
+  box-shadow: 8px 8px 0 var(--color-b24-violet);
+  padding: 1.25rem;
+}
+
+.b24-rsvp-header {
+  margin-bottom: 1.25rem;
+}
+
+.b24-rsvp-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 12vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-b24-neon);
+  text-shadow: 0 0 18px rgba(57, 255, 20, 0.5);
+}
+
+/* Formulario */
+.b24-rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.b24-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.b24-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-b24-text);
+}
+
+.b24-dim {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-b24-text-dim);
+}
+
+.b24-input {
+  width: 100%;
+  min-height: 52px;
+  font-family: var(--font-body);
+  font-size: 16px; /* evita auto-zoom en iOS Safari */
+  font-weight: 600;
+  padding: 0.6rem 0.9rem;
+  background-color: var(--color-b24-bg);
+  border: 2px solid var(--color-b24-violet);
+  border-radius: 0;
+  color: var(--color-b24-text);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.b24-input::placeholder {
+  color: var(--color-b24-text-dim);
+  opacity: 1;
+}
+
+.b24-input:focus {
+  outline: none;
+  border-color: var(--color-b24-lime);
+  box-shadow:
+    0 0 0 3px rgba(198, 255, 0, 0.25),
+    0 0 18px rgba(198, 255, 0, 0.25);
+}
+
+/* Fila: ¿+1? (segmentado) y chip de canción */
+.b24-form-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.b24-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.b24-legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-b24-text);
+}
+
+.b24-radio-pills {
+  display: inline-flex;
+  border: 2px solid var(--color-b24-violet);
+}
+
+.b24-radio-pill {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.b24-radio-pill + .b24-radio-pill .b24-pill-label {
+  border-left: 2px solid var(--color-b24-violet);
+}
+
+.b24-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.b24-pill-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.5rem;
+  min-height: 48px;
+  padding: 0 1rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-b24-text-muted);
+  background-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.b24-radio-pill input:checked + .b24-pill-label {
+  background-color: var(--color-b24-lime);
+  color: var(--color-b24-bg);
+}
+
+.b24-radio-pill input:focus-visible + .b24-pill-label {
+  outline: 3px solid var(--color-b24-lime);
+  outline-offset: 2px;
+}
+
+/* Chip "+ tu canción" (despliega el campo opcional) */
+.b24-song-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  padding: 0 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-b24-neon);
+  background-color: transparent;
+  border: 2px dashed var(--color-b24-neon);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.b24-song-chip:hover,
+.b24-song-chip.b24-chip-active {
+  color: var(--color-b24-bg);
+  background-color: var(--color-b24-neon);
+  border-style: solid;
+}
+
+.b24-song-wrapper {
+  animation: b24-fade-slide 0.2s ease-out;
+}
+
+@keyframes b24-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
   }
-  fieldset label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    margin-inline-end: 1rem;
-    margin-block-end: 0;
-    cursor: pointer;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  input,
-  button {
-    font: inherit;
-    font-size: max(16px, 1rem);
+}
+
+.b24-plus-two {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.b24-plus-two-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-b24-lime);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Botón Confirmar: verde neón, texto oscuro, sombra dura lima */
+.b24-submit-row {
+  margin-top: 0.25rem;
+}
+
+.b24-submit-btn {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-b24-bg);
+  background-color: var(--color-b24-neon);
+  border: none;
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--color-b24-lime);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.b24-submit-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    8px 8px 0 var(--color-b24-lime),
+    0 0 28px rgba(57, 255, 20, 0.5);
+}
+
+.b24-submit-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--color-b24-lime);
+}
+
+.b24-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.b24-submit-arrow {
+  transition: transform 0.2s ease;
+}
+
+.b24-submit-btn:hover:not(:disabled) .b24-submit-arrow {
+  transform: translateX(3px);
+}
+
+/* Región aria-live para estados y errores */
+.b24-status {
+  margin: 0;
+  min-height: 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-b24-error);
+}
+
+.b24-status-link {
+  margin-left: 0.25rem;
+  color: var(--color-b24-lime);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   ESTADO REVELADO (ubicación) dentro de la sección RSVP
+   ========================================================================== */
+
+.b24-rsvp-done {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: b24-reveal-in 0.35s ease-out;
+}
+
+@keyframes b24-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
-  input[type="text"] {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    border: 1px solid currentColor;
-    padding: 0.5rem 0.75rem;
-    background: transparent;
-    color: inherit;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  button {
-    border: 1px solid currentColor;
-    padding: 0.5rem 1rem;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
+}
+
+.b24-done-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.b24-beacon-node {
+  position: relative;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.b24-beacon-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-b24-lime);
+  box-shadow: 0 0 12px var(--color-b24-lime);
+}
+
+.b24-beacon-wave {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-b24-lime);
+  border-radius: 50%;
+  animation: b24-beacon-pulse 2s infinite ease-out;
+}
+
+@keyframes b24-beacon-pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
   }
-  button,
-  [data-cta],
-  input[type="text"] {
-    min-height: 44px;
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
   }
-  :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+}
+
+.b24-done-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--color-b24-neon);
+}
+
+.b24-done-subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-b24-text-muted);
+}
+
+.b24-venue-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--color-b24-bg);
+  border: 2px solid var(--color-b24-lime);
+}
+
+.b24-venue-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.b24-venue-tag {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-b24-lime);
+}
+
+.b24-venue-value {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-b24-text);
+}
+
+.b24-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.b24-maps-btn {
+  flex: 1 1 12rem;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--color-b24-bg);
+  background-color: var(--color-b24-lime);
+  box-shadow: 4px 4px 0 var(--color-b24-neon);
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.b24-maps-btn:hover {
+  transform: translate(-1px, -1px);
+}
+
+.b24-change-btn {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-b24-text);
+  background-color: transparent;
+  border: 2px solid var(--color-b24-violet);
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.b24-change-btn:hover {
+  background-color: var(--color-b24-violet);
+  color: var(--color-b24-text);
+}
+
+.b24-change-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-b24-text-muted);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.b24-footer {
+  margin-top: 2.5rem;
+  padding-block: 1rem 0;
+}
+
+.b24-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-b24-lime);
+  text-decoration: none;
+  border-bottom: 2px solid var(--color-b24-lime);
+}
+
+.b24-footer-icon {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* CTA del hero: sin pulso, sin barrido, sin flecha animada; queda el glow estático */
+  .b24-hero-cta,
+  .b24-hero-cta::after {
+    animation: none;
+  }
+
+  .b24-hero-cta {
+    background-image: none;
+  }
+
+  .b24-hero-cta::before {
+    animation: none;
+    opacity: 1;
   }
 }

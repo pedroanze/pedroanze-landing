@@ -2,86 +2,190 @@
 import { event, copy } from "@/birthday-24/lib/content";
 ---
 
-<h2>{copy.rsvp.title}</h2>
-
-<form id="rsvp-form" novalidate>
-  <div>
-    <label for="rsvp-name">{copy.rsvp.name}</label>
-    <input
-      type="text"
-      id="rsvp-name"
-      name="name"
-      required
-      minlength="2"
-      maxlength="60"
-      autocomplete="name"
-    />
+<div class="b24-rsvp-card">
+  <div class="b24-rsvp-header">
+    <h2 class="b24-rsvp-title">{copy.rsvp.title}</h2>
   </div>
 
-  <fieldset>
-    <legend>{copy.rsvp.plusOne}</legend>
-    <div>
-      <label>
+  <form id="rsvp-form" class="b24-rsvp-form" novalidate>
+    <div class="b24-form-row">
+      <div class="b24-input-group">
+        <label for="rsvp-name" class="b24-label">{copy.rsvp.name}</label>
         <input
-          type="radio"
-          id="rsvp-plus-yes"
-          name="plusOne"
-          value="yes"
+          type="text"
+          id="rsvp-name"
+          name="name"
           required
+          minlength="2"
+          maxlength="60"
+          autocomplete="name"
+          placeholder="Tu nombre y apellido"
+          class="b24-input"
         />
-        Sí
-      </label>
-      <label>
-        <input
-          type="radio"
-          id="rsvp-plus-no"
-          name="plusOne"
-          value="no"
-          required
-        />
-        No
-      </label>
+      </div>
     </div>
-    <p>
-      <a href={event.whatsappPlusTwoUrl} target="_blank" rel="noopener">
+
+    <div class="b24-form-controls">
+      <fieldset class="b24-fieldset">
+        <legend class="b24-legend">{copy.rsvp.plusOne}</legend>
+        <div class="b24-radio-pills" role="radiogroup">
+          <label class="b24-radio-pill">
+            <input
+              type="radio"
+              id="rsvp-plus-no"
+              name="plusOne"
+              value="no"
+              required
+              class="b24-sr-only"
+            />
+            <span class="b24-pill-label">No</span>
+          </label>
+          <label class="b24-radio-pill">
+            <input
+              type="radio"
+              id="rsvp-plus-yes"
+              name="plusOne"
+              value="yes"
+              required
+              class="b24-sr-only"
+            />
+            <span class="b24-pill-label">Sí</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <button
+        type="button"
+        id="rsvp-song-toggle"
+        class="b24-song-chip"
+        aria-expanded="false"
+        aria-controls="rsvp-song-wrapper"
+      >
+        <span>+ tu canción</span>
+      </button>
+    </div>
+
+    <div id="rsvp-song-wrapper" class="b24-song-wrapper" hidden>
+      <div class="b24-input-group">
+        <label for="rsvp-song" class="b24-label">
+          {copy.rsvp.song}
+          <span class="b24-dim">{copy.rsvp.songOptional}</span>
+        </label>
+        <input
+          type="text"
+          id="rsvp-song"
+          name="song"
+          maxlength="120"
+          placeholder="Ej. Tainy, Mora, Quevedo..."
+          class="b24-input"
+        />
+      </div>
+    </div>
+
+    <div class="b24-plus-two">
+      <a
+        href={event.whatsappPlusTwoUrl}
+        target="_blank"
+        rel="noopener"
+        class="b24-plus-two-link"
+      >
         {copy.rsvp.plusTwo}
       </a>
-    </p>
-  </fieldset>
+    </div>
 
-  <div>
-    <label for="rsvp-song">{copy.rsvp.song}</label>
-    <input type="text" id="rsvp-song" name="song" maxlength="120" />
-  </div>
+    <!-- Honeypot fuera de pantalla -->
+    <div style="position: absolute; left: -9999px;" aria-hidden="true">
+      <label for="rsvp-website">Website</label>
+      <input
+        type="text"
+        id="rsvp-website"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
 
-  <div style="position: absolute; left: -9999px;" aria-hidden="true">
-    <label for="rsvp-website">Website</label>
-    <input
-      type="text"
-      id="rsvp-website"
-      name="website"
-      tabindex="-1"
-      autocomplete="off"
-    />
-  </div>
+    <div class="b24-submit-row">
+      <button type="submit" id="rsvp-submit" class="b24-submit-btn">
+        <span>{copy.rsvp.submit}</span>
+        <svg
+          class="b24-submit-arrow"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M12 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </form>
 
-  <button type="submit" id="rsvp-submit">{copy.rsvp.submit}</button>
-</form>
-
-<p id="rsvp-status" role="status" aria-live="polite">
-  <span data-status-text></span>
-  <a data-status-link target="_blank" rel="noopener" hidden></a>
-</p>
-
-<div data-rsvp-done hidden>
-  <p data-rsvp-done-title></p>
-  <p data-rsvp-done-zone></p>
-  <p data-rsvp-done-ref></p>
-  <p>
-    <a data-maps target="_blank" rel="noopener">{copy.rsvp.mapsCta}</a>
+  <p id="rsvp-status" role="status" aria-live="polite" class="b24-status">
+    <span data-status-text></span>
+    <a
+      data-status-link
+      target="_blank"
+      rel="noopener"
+      hidden
+      class="b24-status-link"></a>
   </p>
-  <button type="button" data-rsvp-change>{copy.rsvp.change}</button>
-  <p>{copy.rsvp.changeHint}</p>
+
+  <div data-rsvp-done hidden class="b24-rsvp-done">
+    <div class="b24-done-header">
+      <div class="b24-beacon-node" aria-hidden="true">
+        <span class="b24-beacon-core"></span>
+        <span class="b24-beacon-wave"></span>
+      </div>
+      <div>
+        <h3 class="b24-done-title" data-rsvp-done-title></h3>
+        <p class="b24-done-subtitle">Estás en la lista oficial</p>
+      </div>
+    </div>
+
+    <div class="b24-venue-box">
+      <div class="b24-venue-row">
+        <span class="b24-venue-tag">ZONA</span>
+        <p class="b24-venue-value" data-rsvp-done-zone></p>
+      </div>
+      <div class="b24-venue-row">
+        <span class="b24-venue-tag">REFERENCIA</span>
+        <p class="b24-venue-value" data-rsvp-done-ref></p>
+      </div>
+    </div>
+
+    <div class="b24-done-actions">
+      <a data-maps target="_blank" rel="noopener" class="b24-maps-btn">
+        <svg
+          class="b24-maps-icon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>{copy.rsvp.mapsCta}</span>
+      </a>
+
+      <button type="button" data-rsvp-change class="b24-change-btn">
+        {copy.rsvp.change}
+      </button>
+    </div>
+
+    <p class="b24-change-hint">{copy.rsvp.changeHint}</p>
+  </div>
 </div>
 
 <script>
@@ -124,6 +228,10 @@ import { event, copy } from "@/birthday-24/lib/content";
     const radioYes = form.querySelector<HTMLInputElement>("#rsvp-plus-yes");
     const radioNo = form.querySelector<HTMLInputElement>("#rsvp-plus-no");
     const songInput = form.querySelector<HTMLInputElement>("#rsvp-song");
+    const songToggle =
+      form.querySelector<HTMLButtonElement>("#rsvp-song-toggle");
+    const songWrapper =
+      form.querySelector<HTMLDivElement>("#rsvp-song-wrapper");
     const websiteInput = form.querySelector<HTMLInputElement>("#rsvp-website");
     const submitBtn = form.querySelector<HTMLButtonElement>("#rsvp-submit");
     const statusText = document.querySelector<HTMLSpanElement>(
@@ -133,7 +241,7 @@ import { event, copy } from "@/birthday-24/lib/content";
       "#rsvp-status [data-status-link]",
     );
 
-    const doneTitle = doneContainer.querySelector<HTMLParagraphElement>(
+    const doneTitle = doneContainer.querySelector<HTMLHeadingElement>(
       "[data-rsvp-done-title]",
     );
     const doneZone = doneContainer.querySelector<HTMLParagraphElement>(
@@ -148,6 +256,21 @@ import { event, copy } from "@/birthday-24/lib/content";
       doneContainer.querySelector<HTMLButtonElement>("[data-rsvp-change]");
 
     let currentSaved: SavedRsvp | null = null;
+
+    // Toggle chip "+ tu canción"
+    songToggle?.addEventListener("click", () => {
+      const isHidden = songWrapper?.hasAttribute("hidden") ?? true;
+      if (isHidden) {
+        songWrapper?.removeAttribute("hidden");
+        songToggle.setAttribute("aria-expanded", "true");
+        songToggle.classList.add("b24-chip-active");
+        songInput?.focus();
+      } else {
+        songWrapper?.setAttribute("hidden", "");
+        songToggle.setAttribute("aria-expanded", "false");
+        songToggle.classList.remove("b24-chip-active");
+      }
+    });
 
     function clearStatus() {
       if (statusText) statusText.textContent = "";
@@ -176,7 +299,7 @@ import { event, copy } from "@/birthday-24/lib/content";
       }
     }
 
-    function showDoneState(saved: SavedRsvp) {
+    function showDoneState(saved: SavedRsvp, isUserAction = false) {
       currentSaved = saved;
       form.hidden = true;
       clearStatus();
@@ -208,6 +331,16 @@ import { event, copy } from "@/birthday-24/lib/content";
       if (heroCta) {
         heroCta.textContent = copy.ctaSeeLocation;
       }
+
+      if (isUserAction) {
+        window.dispatchEvent(
+          new CustomEvent("birthday24:reveal", { detail: saved }),
+        );
+      } else {
+        window.dispatchEvent(
+          new CustomEvent("birthday24:mapped", { detail: saved }),
+        );
+      }
     }
 
     // 1. Check existing localStorage on mount
@@ -216,7 +349,7 @@ import { event, copy } from "@/birthday-24/lib/content";
       if (raw) {
         const parsed: unknown = JSON.parse(raw);
         if (isValidSavedRsvp(parsed)) {
-          showDoneState(parsed);
+          showDoneState(parsed, false);
         }
       }
     } catch {
@@ -235,7 +368,12 @@ import { event, copy } from "@/birthday-24/lib/content";
           radioYes.checked = currentSaved.plusOne === true;
           radioNo.checked = currentSaved.plusOne === false;
         }
-        if (songInput) songInput.value = currentSaved.song;
+        if (songInput && currentSaved.song) {
+          songInput.value = currentSaved.song;
+          songWrapper?.removeAttribute("hidden");
+          songToggle?.setAttribute("aria-expanded", "true");
+          songToggle?.classList.add("b24-chip-active");
+        }
       }
       nameInput?.focus();
     });
@@ -276,7 +414,7 @@ import { event, copy } from "@/birthday-24/lib/content";
       const plusOne = selectedPlusOne.value === "yes";
 
       if (!submitBtn) return;
-      const originalBtnText = submitBtn.textContent;
+      const originalBtnText = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.textContent = copy.rsvp.sending;
 
@@ -322,7 +460,7 @@ import { event, copy } from "@/birthday-24/lib/content";
           } catch {
             // Storage quota or disabled; proceed
           }
-          showDoneState(savedData);
+          showDoneState(savedData, true);
         } else if (res.status === 200) {
           // Honeypot: OK sin venue
           form.hidden = true;
@@ -352,7 +490,7 @@ import { event, copy } from "@/birthday-24/lib/content";
         showGenericError();
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
+        submitBtn.innerHTML = originalBtnText;
       }
     });
   }

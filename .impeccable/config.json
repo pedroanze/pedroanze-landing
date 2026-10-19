@@ -38,6 +38,42 @@
         "value": "0.9rem",
         "createdAt": "2026-08-16T01:25:50.137Z",
         "reason": "pre-existing table font size (.prose-minimal table), not part of the accent-color/weight fixes approved this session; out of scope"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#ff2bd6",
+        "files": [
+          "src/birthday-24/components/Sea.astro"
+        ],
+        "createdAt": "2026-10-19T01:44:28.121Z",
+        "reason": "Claude: magenta is the documented primary of the feature-scoped system in src/birthday-24/DESIGN.md; root DESIGN.md declares /birthday-24/ a scoped exception"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#39ff14",
+        "files": [
+          "src/birthday-24/components/Sea.astro"
+        ],
+        "createdAt": "2026-10-19T01:53:14.237Z",
+        "reason": "Claude: documented in the feature-scoped src/birthday-24/DESIGN.md (green party palette); root DESIGN.md declares /birthday-24/ a scoped exception"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(10, 26, 16, 0.82)",
+        "files": [
+          "src/birthday-24/styles/birthday-24.css"
+        ],
+        "createdAt": "2026-10-19T01:53:14.277Z",
+        "reason": "Claude: documented in the feature-scoped src/birthday-24/DESIGN.md (green party palette); root DESIGN.md declares /birthday-24/ a scoped exception"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(57, 255, 20, 0.5)",
+        "files": [
+          "src/birthday-24/styles/birthday-24.css"
+        ],
+        "createdAt": "2026-10-19T01:53:14.319Z",
+        "reason": "Claude: documented in the feature-scoped src/birthday-24/DESIGN.md (green party palette); root DESIGN.md declares /birthday-24/ a scoped exception"
       }
     ]
   }

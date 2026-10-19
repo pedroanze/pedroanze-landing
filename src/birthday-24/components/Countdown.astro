@@ -2,13 +2,18 @@
 import { event, copy } from "@/birthday-24/lib/content";
 ---
 
-<time
-  datetime={event.startsAt}
-  data-countdown
-  data-target={event.startsAtMs}
-  data-live-text={copy.countdownLive}
-  data-over-text={copy.countdownOver}>{copy.countdownFallback}</time
->
+<div class="b24-countdown-container">
+  <time
+    datetime={event.startsAt}
+    data-countdown
+    data-target={event.startsAtMs}
+    data-live-text={copy.countdownLive}
+    data-over-text={copy.countdownOver}
+    class="b24-countdown-time"
+  >
+    {copy.countdownFallback}
+  </time>
+</div>
 
 <script>
   function initCountdown() {
@@ -42,23 +47,34 @@ import { event, copy } from "@/birthday-24/lib/content";
 
         if (!dSpan || !hSpan || !mSpan || !sSpan) {
           el.textContent = "";
-          dSpan = document.createElement("span");
-          dSpan.dataset.unit = "d";
-          const dLabel = document.createTextNode("d ");
 
-          hSpan = document.createElement("span");
-          hSpan.dataset.unit = "h";
-          const hLabel = document.createTextNode("h ");
+          const createUnitBlock = (unitKey: string, labelText: string) => {
+            const block = document.createElement("span");
+            block.className = "b24-countdown-block";
 
-          mSpan = document.createElement("span");
-          mSpan.dataset.unit = "m";
-          const mLabel = document.createTextNode("m ");
+            const valSpan = document.createElement("span");
+            valSpan.dataset.unit = unitKey;
+            valSpan.className = "b24-digit";
 
-          sSpan = document.createElement("span");
-          sSpan.dataset.unit = "s";
-          const sLabel = document.createTextNode("s");
+            const lblSpan = document.createElement("span");
+            lblSpan.className = "b24-unit-label";
+            lblSpan.textContent = labelText;
 
-          el.append(dSpan, dLabel, hSpan, hLabel, mSpan, mLabel, sSpan, sLabel);
+            block.append(valSpan, lblSpan);
+            return { block, valSpan };
+          };
+
+          const dObj = createUnitBlock("d", "d");
+          const hObj = createUnitBlock("h", "h");
+          const mObj = createUnitBlock("m", "m");
+          const sObj = createUnitBlock("s", "s");
+
+          dSpan = dObj.valSpan;
+          hSpan = hObj.valSpan;
+          mSpan = mObj.valSpan;
+          sSpan = sObj.valSpan;
+
+          el.append(dObj.block, hObj.block, mObj.block, sObj.block);
         }
 
         dSpan.textContent = pad(d);

@@ -14,9 +14,10 @@ export const event = {
 };
 
 export const copy = {
-  kicker: "Pedro cumple 24",
-  title: "Birthday 24",
-  when: "Domingo 1 de noviembre · 21:00",
+  kicker: "PEDRO CUMPLE",
+  title: "Birthday",
+  number: "24",
+  when: "Dom 01.11 · 21:00 · Alto Senac",
   ctaConfirm: "Confirmo que voy",
   ctaSeeLocation: "Ver la ubicación",
   countdownFallback: "DOM 01.11 · 21:00",
@@ -49,7 +50,8 @@ export const copy = {
     name: "Nombre y apellido",
     plusOne: "¿Vas con +1?",
     plusTwo: "¿Vas con 2 o más? Escríbele a Pedro",
-    song: "Tu canción para la noche (opcional)",
+    song: "Tu canción para la noche",
+    songOptional: "(opcional)",
     submit: "Confirmar",
     sending: "Enviando…",
     done: "Estás en la lista, {nombre}",
