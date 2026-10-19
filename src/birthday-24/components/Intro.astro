@@ -417,4 +417,51 @@ import { copy } from "@/birthday-24/lib/content";
       opacity: 1;
     }
   }
+
+  /* Desktop (>= 1024 px de ancho y >= 600 px de alto): composición centrada tipo flyer.
+     Tamaños en vw/vh con tope para que todo entre sin scroll. Móvil no cambia. */
+  @media (min-width: 1024px) and (min-height: 600px) {
+    .b24-intro {
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .b24-intro-kicker {
+      align-self: center;
+      font-size: min(3.2vw, 5.2vh, 4rem);
+    }
+
+    .b24-intro-mark {
+      margin: 0;
+      align-items: center;
+      text-align: center;
+    }
+
+    .b24-intro-word {
+      font-size: min(7.2vw, 9vh);
+    }
+
+    /* El "24" domina: mismas medidas que el hero de escritorio */
+    .b24-intro-num {
+      margin-left: -0.05em; /* compensa el tracking negativo final: el 24 queda centrado */
+      font-size: min(34vw, 40vh);
+      transform-origin: 50% 50%;
+    }
+
+    .b24-intro-actions {
+      align-items: center;
+      width: auto;
+      margin-top: 0.5rem;
+    }
+
+    .b24-intro-cta {
+      width: auto;
+      min-width: 24rem;
+      min-height: 4.5rem;
+      padding: 0 2rem;
+      gap: 2rem;
+      font-size: 1.25rem;
+    }
+  }
 </style>

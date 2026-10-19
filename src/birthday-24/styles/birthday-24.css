@@ -367,6 +367,71 @@ body.b24-body {
   outline-offset: 4px;
 }
 
+/* Desktop (>= 1024 px de ancho y >= 600 px de alto): el hero es un flyer centrado y el
+   "24" domina. Las secciones de info y el RSVP siguen en la columna de 480 px. Móvil no cambia. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .b24-main {
+    max-width: 1040px;
+  }
+
+  .b24-stream-content,
+  .b24-footer {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .b24-hero-content {
+    align-items: center;
+    text-align: center;
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+
+  .b24-kicker {
+    font-size: min(3.2vw, 5.2vh, 4rem);
+  }
+
+  .b24-title-group {
+    align-items: center;
+  }
+
+  .b24-title-word {
+    font-size: min(7.2vw, 9vh);
+  }
+
+  .b24-title-huge {
+    margin-left: -0.05em; /* compensa el tracking negativo final: el 24 queda centrado */
+    font-size: min(34vw, 40vh);
+    transform-origin: 50% 50%;
+  }
+
+  .b24-countdown-block {
+    min-width: 5.25rem;
+    padding: 0.7rem 0.7rem 0.55rem;
+  }
+
+  .b24-digit {
+    font-size: 2rem;
+  }
+
+  .b24-unit-label {
+    font-size: 0.75rem;
+  }
+
+  .b24-hero-cta-wrapper {
+    width: auto;
+  }
+
+  .b24-hero-cta {
+    width: auto;
+    min-width: 24rem;
+    min-height: 4.5rem;
+    padding: 0 2rem;
+    gap: 2rem;
+    font-size: 1.25rem;
+  }
+}
+
 /* ==========================================================================
    SECCIONES DE INFO (debajo del hero)
    ========================================================================== */
