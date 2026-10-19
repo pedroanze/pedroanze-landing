@@ -42,7 +42,7 @@ Sección quitada a pedido de Pedro el 18-oct. Lo que decía: "Sin hora de cierre
 
 ## RSVP
 
-- Campos: **nombre** (obligatorio) + **¿vas con +1?** sí/no (obligatorio) + **tu canción para la noche** (opcional).
+- Campos: **nombre** (obligatorio) + **¿irás con alguien más?** sí/no (obligatorio) + **tu canción para la noche** (opcional).
 - Si alguien va con **2 o más personas**, no lo hace por el form: le escribe a Pedro por WhatsApp.
 - **No hay fecha límite.** El form está abierto hasta la fiesta.
 - Desde el **lunes 2-nov-2026 a las 10:00** (hora de Bolivia), el API responde 410 y deja de entregar la ubicación.

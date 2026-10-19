@@ -1142,6 +1142,28 @@ body.b24-body {
 .b24-footer {
   margin-top: 2.5rem;
   padding-block: 1rem 0;
+  text-align: center;
+}
+
+/* GIF de cierre: chiquito, centrado, con borde neón y sombra violeta de la marca */
+.b24-footer-gif {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+.b24-footer-gif img {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin-inline: auto;
+  border: 2px solid var(--color-b24-neon);
+  box-shadow: 4px 4px 0 var(--color-b24-violet);
+}
+
+@media (min-width: 768px) {
+  .b24-footer-gif img {
+    width: 160px;
+  }
 }
 
 .b24-footer-link {

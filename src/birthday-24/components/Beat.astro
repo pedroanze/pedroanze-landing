@@ -42,6 +42,36 @@
     );
   }
 
+  /* Tags de sección (kicker del hero, chips de DETALLES / ¿DÓNDE ES? / PLAYLIST e IMPORTANTE).
+     Parpadean con el golpe, más suave que el hero (~1/3): brillo leve + halo corto de su color.
+     Solo filter y box-shadow: el kicker tiene una animación de entrada con transform y opacity
+     (fill both), así que no se les toca. Sin música las variables valen 0 y no cambian nada. */
+  .b24-kicker,
+  .b24-card-tag,
+  .b24-traje-badge {
+    transition:
+      filter 80ms ease-out,
+      box-shadow 80ms ease-out;
+  }
+
+  .b24-kicker {
+    filter: brightness(calc(1 + var(--b24-pulse, 0) * 0.15));
+    box-shadow: 0 0 calc(var(--b24-pulse, 0) * 6px)
+      rgba(198, 255, 0, calc(var(--b24-pulse, 0) * 0.3));
+  }
+
+  .b24-card-tag {
+    filter: brightness(calc(1 + var(--b24-pulse, 0) * 0.15));
+    box-shadow: 0 0 calc(var(--b24-pulse, 0) * 6px)
+      rgba(57, 255, 20, calc(var(--b24-pulse, 0) * 0.3));
+  }
+
+  .b24-traje-badge {
+    filter: brightness(calc(1 + var(--b24-pulse, 0) * 0.15));
+    box-shadow: 0 0 calc(var(--b24-pulse, 0) * 6px)
+      rgba(57, 255, 20, calc(var(--b24-pulse, 0) * 0.3));
+  }
+
   /* Medidor de depuración (?beatdebug). Solo existe si la URL lo pide. */
   .b24-beat-debug {
     position: fixed;
@@ -93,6 +123,15 @@
   @media (prefers-reduced-motion: reduce) {
     .b24-beat-light {
       display: none;
+    }
+
+    /* Sin movimiento: los tags no reaccionan ni hacen transición */
+    .b24-kicker,
+    .b24-card-tag,
+    .b24-traje-badge {
+      transition: none;
+      filter: none;
+      box-shadow: none;
     }
   }
 </style>

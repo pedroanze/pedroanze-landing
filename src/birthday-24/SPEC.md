@@ -128,8 +128,8 @@ Además, un objeto `copy` con los textos de la página. Usa este **borrador func
 | playlist.pending  | "Link pronto"                                                                 |
 | rsvp.title        | "¿Vas?"                                                                       |
 | rsvp.name         | "Nombre y apellido"                                                           |
-| rsvp.plusOne      | "¿Vas con +1?" (Sí / No)                                                      |
-| rsvp.plusTwo      | "¿Vas con 2 o más? Escríbele a Pedro" → `whatsappPlusTwoUrl`                  |
+| rsvp.plusOne      | "¿Irás con alguien más?" (Sí / No)                                          |
+| rsvp.plusTwo      | "¿Vas con más de una persona? Escríbele a Pedro" → `whatsappPlusTwoUrl`     |
 | rsvp.song         | "Tu canción para la noche (opcional)"                                         |
 | rsvp.submit       | "Confirmar"                                                                   |
 | rsvp.sending      | "Enviando…"                                                                   |
@@ -139,7 +139,7 @@ Además, un objeto `copy` con los textos de la página. Usa este **borrador func
 | rsvp.changeHint   | "Si confirmas de nuevo con el mismo nombre, se actualiza tu respuesta"        |
 | rsvp.errorGeneric | "Algo falló. Intenta de nuevo o escríbele a Pedro" → `whatsappQuestionUrl`    |
 | rsvp.errorName    | "Pon tu nombre (mínimo 2 letras)"                                             |
-| rsvp.errorPlusOne | "Dinos si vas con +1"                                                         |
+| rsvp.errorPlusOne | "Dinos si irás con alguien más"                                             |
 | rsvp.closed       | "Las confirmaciones ya cerraron"                                              |
 | footer            | "Cualquier duda, con Pedro" → `whatsappQuestionUrl`                           |
 
