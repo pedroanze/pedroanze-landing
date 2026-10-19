@@ -66,7 +66,7 @@ related_targets:
 ## Estructura de la página
 
 1. **Mar / hero + CTA a RSVP:** el first viewport descrito arriba. El CTA "Confirmo que voy" baja con scroll suave a la sección `#rsvp`, que es un form dentro del flujo de la página.
-2. **Info:** fecha, hora, zona y "sin disfraces" como líneas de corriente. "Es con traje" es el único destello fuerte.
+2. **Info:** fecha, hora y zona como líneas de corriente (dress code quitado de la página a pedido de Pedro, 18-oct). "Es con traje" es el único destello fuerte.
 3. **Cosas a saber:** puntual-ish · sin hora de cierre · cualquier duda, con Pedro.
 4. **Pon tu música:** la playlist; mientras no haya link, muestra "link pronto".
 5. **Reveal:** el estado después de confirmar. La estela converge y aparece el panel de ubicación. Si la persona vuelve, el mar ya aparece "mapeado".

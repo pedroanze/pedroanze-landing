@@ -35,8 +35,9 @@ En el código, la ubicación privada vive **solo** en `lib/venue.server.ts`, que
 
 ## Cosas a saber (van en la página)
 
+(dress code quitado de la página a pedido de Pedro, 18-oct)
+
 - **Es con traje.** Habrá trago, pero trae el tuyo para que dure toda la noche.
-- **No vengas disfrazado.** Es el finde de Halloween, pero esta fiesta no es temática.
 - **Sin hora de cierre.**
 - **Llega puntual-ish.**
 - **Cualquier duda, con Pedro** (link a WhatsApp).

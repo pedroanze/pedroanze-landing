@@ -32,7 +32,6 @@ export const copy = {
     time: "22:00, sin hora de cierre",
     place:
       "Casa de Pedro, Barrio Alto Senac. La ubicación exacta te llega al confirmar",
-    dress: "Sin dress code. Es el finde de Halloween, pero no es de disfraces",
   },
   traje: {
     title: "Es con traje",
@@ -40,7 +39,6 @@ export const copy = {
   },
   notes: [
     "Llega puntual-ish",
-    "No vengas disfrazado",
     "Sin hora de cierre",
     "Cualquier duda, con Pedro",
   ],

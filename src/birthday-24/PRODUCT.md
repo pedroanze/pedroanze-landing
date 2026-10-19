@@ -50,7 +50,7 @@ No es un Evite, ni un Partiful, ni una tarjeta de Canva: es la invitación de Pe
 
 **Tiene que funcionar:**
 
-- Info de la fiesta: fecha, hora, zona pública, "es con traje", sin dress code, cosas a saber.
+- Info de la fiesta: fecha, hora, zona pública, "es con traje", cosas a saber. (dress code quitado de la página a pedido de Pedro, 18-oct)
 - Countdown al domingo 1-nov-2026 22:00, hora de Bolivia (UTC-4).
 - RSVP: nombre (obligatorio) + ¿vas con +1? (sí/no, obligatorio) + canción (opcional). Si alguien quiere ir con 2 o más personas, se le manda a hablar con Pedro por WhatsApp.
 - Ubicación exacta (link de Maps + referencia) que aparece **solo después de confirmar**.
@@ -88,7 +88,7 @@ Datos reales confirmados por Pedro (detalle en `EVENTO.md`):
 
 - Fecha y hora: domingo 1-nov-2026, 22:00 (hora de Bolivia). El cumple es el miércoles 28-oct.
 - Lugar: casa de Pedro. Zona pública: **Barrio Alto Senac**. La ubicación exacta y la referencia son privadas y van detrás del RSVP.
-- Cosas a saber: es con traje · no vengas disfrazado · sin hora de cierre · llega puntual-ish · cualquier duda, con Pedro.
+- Cosas a saber: es con traje · sin hora de cierre · llega puntual-ish · cualquier duda, con Pedro. (dress code quitado de la página a pedido de Pedro, 18-oct)
 - Contacto: WhatsApp de Pedro (link en `EVENTO.md`).
 
 **No existe todavía (no inventar):** fotos de Pedro, logo del evento, lista de invitados, testimonios, line-up, sponsors, cantidad de asistentes, link de la playlist.

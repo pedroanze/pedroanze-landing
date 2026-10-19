@@ -105,42 +105,41 @@ export const event = {
 
 Además, un objeto `copy` con los textos de la página. Usa este **borrador funcional** (la fase 3 puede reescribirlo con el diseño; no inventes datos que no estén en `EVENTO.md`):
 
-| Clave             | Texto                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------ |
-| kicker            | "Pedro cumple 24"                                                                                |
-| title             | "Birthday 24"                                                                                    |
-| when              | "Domingo 1 de noviembre · 22:00"                                                                 |
-| ctaConfirm        | "Confirmo que voy"                                                                               |
-| ctaSeeLocation    | "Ver la ubicación" (cuando ya confirmó)                                                          |
-| countdownFallback | "DOM 01.11 · 22:00"                                                                              |
-| countdownLive     | "Ya empezó. Te estamos esperando"                                                                |
-| countdownOver     | "La fiesta ya fue. Gracias por venir"                                                            |
-| info.date         | "Domingo 1-nov"                                                                                  |
-| info.time         | "22:00, sin hora de cierre"                                                                      |
-| info.place        | "Casa de Pedro, Barrio Alto Senac. La ubicación exacta te llega al confirmar"                    |
-| info.dress        | "Sin dress code. Es el finde de Halloween, pero **no** es de disfraces"                          |
-| traje.title       | "Es con traje"                                                                                   |
-| traje.body        | "Habrá trago, pero trae el tuyo para que dure toda la noche"                                     |
-| notes             | ["Llega puntual-ish", "No vengas disfrazado", "Sin hora de cierre", "Cualquier duda, con Pedro"] |
-| playlist.title    | "Pon tu música"                                                                                  |
-| playlist.body     | "Súmate a la playlist colaborativa y agrega tus temas"                                           |
-| playlist.pending  | "Link pronto"                                                                                    |
-| rsvp.title        | "¿Vas?"                                                                                          |
-| rsvp.name         | "Nombre y apellido"                                                                              |
-| rsvp.plusOne      | "¿Vas con +1?" (Sí / No)                                                                         |
-| rsvp.plusTwo      | "¿Vas con 2 o más? Escríbele a Pedro" → `whatsappPlusTwoUrl`                                     |
-| rsvp.song         | "Tu canción para la noche (opcional)"                                                            |
-| rsvp.submit       | "Confirmar"                                                                                      |
-| rsvp.sending      | "Enviando…"                                                                                      |
-| rsvp.done         | "Estás en la lista, {nombre}"                                                                    |
-| rsvp.mapsCta      | "Abrir en Google Maps"                                                                           |
-| rsvp.change       | "Cambiar mi respuesta"                                                                           |
-| rsvp.changeHint   | "Si confirmas de nuevo con el mismo nombre, se actualiza tu respuesta"                           |
-| rsvp.errorGeneric | "Algo falló. Intenta de nuevo o escríbele a Pedro" → `whatsappQuestionUrl`                       |
-| rsvp.errorName    | "Pon tu nombre (mínimo 2 letras)"                                                                |
-| rsvp.errorPlusOne | "Dinos si vas con +1"                                                                            |
-| rsvp.closed       | "Las confirmaciones ya cerraron"                                                                 |
-| footer            | "Cualquier duda, con Pedro" → `whatsappQuestionUrl`                                              |
+| Clave             | Texto                                                                         |
+| ----------------- | ----------------------------------------------------------------------------- |
+| kicker            | "Pedro cumple 24"                                                             |
+| title             | "Birthday 24"                                                                 |
+| when              | "Domingo 1 de noviembre · 22:00"                                              |
+| ctaConfirm        | "Confirmo que voy"                                                            |
+| ctaSeeLocation    | "Ver la ubicación" (cuando ya confirmó)                                       |
+| countdownFallback | "DOM 01.11 · 22:00"                                                           |
+| countdownLive     | "Ya empezó. Te estamos esperando"                                             |
+| countdownOver     | "La fiesta ya fue. Gracias por venir"                                         |
+| info.date         | "Domingo 1-nov"                                                               |
+| info.time         | "22:00, sin hora de cierre"                                                   |
+| info.place        | "Casa de Pedro, Barrio Alto Senac. La ubicación exacta te llega al confirmar" |
+| traje.title       | "Es con traje"                                                                |
+| traje.body        | "Habrá trago, pero trae el tuyo para que dure toda la noche"                  |
+| notes             | ["Llega puntual-ish", "Sin hora de cierre", "Cualquier duda, con Pedro"]      |
+| playlist.title    | "Pon tu música"                                                               |
+| playlist.body     | "Súmate a la playlist colaborativa y agrega tus temas"                        |
+| playlist.pending  | "Link pronto"                                                                 |
+| rsvp.title        | "¿Vas?"                                                                       |
+| rsvp.name         | "Nombre y apellido"                                                           |
+| rsvp.plusOne      | "¿Vas con +1?" (Sí / No)                                                      |
+| rsvp.plusTwo      | "¿Vas con 2 o más? Escríbele a Pedro" → `whatsappPlusTwoUrl`                  |
+| rsvp.song         | "Tu canción para la noche (opcional)"                                         |
+| rsvp.submit       | "Confirmar"                                                                   |
+| rsvp.sending      | "Enviando…"                                                                   |
+| rsvp.done         | "Estás en la lista, {nombre}"                                                 |
+| rsvp.mapsCta      | "Abrir en Google Maps"                                                        |
+| rsvp.change       | "Cambiar mi respuesta"                                                        |
+| rsvp.changeHint   | "Si confirmas de nuevo con el mismo nombre, se actualiza tu respuesta"        |
+| rsvp.errorGeneric | "Algo falló. Intenta de nuevo o escríbele a Pedro" → `whatsappQuestionUrl`    |
+| rsvp.errorName    | "Pon tu nombre (mínimo 2 letras)"                                             |
+| rsvp.errorPlusOne | "Dinos si vas con +1"                                                         |
+| rsvp.closed       | "Las confirmaciones ya cerraron"                                              |
+| footer            | "Cualquier duda, con Pedro" → `whatsappQuestionUrl`                           |
 
 ### `lib/venue.server.ts`
 
@@ -319,17 +318,17 @@ Es un documento HTML **propio**. **No** usa `Layout.astro`, `SEO.astro`, `global
 
 **`<body>`:** una sola columna, mobile-first. Secciones en este orden, con `id` y `data-section` **estables** para que la fase 3 diseñe encima sin tocar la lógica:
 
-| #   | `id` / `data-section` | Contenido                                                                                                                              |
-| --- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `hero`                | kicker, título "Birthday 24", fecha y hora, CTA `<a href="#rsvp" data-cta>`. Si hay un RSVP guardado, el CTA cambia a `ctaSeeLocation` |
-| 2   | `countdown`           | `<Countdown />`                                                                                                                        |
-| 3   | `info`                | Lista de definiciones (`<dl>`): fecha, hora, lugar (zona + "la ubicación exacta te llega al confirmar"), dress code                    |
-| 4   | `traje`               | "Es con traje" + explicación                                                                                                           |
-| 5   | `notes`               | `<ul>` de cosas a saber; "Cualquier duda, con Pedro" enlaza a `whatsappQuestionUrl`                                                    |
-| 6   | `playlist`            | Si hay `playlistUrl`: un link-botón (`target="_blank" rel="noopener"`). Si es `null`: el texto `playlist.pending`                      |
-| 7   | `rsvp`                | `<Rsvp />`                                                                                                                             |
-| 8   | `dynamic`             | Se renderiza **solo** si `event.dynamic` no es `null`                                                                                  |
-| 9   | `footer`              | Una línea: "Cualquier duda, con Pedro". **Sin** links al sitio profesional                                                             |
+| #   | `id` / `data-section` | Contenido                                                                                                                                                           |
+| --- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `hero`                | kicker, título "Birthday 24", fecha y hora, CTA `<a href="#rsvp" data-cta>`. Si hay un RSVP guardado, el CTA cambia a `ctaSeeLocation`                              |
+| 2   | `countdown`           | `<Countdown />`                                                                                                                                                     |
+| 3   | `info`                | Lista de definiciones (`<dl>`): fecha, hora, lugar (zona + "la ubicación exacta te llega al confirmar") (dress code quitado de la página a pedido de Pedro, 18-oct) |
+| 4   | `traje`               | "Es con traje" + explicación                                                                                                                                        |
+| 5   | `notes`               | `<ul>` de cosas a saber; "Cualquier duda, con Pedro" enlaza a `whatsappQuestionUrl`                                                                                 |
+| 6   | `playlist`            | Si hay `playlistUrl`: un link-botón (`target="_blank" rel="noopener"`). Si es `null`: el texto `playlist.pending`                                                   |
+| 7   | `rsvp`                | `<Rsvp />`                                                                                                                                                          |
+| 8   | `dynamic`             | Se renderiza **solo** si `event.dynamic` no es `null`                                                                                                               |
+| 9   | `footer`              | Una línea: "Cualquier duda, con Pedro". **Sin** links al sitio profesional                                                                                          |
 
 ### `components/Countdown.astro`
 
