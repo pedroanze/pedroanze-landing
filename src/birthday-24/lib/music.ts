@@ -1,28 +1,39 @@
 // Música de fondo de /birthday-24/. Un solo <audio> (en Music.astro), un solo
-// AudioContext y un AnalyserNode. Lo usan Intro.astro (ENTRAR arranca la música),
-// Music.astro (botón, pausa al ocultar la pestaña) y Sea.astro (ritmo del canvas).
+// AudioContext y un AnalyserNode. Lo usan Intro.astro (ENTRAR arranca la música y el
+// opening late con ella), Music.astro (botón, pausa al ocultar) y Sea.astro (ritmo del canvas).
 // Estado a nivel de módulo. No hay persistencia: cada visita empieza en el splash.
 
 // ---- Constantes de sensibilidad (afinar aquí) -------------------------------
-const FFT_SIZE = 256; // 128 bins; con 44.1-48 kHz cada bin mide ~180 Hz
-const SMOOTHING = 0.4; // suavizado interno del AnalyserNode (menor = responde antes)
+const FFT_SIZE = 2048; // 1024 bins; con 48 kHz cada bin mide ~23 Hz (los rangos se calculan con sampleRate)
+const SMOOTHING = 0.3; // suavizado interno del AnalyserNode (menor = responde antes)
 // Ventana de dB del analizador. Por defecto (-100..-30) los graves de una canción
 // fuerte saturan en 255 y no queda margen para notar los golpes.
 const ANALYSER_MIN_DB = -75;
 const ANALYSER_MAX_DB = -10;
-const BASS_BINS = 6; // bins 0-5: graves (< ~1 kHz)
-const MID_BIN_START = 6; // bins 6-29: medios (~1-5 kHz): voces, sintes, charles
-const MID_BIN_END = 30;
+// Bandas en Hz. Cada una se convierte a bins con el sampleRate real del contexto.
+const KICK_LOW_HZ = 40; // bombo: SOLO esta banda decide los golpes
+const KICK_HIGH_HZ = 120;
+const BASS_LOW_HZ = 40; // graves: amplitud de las ondas y tamaño de las partículas
+const BASS_HIGH_HZ = 250;
+const MID_LOW_HZ = 1000; // medios: voces, sintes, charles
+const MID_HIGH_HZ = 5500;
+const KICK_ATTACK_MS = 10; // el bombo sube en el mismo frame en que llega
+const KICK_RELEASE_MS = 60;
 const BASS_ATTACK_MS = 25; // la energía sube casi al instante con cada golpe
 const BASS_RELEASE_MS = 120; // y vuelve al reposo en ~0,3 s, sin parpadear
 const MID_ATTACK_MS = 40;
 const MID_RELEASE_MS = 160;
 const AGC_DECAY_MS = 3000; // el "máximo reciente" de cada banda baja con esta constante
 const AGC_MIN_PEAK = 0.12; // por debajo de esto no se amplifica el ruido de fondo
-const KICK_FLOOR_MS = 500; // promedio lento de graves: la referencia del golpe
-const KICK_MARGIN = 0.07; // cuánto debe superar ese promedio (escala 0-1, normalizada)
-const KICK_MIN_LEVEL = 0.25; // y además estar por encima de este nivel absoluto
-const KICK_COOLDOWN_MS = 170; // tiempo mínimo entre dos golpes
+// Onset del bombo: la energía de la banda kick sube por encima de su promedio de corto plazo.
+const KICK_AVG_MS = 120; // promedio de corto plazo de la banda kick (la referencia del golpe)
+const KICK_MARGIN = 0.15; // cuánto debe superar ese promedio (escala 0-1, normalizada)
+const KICK_FLUX_MIN = 0.05; // y subir al menos esto frame a frame (flujo positivo)
+const KICK_MIN_LEVEL = 0.3; // y estar por encima de este nivel absoluto
+// Histéresis: tras un golpe, el bombo solo vuelve a contar si la energía baja al
+// KICK_REARM_FRACTION del margen. El cooldown evita dobles disparos con el mismo golpe.
+const KICK_REARM_FRACTION = 0.5;
+const KICK_COOLDOWN_MS = 160;
 const CONTRAST_KNEE = 0.45; // por debajo de esta fracción la banda queda en reposo (0 = sin recorte)
 const KICK_PULSE_MS = 110; // el pulso del golpe decae a ~10% en ~250 ms
 // -----------------------------------------------------------------------------
@@ -39,10 +50,22 @@ let ctx: AudioContext | null = null;
 let analyser: AnalyserNode | null = null;
 let freqData: Uint8Array<ArrayBuffer> | null = null;
 
+interface BinRange {
+  from: number; // primer bin (incluido)
+  to: number; // último bin (excluido)
+}
+
+// Rangos de bins de cada banda, calculados al crear el grafo con el sampleRate real
+let bands: Record<"kick" | "bass" | "mid", BinRange> = {
+  kick: { from: 0, to: 1 },
+  bass: { from: 0, to: 1 },
+  mid: { from: 1, to: 2 },
+};
+
 export interface Rhythm {
-  bass: number; // 0..1, energía de graves normalizada y suavizada
-  mid: number; // 0..1, energía de medios normalizada y suavizada
-  pulse: number; // 1 en el golpe, decae a 0
+  bass: number; // 0..1, energía de graves (40-250 Hz) normalizada y suavizada
+  mid: number; // 0..1, energía de medios (1-5,5 kHz) normalizada y suavizada
+  pulse: number; // 1 en el golpe del bombo, decae a 0
   kick: boolean; // true solo en el frame del golpe
 }
 
@@ -52,16 +75,18 @@ interface BandState {
 }
 
 const rhythmState = {
+  kick: { peak: 0, smooth: 0 } as BandState,
   bass: { peak: 0, smooth: 0 } as BandState,
   mid: { peak: 0, smooth: 0 } as BandState,
-  floor: 0, // promedio lento de graves normalizadas
+  kickAvg: 0, // promedio de corto plazo de la banda kick (referencia del onset)
+  prevKick: 0, // energía del bombo en el frame anterior (flujo)
   pulse: 0,
   lastKickAt: -Infinity,
-  armed: true, // histéresis: un golpe solo cuenta si antes la energía volvió al promedio
+  armed: true, // histéresis: un golpe solo cuenta si antes la energía volvió a bajar
   out: { bass: 0, mid: 0, pulse: 0, kick: false } as Rhythm,
   lastNow: null as number | null,
   kicks: 0,
-  bassNorm: 0,
+  kickRaw: 0,
   bassRaw: 0,
   midRaw: 0,
 };
@@ -96,6 +121,18 @@ export function pauseMusic(): void {
   getMusicEl()?.pause();
 }
 
+// Bins que cubren [lowHz, highHz] con la resolución del analizador
+function binRange(
+  lowHz: number,
+  highHz: number,
+  binHz: number,
+  binCount: number,
+): BinRange {
+  const from = Math.min(binCount - 1, Math.max(0, Math.floor(lowHz / binHz)));
+  const to = Math.min(binCount, Math.max(from + 1, Math.ceil(highHz / binHz)));
+  return { from, to };
+}
+
 // Crea el grafo Web Audio una sola vez. Llamar solo desde un gesto del usuario
 // (un AudioContext creado fuera de gesto arranca suspendido y silenciaría el audio).
 export function ensureAudioGraph(): void {
@@ -122,6 +159,13 @@ export function ensureAudioGraph(): void {
       source.connect(gain);
       gain.connect(ctx.destination);
       freqData = new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount));
+      const binHz = ctx.sampleRate / analyser.fftSize;
+      const n = analyser.frequencyBinCount;
+      bands = {
+        kick: binRange(KICK_LOW_HZ, KICK_HIGH_HZ, binHz, n),
+        bass: binRange(BASS_LOW_HZ, BASS_HIGH_HZ, binHz, n),
+        mid: binRange(MID_LOW_HZ, MID_HIGH_HZ, binHz, n),
+      };
       el.volume = 1; // el GainNode ya controla el nivel; evita multiplicar
     }
     if (ctx.state === "suspended") {
@@ -138,10 +182,10 @@ function step(dtMs: number, tauMs: number): number {
   return 1 - Math.exp(-dtMs / tauMs);
 }
 
-function bandAverage(data: Uint8Array, from: number, to: number): number {
+function bandAverage(data: Uint8Array, range: BinRange): number {
   let sum = 0;
-  for (let i = from; i < to; i++) sum += data[i] ?? 0;
-  return sum / ((to - from) * 255);
+  for (let i = range.from; i < range.to; i++) sum += data[i] ?? 0;
+  return sum / ((range.to - range.from) * 255);
 }
 
 // AGC simple: divide por el máximo reciente de la banda (con caída lenta), así
@@ -167,39 +211,49 @@ function contrast(v: number): number {
   return Math.max(0, (v - CONTRAST_KNEE) / (1 - CONTRAST_KNEE));
 }
 
-// Lee graves y medios de este frame y detecta golpes. Llamar una vez por frame,
-// solo si el usuario no pidió movimiento reducido.
+// Lee bombo, graves y medios de este frame y detecta golpes. Llamar una vez por frame
+// (varios llamadores en el mismo frame reciben la misma muestra), solo si el usuario
+// no pidió movimiento reducido.
 export function sampleRhythm(now: number): Rhythm {
   const s = rhythmState;
+  if (s.lastNow === now) return s.out;
   const dt =
     s.lastNow === null ? 16 : Math.min(100, Math.max(0, now - s.lastNow));
   s.lastNow = now;
 
+  let kickRaw = 0;
   let bassRaw = 0;
   let midRaw = 0;
   if (analyser && freqData && isPlaying()) {
     analyser.getByteFrequencyData(freqData);
-    bassRaw = bandAverage(freqData, 0, BASS_BINS);
-    midRaw = bandAverage(freqData, MID_BIN_START, MID_BIN_END);
+    kickRaw = bandAverage(freqData, bands.kick);
+    bassRaw = bandAverage(freqData, bands.bass);
+    midRaw = bandAverage(freqData, bands.mid);
   }
 
+  const kickNorm = normalize(s.kick, kickRaw, dt);
   const bassNorm = normalize(s.bass, bassRaw, dt);
   const midNorm = normalize(s.mid, midRaw, dt);
+  smoothBand(s.kick, kickNorm, dt, KICK_ATTACK_MS, KICK_RELEASE_MS);
   smoothBand(s.bass, bassNorm, dt, BASS_ATTACK_MS, BASS_RELEASE_MS);
   smoothBand(s.mid, midNorm, dt, MID_ATTACK_MS, MID_RELEASE_MS);
 
-  // Golpe: la banda suavizada sube por encima del promedio lento, con nivel
-  // mínimo, cooldown y re-armado. La comparación usa el promedio de los frames
-  // anteriores (antes de actualizarlo). Suavizar evita contar el ruido frame a frame.
-  const level = s.bass.smooth;
-  if (level - s.floor < KICK_MARGIN / 2) s.armed = true;
+  // Onset del bombo: solo la banda kick. Cuenta si sube por encima de su promedio de
+  // corto plazo, sube de golpe frame a frame y supera un nivel mínimo, con histéresis
+  // y cooldown. El promedio se actualiza después de medir (usa los frames anteriores).
+  const level = s.kick.smooth;
+  const rise = level - s.kickAvg;
+  const flux = level - s.prevKick;
+  if (rise < KICK_MARGIN * KICK_REARM_FRACTION) s.armed = true;
   const isKick =
     s.armed &&
-    level - s.floor > KICK_MARGIN &&
+    rise > KICK_MARGIN &&
+    flux > KICK_FLUX_MIN &&
     level > KICK_MIN_LEVEL &&
     now - s.lastKickAt > KICK_COOLDOWN_MS;
-  s.floor += (level - s.floor) * step(dt, KICK_FLOOR_MS);
-  s.bassNorm = bassNorm;
+  s.kickAvg += (level - s.kickAvg) * step(dt, KICK_AVG_MS);
+  s.prevKick = level;
+  s.kickRaw = kickRaw;
   s.bassRaw = bassRaw;
   s.midRaw = midRaw;
 
@@ -225,14 +279,16 @@ export function sampleRhythm(now: number): Rhythm {
 export function rhythmDebug() {
   const s = rhythmState;
   return {
+    kick: s.kick.smooth,
+    kickAvg: s.kickAvg,
+    kickRaw: s.kickRaw,
     bass: s.bass.smooth,
     mid: s.mid.smooth,
     bassRaw: s.bassRaw,
     midRaw: s.midRaw,
-    bassNorm: s.bassNorm,
-    floor: s.floor,
     pulse: s.pulse,
     kicks: s.kicks,
     out: s.out,
+    bands,
   };
 }

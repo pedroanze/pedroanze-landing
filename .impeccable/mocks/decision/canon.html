@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Flyer de club · boceto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0a0a0a; --acid:#c6ff00; --white:#f2f2f2; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { width:390px; height:844px; overflow:hidden; }
+  body { background:var(--ink); color:var(--white); font-family:"Barlow Condensed", sans-serif; position:relative; }
+  .marquee { background:var(--acid); color:var(--ink); white-space:nowrap; overflow:hidden; padding:9px 0;
+             font-family:"Big Shoulders Display"; font-weight:900; font-size:20px; letter-spacing:.04em; }
+  .kicker { margin:34px 18px 0; font-size:18px; letter-spacing:.3em; }
+  .big { margin:6px 12px 0; font-family:"Big Shoulders Display"; font-weight:900; font-size:118px; line-height:.82; letter-spacing:-.01em; text-transform:uppercase; }
+  .big .n { display:block; font-size:300px; line-height:.78; color:var(--acid); }
+  .meta { margin:18px 18px 0; display:flex; justify-content:space-between; border-top:2px solid var(--white); padding-top:10px;
+          font-family:"Big Shoulders Display"; font-weight:800; font-size:22px; letter-spacing:.04em; }
+  .count { margin:16px 18px 0; font-family:"Big Shoulders Display"; font-weight:800; font-size:40px; letter-spacing:.06em; color:var(--acid); }
+  .cta { position:absolute; left:18px; right:18px; bottom:28px; height:62px; background:var(--acid); color:var(--ink);
+         display:flex; align-items:center; justify-content:space-between; padding:0 20px;
+         font-family:"Big Shoulders Display"; font-weight:900; font-size:30px; letter-spacing:.04em; }
+</style>
+</head>
+<body>
+  <div class="marquee">BIRTHDAY 24 ✱ DOM 01.11 ✱ 21:00 ✱ ES CON TRAJE ✱ BIRTHDAY 24 ✱</div>
+  <p class="kicker">PEDRO CUMPLE</p>
+  <h1 class="big">BIRTHDAY<span class="n">24</span></h1>
+  <div class="meta"><span>DOM 01.11</span><span>21:00</span><span>ALTO SENAC</span></div>
+  <p class="count">14D 05H 35M 12S</p>
+  <div class="cta">ME APUNTO <span>→</span></div>
+</body>
+</html>

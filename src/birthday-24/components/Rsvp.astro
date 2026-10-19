@@ -190,6 +190,11 @@ import { event, copy } from "@/birthday-24/lib/content";
 
 <script>
   import { event, copy } from "@/birthday-24/lib/content";
+  import {
+    CONFIRM_EVENT,
+    CONFIRM_FLASH_DELAY_MS,
+    type ConfirmRoute,
+  } from "@/birthday-24/lib/confirm";
 
   interface SavedRsvp {
     v: 1;
@@ -254,8 +259,33 @@ import { event, copy } from "@/birthday-24/lib/content";
       doneContainer.querySelector<HTMLAnchorElement>("[data-maps]");
     const changeBtn =
       doneContainer.querySelector<HTMLButtonElement>("[data-rsvp-change]");
+    const venueBox =
+      doneContainer.querySelector<HTMLDivElement>(".b24-venue-box");
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     let currentSaved: SavedRsvp | null = null;
+
+    // Centro de un elemento en coordenadas de viewport
+    function centerOf(el: HTMLElement) {
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+
+    // Flash verde de la tarjeta de ubicación cuando llega el enjambre
+    // (con movimiento reducido, al instante: solo el fundido corto del glow)
+    window.addEventListener(CONFIRM_EVENT, () => {
+      if (!venueBox) return;
+      window.setTimeout(
+        () => {
+          venueBox.classList.remove("is-flash");
+          void venueBox.offsetWidth; // reinicia la animación si se confirma otra vez
+          venueBox.classList.add("is-flash");
+        },
+        reducedMotion ? 0 : CONFIRM_FLASH_DELAY_MS,
+      );
+    });
 
     // Toggle chip "+ tu canción"
     songToggle?.addEventListener("click", () => {
@@ -300,6 +330,8 @@ import { event, copy } from "@/birthday-24/lib/content";
     }
 
     function showDoneState(saved: SavedRsvp, isUserAction = false) {
+      // Origen del enjambre: centro del botón Confirmar, medido antes de ocultar el formulario
+      const origin = isUserAction && submitBtn ? centerOf(submitBtn) : null;
       currentSaved = saved;
       form.hidden = true;
       clearStatus();
@@ -332,13 +364,18 @@ import { event, copy } from "@/birthday-24/lib/content";
         heroCta.textContent = copy.ctaSeeLocation;
       }
 
-      if (isUserAction) {
+      // Destino: centro de la tarjeta de ubicación, medido ya mostrada. Solo al confirmar
+      // (no al cargar una visita repetida).
+      if (origin && venueBox) {
+        const dest = centerOf(venueBox);
+        const route: ConfirmRoute = {
+          fromX: origin.x,
+          fromY: origin.y,
+          toX: dest.x,
+          toY: dest.y,
+        };
         window.dispatchEvent(
-          new CustomEvent("birthday24:reveal", { detail: saved }),
-        );
-      } else {
-        window.dispatchEvent(
-          new CustomEvent("birthday24:mapped", { detail: saved }),
+          new CustomEvent<ConfirmRoute>(CONFIRM_EVENT, { detail: route }),
         );
       }
     }

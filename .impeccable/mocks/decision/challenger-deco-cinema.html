@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Lobby de cine déco · boceto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Poiret+One&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root { --ebony:#120d0b; --brass:#c9a24a; --champ:#e8d5a6; --velvet:#9e1b2c; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { width:390px; height:844px; overflow:hidden; }
+  body { background:var(--ebony); color:var(--champ); font-family:"Barlow Condensed", sans-serif; text-align:center; position:relative; }
+  .marquee { margin:30px 22px 0; padding:14px; border:2px solid var(--brass); }
+  .marquee .tier { border:2px solid var(--brass); padding:12px; }
+  .marquee .tier .tier { padding:22px 10px 26px; }
+  .estreno { font-family:"Poiret One"; font-size:20px; letter-spacing:.5em; color:var(--brass); }
+  .title { font-family:"Limelight"; font-size:56px; line-height:1; color:var(--brass); margin-top:10px; letter-spacing:.04em; }
+  .age { font-family:"Limelight"; font-size:150px; line-height:.85; color:var(--champ); }
+  .func { margin-top:8px; font-family:"Poiret One"; font-weight:400; font-size:19px; letter-spacing:.18em; }
+  .steps { margin:0 auto; width:200px; height:16px; background:
+      linear-gradient(var(--brass),var(--brass)) center 0/200px 2px no-repeat,
+      linear-gradient(var(--brass),var(--brass)) center 7px/150px 2px no-repeat,
+      linear-gradient(var(--brass),var(--brass)) center 14px/100px 2px no-repeat; }
+  .tiles { margin:22px 34px 0; display:flex; gap:8px; }
+  .tiles span { flex:1; border:1.5px solid var(--brass); padding:8px 0; font-size:12px; letter-spacing:.2em; color:var(--brass); }
+  .tiles b { display:block; font-family:"Limelight"; font-weight:400; font-size:30px; color:var(--champ); letter-spacing:0; }
+  .rope { position:absolute; left:24px; right:24px; bottom:46px; height:120px; }
+  .post { position:absolute; bottom:0; width:16px; height:96px; background:linear-gradient(90deg,#8a6a26,var(--brass),#8a6a26); border-radius:8px 8px 2px 2px; }
+  .post::before { content:""; position:absolute; top:-12px; left:-5px; width:26px; height:26px; border-radius:50%; background:var(--brass); }
+  .post.l { left:0; } .post.r { right:0; }
+  .cord { position:absolute; left:12px; right:12px; top:4px; height:62px; border:9px solid var(--velvet); border-top:none; border-radius:0 0 50% 50% / 0 0 100% 100%; }
+  .cta { position:absolute; left:50%; top:46px; transform:translateX(-50%); padding:10px 22px; background:var(--velvet); border:1.5px solid var(--brass);
+         font-family:"Limelight"; font-size:20px; color:var(--champ); letter-spacing:.08em; white-space:nowrap; }
+</style>
+</head>
+<body>
+  <section class="marquee"><div class="tier"><div class="tier">
+    <p class="estreno">ESTRENO</p>
+    <h1 class="title">BIRTHDAY</h1>
+    <p class="age">24</p>
+    <div class="steps"></div>
+    <p class="func">PRÓXIMA FUNCIÓN<br>DOM 01.11 · 21:00</p>
+  </div></div></section>
+  <div class="tiles"><span><b>14</b>DÍAS</span><span><b>05</b>HRS</span><span><b>35</b>MIN</span></div>
+  <div class="rope"><div class="post l"></div><div class="post r"></div><div class="cord"></div><div class="cta">PASAR · CONFIRMAR</div></div>
+</body>
+</html>

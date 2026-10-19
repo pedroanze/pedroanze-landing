@@ -84,14 +84,14 @@ El entorno operativo principal es el navegador in-app de WhatsApp e Instagram en
 - Tipografía Unbounded 900 en mayúsculas para el título y los CTA; Archivo 500-700 para cuerpo y etiquetas.
 - Hero con "BIRTHDAY" pesado sobre un "24" gigante en verde neón con glow. Alineado a la izquierda, como flyer.
 - El RSVP es un form normal dentro de la página, en su propia sección `#rsvp`. El CTA del hero baja hasta ahí con scroll suave.
-- Canvas de partículas neón de fondo: las estelas del dedo son lima y verde neón; al confirmar, convergen hacia el punto de la zona (Alto Senac) y lo dejan marcado en lima.
+- Canvas de partículas neón de fondo: las estelas del dedo son lima y verde neón; al confirmar, un enjambre verde viaja del botón Confirmar a la tarjeta de ubicación.
 
 ## Colors
 
 ### Primary
 
 - **Neon Green** (`#39FF14`): El color dominante. Título "24", CTA principal, título del RSVP, etiqueta "traje", tags de sección y el relleno de la tarjeta "Es con traje".
-- **Acid Lime** (`#C6FF00`): El choque. Etiqueta de kicker, dígitos del countdown, datos de la fila "dt", el botón de mapas, enlaces, la sombra dura de los CTA y el waypoint del canvas.
+- **Acid Lime** (`#C6FF00`): El choque. Etiqueta de kicker, dígitos del countdown, datos de la fila "dt", el botón de mapas, enlaces, la sombra dura de los CTA y el flash de la tarjeta de ubicación.
 
 ### Secondary
 
@@ -229,20 +229,20 @@ La profundidad es de flyer: bloques duros con sombra desplazada, sin desenfoque.
 - Splash (`components/Intro.astro`) en cada visita, salvo con `?nointro` (para pruebas y capturas). Overlay a pantalla completa con fondo `rgba(4, 10, 6, 0.9)` sobre el canvas. Arriba, "PEDRO CUMPLE" en lima; al centro, "BIRTHDAY" y un "24" en verde neón con glow (mismas medidas que el hero); abajo, **ENTRAR** (el mismo bloque y glow que el CTA del hero, con el ícono de sonido) y "entrar sin música" como link de texto.
 - Oculto por defecto (`hidden`): sin JS la página se ve completa. Solo el script lo abre, así que si el JS falla no queda ninguna pantalla que bloquee.
 - Accesibilidad: `role="dialog"`, `aria-modal="true"`, `aria-labelledby` apunta al título. Foco inicial en ENTRAR; Tab cicla entre los dos botones; Enter y Espacio funcionan por ser botones nativos. Mientras está abierto, el resto de la página queda `inert` y el body no hace scroll.
+- Opening (solo con ENTRAR, `INTRO_OPENING_MS` = 3 s): el splash sigue abierto con la música; los botones se desvanecen (200 ms), "BIRTHDAY" y el "24" laten con los graves y el golpe del bombo (escala y glow), y el glow sube poco a poco. El foco pasa al diálogo (`aria-busy`) y Tab no hace nada. "Entrar sin música" no tiene opening.
 - Salida (~680 ms): el "24" crece y se funde en un flash verde neón; el resto del splash se desvanece. Sin anillos ni círculos.
 - Entrada del hero en cascada (~1,4 s en total): el kicker desliza desde la izquierda; "BIRTHDAY" cae con desaceleración; el "24" escala desde la mitad con un golpe de glow; la línea de fecha aparece; las cuatro cajas del countdown suben una tras otra; el CTA sube al final. A los ~260 ms, el canvas hace un burst radial de partículas desde el centro (`birthday24:intro`), que decae.
 - Easing `cubic-bezier(0.16, 1, 0.3, 1)` (ease-out-expo): sin rebote; el impacto viene del golpe de escala y glow del "24" y del stagger. Solo `transform` y `opacity`, salvo el glow del "24", que es un golpe puntual.
 - Estados en `<html>`: `b24-intro-on` (splash abierto, el `<main>` queda oculto) y `b24-intro-enter` (dispara la cascada). Sin JS o con `?nointro` no se pone ninguna clase y la página se ve directa.
-- `prefers-reduced-motion`: sin desplazamientos ni rebotes; solo fundidos cortos del splash y del contenido; sin burst del canvas.
+- `prefers-reduced-motion`: sin desplazamientos ni rebotes; solo fundidos cortos del splash y del contenido; sin burst del canvas. Con música, el opening espera los 3 s sin latido.
 
 ### Signature Component: Canvas de partículas neón
 
 - **Canvas 2D fijo de fondo** (`position: fixed`, `pointer-events: none`, `z-index: 0`). Junto con el botón de música, es el único elemento fijo de la página, y no captura toques.
 - Partículas ambientales verde neón (dominante), violeta y lima (1 de cada 5). Mezcla `lighter`.
 - Estela táctil: verde neón, verde claro (neon-glow) y lima.
-- Convergencia al confirmar (`birthday24:reveal`): 60 a 90 partículas verde neón, lima y violeta siguen un arco hasta el waypoint de Alto Senac, con un pulso radar lima. En visitas repetidas, la ruta y el waypoint aparecen de inmediato.
+- Enjambre al confirmar (`birthday24:confirmed`, con origen y destino en px de viewport): 60 a 90 partículas verde neón y lima siguen una curva bezier del botón Confirmar a la tarjeta de ubicación en 0,9 a 1,2 s, y se apagan al llegar. Al llegar, la tarjeta hace un flash de glow verde (600 ms). Sin waypoint, etiqueta ni línea fija: nada queda dibujado tras confirmar. Con movimiento reducido: sin enjambre, solo el fundido del glow.
 - Corrientes: líneas de 1 px verde neón y violeta a baja opacidad.
-- Sin coordenadas ni datos inventados en el canvas. La etiqueta es solo "ALTO SENAC".
 
 ## Do's and Don'ts
 

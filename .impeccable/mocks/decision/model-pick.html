@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Línea 24 · boceto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --body:#1d4fb8; --board:#fbfbf7; --red:#e02a1f; --yellow:#ffcf1a; --ink:#111; --green:#1f9d4c; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { width:390px; height:844px; overflow:hidden; }
+  body { background:var(--body); font-family:"Barlow Condensed", sans-serif; color:var(--ink); position:relative; }
+  .fringe { height:34px; background:
+      repeating-linear-gradient(90deg, var(--red) 0 8px, var(--yellow) 8px 16px, var(--green) 16px 24px);
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+    mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); }
+  .fringe-bar { height:10px; background:var(--red); }
+  .board {
+    margin:26px 18px 0; padding:20px 18px 22px; background:var(--board);
+    border:4px solid var(--ink); border-radius:14px; transform:rotate(-1.6deg);
+    box-shadow: 6px 8px 0 rgba(0,0,0,.28); text-align:center;
+  }
+  .linea { font-family:"Bungee"; font-size:30px; color:var(--red); letter-spacing:.06em; }
+  .num { font-family:"Bungee Shade"; font-size:168px; line-height:.86; color:var(--red); margin-top:2px; }
+  .route { margin-top:10px; font-family:"Bungee"; font-size:17px; line-height:1.25; color:var(--body); }
+  .route em { font-style:normal; color:var(--ink); }
+  .sale { margin:14px -18px 0; padding:10px 0; background:var(--yellow); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink);
+          font-family:"Bungee"; font-size:20px; letter-spacing:.02em; }
+  .sticker { position:absolute; right:14px; top:300px; width:92px; height:92px; border-radius:50%; background:var(--yellow);
+             border:3px solid var(--ink); display:grid; place-items:center; text-align:center; transform:rotate(12deg);
+             font-family:"Bungee"; font-size:13px; line-height:1.05; }
+  .stripes { margin-top:30px; height:44px; background:
+      linear-gradient(var(--board) 0 10px, var(--red) 10px 22px, var(--yellow) 22px 32px, var(--board) 32px 44px); }
+  .countdown { margin:18px 18px 0; display:flex; justify-content:space-between; font-family:"Bungee"; color:var(--board); font-size:15px; }
+  .countdown b { display:block; font-size:30px; color:var(--yellow); }
+  .cta { position:absolute; left:18px; right:18px; bottom:28px; height:64px; background:var(--yellow);
+         border:4px solid var(--ink); border-radius:12px; display:flex; align-items:center; justify-content:space-between; padding:0 20px;
+         font-family:"Bungee"; font-size:26px; box-shadow: 0 6px 0 var(--ink); }
+  .cta small { font-family:"Barlow Condensed"; font-weight:800; font-size:13px; letter-spacing:.08em; text-align:right; line-height:1.1; }
+</style>
+</head>
+<body>
+  <div class="fringe-bar"></div>
+  <div class="fringe"></div>
+  <section class="board">
+    <p class="linea">LÍNEA</p>
+    <p class="num">24</p>
+    <p class="route">CENTRO <em>→</em> ALTO SENAC <em>→</em><br>CASA DE PEDRO</p>
+    <p class="sale">SALE DOM 01.11 · 21:00</p>
+  </section>
+  <div class="sticker">ES CON<br>TRAJE</div>
+  <div class="stripes"></div>
+  <div class="countdown"><span><b>14</b>DÍAS</span><span><b>05</b>HRS</span><span><b>35</b>MIN</span><span><b>12</b>SEG</span></div>
+  <div class="cta">ME SUBO <small>TU PARADA SE<br>REVELA AL CONFIRMAR</small></div>
+</body>
+</html>

@@ -1030,6 +1030,44 @@ body.b24-body {
   border: 2px solid var(--color-b24-lime);
 }
 
+/* Flash verde al llegar el enjambre de confirmación (Rsvp.astro añade is-flash) */
+.b24-venue-box.is-flash {
+  animation: b24-venue-flash 600ms ease-out;
+}
+
+@keyframes b24-venue-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(57, 255, 20, 0);
+  }
+  15% {
+    box-shadow:
+      0 0 22px 6px rgba(57, 255, 20, 0.85),
+      0 0 56px 14px rgba(57, 255, 20, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(57, 255, 20, 0);
+  }
+}
+
+@keyframes b24-venue-glow-soft {
+  0% {
+    box-shadow: 0 0 0 0 rgba(57, 255, 20, 0);
+  }
+  30% {
+    box-shadow: 0 0 14px 2px rgba(57, 255, 20, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(57, 255, 20, 0);
+  }
+}
+
+/* Movimiento reducido: sin enjambre; solo un fundido corto del glow (gana a la regla global) */
+@media (prefers-reduced-motion: reduce) {
+  .b24-venue-box.is-flash {
+    animation: b24-venue-glow-soft 400ms ease-out !important;
+  }
+}
+
 .b24-venue-row {
   display: flex;
   flex-direction: column;

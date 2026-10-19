@@ -1,8 +1,9 @@
 ---
 // Intro.astro — Splash de entrada. Se muestra en cada visita (salvo ?nointro).
 // Va oculto (hidden) y solo el script lo abre: si el JS falla, la página se ve completa.
-// ENTRAR arranca la música (dentro del gesto del usuario) y lanza la salida del splash
-// y la entrada de la página (animaciones en birthday-24.css, sección ENTRADA).
+// ENTRAR arranca la música (dentro del gesto del usuario) y abre el "opening": el splash
+// sigue INTRO_OPENING_MS con BIRTHDAY y el 24 latiendo con la música. Después lanza la
+// salida del splash y la entrada de la página (animaciones en birthday-24.css, sección ENTRADA).
 import { copy } from "@/birthday-24/lib/content";
 ---
 
@@ -12,6 +13,7 @@ import { copy } from "@/birthday-24/lib/content";
   role="dialog"
   aria-modal="true"
   aria-labelledby="b24-intro-title"
+  tabindex="-1"
   hidden
 >
   <p class="b24-intro-kicker">{copy.kicker}</p>
@@ -47,12 +49,21 @@ import { copy } from "@/birthday-24/lib/content";
 </div>
 
 <script>
-  import { ensureAudioGraph, playMusic } from "@/birthday-24/lib/music";
+  import {
+    ensureAudioGraph,
+    playMusic,
+    sampleRhythm,
+  } from "@/birthday-24/lib/music";
 
   // Red de seguridad si animationend no llega (p. ej. animaciones desactivadas)
   const LEAVE_FALLBACK_MS = 900;
   // El burst de partículas sale cuando el flash está en su punto
   const BURST_DELAY_MS = 260;
+  // Opening: el splash sigue abierto este tiempo tras ENTRAR, con la música sonando.
+  // Afinar con el drop de la canción; la salida empieza al cumplirse.
+  const INTRO_OPENING_MS = 3000;
+  // Si el bucle de frames no cierra el opening (p. ej. pestaña oculta), un timer lo cierra
+  const OPENING_FALLBACK_MS = 400;
 
   function initIntro() {
     const intro = document.getElementById("b24-intro");
@@ -62,7 +73,8 @@ import { copy } from "@/birthday-24/lib/content";
     const skipBtn = document.getElementById(
       "b24-intro-skip",
     ) as HTMLButtonElement | null;
-    if (!intro || !enterBtn || !skipBtn) return;
+    const actions = intro?.querySelector<HTMLElement>(".b24-intro-actions");
+    if (!intro || !enterBtn || !skipBtn || !actions) return;
     // Señal para el failsafe del <head> (Page.astro): el módulo sí arrancó
     document.documentElement.dataset.b24Intro = "ready";
 
@@ -71,8 +83,18 @@ import { copy } from "@/birthday-24/lib/content";
 
     const root = document.documentElement;
     const body = document.body;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    // ENTRAR o "entrar sin música" pulsado: el splash ya no admite más gestos
     let leaving = false;
+    let leaveStarted = false;
     let closed = false;
+    // Opening (solo con música): el splash sigue abierto INTRO_OPENING_MS
+    let opening = false;
+    let openingStart = 0;
+    let openingRaf = 0;
+    let openingTimer = 0;
 
     // Mientras el splash está abierto, el resto de la página queda inert
     const locked: Element[] = [];
@@ -96,28 +118,41 @@ import { copy } from "@/birthday-24/lib/content";
       enterBtn.focus({ preventScroll: true });
     };
 
+    // Durante el opening, Tab no debe mover el foco a ningún sitio
+    const blockTab = (e: KeyboardEvent) => {
+      if (e.key === "Tab") e.preventDefault();
+    };
+
+    const endOpening = () => {
+      if (!opening) return;
+      opening = false;
+      cancelAnimationFrame(openingRaf);
+      window.clearTimeout(openingTimer);
+      document.removeEventListener("keydown", blockTab);
+      intro.removeAttribute("aria-busy");
+      intro.classList.remove("is-opening");
+      for (const v of ["--b24-bass", "--b24-kick", "--b24-glow"]) {
+        intro.style.removeProperty(v);
+      }
+    };
+
     const finish = () => {
       if (closed) return;
       closed = true;
+      endOpening();
       root.classList.remove("b24-intro-pending");
       intro.hidden = true;
       intro.classList.remove("is-leaving");
       body.classList.remove("b24-intro-open");
+      actions.removeAttribute("inert");
       setInert(false);
     };
 
-    // withMusic: ENTRAR (true) o "entrar sin música" (false)
-    const enter = (withMusic: boolean) => {
-      if (leaving) return;
-      leaving = true;
-      root.classList.remove("b24-intro-pending");
-
-      // Dentro del gesto: crear/reanudar el AudioContext y arrancar la pista
-      if (withMusic) {
-        ensureAudioGraph();
-        void playMusic();
-      }
-
+    // Salida: el "24" crece y se funde en un flash; el resto se desvanece. Solo una vez.
+    const startLeave = () => {
+      if (leaveStarted) return;
+      leaveStarted = true;
+      endOpening();
       root.classList.remove("b24-intro-on");
       root.classList.add("b24-intro-enter");
       intro.classList.add("is-leaving");
@@ -134,6 +169,63 @@ import { copy } from "@/birthday-24/lib/content";
         { once: true },
       );
       window.setTimeout(finish, LEAVE_FALLBACK_MS);
+    };
+
+    // Un frame del opening: el "24" y "BIRTHDAY" laten con el bajo y el golpe.
+    // Sin movimiento reducido no hay latido: solo se espera el tiempo.
+    const tickOpening = (now: number) => {
+      if (!opening) return;
+      const elapsed = now - openingStart;
+      if (elapsed >= INTRO_OPENING_MS) {
+        startLeave();
+        return;
+      }
+      if (!reducedMotion) {
+        // Mismo muestreo que el canvas: sampleRhythm cachea por timestamp de frame
+        const r = sampleRhythm(now);
+        // Tensión: el glow sube durante los 3 s; graves y golpe lo empujan
+        const progress = Math.max(0, elapsed) / INTRO_OPENING_MS;
+        const glow = Math.min(
+          1,
+          0.25 + progress * 0.4 + r.bass * 0.25 + r.pulse * 0.5,
+        );
+        intro.style.setProperty("--b24-bass", r.bass.toFixed(3));
+        intro.style.setProperty("--b24-kick", r.pulse.toFixed(3));
+        intro.style.setProperty("--b24-glow", glow.toFixed(3));
+      }
+      openingRaf = requestAnimationFrame(tickOpening);
+    };
+
+    const beginOpening = () => {
+      opening = true;
+      openingStart = performance.now();
+      // El foco pasa al diálogo (los botones van a quedar inert); aria-busy hasta que cierre
+      intro.setAttribute("aria-busy", "true");
+      intro.classList.add("is-opening");
+      intro.focus({ preventScroll: true });
+      actions.setAttribute("inert", "");
+      document.addEventListener("keydown", blockTab);
+      openingRaf = requestAnimationFrame(tickOpening);
+      openingTimer = window.setTimeout(
+        startLeave,
+        INTRO_OPENING_MS + OPENING_FALLBACK_MS,
+      );
+    };
+
+    // withMusic: ENTRAR (true) o "entrar sin música" (false, sin opening)
+    const enter = (withMusic: boolean) => {
+      if (leaving) return;
+      leaving = true;
+      root.classList.remove("b24-intro-pending");
+
+      if (!withMusic) {
+        startLeave();
+        return;
+      }
+      // Dentro del gesto: crear/reanudar el AudioContext y arrancar la pista
+      ensureAudioGraph();
+      void playMusic();
+      beginOpening();
     };
 
     enterBtn.addEventListener("click", () => enter(true));
@@ -179,6 +271,11 @@ import { copy } from "@/birthday-24/lib/content";
     animation: b24-intro-in 360ms ease-out both;
   }
 
+  /* El diálogo recibe el foco durante el opening: es un contenedor, sin contorno */
+  .b24-intro:focus {
+    outline: none;
+  }
+
   /* Etiqueta lima, levemente girada: mismo lenguaje que el kicker del hero */
   .b24-intro-kicker {
     align-self: flex-start;
@@ -207,6 +304,7 @@ import { copy } from "@/birthday-24/lib/content";
     text-transform: uppercase;
   }
 
+  /* --b24-bass / --b24-kick (0..1) los escribe el opening en cada frame; sin ellos, escala 1 */
   .b24-intro-word {
     display: block;
     font-size: min(12.6vw, 3.75rem);
@@ -215,8 +313,12 @@ import { copy } from "@/birthday-24/lib/content";
     letter-spacing: -0.02em;
     color: var(--color-b24-text);
     white-space: nowrap;
+    transform: scale(
+      calc(1 + var(--b24-bass, 0) * 0.02 + var(--b24-kick, 0) * 0.02)
+    );
   }
 
+  /* --b24-glow (0..1) sube durante el opening: el halo del 24 crece con la tensión */
   .b24-intro-num {
     display: block;
     margin-left: -0.04em;
@@ -226,10 +328,15 @@ import { copy } from "@/birthday-24/lib/content";
     letter-spacing: -0.05em;
     color: var(--color-b24-neon);
     text-shadow:
-      0 0 18px rgba(57, 255, 20, 0.6),
-      0 0 52px rgba(57, 255, 20, 0.35);
+      0 0 calc(18px + var(--b24-glow, 0) * 26px)
+        rgba(57, 255, 20, calc(0.6 + var(--b24-glow, 0) * 0.4)),
+      0 0 calc(52px + var(--b24-glow, 0) * 60px)
+        rgba(57, 255, 20, calc(0.35 + var(--b24-glow, 0) * 0.4));
     font-variant-numeric: tabular-nums;
     transform-origin: 0 50%;
+    transform: scale(
+      calc(1 + var(--b24-bass, 0) * 0.04 + var(--b24-kick, 0) * 0.05)
+    );
   }
 
   .b24-intro-actions {
@@ -325,6 +432,12 @@ import { copy } from "@/birthday-24/lib/content";
     touch-action: manipulation;
   }
 
+  /* Opening (ENTRAR con música): los botones se desvanecen rápido; el resto late */
+  .b24-intro.is-opening .b24-intro-actions {
+    animation: b24-intro-fadeout 200ms ease-in forwards;
+    pointer-events: none;
+  }
+
   /* Salida: el "24" crece y se funde en un flash neón; el resto se desvanece */
   .b24-intro.is-leaving {
     animation: b24-intro-out 680ms linear forwards;
@@ -393,7 +506,8 @@ import { copy } from "@/birthday-24/lib/content";
   }
 
   /* prefers-reduced-motion: solo fundidos cortos, sin flash ni crecimiento.
-     Gana sobre la regla global de birthday-24.css por especificidad. */
+     Gana sobre la regla global de birthday-24.css por especificidad.
+     Con música, el opening espera los 3 s sin latido (las vars no se escriben). */
   @media (prefers-reduced-motion: reduce) {
     .b24-intro {
       animation-duration: 240ms !important;

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Etiqueta de singani · boceto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;700&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+  :root { --glass:#0e3a2c; --glass-hi:#1d5a45; --label:#c8321f; --foil:#d9a93a; --ink:#15110d; --paper:#f4efe6; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { width:390px; height:844px; overflow:hidden; }
+  body {
+    background:
+      linear-gradient(90deg, transparent 0 14%, rgba(255,255,255,.09) 16% 19%, transparent 22% 100%),
+      linear-gradient(180deg, var(--glass-hi), var(--glass) 30%, #082a20);
+    font-family:"Barlow Condensed", sans-serif; color:var(--paper);
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .collar {
+    margin-top:22px; width:150px; padding:8px 0 9px; text-align:center;
+    background:var(--label); border:2px solid var(--foil); border-radius:6px;
+    letter-spacing:.14em; font-weight:700; font-size:11px; color:var(--foil);
+  }
+  .collar b { display:block; font-family:"Alfa Slab One"; font-size:22px; letter-spacing:.04em; color:var(--paper); font-weight:400; }
+  .label {
+    position:relative; margin-top:26px; width:334px; padding:56px 26px 70px;
+    background:var(--label); color:var(--paper);
+    border-radius:167px 167px 18px 18px / 120px 120px 18px 18px;
+    box-shadow: inset 0 0 0 6px var(--label), inset 0 0 0 8px var(--foil), inset 0 0 0 12px var(--label), inset 0 0 0 13px var(--foil);
+    text-align:center;
+  }
+  .house { font-weight:700; font-size:12px; letter-spacing:.32em; color:var(--foil); }
+  .brand { font-family:"Alfa Slab One"; font-size:52px; line-height:.95; letter-spacing:.01em; margin-top:10px; }
+  .age { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; }
+  .age small { font-weight:700; font-size:14px; letter-spacing:.3em; color:var(--foil); writing-mode:vertical-rl; transform:rotate(180deg); }
+  .age strong { font-family:"Alfa Slab One"; font-size:128px; line-height:.8; color:var(--foil); font-weight:400; }
+  .when { margin-top:14px; padding:8px 0; border-top:1.5px solid var(--foil); border-bottom:1.5px solid var(--foil);
+          font-weight:700; font-size:22px; letter-spacing:.08em; }
+  .fine { margin-top:10px; font-size:11px; letter-spacing:.18em; font-weight:500; opacity:.92; }
+  .para { margin-top:20px; text-align:left; font-family:"Homemade Apple"; font-size:18px; display:flex; align-items:flex-end; gap:8px; }
+  .para i { flex:1; border-bottom:1.5px dashed var(--paper); height:26px; }
+  .plus { margin-top:12px; display:flex; gap:18px; font-weight:700; font-size:16px; letter-spacing:.12em; }
+  .plus span { display:inline-flex; align-items:center; gap:8px; }
+  .plus span::before { content:""; width:22px; height:22px; border:2px solid var(--paper); border-radius:3px; }
+  .seal {
+    position:absolute; left:50%; bottom:-46px; transform:translateX(-50%) rotate(-6deg);
+    width:104px; height:104px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #e0503a, #8e1c10 70%);
+    box-shadow: 0 0 0 4px #a8261a, 0 6px 14px rgba(0,0,0,.45);
+    display:grid; place-items:center; text-align:center;
+    font-family:"Alfa Slab One"; font-size:15px; line-height:1.05; color:var(--foil); letter-spacing:.04em;
+  }
+  .traje { margin-top:66px; font-weight:700; font-size:15px; letter-spacing:.24em; color:var(--foil); text-align:center; }
+  .traje b { color:var(--paper); }
+</style>
+</head>
+<body>
+  <div class="collar">FALTAN<b>14 · 05 · 35</b>DÍAS · HRS · MIN</div>
+  <section class="label">
+    <p class="house">RESERVA PEDRO ANZE</p>
+    <h1 class="brand">BIRTHDAY</h1>
+    <div class="age"><small>AÑEJADO</small><strong>24</strong><small>AÑOS</small></div>
+    <p class="when">DOM 01.11 · 21:00 · ALTO SENAC</p>
+    <p class="fine">CONTENIDO: 1 NOCHE · GRADO: JODA · LOTE 01.11.26</p>
+    <p class="para">Para:<i></i></p>
+    <p class="plus">+1 <span>SÍ</span><span>NO</span></p>
+    <div class="seal">CONFIR&shy;MAR</div>
+  </section>
+  <p class="traje"><b>ES CON TRAJE</b> · TRAE TU BOTELLA</p>
+</body>
+</html>

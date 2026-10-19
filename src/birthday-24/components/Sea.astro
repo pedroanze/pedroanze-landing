@@ -1,6 +1,7 @@
 ---
 // Sea.astro — Canvas de partículas neón (luz UV de pista)
-// Interacción firma: estela táctil de luz y convergencia al confirmar.
+// Interacción firma: estela táctil de luz y, al confirmar, un enjambre que viaja desde
+// el botón Confirmar hasta la tarjeta de ubicación (evento birthday24:confirmed).
 ---
 
 <canvas id="sea-canvas" class="b24-sea-canvas" aria-hidden="true"></canvas>
@@ -11,18 +12,7 @@
     sampleRhythm,
     type Rhythm,
   } from "@/birthday-24/lib/music";
-
-  interface SavedRsvp {
-    v: 1;
-    name: string;
-    plusOne: boolean;
-    song: string;
-    venue: {
-      zone: string;
-      reference: string;
-      mapsUrl: string;
-    };
-  }
+  import { CONFIRM_EVENT, type ConfirmRoute } from "@/birthday-24/lib/confirm";
 
   // ---- Sensibilidad de las líneas de corriente al ritmo (afinar aquí) ----------
   const CURRENT_AMP_MAX = 3.5; // amplitud: ×1 en reposo, hasta ×3.5 con graves fuertes
@@ -37,6 +27,13 @@
     { bass: 0.3, mid: 1, kick: 0.6 }, // violeta: manda la parte melódica
     { bass: 0.65, mid: 0.6, kick: 1.3 }, // verde: mezcla de ambas
   ];
+  // ---- Enjambre de confirmación (afinar aquí) ----------------------------------
+  // Cada partícula sale con un retraso aleatorio y tarda SWARM_TRAVEL_*; la curva
+  // (bezier cuadrática) se arquea hacia un lado u otro según SWARM_BOW × distancia.
+  const SWARM_DELAY_MAX_MS = 100;
+  const SWARM_TRAVEL_MIN_MS = 900;
+  const SWARM_TRAVEL_MAX_MS = 1100;
+  const SWARM_BOW = 0.35;
   // -----------------------------------------------------------------------------
 
   function initSea() {
@@ -53,24 +50,6 @@
     let width = 0;
     let height = 0;
     let dpr = 1;
-
-    // Estado del mar: no mapeado o mapeado
-    let isMapped = false;
-    let revealProgress = 0; // 0 = inactivo, 0..1 = animando convergencia, 1 = completado
-
-    // Verificar si ya existe RSVP guardado al cargar
-    try {
-      const raw = localStorage.getItem("birthday24:rsvp");
-      if (raw) {
-        const parsed = JSON.parse(raw) as SavedRsvp;
-        if (parsed && parsed.v === 1 && parsed.venue) {
-          isMapped = true;
-          revealProgress = 1;
-        }
-      }
-    } catch {
-      // Ignorar fallo de storage
-    }
 
     // Partículas ambientales de plancton
     interface AmbientParticle {
@@ -104,30 +83,21 @@
 
     let wakeParticles: WakeParticle[] = [];
 
-    // Partículas de convergencia (cuando confirma)
-    interface ConvergenceParticle {
-      startX: number;
-      startY: number;
+    // Partículas del enjambre de confirmación: bezier de origen a destino, en ms de performance.now()
+    interface SwarmParticle {
+      sx: number;
+      sy: number;
       cpX: number;
       cpY: number;
-      targetX: number;
-      targetY: number;
-      progress: number;
-      speed: number;
+      tx: number;
+      ty: number;
+      start: number;
+      dur: number;
       radius: number;
-      alpha: number;
       color: string;
     }
 
-    let convergenceParticles: ConvergenceParticle[] = [];
-
-    // Punto de destino del waypoint (ubicación en el mar)
-    function getWaypoint() {
-      // Ubicación en el cuadrante superior-derecho del viewport, en agua despejada
-      const wx = width > 768 ? width * 0.7 : width * 0.74;
-      const wy = width > 768 ? height * 0.36 : height * 0.18;
-      return { x: wx, y: wy };
-    }
+    const swarm: SwarmParticle[] = [];
 
     function resize() {
       if (!canvas) return;
@@ -228,42 +198,50 @@
       { passive: true },
     );
 
-    // Disparar convergencia cuando confirman el RSVP
-    function startConvergence() {
-      isMapped = true;
-      revealProgress = 0.01;
-      convergenceParticles.length = 0;
-
-      const wp = getWaypoint();
-      const originY = height - 120;
+    // Enjambre al confirmar: de la mitad del botón Confirmar a la mitad de la tarjeta.
+    // Coordenadas de viewport: el canvas es fixed y del tamaño de la ventana.
+    function spawnSwarm(route: ConfirmRoute) {
       const count = width < 768 ? 60 : 90;
       const colors = ["#39FF14", "#C6FF00", "#A46BFF"];
+      const now = performance.now();
+      const dx = route.toX - route.fromX;
+      const dy = route.toY - route.fromY;
+      const len = Math.hypot(dx, dy) || 1;
+      // Normal a la trayectoria: el arco sale hacia un lado o el otro
+      const nx = -dy / len;
+      const ny = dx / len;
 
       for (let i = 0; i < count; i++) {
-        const startX = width * 0.5 + (Math.random() - 0.5) * 220;
-        const startY = originY + (Math.random() - 0.5) * 60;
-        // Punto de control de curva Bezier para darle dinámica de remolino
-        const cpX = (startX + wp.x) * 0.5 + (Math.random() - 0.5) * 160;
-        const cpY = (startY + wp.y) * 0.5 - 60 - Math.random() * 80;
-
-        convergenceParticles.push({
-          startX,
-          startY,
-          cpX,
-          cpY,
-          targetX: wp.x,
-          targetY: wp.y,
-          progress: -(i * 0.012), // escalonadas en el tiempo
-          speed: 0.016 + Math.random() * 0.008,
+        const sx = route.fromX + (Math.random() - 0.5) * 36;
+        const sy = route.fromY + (Math.random() - 0.5) * 24;
+        const tx = route.toX + (Math.random() - 0.5) * 60;
+        const ty = route.toY + (Math.random() - 0.5) * 40;
+        const bow =
+          (0.2 + Math.random() * 0.8) *
+          (Math.random() < 0.5 ? -1 : 1) *
+          len *
+          SWARM_BOW;
+        swarm.push({
+          sx,
+          sy,
+          cpX: (sx + tx) / 2 + nx * bow,
+          cpY: (sy + ty) / 2 + ny * bow,
+          tx,
+          ty,
+          start: now + Math.random() * SWARM_DELAY_MAX_MS,
+          dur:
+            SWARM_TRAVEL_MIN_MS +
+            Math.random() * (SWARM_TRAVEL_MAX_MS - SWARM_TRAVEL_MIN_MS),
           radius: 1.6 + Math.random() * 2.2,
-          alpha: 0.9,
           color: colors[i % colors.length] ?? "#39FF14",
         });
       }
     }
 
-    window.addEventListener("birthday24:reveal", () => {
-      startConvergence();
+    window.addEventListener(CONFIRM_EVENT, (e) => {
+      if (reducedMotion) return; // con movimiento reducido solo hace flash la tarjeta
+      const route = (e as CustomEvent<ConfirmRoute>).detail;
+      if (route) spawnSwarm(route);
     });
 
     // Burst al entrar (Intro.astro): impulso radial desde el centro que decae.
@@ -280,11 +258,6 @@
         p.bvx += (dx / dist) * force;
         p.bvy += (dy / dist) * force;
       }
-    });
-
-    window.addEventListener("birthday24:mapped", () => {
-      isMapped = true;
-      revealProgress = 1;
     });
 
     // Fase acumulada de cada línea: la velocidad cambia con los medios sin saltos
@@ -329,64 +302,36 @@
       ctx.restore();
     }
 
-    // Dibujar la ruta mapeada y el waypoint del destino
-    function drawMappedRoute(time: number) {
-      if (!ctx || !isMapped) return;
-      const wp = getWaypoint();
+    // Enjambre de confirmación: bezier cuadrática con easing; se enciende al salir
+    // y se apaga en el último 20% del viaje, al llegar. Sin anillos ni línea fija.
+    function drawSwarm(time: number) {
+      if (!ctx) return;
+      for (let i = swarm.length - 1; i >= 0; i--) {
+        const p = swarm[i];
+        if (!p) continue;
+        const t = (time - p.start) / p.dur;
+        if (t < 0) continue; // todavía no ha salido
+        if (t >= 1) {
+          swarm.splice(i, 1);
+          continue;
+        }
+        const k = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const u = 1 - k;
+        const x = u * u * p.sx + 2 * u * k * p.cpX + k * k * p.tx;
+        const y = u * u * p.sy + 2 * u * k * p.cpY + k * k * p.ty;
+        const alpha = Math.min(1, t / 0.1) * (1 - Math.max(0, (t - 0.8) / 0.2));
+        const r = p.radius * (1 - 0.35 * t);
 
-      ctx.save();
-
-      // 1. Línea de corriente mapeada hacia el waypoint
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = "rgba(198, 255, 0, 0.5)";
-      ctx.setLineDash([4, 6]);
-      ctx.beginPath();
-
-      const startX = width * 0.15;
-      const startY = height * 0.85;
-      const cp1X = width * 0.35;
-      const cp1Y = height * 0.55;
-      const cp2X = wp.x - 60;
-      const cp2Y = wp.y + 40;
-
-      ctx.moveTo(startX, startY);
-      ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, wp.x, wp.y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // 2. Anillo de pulso radar del waypoint
-      const pulseT = (time % 2400) / 2400; // 0..1
-      const pulseRadius = 8 + pulseT * 26;
-      const pulseAlpha = (1 - pulseT) * 0.6;
-
-      ctx.strokeStyle = `rgba(198, 255, 0, ${pulseAlpha})`;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(wp.x, wp.y, pulseRadius, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // 3. Círculo exterior fijo del waypoint
-      ctx.strokeStyle = "rgba(198, 255, 0, 0.85)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(wp.x, wp.y, 8, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // 4. Núcleo de luz lima
-      ctx.fillStyle = "#C6FF00";
-      ctx.shadowColor = "#39FF14";
-      ctx.shadowBlur = 14;
-      ctx.beginPath();
-      ctx.arc(wp.x, wp.y, 3.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      // 5. Etiqueta de zona (sin coordenadas)
-      ctx.font = "700 11px 'Archivo', system-ui, sans-serif";
-      ctx.fillStyle = "rgba(198, 255, 0, 0.9)";
-      ctx.fillText("ALTO SENAC", wp.x + 14, wp.y + 4);
-
-      ctx.restore();
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = alpha * 0.25; // halo
+        ctx.beginPath();
+        ctx.arc(x, y, r * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     // Marco estático para prefers-reduced-motion
@@ -404,10 +349,6 @@
         ctx.fill();
       }
       ctx.globalAlpha = 1;
-
-      if (isMapped) {
-        drawMappedRoute(0);
-      }
     }
 
     let animationFrameId = 0;
@@ -485,55 +426,11 @@
         ctx.fill();
       }
 
-      // 4. Partículas de convergencia al confirmar
-      if (convergenceParticles.length > 0) {
-        let activeCount = 0;
-        for (let i = 0; i < convergenceParticles.length; i++) {
-          const cp = convergenceParticles[i];
-          if (!cp) continue;
-          cp.progress += cp.speed;
-
-          if (cp.progress < 0) {
-            activeCount++;
-            continue;
-          }
-
-          if (cp.progress >= 1) {
-            continue; // ya llegó al destino
-          }
-
-          activeCount++;
-          const t = cp.progress;
-          // Curva Bézier cuadrática
-          const oneMinusT = 1 - t;
-          const px =
-            oneMinusT * oneMinusT * cp.startX +
-            2 * oneMinusT * t * cp.cpX +
-            t * t * cp.targetX;
-          const py =
-            oneMinusT * oneMinusT * cp.startY +
-            2 * oneMinusT * t * cp.cpY +
-            t * t * cp.targetY;
-
-          ctx.fillStyle = cp.color;
-          ctx.globalAlpha = Math.sin(t * Math.PI) * cp.alpha;
-          ctx.beginPath();
-          ctx.arc(px, py, cp.radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (activeCount === 0 && revealProgress < 1) {
-          revealProgress = 1;
-        }
-      }
+      // 4. Enjambre de confirmación
+      drawSwarm(time);
 
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
-
-      // 5. Mapeado del mar
-      if (isMapped) {
-        drawMappedRoute(time);
-      }
 
       animationFrameId = requestAnimationFrame(render);
     }
