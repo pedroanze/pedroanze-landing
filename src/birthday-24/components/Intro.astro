@@ -196,9 +196,9 @@ import { copy } from "@/birthday-24/lib/content";
       openingRaf = requestAnimationFrame(tickOpening);
     };
 
-    const beginOpening = () => {
+    const beginOpening = (startedAt: number) => {
       opening = true;
-      openingStart = performance.now();
+      openingStart = startedAt;
       // El foco pasa al diálogo (los botones van a quedar inert); aria-busy hasta que cierre
       intro.setAttribute("aria-busy", "true");
       intro.classList.add("is-opening");
@@ -222,10 +222,12 @@ import { copy } from "@/birthday-24/lib/content";
         startLeave();
         return;
       }
+      // El reloj del opening arranca en el gesto, antes de crear el AudioContext (tarda ~100-200 ms)
+      const startedAt = performance.now();
       // Dentro del gesto: crear/reanudar el AudioContext y arrancar la pista
       ensureAudioGraph();
       void playMusic();
-      beginOpening();
+      beginOpening(startedAt);
     };
 
     enterBtn.addEventListener("click", () => enter(true));

@@ -25,15 +25,15 @@ const MID_ATTACK_MS = 40;
 const MID_RELEASE_MS = 160;
 const AGC_DECAY_MS = 3000; // el "máximo reciente" de cada banda baja con esta constante
 const AGC_MIN_PEAK = 0.12; // por debajo de esto no se amplifica el ruido de fondo
-// Onset del bombo: la energía de la banda kick sube por encima de su promedio de corto plazo.
-const KICK_AVG_MS = 120; // promedio de corto plazo de la banda kick (la referencia del golpe)
-const KICK_MARGIN = 0.15; // cuánto debe superar ese promedio (escala 0-1, normalizada)
-const KICK_FLUX_MIN = 0.05; // y subir al menos esto frame a frame (flujo positivo)
-const KICK_MIN_LEVEL = 0.3; // y estar por encima de este nivel absoluto
-// Histéresis: tras un golpe, el bombo solo vuelve a contar si la energía baja al
-// KICK_REARM_FRACTION del margen. El cooldown evita dobles disparos con el mismo golpe.
-const KICK_REARM_FRACTION = 0.5;
-const KICK_COOLDOWN_MS = 160;
+// Onset del bombo (solo banda kick): subida positiva frame a frame (flujo) por encima de un
+// mínimo. Un promedio de corto plazo no sirve aquí: el bajo sostenido de la canción mantiene
+// la banda alta entre golpes y la subida contra el promedio desaparece.
+const KICK_FLUX_MIN = 0.12; // subida mínima de la banda entre dos frames (escala 0-1, normalizada)
+const KICK_MIN_LEVEL = 0.3; // y nivel absoluto mínimo de la banda
+// Histéresis relativa: tras un golpe, el bombo solo vuelve a contar cuando la banda ha
+// bajado esta distancia desde su pico (el bajo entre golpes no baja hasta 0,5 en esta canción).
+const KICK_REARM_DROP = 0.25;
+const KICK_COOLDOWN_MS = 170; // absorbe los rebotes del mismo golpe (~120-150 ms)
 const CONTRAST_KNEE = 0.45; // por debajo de esta fracción la banda queda en reposo (0 = sin recorte)
 const KICK_PULSE_MS = 110; // el pulso del golpe decae a ~10% en ~250 ms
 // -----------------------------------------------------------------------------
@@ -78,11 +78,11 @@ const rhythmState = {
   kick: { peak: 0, smooth: 0 } as BandState,
   bass: { peak: 0, smooth: 0 } as BandState,
   mid: { peak: 0, smooth: 0 } as BandState,
-  kickAvg: 0, // promedio de corto plazo de la banda kick (referencia del onset)
   prevKick: 0, // energía del bombo en el frame anterior (flujo)
   pulse: 0,
   lastKickAt: -Infinity,
   armed: true, // histéresis: un golpe solo cuenta si antes la energía volvió a bajar
+  kickPeak: 0, // pico de la banda kick desde el último golpe (para la histéresis)
   out: { bass: 0, mid: 0, pulse: 0, kick: false } as Rhythm,
   lastNow: null as number | null,
   kicks: 0,
@@ -242,16 +242,14 @@ export function sampleRhythm(now: number): Rhythm {
   // corto plazo, sube de golpe frame a frame y supera un nivel mínimo, con histéresis
   // y cooldown. El promedio se actualiza después de medir (usa los frames anteriores).
   const level = s.kick.smooth;
-  const rise = level - s.kickAvg;
   const flux = level - s.prevKick;
-  if (rise < KICK_MARGIN * KICK_REARM_FRACTION) s.armed = true;
+  if (!s.armed) s.kickPeak = Math.max(s.kickPeak, level);
+  if (level < s.kickPeak - KICK_REARM_DROP) s.armed = true;
   const isKick =
     s.armed &&
-    rise > KICK_MARGIN &&
     flux > KICK_FLUX_MIN &&
     level > KICK_MIN_LEVEL &&
     now - s.lastKickAt > KICK_COOLDOWN_MS;
-  s.kickAvg += (level - s.kickAvg) * step(dt, KICK_AVG_MS);
   s.prevKick = level;
   s.kickRaw = kickRaw;
   s.bassRaw = bassRaw;
@@ -259,6 +257,7 @@ export function sampleRhythm(now: number): Rhythm {
 
   if (isKick) {
     s.armed = false;
+    s.kickPeak = level;
     s.lastKickAt = now;
     s.pulse = 1;
     s.kicks++;
@@ -280,7 +279,6 @@ export function rhythmDebug() {
   const s = rhythmState;
   return {
     kick: s.kick.smooth,
-    kickAvg: s.kickAvg,
     kickRaw: s.kickRaw,
     bass: s.bass.smooth,
     mid: s.mid.smooth,
