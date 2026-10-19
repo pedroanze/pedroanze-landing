@@ -63,6 +63,8 @@ import { copy } from "@/birthday-24/lib/content";
   const INTRO_OPENING_MS = 4000;
   // Si el bucle de frames no cierra el opening (p. ej. pestaña oculta), un timer lo cierra
   const OPENING_FALLBACK_MS = 400;
+  // Suavizado del parpadeo del 24 con los medios (0..1; más alto = más nervioso)
+  const OPENING_MID_SMOOTHING = 0.3;
   // Curvas: se oscurece con ease-in; vuelve con ease-out-expo (sin rebote)
   const EASE_IN = "cubic-bezier(0.7, 0, 0.84, 0)";
   const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
@@ -108,6 +110,7 @@ import { copy } from "@/birthday-24/lib/content";
     // Opening (solo con música): el splash sigue abierto INTRO_OPENING_MS
     let opening = false;
     let openingStart = 0;
+    let midSmooth = 0;
     let openingRaf = 0;
     let openingTimer = 0;
 
@@ -146,7 +149,7 @@ import { copy } from "@/birthday-24/lib/content";
       document.removeEventListener("keydown", blockTab);
       intro.removeAttribute("aria-busy");
       intro.classList.remove("is-opening");
-      for (const v of ["--b24-bass", "--b24-kick", "--b24-glow"]) {
+      for (const v of ["--b24-mid", "--b24-glow"]) {
         intro.style.removeProperty(v);
       }
     };
@@ -204,14 +207,12 @@ import { copy } from "@/birthday-24/lib/content";
       if (!reducedMotion) {
         // Mismo muestreo que el canvas: sampleRhythm cachea por timestamp de frame
         const r = sampleRhythm(now);
-        // Tensión: el glow sube durante los 4 s; graves y golpe lo empujan
+        // El 24 parpadea con los medios (en esta mezcla pegan más que el bombo),
+        // suavizados para que no tiemble; la tensión sube despacio en los 4 s
+        midSmooth += (r.mid - midSmooth) * OPENING_MID_SMOOTHING;
         const progress = Math.max(0, elapsed) / INTRO_OPENING_MS;
-        const glow = Math.min(
-          1,
-          0.25 + progress * 0.4 + r.bass * 0.25 + r.pulse * 0.5,
-        );
-        intro.style.setProperty("--b24-bass", r.bass.toFixed(3));
-        intro.style.setProperty("--b24-kick", r.pulse.toFixed(3));
+        const glow = Math.min(1, 0.3 + progress * 0.25 + midSmooth * 0.3);
+        intro.style.setProperty("--b24-mid", midSmooth.toFixed(3));
         intro.style.setProperty("--b24-glow", glow.toFixed(3));
       }
       openingRaf = requestAnimationFrame(tickOpening);
@@ -220,6 +221,7 @@ import { copy } from "@/birthday-24/lib/content";
     const beginOpening = (startedAt: number) => {
       opening = true;
       openingStart = startedAt;
+      midSmooth = 0;
       // El foco pasa al diálogo (los botones van a quedar inert); aria-busy hasta que cierre
       intro.setAttribute("aria-busy", "true");
       intro.classList.add("is-opening");
@@ -338,7 +340,7 @@ import { copy } from "@/birthday-24/lib/content";
     text-transform: uppercase;
   }
 
-  /* --b24-bass / --b24-kick (0..1) los escribe el opening en cada frame; sin ellos, escala 1 */
+  /* --b24-mid (0..1, medios suavizados) lo escribe el opening en cada frame; sin él, escala 1 */
   .b24-intro-word {
     display: block;
     font-size: min(12.6vw, 3.75rem);
@@ -347,9 +349,7 @@ import { copy } from "@/birthday-24/lib/content";
     letter-spacing: -0.02em;
     color: var(--color-b24-text);
     white-space: nowrap;
-    transform: scale(
-      calc(1 + var(--b24-bass, 0) * 0.02 + var(--b24-kick, 0) * 0.02)
-    );
+    transform: scale(calc(1 + var(--b24-mid, 0) * 0.008));
   }
 
   /* --b24-glow (0..1) sube durante el opening: el halo del 24 crece con la tensión */
@@ -368,9 +368,11 @@ import { copy } from "@/birthday-24/lib/content";
         rgba(57, 255, 20, calc(0.35 + var(--b24-glow, 0) * 0.4));
     font-variant-numeric: tabular-nums;
     transform-origin: 0 50%;
-    transform: scale(
-      calc(1 + var(--b24-bass, 0) * 0.04 + var(--b24-kick, 0) * 0.05)
-    );
+    /* Parpadeo con los medios: sobre todo brillo, apenas escala */
+    transform: scale(calc(1 + var(--b24-mid, 0) * 0.015));
+    /* Sin --b24-mid (fuera del opening) el fallback 0.6 deja el brillo en 1 */
+    filter: brightness(calc(0.82 + var(--b24-mid, 0.6) * 0.3));
+    transition: filter 70ms ease-out;
   }
 
   .b24-intro-actions {
