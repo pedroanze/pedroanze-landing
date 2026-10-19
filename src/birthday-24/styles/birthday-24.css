@@ -1194,7 +1194,9 @@ body.b24-body {
    ENTRADA: splash (components/Intro.astro) y cascada del hero.
    html.b24-intro-on  = splash abierto; el contenido queda oculto.
    html.b24-intro-enter = ENTRAR o "entrar sin música" pulsado; el hero entra
-   en cascada (~1.4 s). Sin JS o con ?nointro no hay clases: la página se ve directa.
+   en cascada (~1.4 s) al empezar a aclararse la capa negra (.b24-intro-veil, en
+   Intro.astro): todo se funde a negro, hace una pausa y la página vuelve desde ahí.
+   Sin JS o con ?nointro no hay clases: la página se ve directa.
    Solo transform y opacity; el glow del "24" es un golpe puntual al entrar.
    ========================================================================== */
 

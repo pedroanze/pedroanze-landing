@@ -97,9 +97,9 @@ export const event = {
   rsvpClosesAt: "2026-11-02T10:00:00-04:00", // después de esto el API responde 410
   zone: "Barrio Alto Senac",
   whatsappPlusTwoUrl:
-    "https://api.whatsapp.com/send?phone=59172988990&text=Hola%20Pedro%2C%20quiero%20ir%20con%20unos%20amigos%20mas!",
+    "https://api.whatsapp.com/send?phone=59179288990&text=Hola%20Pedro%2C%20quiero%20ir%20con%20unos%20amigos%20mas!",
   whatsappQuestionUrl:
-    "https://api.whatsapp.com/send?phone=59172988990&text=Hola%20Pedro%2C%20tengo%20una%20duda%20sobre%20el%20cumple",
+    "https://api.whatsapp.com/send?phone=59179288990&text=Hola%20Pedro%2C%20tengo%20una%20duda%20sobre%20el%20cumple",
   playlistUrl: null as string | null, // pendiente: link de invitación de la playlist colaborativa
   dynamic: null as { title: string; body: string } | null, // opcional, por definir
 };
@@ -111,13 +111,13 @@ Además, un objeto `copy` con los textos de la página. Usa este **borrador func
 | ----------------- | ----------------------------------------------------------------------------- |
 | kicker            | "Pedro cumple 24"                                                             |
 | title             | "Birthday 24"                                                                 |
-| when              | "Domingo 1 de noviembre · 22:00"                                              |
+| when              | "Domingo 1 de noviembre · 22:00 · Alto Senac"                                 |
 | ctaConfirm        | "Confirmo que voy"                                                            |
 | ctaSeeLocation    | "Ver la ubicación" (cuando ya confirmó)                                       |
-| countdownFallback | "DOM 01.11 · 22:00"                                                           |
+| countdownFallback | "1 DE NOVIEMBRE · 22:00"                                                      |
 | countdownLive     | "Ya empezó. Te estamos esperando"                                             |
 | countdownOver     | "La fiesta ya fue. Gracias por venir"                                         |
-| info.date         | "Domingo 1-nov"                                                               |
+| info.date         | "Domingo 1 de noviembre"                                                      |
 | info.time         | "22:00, sin hora de cierre"                                                   |
 | info.place        | "Casa de Pedro, Barrio Alto Senac. La ubicación exacta te llega al confirmar" |
 | traje.title       | "Es con traje"                                                                |

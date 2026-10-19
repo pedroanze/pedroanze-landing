@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200" />
+    <title>Birthday 24 · og:image</title>
+    <!-- Fuente de la imagen de WhatsApp (1200×630). Se renderiza con scripts/birthday-24-og.mjs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Unbounded:wght@900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #040a06;
+        --neon: #39ff14;
+        --glow: #a6ff8a;
+        --lime: #c6ff00;
+        --violet: #7b2bff;
+        --violet-light: #a46bff;
+        --text: #ddefe3;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        position: relative;
+        background:
+          radial-gradient(ellipse 52% 60% at 26% 58%, rgba(57, 255, 20, 0.14), transparent 70%),
+          radial-gradient(ellipse 40% 55% at 88% 42%, rgba(123, 43, 255, 0.12), transparent 70%),
+          var(--bg);
+        font-family: "Archivo", system-ui, sans-serif;
+      }
+
+      .stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .fx {
+        position: absolute;
+        inset: 0;
+        width: 1200px;
+        height: 630px;
+      }
+
+      .birthday {
+        position: absolute;
+        left: 52px;
+        top: 42px;
+        margin: 0;
+        font-family: "Unbounded", system-ui, sans-serif;
+        font-weight: 900;
+        font-size: 119px;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: var(--text);
+        white-space: nowrap;
+      }
+
+      .n24 {
+        position: absolute;
+        left: 34px;
+        top: 116px;
+        margin: 0;
+        font-family: "Unbounded", system-ui, sans-serif;
+        font-weight: 900;
+        font-size: 468px;
+        line-height: 1;
+        letter-spacing: -0.05em;
+        color: var(--neon);
+        text-shadow:
+          0 0 18px rgba(57, 255, 20, 0.6),
+          0 0 52px rgba(57, 255, 20, 0.35);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .rule {
+        position: absolute;
+        left: 56px;
+        top: 528px;
+        width: 96px;
+        height: 5px;
+        background: var(--lime);
+      }
+
+      .detail {
+        position: absolute;
+        left: 56px;
+        top: 540px;
+        margin: 0;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 32px;
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--text);
+        white-space: nowrap;
+      }
+
+      .detail .dot {
+        color: var(--lime);
+        padding: 0 0.28em;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <svg class="fx" viewBox="0 0 1200 630" aria-hidden="true">
+        <defs>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="halo" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="tight" />
+            <feMerge>
+              <feMergeNode in="halo" />
+              <feMergeNode in="tight" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="pglow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="2.2" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Corrientes: violeta fina arriba a la izquierda de la zona de estelas -->
+        <g fill="none" stroke-linecap="round" filter="url(#glow)">
+          <path d="M 700 0 C 712 60, 718 120, 716 170 C 714 200, 720 215, 722 232"
+                stroke="#7b2bff" stroke-width="2.5" opacity="0.75" />
+
+          <!-- Lima fina arriba a la derecha -->
+          <path d="M 1210 35 C 1150 80, 1100 140, 1095 200 C 1092 250, 1130 290, 1172 330 C 1185 345, 1160 380, 1150 400"
+                stroke="#c6ff00" stroke-width="2.5" opacity="0.9" />
+
+          <!-- Violeta principal -->
+          <path d="M 800 640 C 880 560, 1000 500, 995 420 C 990 360, 920 330, 928 270 C 936 200, 1040 170, 1215 145"
+                stroke="#7b2bff" stroke-width="4" opacity="0.95" />
+
+          <!-- Verde neón principal -->
+          <path d="M 765 640 C 840 565, 905 520, 975 462 C 1025 420, 1040 360, 1005 305 C 968 250, 948 215, 962 165 C 980 110, 1060 86, 1130 88 C 1165 90, 1190 96, 1215 104"
+                stroke="#39ff14" stroke-width="5" opacity="1" />
+
+          <!-- Verde secundario, paralelo y más apagado -->
+          <path d="M 835 640 C 900 585, 950 555, 1010 510 C 1055 475, 1070 420, 1040 375"
+                stroke="#a6ff8a" stroke-width="2.5" opacity="0.55" />
+
+          <!-- Verde tenue abajo a la derecha -->
+          <path d="M 1000 630 C 1060 600, 1120 545, 1205 515"
+                stroke="#39ff14" stroke-width="2.5" opacity="0.45" />
+        </g>
+
+        <!-- Partículas neón -->
+        <g filter="url(#pglow)">
+          <circle cx="701" cy="330" r="1.6" fill="#39ff14" opacity="0.94"/>
+          <circle cx="993" cy="334" r="1.4" fill="#a6ff8a" opacity="0.68"/>
+          <circle cx="863" cy="156" r="3.4" fill="#a46bff" opacity="0.72"/>
+          <circle cx="1137" cy="464" r="3.9" fill="#a6ff8a" opacity="0.68"/>
+          <circle cx="974" cy="284" r="1.3" fill="#a6ff8a" opacity="0.91"/>
+          <circle cx="1112" cy="360" r="2.0" fill="#39ff14" opacity="0.58"/>
+          <circle cx="917" cy="404" r="1.4" fill="#39ff14" opacity="0.68"/>
+          <circle cx="906" cy="121" r="3.8" fill="#39ff14" opacity="0.95"/>
+          <circle cx="956" cy="442" r="3.3" fill="#39ff14" opacity="0.79"/>
+          <circle cx="940" cy="277" r="1.5" fill="#a46bff" opacity="0.50"/>
+          <circle cx="730" cy="84" r="1.8" fill="#c6ff00" opacity="0.71"/>
+          <circle cx="781" cy="620" r="2.2" fill="#7b2bff" opacity="0.91"/>
+          <circle cx="972" cy="278" r="1.9" fill="#39ff14" opacity="0.85"/>
+          <circle cx="1145" cy="468" r="2.3" fill="#39ff14" opacity="0.62"/>
+          <circle cx="897" cy="281" r="2.9" fill="#c6ff00" opacity="0.68"/>
+          <circle cx="712" cy="442" r="1.8" fill="#39ff14" opacity="0.66"/>
+          <circle cx="887" cy="259" r="1.7" fill="#a6ff8a" opacity="0.46"/>
+          <circle cx="977" cy="518" r="1.5" fill="#39ff14" opacity="0.86"/>
+          <circle cx="936" cy="48" r="1.7" fill="#39ff14" opacity="0.61"/>
+          <circle cx="1040" cy="129" r="2.5" fill="#7b2bff" opacity="0.71"/>
+          <circle cx="1112" cy="80" r="1.6" fill="#39ff14" opacity="0.93"/>
+          <circle cx="1087" cy="371" r="1.9" fill="#39ff14" opacity="0.64"/>
+          <circle cx="944" cy="270" r="2.1" fill="#a46bff" opacity="0.65"/>
+          <circle cx="713" cy="221" r="1.5" fill="#a6ff8a" opacity="0.93"/>
+          <circle cx="1116" cy="147" r="1.5" fill="#a46bff" opacity="0.94"/>
+          <circle cx="913" cy="396" r="3.4" fill="#7b2bff" opacity="0.95"/>
+          <circle cx="1190" cy="82" r="1.3" fill="#39ff14" opacity="0.70"/>
+          <circle cx="813" cy="500" r="1.6" fill="#a46bff" opacity="0.66"/>
+          <circle cx="1183" cy="362" r="2.1" fill="#c6ff00" opacity="0.68"/>
+          <circle cx="770" cy="475" r="3.3" fill="#39ff14" opacity="0.64"/>
+          <circle cx="850" cy="514" r="2.1" fill="#39ff14" opacity="0.77"/>
+          <circle cx="1065" cy="96" r="1.8" fill="#c6ff00" opacity="0.82"/>
+          <circle cx="1185" cy="337" r="3.4" fill="#c6ff00" opacity="0.63"/>
+          <circle cx="931" cy="533" r="2.4" fill="#39ff14" opacity="0.82"/>
+          <circle cx="871" cy="388" r="3.2" fill="#a6ff8a" opacity="0.62"/>
+          <circle cx="1153" cy="607" r="1.9" fill="#39ff14" opacity="0.47"/>
+          <circle cx="978" cy="345" r="2.0" fill="#7b2bff" opacity="0.76"/>
+          <circle cx="798" cy="488" r="2.5" fill="#39ff14" opacity="0.67"/>
+          <circle cx="1193" cy="610" r="1.7" fill="#a46bff" opacity="0.64"/>
+          <circle cx="894" cy="45" r="2.1" fill="#a46bff" opacity="0.88"/>
+          <circle cx="808" cy="299" r="3.0" fill="#39ff14" opacity="0.82"/>
+          <circle cx="1085" cy="153" r="2.2" fill="#c6ff00" opacity="0.85"/>
+          <circle cx="1123" cy="169" r="2.1" fill="#39ff14" opacity="0.57"/>
+          <circle cx="1043" cy="76" r="2.2" fill="#c6ff00" opacity="0.64"/>
+          <circle cx="937" cy="587" r="2.7" fill="#7b2bff" opacity="0.87"/>
+          <circle cx="999" cy="5" r="2.2" fill="#39ff14" opacity="0.64"/>
+          <circle cx="736" cy="172" r="1.8" fill="#7b2bff" opacity="0.83"/>
+          <circle cx="776" cy="549" r="1.9" fill="#a6ff8a" opacity="0.59"/>
+          <circle cx="1089" cy="181" r="2.1" fill="#39ff14" opacity="0.74"/>
+          <circle cx="1033" cy="172" r="1.7" fill="#c6ff00" opacity="0.62"/>
+          <circle cx="1084" cy="489" r="1.8" fill="#39ff14" opacity="0.52"/>
+          <circle cx="959" cy="474" r="2.3" fill="#c6ff00" opacity="0.45"/>
+          <circle cx="1175" cy="346" r="3.5" fill="#c6ff00" opacity="0.52"/>
+          <circle cx="805" cy="201" r="2.2" fill="#a46bff" opacity="0.62"/>
+          <circle cx="969" cy="360" r="1.6" fill="#7b2bff" opacity="0.54"/>
+          <circle cx="826" cy="516" r="2.3" fill="#a6ff8a" opacity="0.63"/>
+          <circle cx="906" cy="168" r="2.2" fill="#a46bff" opacity="0.63"/>
+          <circle cx="756" cy="127" r="2.1" fill="#7b2bff" opacity="0.84"/>
+          <circle cx="875" cy="391" r="1.3" fill="#39ff14" opacity="0.89"/>
+          <circle cx="1026" cy="169" r="2.5" fill="#39ff14" opacity="0.69"/>
+          <circle cx="795" cy="43" r="2.3" fill="#39ff14" opacity="0.45"/>
+          <circle cx="717" cy="137" r="2.0" fill="#39ff14" opacity="0.67"/>
+          <circle cx="1110" cy="44" r="1.6" fill="#c6ff00" opacity="0.55"/>
+          <circle cx="735" cy="335" r="2.5" fill="#a6ff8a" opacity="0.90"/>
+          <circle cx="1099" cy="500" r="1.6" fill="#39ff14" opacity="0.95"/>
+          <circle cx="838" cy="579" r="2.0" fill="#39ff14" opacity="0.81"/>
+          <circle cx="877" cy="596" r="4.9" fill="#a6ff8a" opacity="0.90"/>
+          <circle cx="1119" cy="488" r="1.6" fill="#39ff14" opacity="0.52"/>
+          <circle cx="971" cy="549" r="1.4" fill="#a6ff8a" opacity="0.57"/>
+          <circle cx="928" cy="478" r="1.6" fill="#39ff14" opacity="0.60"/>
+          <circle cx="1199" cy="295" r="2.1" fill="#c6ff00" opacity="0.79"/>
+          <circle cx="896" cy="396" r="2.4" fill="#c6ff00" opacity="0.86"/>
+          <circle cx="953" cy="610" r="3.0" fill="#a46bff" opacity="0.57"/>
+          <circle cx="1145" cy="211" r="3.1" fill="#a6ff8a" opacity="0.61"/>
+          <circle cx="1142" cy="161" r="2.3" fill="#a46bff" opacity="0.75"/>
+          <circle cx="739" cy="406" r="2.2" fill="#7b2bff" opacity="0.55"/>
+          <circle cx="1052" cy="295" r="2.1" fill="#39ff14" opacity="0.50"/>
+          <circle cx="1086" cy="469" r="1.7" fill="#a46bff" opacity="0.82"/>
+          <circle cx="1188" cy="141" r="3.3" fill="#39ff14" opacity="0.62"/>
+          <circle cx="881" cy="274" r="2.9" fill="#a6ff8a" opacity="0.50"/>
+          <circle cx="982" cy="445" r="1.5" fill="#39ff14" opacity="0.79"/>
+          <circle cx="811" cy="57" r="1.6" fill="#39ff14" opacity="0.49"/>
+          <circle cx="941" cy="195" r="1.8" fill="#39ff14" opacity="0.54"/>
+          <circle cx="1166" cy="541" r="1.9" fill="#39ff14" opacity="0.82"/>
+          <circle cx="832" cy="285" r="2.0" fill="#39ff14" opacity="0.79"/>
+          <circle cx="740" cy="322" r="2.1" fill="#a6ff8a" opacity="0.82"/>
+          <circle cx="959" cy="137" r="3.2" fill="#39ff14" opacity="0.75"/>
+          <circle cx="1092" cy="244" r="2.2" fill="#a6ff8a" opacity="0.90"/>
+          <circle cx="953" cy="485" r="2.2" fill="#39ff14" opacity="0.78"/>
+          <circle cx="958" cy="629" r="2.1" fill="#c6ff00" opacity="0.87"/>
+        </g>
+      </svg>
+
+      <h1 class="birthday">Birthday</h1>
+      <p class="n24" aria-hidden="true">24</p>
+      <div class="rule"></div>
+      <p class="detail">
+        Domingo 1 de noviembre<br />
+        22:00 <span class="dot">·</span> Alto Senac
+      </p>
+    </main>
+  </body>
+</html>

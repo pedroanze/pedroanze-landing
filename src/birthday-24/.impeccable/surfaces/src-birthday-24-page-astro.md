@@ -53,7 +53,7 @@ related_targets:
 - El canvas de partículas neón ocupa toda la pantalla, de fondo.
 - Arriba, el kicker "PEDRO CUMPLE" en etiqueta lima, levemente girada.
 - "BIRTHDAY" en Unbounded 900 mayúsculas, alineado a la izquierda, sobre un "24" gigante en verde neón con glow, que ocupa alrededor del 40% del alto.
-- La línea "Dom 01.11 · 22:00 · Alto Senac".
+- La línea "Domingo 1 de noviembre · 22:00 · Alto Senac".
 - El countdown en bloques de borde violeta con dígitos lima.
 - El CTA "CONFIRMO QUE VOY": bloque verde neón de ancho completo con sombra dura lima. Baja con scroll suave a la sección `#rsvp`. Si ya confirmó, dice "Ver la ubicación".
 - **Sin nada fijo ni flotante.** El RSVP es un form normal en flujo, después de la info (nombre, ¿+1?, "+ tu canción" y Confirmar). El estado revelado (ubicación) aparece en esa misma sección.

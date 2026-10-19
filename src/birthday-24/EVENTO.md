@@ -14,7 +14,7 @@ Si cambia algo, se actualiza aquí primero.
 | ------------------ | --------------------------------------------------------------------------------------- |
 | Nombre             | **Birthday 24**                                                                         |
 | Motivo             | Pedro cumple 24 el **miércoles 28-oct-2026**                                            |
-| Fecha de la fiesta | **Domingo 1-nov-2026**                                                                  |
+| Fecha de la fiesta | **Domingo 1 de noviembre de 2026**                                                      |
 | Hora               | **22:00**, hora de Bolivia (UTC-4, sin horario de verano) → `2026-11-01T22:00:00-04:00` |
 | Hora de cierre     | No hay ("sin hora de cierre")                                                           |
 | Lugar              | Casa de Pedro                                                                           |
@@ -53,8 +53,8 @@ Sección quitada a pedido de Pedro el 18-oct. Lo que decía: "Sin hora de cierre
 
 | Para qué                           | Link                                                                                                              |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| WhatsApp: voy con 2 o más personas | `https://api.whatsapp.com/send?phone=59172988990&text=Hola%20Pedro%2C%20quiero%20ir%20con%20unos%20amigos%20mas!` |
-| WhatsApp: tengo una duda           | `https://api.whatsapp.com/send?phone=59172988990&text=Hola%20Pedro%2C%20tengo%20una%20duda%20sobre%20el%20cumple` |
+| WhatsApp: voy con 2 o más personas | `https://api.whatsapp.com/send?phone=59179288990&text=Hola%20Pedro%2C%20quiero%20ir%20con%20unos%20amigos%20mas!` |
+| WhatsApp: tengo una duda           | `https://api.whatsapp.com/send?phone=59179288990&text=Hola%20Pedro%2C%20tengo%20una%20duda%20sobre%20el%20cumple` |
 | Playlist colaborativa (Spotify)    | **Pendiente.** Mientras no esté, `playlistUrl: null` y la sección muestra "link pronto" o se oculta               |
 
 ## Notion: lista de confirmados
@@ -88,6 +88,7 @@ Total de personas = filas + filas con `+1` marcado.
 - [ ] Elegir una dinámica (opcional, ideas abajo)
 - [ ] Diseño con impeccable (fase 3), incluida la og:image de 1200×630
 - [ ] Probar el preview en un chat de WhatsApp **antes** de mandar el link a todos
+- og.jpg: se regenera con `node scripts/birthday-24-og.mjs` (fuente en src/birthday-24/og/og.html)
 
 ## Ideas de dinámica (elegir 0 o 1)
 

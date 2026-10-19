@@ -2,8 +2,9 @@
 // Intro.astro — Splash de entrada. Se muestra en cada visita (salvo ?nointro).
 // Va oculto (hidden) y solo el script lo abre: si el JS falla, la página se ve completa.
 // ENTRAR arranca la música (dentro del gesto del usuario) y abre el "opening": el splash
-// sigue INTRO_OPENING_MS con BIRTHDAY y el 24 latiendo con la música. Después lanza la
-// salida del splash y la entrada de la página (animaciones en birthday-24.css, sección ENTRADA).
+// sigue INTRO_OPENING_MS con BIRTHDAY y el 24 latiendo con la música. Después todo se
+// funde a negro (capa .b24-intro-veil), hace una pausa y la página vuelve desde el negro,
+// con la entrada del hero (animaciones en birthday-24.css, sección ENTRADA).
 import { copy } from "@/birthday-24/lib/content";
 ---
 
@@ -47,6 +48,8 @@ import { copy } from "@/birthday-24/lib/content";
     </button>
   </div>
 </div>
+<!-- Capa negra de la transición: hermana del splash (no hija) para sobrevivir a su cierre -->
+<div id="b24-intro-veil" class="b24-intro-veil" aria-hidden="true"></div>
 
 <script>
   import {
@@ -55,18 +58,30 @@ import { copy } from "@/birthday-24/lib/content";
     sampleRhythm,
   } from "@/birthday-24/lib/music";
 
-  // Red de seguridad si animationend no llega (p. ej. animaciones desactivadas)
-  const LEAVE_FALLBACK_MS = 900;
-  // El burst de partículas sale cuando el flash está en su punto
-  const BURST_DELAY_MS = 260;
   // Opening: el splash sigue abierto este tiempo tras ENTRAR, con la música sonando.
-  // Afinar con el drop de la canción; la salida empieza al cumplirse.
-  const INTRO_OPENING_MS = 3000;
+  // Afinar con el drop de la canción; la transición a negro empieza al cumplirse.
+  const INTRO_OPENING_MS = 4000;
   // Si el bucle de frames no cierra el opening (p. ej. pestaña oculta), un timer lo cierra
   const OPENING_FALLBACK_MS = 400;
+  // Curvas: se oscurece con ease-in; vuelve con ease-out-expo (sin rebote)
+  const EASE_IN = "cubic-bezier(0.7, 0, 0.84, 0)";
+  const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+
+  // Tiempos de la transición negra (ms): bajada, pausa en negro y subida
+  function fadeTimes(withMusic: boolean, reducedMotion: boolean) {
+    if (reducedMotion) {
+      return withMusic
+        ? { down: 240, hold: 120, up: 260 }
+        : { down: 200, hold: 0, up: 200 };
+    }
+    return withMusic
+      ? { down: 650, hold: 250, up: 850 }
+      : { down: 300, hold: 0, up: 400 };
+  }
 
   function initIntro() {
     const intro = document.getElementById("b24-intro");
+    const veil = document.getElementById("b24-intro-veil");
     const enterBtn = document.getElementById(
       "b24-intro-enter",
     ) as HTMLButtonElement | null;
@@ -74,7 +89,7 @@ import { copy } from "@/birthday-24/lib/content";
       "b24-intro-skip",
     ) as HTMLButtonElement | null;
     const actions = intro?.querySelector<HTMLElement>(".b24-intro-actions");
-    if (!intro || !enterBtn || !skipBtn || !actions) return;
+    if (!intro || !veil || !enterBtn || !skipBtn || !actions) return;
     // Señal para el failsafe del <head> (Page.astro): el módulo sí arrancó
     document.documentElement.dataset.b24Intro = "ready";
 
@@ -101,7 +116,7 @@ import { copy } from "@/birthday-24/lib/content";
     const setInert = (on: boolean) => {
       if (on) {
         for (const el of Array.from(body.children)) {
-          if (el === intro || el.tagName === "SCRIPT") continue;
+          if (el === intro || el === veil || el.tagName === "SCRIPT") continue;
           el.setAttribute("inert", "");
           locked.push(el);
         }
@@ -136,39 +151,45 @@ import { copy } from "@/birthday-24/lib/content";
       }
     };
 
+    // Cierre del splash: se llama con la capa ya opaca, así que no se ve el cambio
     const finish = () => {
       if (closed) return;
       closed = true;
       endOpening();
       root.classList.remove("b24-intro-pending");
       intro.hidden = true;
-      intro.classList.remove("is-leaving");
       body.classList.remove("b24-intro-open");
       actions.removeAttribute("inert");
       setInert(false);
     };
 
-    // Salida: el "24" crece y se funde en un flash; el resto se desvanece. Solo una vez.
-    const startLeave = () => {
+    // Reaparición: el splash se cierra bajo la capa negra, arranca la cascada del hero
+    // y la capa se aclara. El burst del canvas sale al empezar a aclararse.
+    const reveal = (upMs: number) => {
+      finish();
+      root.classList.remove("b24-intro-on");
+      root.classList.add("b24-intro-enter");
+      window.dispatchEvent(new Event("birthday24:intro"));
+      veil.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: upMs,
+        easing: EASE_OUT,
+        fill: "forwards",
+      });
+    };
+
+    // Salida: todo se funde a negro, hace una pausa y vuelve. Solo una vez.
+    // withMusic: false = "entrar sin música" (fundido corto, sin pausa)
+    const startLeave = (withMusic: boolean) => {
       if (leaveStarted) return;
       leaveStarted = true;
       endOpening();
-      root.classList.remove("b24-intro-on");
-      root.classList.add("b24-intro-enter");
-      intro.classList.add("is-leaving");
-
-      window.setTimeout(() => {
-        window.dispatchEvent(new Event("birthday24:intro"));
-      }, BURST_DELAY_MS);
-
-      intro.addEventListener(
-        "animationend",
-        (e) => {
-          if (e.target === intro) finish();
-        },
-        { once: true },
-      );
-      window.setTimeout(finish, LEAVE_FALLBACK_MS);
+      const t = fadeTimes(withMusic, reducedMotion);
+      veil.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: t.down,
+        easing: EASE_IN,
+        fill: "forwards",
+      });
+      window.setTimeout(() => reveal(t.up), t.down + t.hold);
     };
 
     // Un frame del opening: el "24" y "BIRTHDAY" laten con el bajo y el golpe.
@@ -177,13 +198,13 @@ import { copy } from "@/birthday-24/lib/content";
       if (!opening) return;
       const elapsed = now - openingStart;
       if (elapsed >= INTRO_OPENING_MS) {
-        startLeave();
+        startLeave(true);
         return;
       }
       if (!reducedMotion) {
         // Mismo muestreo que el canvas: sampleRhythm cachea por timestamp de frame
         const r = sampleRhythm(now);
-        // Tensión: el glow sube durante los 3 s; graves y golpe lo empujan
+        // Tensión: el glow sube durante los 4 s; graves y golpe lo empujan
         const progress = Math.max(0, elapsed) / INTRO_OPENING_MS;
         const glow = Math.min(
           1,
@@ -207,7 +228,7 @@ import { copy } from "@/birthday-24/lib/content";
       document.addEventListener("keydown", blockTab);
       openingRaf = requestAnimationFrame(tickOpening);
       openingTimer = window.setTimeout(
-        startLeave,
+        () => startLeave(true),
         INTRO_OPENING_MS + OPENING_FALLBACK_MS,
       );
     };
@@ -219,7 +240,7 @@ import { copy } from "@/birthday-24/lib/content";
       root.classList.remove("b24-intro-pending");
 
       if (!withMusic) {
-        startLeave();
+        startLeave(false);
         return;
       }
       // El reloj del opening arranca en el gesto, antes de crear el AudioContext (tarda ~100-200 ms)
@@ -276,6 +297,17 @@ import { copy } from "@/birthday-24/lib/content";
   /* El diálogo recibe el foco durante el opening: es un contenedor, sin contorno */
   .b24-intro:focus {
     outline: none;
+  }
+
+  /* Capa negra de la transición: su opacidad la mueve el script (Web Animations).
+     Va por encima del splash y del canvas; nunca captura toques. */
+  .b24-intro-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 101;
+    background-color: #040a06;
+    opacity: 0;
+    pointer-events: none;
   }
 
   /* Etiqueta lima, levemente girada: mismo lenguaje que el kicker del hero */
@@ -440,54 +472,12 @@ import { copy } from "@/birthday-24/lib/content";
     pointer-events: none;
   }
 
-  /* Salida: el "24" crece y se funde en un flash neón; el resto se desvanece */
-  .b24-intro.is-leaving {
-    animation: b24-intro-out 680ms linear forwards;
-    pointer-events: none;
-  }
-
-  .b24-intro.is-leaving .b24-intro-num {
-    animation: b24-intro-grow 420ms cubic-bezier(0.7, 0, 0.84, 0) forwards;
-  }
-
-  .b24-intro.is-leaving .b24-intro-kicker,
-  .b24-intro.is-leaving .b24-intro-word,
-  .b24-intro.is-leaving .b24-intro-actions {
-    animation: b24-intro-fadeout 200ms ease-in forwards;
-  }
-
   @keyframes b24-intro-in {
     from {
       opacity: 0;
     }
     to {
       opacity: 1;
-    }
-  }
-
-  @keyframes b24-intro-out {
-    0% {
-      opacity: 1;
-      background-color: rgba(4, 10, 6, 0.9);
-    }
-    38% {
-      opacity: 1;
-      background-color: var(--color-b24-neon);
-    }
-    100% {
-      opacity: 0;
-      background-color: var(--color-b24-neon);
-    }
-  }
-
-  @keyframes b24-intro-grow {
-    from {
-      transform: scale(1);
-      opacity: 1;
-    }
-    to {
-      transform: scale(2.6);
-      opacity: 0;
     }
   }
 
@@ -507,25 +497,12 @@ import { copy } from "@/birthday-24/lib/content";
     }
   }
 
-  /* prefers-reduced-motion: solo fundidos cortos, sin flash ni crecimiento.
-     Gana sobre la regla global de birthday-24.css por especificidad.
-     Con música, el opening espera los 3 s sin latido (las vars no se escriben). */
+  /* prefers-reduced-motion: sin latido ni escalas. La capa negra sí hace su fundido,
+     con los tiempos cortos de fadeTimes(). Con música, el opening espera los 4 s sin latido
+     (las vars no se escriben). Gana sobre la regla global de birthday-24.css por especificidad. */
   @media (prefers-reduced-motion: reduce) {
     .b24-intro {
       animation-duration: 240ms !important;
-    }
-
-    .b24-intro.is-leaving {
-      animation-name: b24-intro-fadeout !important;
-      animation-duration: 220ms !important;
-      animation-timing-function: ease !important;
-    }
-
-    .b24-intro.is-leaving .b24-intro-num,
-    .b24-intro.is-leaving .b24-intro-kicker,
-    .b24-intro.is-leaving .b24-intro-word,
-    .b24-intro.is-leaving .b24-intro-actions {
-      animation: none !important;
     }
 
     .b24-intro-cta::before {
