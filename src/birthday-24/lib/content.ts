@@ -4,7 +4,14 @@ export const event = {
   startsAt: "2026-11-01T22:00:00-04:00", // hora Bolivia (UTC-4, sin DST)
   startsAtMs: 1793584800000, // = Date.parse(startsAt); dom 22:00 La Paz = 2026-11-02T02:00Z
   rsvpClosesAt: "2026-11-02T10:00:00-04:00", // después de esto el API responde 410
-  zone: "Barrio Alto Senac",
+  // Ubicación pública (decisión de Pedro, 18-oct): mapa embebido y link en la página
+  location: {
+    zone: "Barrio Alto Senac",
+    reference: "Parada de la banderita azul",
+    mapsUrl: "https://maps.app.goo.gl/ZqiDW9G24D8NezQb7",
+    lat: -21.534201,
+    lng: -64.777675,
+  },
   whatsappPlusTwoUrl:
     "https://api.whatsapp.com/send?phone=59172988990&text=Hola%20Pedro%2C%20quiero%20ir%20con%20unos%20amigos%20mas!",
   whatsappQuestionUrl:
@@ -30,18 +37,18 @@ export const copy = {
   info: {
     date: "Domingo 1-nov",
     time: "22:00, sin hora de cierre",
-    place:
-      "Casa de Pedro, Barrio Alto Senac. La ubicación exacta te llega al confirmar",
+    place: "Casa de Pedro, Barrio Alto Senac. Mapa más abajo",
+  },
+  location: {
+    tag: "¿DÓNDE ES?",
+    title: "Ubicación",
+    mapsCta: "Abrir en Google Maps",
+    mapTitle: "Mapa: casa de Pedro, Barrio Alto Senac",
   },
   traje: {
     title: "Es con traje",
     body: "Habrá trago, pero trae el tuyo para que dure toda la noche",
   },
-  notes: [
-    "Llega puntual-ish",
-    "Sin hora de cierre",
-    "Cualquier duda, con Pedro",
-  ],
   playlist: {
     title: "Pon tu música",
     body: "Súmate a la playlist colaborativa y agrega tus temas",
@@ -57,7 +64,7 @@ export const copy = {
     submit: "Confirmar",
     sending: "Enviando…",
     done: "Estás en la lista, {nombre}",
-    mapsCta: "Abrir en Google Maps",
+    seeLocation: "Ver ubicación",
     change: "Cambiar mi respuesta",
     changeHint:
       "Si confirmas de nuevo con el mismo nombre, se actualiza tu respuesta",

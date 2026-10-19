@@ -137,51 +137,21 @@ import { event, copy } from "@/birthday-24/lib/content";
   </p>
 
   <div data-rsvp-done hidden class="b24-rsvp-done">
-    <div class="b24-done-header">
-      <div class="b24-beacon-node" aria-hidden="true">
-        <span class="b24-beacon-core"></span>
-        <span class="b24-beacon-wave"></span>
-      </div>
-      <div>
+    <div class="b24-done-card">
+      <div class="b24-done-header">
+        <div class="b24-beacon-node" aria-hidden="true">
+          <span class="b24-beacon-core"></span>
+          <span class="b24-beacon-wave"></span>
+        </div>
         <h3 class="b24-done-title" data-rsvp-done-title></h3>
-        <p class="b24-done-subtitle">Estás en la lista oficial</p>
       </div>
-    </div>
 
-    <div class="b24-venue-box">
-      <div class="b24-venue-row">
-        <span class="b24-venue-tag">ZONA</span>
-        <p class="b24-venue-value" data-rsvp-done-zone></p>
+      <div class="b24-done-actions">
+        <a href="#ubicacion" class="b24-done-link">{copy.rsvp.seeLocation}</a>
+        <button type="button" data-rsvp-change class="b24-change-btn">
+          {copy.rsvp.change}
+        </button>
       </div>
-      <div class="b24-venue-row">
-        <span class="b24-venue-tag">REFERENCIA</span>
-        <p class="b24-venue-value" data-rsvp-done-ref></p>
-      </div>
-    </div>
-
-    <div class="b24-done-actions">
-      <a data-maps target="_blank" rel="noopener" class="b24-maps-btn">
-        <svg
-          class="b24-maps-icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-          <circle cx="12" cy="10" r="3"></circle>
-        </svg>
-        <span>{copy.rsvp.mapsCta}</span>
-      </a>
-
-      <button type="button" data-rsvp-change class="b24-change-btn">
-        {copy.rsvp.change}
-      </button>
     </div>
 
     <p class="b24-change-hint">{copy.rsvp.changeHint}</p>
@@ -249,18 +219,10 @@ import { event, copy } from "@/birthday-24/lib/content";
     const doneTitle = doneContainer.querySelector<HTMLHeadingElement>(
       "[data-rsvp-done-title]",
     );
-    const doneZone = doneContainer.querySelector<HTMLParagraphElement>(
-      "[data-rsvp-done-zone]",
-    );
-    const doneRef = doneContainer.querySelector<HTMLParagraphElement>(
-      "[data-rsvp-done-ref]",
-    );
-    const mapsLink =
-      doneContainer.querySelector<HTMLAnchorElement>("[data-maps]");
     const changeBtn =
       doneContainer.querySelector<HTMLButtonElement>("[data-rsvp-change]");
-    const venueBox =
-      doneContainer.querySelector<HTMLDivElement>(".b24-venue-box");
+    const doneCard =
+      doneContainer.querySelector<HTMLDivElement>(".b24-done-card");
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -273,15 +235,15 @@ import { event, copy } from "@/birthday-24/lib/content";
       return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     }
 
-    // Flash verde de la tarjeta de ubicación cuando llega el enjambre
+    // Flash verde de la tarjeta de confirmación cuando llega el enjambre
     // (con movimiento reducido, al instante: solo el fundido corto del glow)
     window.addEventListener(CONFIRM_EVENT, () => {
-      if (!venueBox) return;
+      if (!doneCard) return;
       window.setTimeout(
         () => {
-          venueBox.classList.remove("is-flash");
-          void venueBox.offsetWidth; // reinicia la animación si se confirma otra vez
-          venueBox.classList.add("is-flash");
+          doneCard.classList.remove("is-flash");
+          void doneCard.offsetWidth; // reinicia la animación si se confirma otra vez
+          doneCard.classList.add("is-flash");
         },
         reducedMotion ? 0 : CONFIRM_FLASH_DELAY_MS,
       );
@@ -340,34 +302,17 @@ import { event, copy } from "@/birthday-24/lib/content";
       if (doneTitle) {
         doneTitle.textContent = copy.rsvp.done.replace("{nombre}", saved.name);
       }
-      if (doneZone) {
-        doneZone.textContent = saved.venue.zone;
-      }
-      if (doneRef) {
-        doneRef.textContent = saved.venue.reference;
-      }
-      if (mapsLink) {
-        if (
-          saved.venue.mapsUrl.startsWith("https://maps.app.goo.gl/") ||
-          saved.venue.mapsUrl.startsWith("https://www.google.com/maps")
-        ) {
-          mapsLink.href = saved.venue.mapsUrl;
-          mapsLink.hidden = false;
-        } else {
-          mapsLink.removeAttribute("href");
-          mapsLink.hidden = true;
-        }
-      }
-
+      // La ubicación es pública (sección #ubicacion): el hero ya no lleva al form
       const heroCta = document.querySelector<HTMLAnchorElement>("[data-cta]");
       if (heroCta) {
         heroCta.textContent = copy.ctaSeeLocation;
+        heroCta.setAttribute("href", "#ubicacion");
       }
 
-      // Destino: centro de la tarjeta de ubicación, medido ya mostrada. Solo al confirmar
+      // Destino: centro de la tarjeta de confirmación, medido ya mostrada. Solo al confirmar
       // (no al cargar una visita repetida).
-      if (origin && venueBox) {
-        const dest = centerOf(venueBox);
+      if (origin && doneCard) {
+        const dest = centerOf(doneCard);
         const route: ConfirmRoute = {
           fromX: origin.x,
           fromY: origin.y,

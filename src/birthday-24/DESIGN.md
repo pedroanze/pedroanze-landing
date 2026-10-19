@@ -84,14 +84,14 @@ El entorno operativo principal es el navegador in-app de WhatsApp e Instagram en
 - Tipografía Unbounded 900 en mayúsculas para el título y los CTA; Archivo 500-700 para cuerpo y etiquetas.
 - Hero con "BIRTHDAY" pesado sobre un "24" gigante en verde neón con glow. Alineado a la izquierda, como flyer.
 - El RSVP es un form normal dentro de la página, en su propia sección `#rsvp`. El CTA del hero baja hasta ahí con scroll suave.
-- Canvas de partículas neón de fondo: las estelas del dedo son lima y verde neón; al confirmar, un enjambre verde viaja del botón Confirmar a la tarjeta de ubicación.
+- Canvas de partículas neón de fondo: las estelas del dedo son lima y verde neón; al confirmar, un enjambre verde viaja del botón Confirmar a la tarjeta "Estás en la lista".
 
 ## Colors
 
 ### Primary
 
 - **Neon Green** (`#39FF14`): El color dominante. Título "24", CTA principal, título del RSVP, etiqueta "traje", tags de sección y el relleno de la tarjeta "Es con traje".
-- **Acid Lime** (`#C6FF00`): El choque. Etiqueta de kicker, dígitos del countdown, datos de la fila "dt", el botón de mapas, enlaces, la sombra dura de los CTA y el flash de la tarjeta de ubicación.
+- **Acid Lime** (`#C6FF00`): El choque. Etiqueta de kicker, dígitos del countdown, datos de la fila "dt", el botón "Abrir en Google Maps", enlaces, la sombra dura de los CTA y el borde de la tarjeta de confirmación.
 
 ### Secondary
 
@@ -126,7 +126,7 @@ El entorno operativo principal es el navegador in-app de WhatsApp e Instagram en
 
 - **Display Mark** (Unbounded 900, `min(46vw, 13rem)`, line-height 0.82, tracking -0.05em, verde neón con glow): el "24" del hero.
 - **Display Title** (Unbounded 900, `min(12.6vw, 3.75rem)`, line-height 0.95, mayúsculas): "BIRTHDAY" en el h1, en `#DDEFE3`. Debe caber en 390 px sin cortarse.
-- **Headline** (Unbounded 800, `1.25rem`, mayúsculas): títulos de tarjeta ("Coordenadas de la noche", "Cosas a saber").
+- **Headline** (Unbounded 800, `1.25rem`, mayúsculas): títulos de tarjeta ("Coordenadas de la noche", "Ubicación", "Es con traje" aparte).
 - **RSVP Title** (Unbounded 900, `clamp(2.25rem, 12vw, 3.25rem)`, verde neón): "¿VAS?".
 - **CTA** (Unbounded 900, `1rem`, mayúsculas): "CONFIRMO QUE VOY", "CONFIRMAR", "ABRIR EN GOOGLE MAPS".
 - **Digits** (Unbounded 800, `1.5rem`, lima, tabular numbers): días, horas, minutos y segundos.
@@ -147,8 +147,9 @@ El entorno operativo principal es el navegador in-app de WhatsApp e Instagram en
 Una sola columna mobile-first (`max-width: 440px`, `480px` desde 768 px). Padding lateral de 20 px.
 
 - **Hero (primera pantalla, 390×844):** kicker, "BIRTHDAY" + "24", fecha, countdown y el CTA verde neón. Todo entra en el primer viewport sin scroll. Sin nada fijo ni flotante.
-- **Secciones de info:** detalles, "Es con traje", cosas a saber y playlist, con separación de 32 px.
-- **RSVP (`#rsvp`, en flujo):** sección normal después de la info. Contiene el form (nombre, ¿+1? Sí/No, chip "+ tu canción" que despliega el campo, botón Confirmar) y, tras confirmar, el estado revelado con la zona, la referencia y el botón de Maps. "Cambiar mi respuesta" vuelve al form.
+- **Orden de las secciones:** Detalles (`#info`), Ubicación (`#ubicacion`, pública: mapa embebido, zona, referencia y botón de Maps), "Es con traje", playlist, RSVP (`#rsvp`), dinámica opcional y cierre. Separación de 32 px entre tarjetas.
+- **Ubicación (`#ubicacion`, pública):** no depende del RSVP. Está en la página antes del form, para que quien vea la invitación sepa dónde es sin confirmar.
+- **RSVP (`#rsvp`, en flujo):** sección normal después de la playlist. Contiene el form (nombre, ¿+1? Sí/No, chip "+ tu canción" que despliega el campo, botón Confirmar) y, tras confirmar, la tarjeta "Estás en la lista" con "Ver ubicación" (baja a `#ubicacion`) y "Cambiar mi respuesta", que vuelve al form.
 - **Dinámica (opcional) y cierre:** WhatsApp de Pedro al pie.
 
 ## Elevation & Depth
@@ -178,7 +179,7 @@ La profundidad es de flyer: bloques duros con sombra desplazada, sin desenfoque.
 
 - Bloque verde neón de altura 64 px, ancho completo, texto Unbounded 900 mayúsculas en `#040A06`, flecha `→` a la derecha.
 - Sombra dura lima. Enlace `#rsvp` con scroll suave (`scroll-behavior: smooth`, desactivado con `prefers-reduced-motion`).
-- Si ya hay un RSVP guardado en el dispositivo, el texto cambia a "Ver la ubicación" y lleva a la misma sección.
+- Si ya hay un RSVP guardado en el dispositivo, el texto sigue en "Ver la ubicación" pero ahora lleva a `#ubicacion` (no al form).
 
 ### Form RSVP (en flujo)
 
@@ -189,12 +190,19 @@ La profundidad es de flyer: bloques duros con sombra desplazada, sin desenfoque.
 - **Confirmar:** bloque verde neón de 60 px, texto oscuro, sombra dura lima.
 - **Estado (aria-live):** errores en `#FF5A4E` en negrita; el link de WhatsApp en lima.
 
-### Estado revelado (ubicación)
+### Estado confirmado ("Estás en la lista")
 
-- Cabecera con el nombre en verde neón (Unbounded 800) y el beacon lima.
-- Bloque de ubicación con borde lima de 2 px: "ZONA" y "REFERENCIA" como etiquetas lima, valores en `#DDEFE3`.
-- Botón "Abrir en Google Maps": bloque lima, texto oscuro, sombra dura verde neón.
-- "Cambiar mi respuesta": borde violeta, sin radio.
+- Tarjeta `.b24-done-card` con borde lima de 2 px y fondo `#040A06`: cabecera con el nombre en verde neón (Unbounded 800) y el beacon lima.
+- Sin zona, referencia ni mapa: eso ya está en la sección pública `#ubicacion`, para no duplicarlo.
+- "Ver ubicación": link con borde lima, baja a `#ubicacion`.
+- "Cambiar mi respuesta": borde violeta, sin radio. Debajo, la pista de que confirmar otra vez actualiza la respuesta.
+
+### Ubicación pública (`#ubicacion`)
+
+- Tarjeta de info estándar (borde violeta, etiqueta verde neón, título "Ubicación" con la etiqueta "¿DÓNDE ES?").
+- Mapa: marco de 2 px verde neón con sombra violeta dura. `aspect-ratio` 4/3 en móvil y 16/9 desde 768 px. El iframe de Google Maps (sin API key) lleva `filter: invert(0.9) hue-rotate(180deg) saturate(0.6) brightness(0.9)` para que sea un mapa oscuro y no un rectángulo blanco.
+- Filas "ZONA" y "REFERENCIA" como las de Detalles.
+- Botón "Abrir en Google Maps": bloque lima de 56 px a todo el ancho, texto oscuro, sombra dura verde neón, `target="_blank"`.
 
 ### Tarjeta "Es con traje" (destello único)
 
@@ -241,7 +249,7 @@ La profundidad es de flyer: bloques duros con sombra desplazada, sin desenfoque.
 - **Canvas 2D fijo de fondo** (`position: fixed`, `pointer-events: none`, `z-index: 0`). Junto con el botón de música, es el único elemento fijo de la página, y no captura toques.
 - Partículas ambientales verde neón (dominante), violeta y lima (1 de cada 5). Mezcla `lighter`.
 - Estela táctil: verde neón, verde claro (neon-glow) y lima.
-- Enjambre al confirmar (`birthday24:confirmed`, con origen y destino en px de viewport): 60 a 90 partículas verde neón y lima siguen una curva bezier del botón Confirmar a la tarjeta de ubicación en 0,9 a 1,2 s, y se apagan al llegar. Al llegar, la tarjeta hace un flash de glow verde (600 ms). Sin waypoint, etiqueta ni línea fija: nada queda dibujado tras confirmar. Con movimiento reducido: sin enjambre, solo el fundido del glow.
+- Enjambre al confirmar (`birthday24:confirmed`, con origen y destino en px de viewport): 60 a 90 partículas verde neón y lima siguen una curva bezier del botón Confirmar a la tarjeta "Estás en la lista" en 0,9 a 1,2 s, y se apagan al llegar. Al llegar, esa tarjeta hace un flash de glow verde (600 ms). Sin waypoint, etiqueta ni línea fija: nada queda dibujado tras confirmar. Con movimiento reducido: sin enjambre, solo el fundido del glow.
 - Corrientes: líneas de 1 px verde neón y violeta a baja opacidad.
 
 ## Do's and Don'ts
@@ -263,4 +271,4 @@ La profundidad es de flyer: bloques duros con sombra desplazada, sin desenfoque.
 - **Don't** poner nada fijo o flotante sobre el contenido. Excepciones: el canvas de fondo y el botón de música (ver "Música").
 - **Don't** usar texto con degradado (`background-clip: text`).
 - **Don't** usar emojis como iconos.
-- **Don't** romper la privacidad: la ubicación exacta solo llega en la respuesta del API tras un RSVP válido.
+- **Don't** esconder la ubicación detrás del RSVP: es pública en la página (decisión de Pedro, 18-oct). El API puede seguir devolviendo `venue`, pero la UI no depende de eso.

@@ -25,22 +25,20 @@ Si cambia algo, se actualiza aquí primero.
 
 ## Ubicación
 
-| Dato         | Valor                                       | Visibilidad                                                |
-| ------------ | ------------------------------------------- | ---------------------------------------------------------- |
-| Zona         | Barrio Alto Senac                           | **Pública** (va en la página)                              |
-| Link de Maps | `https://maps.app.goo.gl/ZqiDW9G24D8NezQb7` | **Privada**: solo en la respuesta del API después del RSVP |
-| Referencia   | Parada de la banderita azul                 | **Privada**: solo después del RSVP                         |
+Pública desde el 18-oct, por decisión de Pedro: va en la página, con mapa embebido y link a Google Maps (sección `#ubicacion`, entre Detalles y la playlist). Ya no se esconde detrás del RSVP.
 
-En el código, la ubicación privada vive **solo** en `lib/venue.server.ts`, que importa únicamente el API route.
+| Dato         | Valor                                       | Visibilidad                      |
+| ------------ | ------------------------------------------- | -------------------------------- |
+| Zona         | Barrio Alto Senac                           | **Pública** (en la página)       |
+| Link de Maps | `https://maps.app.goo.gl/ZqiDW9G24D8NezQb7` | **Pública** (botón en la página) |
+| Referencia   | Parada de la banderita azul                 | **Pública** (en la página)       |
+| Coordenadas  | -21.534201, -64.777675                      | **Pública** (mapa embebido)      |
 
-## Cosas a saber (van en la página)
+Los datos viven en `lib/content.ts` (`event.location`). La API del RSVP también devuelve `venue` en su respuesta (`lib/venue.server.ts`), pero la página no depende de eso.
 
-(dress code quitado de la página a pedido de Pedro, 18-oct)
+## Cosas a saber (quitada de la página, 18-oct)
 
-- **Es con traje.** Habrá trago, pero trae el tuyo para que dure toda la noche.
-- **Sin hora de cierre.**
-- **Llega puntual-ish.**
-- **Cualquier duda, con Pedro** (link a WhatsApp).
+Sección quitada a pedido de Pedro el 18-oct. Lo que decía: "Sin hora de cierre" (sigue en Detalles), "Llega puntual-ish" (quitado) y "Cualquier duda, con Pedro" (sigue en el footer). "Es con traje" sigue en su tarjeta.
 
 ## RSVP
 

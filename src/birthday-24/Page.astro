@@ -6,6 +6,9 @@ import Countdown from "@/birthday-24/components/Countdown.astro";
 import Rsvp from "@/birthday-24/components/Rsvp.astro";
 import Music from "@/birthday-24/components/Music.astro";
 import Intro from "@/birthday-24/components/Intro.astro";
+
+// Mapa embebido sin API key (ubicación pública por decisión de Pedro, 18-oct)
+const mapEmbedUrl = `https://maps.google.com/maps?q=${event.location.lat},${event.location.lng}&z=16&output=embed`;
 ---
 
 <!doctype html>
@@ -33,7 +36,7 @@ import Intro from "@/birthday-24/components/Intro.astro";
     <title>Birthday 24 · Pedro</title>
     <meta
       name="description"
-      content="Domingo 1 de noviembre, 22:00. Es con traje. Confirma y te llega la ubicación."
+      content="Domingo 1 de noviembre, 22:00. Es con traje. Mira la ubicación y confirma."
     />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#040A06" />
@@ -43,7 +46,7 @@ import Intro from "@/birthday-24/components/Intro.astro";
     <meta property="og:title" content="Birthday 24 · Pedro" />
     <meta
       property="og:description"
-      content="Domingo 1 de noviembre, 22:00. Es con traje. Confirma y te llega la ubicación."
+      content="Domingo 1 de noviembre, 22:00. Es con traje. Mira la ubicación y confirma."
     />
     <meta property="og:url" content="https://pedroanze.com/birthday-24/" />
     <meta property="og:locale" content="es_BO" />
@@ -59,7 +62,7 @@ import Intro from "@/birthday-24/components/Intro.astro";
     <meta name="twitter:title" content="Birthday 24 · Pedro" />
     <meta
       name="twitter:description"
-      content="Domingo 1 de noviembre, 22:00. Es con traje. Confirma y te llega la ubicación."
+      content="Domingo 1 de noviembre, 22:00. Es con traje. Mira la ubicación y confirma."
     />
     <meta
       name="twitter:image"
@@ -137,6 +140,62 @@ import Intro from "@/birthday-24/components/Intro.astro";
           </dl>
         </section>
 
+        <!-- UBICACIÓN: pública. Mapa embebido (sin API key) y link a Google Maps -->
+        <section
+          id="ubicacion"
+          data-section="ubicacion"
+          class="b24-card b24-location-card"
+        >
+          <div class="b24-card-header">
+            <span class="b24-card-tag">{copy.location.tag}</span>
+            <h2 class="b24-card-title">{copy.location.title}</h2>
+          </div>
+
+          <div class="b24-map-frame">
+            <iframe
+              class="b24-map"
+              src={mapEmbedUrl}
+              title={copy.location.mapTitle}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+
+          <dl class="b24-dl">
+            <div class="b24-dl-row">
+              <dt class="b24-dt">Zona</dt>
+              <dd class="b24-dd">{event.location.zone}</dd>
+            </div>
+            <div class="b24-dl-row">
+              <dt class="b24-dt">Referencia</dt>
+              <dd class="b24-dd">{event.location.reference}</dd>
+            </div>
+          </dl>
+
+          <a
+            href={event.location.mapsUrl}
+            target="_blank"
+            rel="noopener"
+            class="b24-location-btn"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>{copy.location.mapsCta}</span>
+          </a>
+        </section>
+
         <!-- ES CON TRAJE: EL ÚNICO DESTELLO FUERTE -->
         <section
           id="traje"
@@ -148,40 +207,6 @@ import Intro from "@/birthday-24/components/Intro.astro";
             <h2 class="b24-traje-title">{copy.traje.title}</h2>
             <p class="b24-traje-body">{copy.traje.body}</p>
           </div>
-        </section>
-
-        <!-- COSAS A SABER -->
-        <section
-          id="notes"
-          data-section="notes"
-          class="b24-card b24-notes-card"
-        >
-          <div class="b24-card-header">
-            <span class="b24-card-tag">CLAVES</span>
-            <h2 class="b24-card-title">Cosas a saber</h2>
-          </div>
-
-          <ul class="b24-notes-list">
-            {
-              copy.notes.map((note) => (
-                <li class="b24-note-item">
-                  <span class="b24-note-dot" aria-hidden="true" />
-                  {note === "Cualquier duda, con Pedro" ? (
-                    <a
-                      href={event.whatsappQuestionUrl}
-                      target="_blank"
-                      rel="noopener"
-                      class="b24-link-accent"
-                    >
-                      {note}
-                    </a>
-                  ) : (
-                    <span>{note}</span>
-                  )}
-                </li>
-              ))
-            }
-          </ul>
         </section>
 
         <!-- PON TU MÚSICA -->

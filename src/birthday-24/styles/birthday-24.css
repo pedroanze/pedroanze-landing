@@ -552,41 +552,59 @@ body.b24-body {
   color: var(--color-b24-bg);
 }
 
-/* Cosas a saber */
-.b24-notes-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+/* Ubicación pública (después de Detalles): mapa embebido en marco con borde neón y sombra violeta */
+.b24-location-card {
+  scroll-margin-top: 1rem;
 }
 
-.b24-note-item {
+.b24-map-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1.25rem;
+  background-color: var(--color-b24-surface);
+  border: 2px solid var(--color-b24-neon);
+  box-shadow: 6px 6px 0 var(--color-b24-violet);
+}
+
+@media (min-width: 768px) {
+  .b24-map-frame {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.b24-map {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Mapa oscuro: Google entrega tonos claros; se invierten y se bajan a verde/violeta apagado */
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.6) brightness(0.9);
+}
+
+.b24-location-btn {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-b24-text);
-}
-
-.b24-note-dot {
-  flex-shrink: 0;
-  width: 10px;
-  height: 10px;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 1.25rem;
+  padding: 0 1rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--color-b24-bg);
   background-color: var(--color-b24-lime);
-  transform: rotate(45deg);
+  box-shadow: 4px 4px 0 var(--color-b24-neon);
+  text-decoration: none;
+  transition: transform 0.15s ease;
 }
 
-.b24-link-accent {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--color-b24-lime);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+.b24-location-btn:hover {
+  transform: translate(-1px, -1px);
 }
 
 /* Playlist */
@@ -940,7 +958,7 @@ body.b24-body {
 }
 
 /* ==========================================================================
-   ESTADO REVELADO (ubicación) dentro de la sección RSVP
+   ESTADO CONFIRMADO dentro de la sección RSVP (la ubicación vive en #ubicacion)
    ========================================================================== */
 
 .b24-rsvp-done {
@@ -1014,28 +1032,21 @@ body.b24-body {
   color: var(--color-b24-neon);
 }
 
-.b24-done-subtitle {
-  margin: 0;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-b24-text-muted);
-}
-
-.b24-venue-box {
+/* Tarjeta de confirmación: su borde lima es el destino del enjambre y recibe el flash (is-flash) */
+.b24-done-card {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.75rem 0.9rem;
+  gap: 1rem;
+  padding: 1rem;
   background-color: var(--color-b24-bg);
   border: 2px solid var(--color-b24-lime);
 }
 
-/* Flash verde al llegar el enjambre de confirmación (Rsvp.astro añade is-flash) */
-.b24-venue-box.is-flash {
-  animation: b24-venue-flash 600ms ease-out;
+.b24-done-card.is-flash {
+  animation: b24-done-flash 600ms ease-out;
 }
 
-@keyframes b24-venue-flash {
+@keyframes b24-done-flash {
   0% {
     box-shadow: 0 0 0 0 rgba(57, 255, 20, 0);
   }
@@ -1049,7 +1060,7 @@ body.b24-body {
   }
 }
 
-@keyframes b24-venue-glow-soft {
+@keyframes b24-done-glow-soft {
   0% {
     box-shadow: 0 0 0 0 rgba(57, 255, 20, 0);
   }
@@ -1063,29 +1074,9 @@ body.b24-body {
 
 /* Movimiento reducido: sin enjambre; solo un fundido corto del glow (gana a la regla global) */
 @media (prefers-reduced-motion: reduce) {
-  .b24-venue-box.is-flash {
-    animation: b24-venue-glow-soft 400ms ease-out !important;
+  .b24-done-card.is-flash {
+    animation: b24-done-glow-soft 400ms ease-out !important;
   }
-}
-
-.b24-venue-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.b24-venue-tag {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--color-b24-lime);
-}
-
-.b24-venue-value {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--color-b24-text);
 }
 
 .b24-done-actions {
@@ -1095,27 +1086,25 @@ body.b24-body {
   align-items: center;
 }
 
-.b24-maps-btn {
-  flex: 1 1 12rem;
-  min-height: 52px;
+.b24-done-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0 1rem;
-  font-family: var(--font-display);
+  min-height: 44px;
+  padding: 0 0.9rem;
   font-size: 0.875rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  color: var(--color-b24-bg);
-  background-color: var(--color-b24-lime);
-  box-shadow: 4px 4px 0 var(--color-b24-neon);
+  font-weight: 700;
+  color: var(--color-b24-lime);
+  background-color: transparent;
+  border: 2px solid var(--color-b24-lime);
   text-decoration: none;
-  transition: transform 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
-.b24-maps-btn:hover {
-  transform: translate(-1px, -1px);
+.b24-done-link:hover {
+  background-color: var(--color-b24-lime);
+  color: var(--color-b24-bg);
 }
 
 .b24-change-btn {

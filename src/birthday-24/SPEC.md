@@ -1,5 +1,7 @@
 # Birthday 24: spec técnica (fase 2)
 
+> **Nota (18-oct):** La regla de privacidad de la ubicación quedó sin efecto el 18-oct por decisión de Pedro: la ubicación es pública (mapa embebido y link en la página, sección `#ubicacion`). Lo de abajo que dice que la ubicación se revela tras el RSVP ya no aplica a la página; el API sigue devolviendo `venue`.
+
 Spec para el agente que implementa la **fase 2: ruta + backend, sin diseño**.
 
 Antes de tocar código, lee en este orden:
