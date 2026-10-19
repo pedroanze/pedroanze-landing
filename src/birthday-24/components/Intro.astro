@@ -1,0 +1,420 @@
+---
+// Intro.astro — Splash de entrada. Se muestra en cada visita (salvo ?nointro).
+// Va oculto (hidden) y solo el script lo abre: si el JS falla, la página se ve completa.
+// ENTRAR arranca la música (dentro del gesto del usuario) y lanza la salida del splash
+// y la entrada de la página (animaciones en birthday-24.css, sección ENTRADA).
+import { copy } from "@/birthday-24/lib/content";
+---
+
+<div
+  id="b24-intro"
+  class="b24-intro"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="b24-intro-title"
+  hidden
+>
+  <p class="b24-intro-kicker">{copy.kicker}</p>
+
+  <h2 id="b24-intro-title" class="b24-intro-mark">
+    <span class="b24-intro-word">{copy.title}</span>
+    <span class="b24-intro-num">{copy.number}</span>
+  </h2>
+
+  <div class="b24-intro-actions">
+    <button type="button" id="b24-intro-enter" class="b24-intro-cta">
+      <span>{copy.intro.enter}</span>
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+        <path d="M19 5a10 10 0 0 1 0 14"></path>
+      </svg>
+    </button>
+    <button type="button" id="b24-intro-skip" class="b24-intro-skip">
+      {copy.intro.skipMusic}
+    </button>
+  </div>
+</div>
+
+<script>
+  import { ensureAudioGraph, playMusic } from "@/birthday-24/lib/music";
+
+  // Red de seguridad si animationend no llega (p. ej. animaciones desactivadas)
+  const LEAVE_FALLBACK_MS = 900;
+  // El burst de partículas sale cuando el flash está en su punto
+  const BURST_DELAY_MS = 260;
+
+  function initIntro() {
+    const intro = document.getElementById("b24-intro");
+    const enterBtn = document.getElementById(
+      "b24-intro-enter",
+    ) as HTMLButtonElement | null;
+    const skipBtn = document.getElementById(
+      "b24-intro-skip",
+    ) as HTMLButtonElement | null;
+    if (!intro || !enterBtn || !skipBtn) return;
+    // Señal para el failsafe del <head> (Page.astro): el módulo sí arrancó
+    document.documentElement.dataset.b24Intro = "ready";
+
+    // ?nointro: sin splash ni animación (pruebas y capturas)
+    if (new URLSearchParams(window.location.search).has("nointro")) return;
+
+    const root = document.documentElement;
+    const body = document.body;
+    let leaving = false;
+    let closed = false;
+
+    // Mientras el splash está abierto, el resto de la página queda inert
+    const locked: Element[] = [];
+    const setInert = (on: boolean) => {
+      if (on) {
+        for (const el of Array.from(body.children)) {
+          if (el === intro || el.tagName === "SCRIPT") continue;
+          el.setAttribute("inert", "");
+          locked.push(el);
+        }
+      } else {
+        for (const el of locked.splice(0)) el.removeAttribute("inert");
+      }
+    };
+
+    const open = () => {
+      root.classList.add("b24-intro-on");
+      body.classList.add("b24-intro-open");
+      setInert(true);
+      intro.hidden = false;
+      enterBtn.focus({ preventScroll: true });
+    };
+
+    const finish = () => {
+      if (closed) return;
+      closed = true;
+      root.classList.remove("b24-intro-pending");
+      intro.hidden = true;
+      intro.classList.remove("is-leaving");
+      body.classList.remove("b24-intro-open");
+      setInert(false);
+    };
+
+    // withMusic: ENTRAR (true) o "entrar sin música" (false)
+    const enter = (withMusic: boolean) => {
+      if (leaving) return;
+      leaving = true;
+      root.classList.remove("b24-intro-pending");
+
+      // Dentro del gesto: crear/reanudar el AudioContext y arrancar la pista
+      if (withMusic) {
+        ensureAudioGraph();
+        void playMusic();
+      }
+
+      root.classList.remove("b24-intro-on");
+      root.classList.add("b24-intro-enter");
+      intro.classList.add("is-leaving");
+
+      window.setTimeout(() => {
+        window.dispatchEvent(new Event("birthday24:intro"));
+      }, BURST_DELAY_MS);
+
+      intro.addEventListener(
+        "animationend",
+        (e) => {
+          if (e.target === intro) finish();
+        },
+        { once: true },
+      );
+      window.setTimeout(finish, LEAVE_FALLBACK_MS);
+    };
+
+    enterBtn.addEventListener("click", () => enter(true));
+    skipBtn.addEventListener("click", () => enter(false));
+
+    // Foco atrapado dentro del diálogo (solo hay dos botones)
+    intro.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      if (e.shiftKey && document.activeElement === enterBtn) {
+        e.preventDefault();
+        skipBtn.focus();
+      } else if (!e.shiftKey && document.activeElement === skipBtn) {
+        e.preventDefault();
+        enterBtn.focus();
+      }
+    });
+
+    open();
+  }
+
+  initIntro();
+</script>
+
+<style>
+  .b24-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: calc(env(safe-area-inset-top, 0px) + 2.5rem)
+      max(1.25rem, env(safe-area-inset-right, 0px))
+      calc(env(safe-area-inset-bottom, 0px) + 2rem)
+      max(1.25rem, env(safe-area-inset-left, 0px));
+    background-color: rgba(4, 10, 6, 0.9);
+    color: var(--color-b24-text);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    touch-action: none;
+    animation: b24-intro-in 360ms ease-out both;
+  }
+
+  /* Etiqueta lima, levemente girada: mismo lenguaje que el kicker del hero */
+  .b24-intro-kicker {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0.35rem 0.7rem 0.3rem;
+    background-color: var(--color-b24-lime);
+    color: var(--color-b24-bg);
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 7vw, 2.375rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: rotate(-2deg);
+  }
+
+  /* Centro: BIRTHDAY + 24, mismas medidas que el hero */
+  .b24-intro-mark {
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .b24-intro-word {
+    display: block;
+    font-size: min(12.6vw, 3.75rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--color-b24-text);
+    white-space: nowrap;
+  }
+
+  .b24-intro-num {
+    display: block;
+    margin-left: -0.04em;
+    font-size: min(50vw, 14rem);
+    font-weight: 900;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    color: var(--color-b24-neon);
+    text-shadow:
+      0 0 18px rgba(57, 255, 20, 0.6),
+      0 0 52px rgba(57, 255, 20, 0.35);
+    font-variant-numeric: tabular-nums;
+    transform-origin: 0 50%;
+  }
+
+  .b24-intro-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  /* Mismo estilo que el CTA del hero: bloque neón, sombra dura lima, halo que pulsa */
+  .b24-intro-cta {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 64px;
+    margin: 0;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-b24-bg);
+    background-color: var(--color-b24-neon);
+    box-shadow:
+      6px 6px 0 var(--color-b24-lime),
+      0 0 14px rgba(57, 255, 20, 0.8),
+      0 0 34px rgba(57, 255, 20, 0.5);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .b24-intro-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow:
+      0 0 22px 4px rgba(57, 255, 20, 0.6),
+      0 0 52px 12px rgba(57, 255, 20, 0.35);
+    animation: b24-intro-pulse 2.6s ease-in-out infinite;
+  }
+
+  .b24-intro-cta:hover {
+    transform: translate(-2px, -2px);
+    box-shadow:
+      8px 8px 0 var(--color-b24-lime),
+      0 0 18px rgba(57, 255, 20, 0.95),
+      0 0 46px rgba(57, 255, 20, 0.6);
+  }
+
+  .b24-intro-cta:active {
+    transform: translate(4px, 4px);
+    box-shadow:
+      2px 2px 0 var(--color-b24-lime),
+      0 0 10px rgba(57, 255, 20, 0.5);
+  }
+
+  .b24-intro-cta:active::before {
+    animation: none;
+    opacity: 0.3;
+  }
+
+  .b24-intro-cta svg {
+    flex: none;
+  }
+
+  .b24-intro-skip {
+    align-self: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--color-b24-text-muted);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  /* Salida: el "24" crece y se funde en un flash neón; el resto se desvanece */
+  .b24-intro.is-leaving {
+    animation: b24-intro-out 680ms linear forwards;
+    pointer-events: none;
+  }
+
+  .b24-intro.is-leaving .b24-intro-num {
+    animation: b24-intro-grow 420ms cubic-bezier(0.7, 0, 0.84, 0) forwards;
+  }
+
+  .b24-intro.is-leaving .b24-intro-kicker,
+  .b24-intro.is-leaving .b24-intro-word,
+  .b24-intro.is-leaving .b24-intro-actions {
+    animation: b24-intro-fadeout 200ms ease-in forwards;
+  }
+
+  @keyframes b24-intro-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes b24-intro-out {
+    0% {
+      opacity: 1;
+      background-color: rgba(4, 10, 6, 0.9);
+    }
+    38% {
+      opacity: 1;
+      background-color: var(--color-b24-neon);
+    }
+    100% {
+      opacity: 0;
+      background-color: var(--color-b24-neon);
+    }
+  }
+
+  @keyframes b24-intro-grow {
+    from {
+      transform: scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes b24-intro-fadeout {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes b24-intro-pulse {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* prefers-reduced-motion: solo fundidos cortos, sin flash ni crecimiento.
+     Gana sobre la regla global de birthday-24.css por especificidad. */
+  @media (prefers-reduced-motion: reduce) {
+    .b24-intro {
+      animation-duration: 240ms !important;
+    }
+
+    .b24-intro.is-leaving {
+      animation-name: b24-intro-fadeout !important;
+      animation-duration: 220ms !important;
+      animation-timing-function: ease !important;
+    }
+
+    .b24-intro.is-leaving .b24-intro-num,
+    .b24-intro.is-leaving .b24-intro-kicker,
+    .b24-intro.is-leaving .b24-intro-word,
+    .b24-intro.is-leaving .b24-intro-actions {
+      animation: none !important;
+    }
+
+    .b24-intro-cta::before {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>

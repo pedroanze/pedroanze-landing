@@ -1,8 +1,7 @@
 // Música de fondo de /birthday-24/. Un solo <audio> (en Music.astro), un solo
-// AudioContext y un AnalyserNode. Lo usan Music.astro (botón, autoplay,
-// visibilidad) y Sea.astro (ritmo del canvas). Estado a nivel de módulo.
-
-export const MUSIC_STORAGE_KEY = "birthday24:music";
+// AudioContext y un AnalyserNode. Lo usan Intro.astro (ENTRAR arranca la música),
+// Music.astro (botón, pausa al ocultar la pestaña) y Sea.astro (ritmo del canvas).
+// Estado a nivel de módulo. No hay persistencia: cada visita empieza en el splash.
 
 const FFT_SIZE = 256; // 128 bins; los primeros BASS_BINS cubren graves (< ~1 kHz)
 const BASS_BINS = 6;
@@ -20,7 +19,6 @@ let audioEl: HTMLAudioElement | null = null;
 let ctx: AudioContext | null = null;
 let analyser: AnalyserNode | null = null;
 let freqData: Uint8Array<ArrayBuffer> | null = null;
-let userOff: boolean | null = null;
 
 export interface Rhythm {
   level: number; // 0..1, energía de graves suavizada
@@ -45,39 +43,13 @@ export function getMusicEl(): HTMLAudioElement | null {
   return audioEl;
 }
 
-function readStoredOff(): boolean {
-  try {
-    return localStorage.getItem(MUSIC_STORAGE_KEY) === "off";
-  } catch {
-    return false;
-  }
-}
-
-// El usuario apagó la música a propósito (persistido en localStorage)
-export function isUserOff(): boolean {
-  if (userOff === null) userOff = readStoredOff();
-  return userOff;
-}
-
-export function setUserOff(off: boolean): void {
-  userOff = off;
-  try {
-    if (off) localStorage.setItem(MUSIC_STORAGE_KEY, "off");
-    else localStorage.removeItem(MUSIC_STORAGE_KEY);
-  } catch {
-    // Storage bloqueado: la preferencia dura solo esta visita
-  }
-}
-
 export function isPlaying(): boolean {
   const el = getMusicEl();
   return !!el && !el.paused;
 }
 
-// Intenta reproducir. Si el navegador lo bloquea, no hay error visible:
-// se espera al siguiente gesto. Siempre resuelve.
-// No mira `paused` antes: un intento de autoplay al cargar puede seguir pendiente
-// cuando llega el gesto, y play() sobre algo que ya suena no hace nada.
+// Intenta reproducir. Llamar solo desde un gesto del usuario (ENTRAR o el botón):
+// si el navegador lo bloquea, no hay error visible. Siempre resuelve.
 export function playMusic(): Promise<void> {
   const el = getMusicEl();
   if (!el) return Promise.resolve();

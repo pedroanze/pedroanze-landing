@@ -1,7 +1,7 @@
 ---
-// Music.astro — Música de fondo y botón de ecualizador (arriba a la derecha).
-// El audio y el AnalyserNode viven en lib/music.ts; aquí solo el botón,
-// el autoplay (con el primer gesto) y la visibilidad de la pestaña.
+// Music.astro — Elemento de audio y botón de ecualizador (arriba a la derecha).
+// El audio y el AnalyserNode viven en lib/music.ts. El arranque inicial lo
+// decide el splash (Intro.astro); aquí, el botón y la visibilidad de la pestaña.
 ---
 
 <audio id="b24-music" src="/birthday-24/gata-fiera.mp3" loop preload="none"
@@ -28,20 +28,12 @@
   import {
     ensureAudioGraph,
     getMusicEl,
-    isUserOff,
     pauseMusic,
     playMusic,
-    setUserOff,
   } from "@/birthday-24/lib/music";
 
-  // Primer gesto en cualquier parte: arranca la música (sin cancelar el toque)
-  const UNLOCK_EVENTS = [
-    "pointerdown",
-    "touchstart",
-    "keydown",
-    "click",
-  ] as const;
-
+  // La música arranca solo desde el splash (Intro.astro: ENTRAR) o desde este botón.
+  // Aquí: el botón alterna, refleja el estado real del <audio> y pausa al ocultar la pestaña.
   function initMusic() {
     const audio = getMusicEl();
     const button =
@@ -58,41 +50,17 @@
     audio.addEventListener("pause", render);
     render();
 
-    // Botón: alterna. El click decide según el estado actual de la pista.
     button.addEventListener("click", () => {
       if (!audio.paused) {
-        setUserOff(true);
         pauseMusic();
         render();
         return;
       }
-      setUserOff(false);
       ensureAudioGraph();
       void playMusic().finally(render);
     });
 
-    // Autoplay: un intento al cargar. Si el navegador lo bloquea, en silencio.
-    if (!isUserOff()) void playMusic().finally(render);
-
-    const unlock = (e: Event) => {
-      // Un toque en el botón lo maneja su propio click, no este listener
-      if (
-        e.target instanceof Element &&
-        e.target.closest("[data-music-toggle]")
-      ) {
-        return;
-      }
-      for (const type of UNLOCK_EVENTS) {
-        window.removeEventListener(type, unlock);
-      }
-      ensureAudioGraph();
-      if (!isUserOff()) void playMusic().finally(render);
-    };
-    for (const type of UNLOCK_EVENTS) {
-      window.addEventListener(type, unlock, { passive: true });
-    }
-
-    // Pestaña oculta: pausar. Al volver, reanudar solo si sonaba y no se apagó a propósito.
+    // Pestaña oculta: pausar. Al volver, reanudar solo si sonaba.
     let resumeOnShow = false;
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
@@ -100,7 +68,7 @@
         pauseMusic();
       } else if (resumeOnShow) {
         resumeOnShow = false;
-        if (!isUserOff()) void playMusic().finally(render);
+        void playMusic().finally(render);
       }
     });
   }

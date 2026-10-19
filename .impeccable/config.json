@@ -119,6 +119,15 @@
         ],
         "createdAt": "2026-10-19T02:07:15.649Z",
         "reason": "Claude: documented in feature-scoped src/birthday-24/DESIGN.md; root DESIGN.md declares /birthday-24/ a scoped exception"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "src/birthday-24/components/Intro.astro"
+        ],
+        "createdAt": "2026-10-19T02:27:21.872Z",
+        "reason": "Claude: the neon glow on the splash '24' is the feature's documented One-Glow signature (src/birthday-24/DESIGN.md), mirrored from the hero"
       }
     ]
   }

@@ -5,12 +5,27 @@ import Sea from "@/birthday-24/components/Sea.astro";
 import Countdown from "@/birthday-24/components/Countdown.astro";
 import Rsvp from "@/birthday-24/components/Rsvp.astro";
 import Music from "@/birthday-24/components/Music.astro";
+import Intro from "@/birthday-24/components/Intro.astro";
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <!-- Bloqueante y antes del primer pintado: si hay splash, lo deja visible y oculta el hero
+         desde el primer frame. Failsafe: si el módulo de Intro no arranca, quita la clase.
+         Sin JS no hay clase y la página se ve completa. -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        if (new URLSearchParams(location.search).has("nointro")) return;
+        root.classList.add("b24-intro-pending");
+        setTimeout(function () {
+          if (root.dataset.b24Intro !== "ready")
+            root.classList.remove("b24-intro-pending");
+        }, 4000);
+      })();
+    </script>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -65,6 +80,8 @@ import Music from "@/birthday-24/components/Music.astro";
     <!-- Canvas de plancton y corrientes oceánicas -->
     <Sea />
     <Music />
+    <!-- Splash de entrada: ENTRAR arranca la música y lanza la animación -->
+    <Intro />
 
     <main class="b24-main">
       <!-- FIRST VIEWPORT: título, countdown y CTA que lleva al form (sin nada fijo) -->

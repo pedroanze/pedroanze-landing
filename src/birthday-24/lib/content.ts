@@ -17,6 +17,10 @@ export const copy = {
   kicker: "PEDRO CUMPLE",
   title: "Birthday",
   number: "24",
+  intro: {
+    enter: "Entrar",
+    skipMusic: "entrar sin música",
+  },
   when: "Dom 01.11 · 21:00 · Alto Senac",
   ctaConfirm: "Confirmo que voy",
   ctaSeeLocation: "Ver la ubicación",

@@ -1097,3 +1097,141 @@ body.b24-body {
     opacity: 1;
   }
 }
+
+/* ==========================================================================
+   ENTRADA: splash (components/Intro.astro) y cascada del hero.
+   html.b24-intro-on  = splash abierto; el contenido queda oculto.
+   html.b24-intro-enter = ENTRAR o "entrar sin música" pulsado; el hero entra
+   en cascada (~1.4 s). Sin JS o con ?nointro no hay clases: la página se ve directa.
+   Solo transform y opacity; el glow del "24" es un golpe puntual al entrar.
+   ========================================================================== */
+
+body.b24-intro-open {
+  overflow: hidden;
+}
+
+html.b24-intro-on .b24-main {
+  visibility: hidden;
+}
+
+/* Antes de que corra el módulo (script inline del <head>): el splash se ve y el hero no,
+   desde el primer frame. Con reduced-motion el splash ya hace fundido (ver .b24-intro). */
+html.b24-intro-pending #b24-intro {
+  display: flex !important;
+}
+
+html.b24-intro-pending .b24-main {
+  visibility: hidden;
+}
+
+html.b24-intro-enter .b24-main .b24-kicker {
+  animation: b24-in-kicker 500ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+html.b24-intro-enter .b24-main .b24-title-word {
+  animation: b24-in-drop 560ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+}
+
+html.b24-intro-enter .b24-main .b24-title-huge {
+  transform-origin: 0 50%;
+  animation: b24-in-grow 680ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+}
+
+html.b24-intro-enter .b24-main .b24-when-line {
+  animation: b24-in-fade 360ms ease-out 620ms both;
+}
+
+html.b24-intro-enter .b24-main .b24-countdown-block:nth-child(1) {
+  animation: b24-in-rise 380ms cubic-bezier(0.16, 1, 0.3, 1) 640ms both;
+}
+
+html.b24-intro-enter .b24-main .b24-countdown-block:nth-child(2) {
+  animation: b24-in-rise 380ms cubic-bezier(0.16, 1, 0.3, 1) 710ms both;
+}
+
+html.b24-intro-enter .b24-main .b24-countdown-block:nth-child(3) {
+  animation: b24-in-rise 380ms cubic-bezier(0.16, 1, 0.3, 1) 780ms both;
+}
+
+html.b24-intro-enter .b24-main .b24-countdown-block:nth-child(4) {
+  animation: b24-in-rise 380ms cubic-bezier(0.16, 1, 0.3, 1) 850ms both;
+}
+
+/* Envoltorio del CTA: la animación va aquí para no pisar el sheen ni el pulso del botón */
+html.b24-intro-enter .b24-main .b24-hero-cta-wrapper {
+  animation: b24-in-rise 480ms cubic-bezier(0.16, 1, 0.3, 1) 900ms both;
+}
+
+@keyframes b24-in-kicker {
+  from {
+    opacity: 0;
+    transform: translateX(-56px) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes b24-in-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes b24-in-grow {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+    text-shadow:
+      0 0 60px rgba(198, 255, 0, 0.95),
+      0 0 120px rgba(57, 255, 20, 0.8);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    text-shadow:
+      0 0 18px rgba(57, 255, 20, 0.6),
+      0 0 52px rgba(57, 255, 20, 0.35);
+  }
+}
+
+@keyframes b24-in-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes b24-in-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* prefers-reduced-motion: sin desplazamientos ni rebotes, solo un fade corto */
+@media (prefers-reduced-motion: reduce) {
+  html.b24-intro-enter .b24-main .b24-kicker,
+  html.b24-intro-enter .b24-main .b24-title-word,
+  html.b24-intro-enter .b24-main .b24-title-huge,
+  html.b24-intro-enter .b24-main .b24-when-line,
+  html.b24-intro-enter .b24-main .b24-countdown-block,
+  html.b24-intro-enter .b24-main .b24-hero-cta-wrapper {
+    animation: b24-in-fade 240ms ease-out both !important;
+  }
+}

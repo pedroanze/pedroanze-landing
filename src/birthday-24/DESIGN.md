@@ -213,14 +213,27 @@ La profundidad es de flyer: bloques duros con sombra desplazada, sin desenfoque.
 
 ### Música
 
-- Pista: `public/birthday-24/gata-fiera.mp3`, en loop, `preload="none"`. El `<audio>` y el AnalyserNode viven en `lib/music.ts`.
-- Autoplay: se intenta al cargar. Si el navegador lo bloquea (iOS, Chrome Android, WhatsApp), no hay error. El primer gesto en cualquier parte (pointerdown, touchstart, keydown o click) la arranca sin cancelar el toque: el CTA, los inputs y Confirmar siguen funcionando. El AudioContext se crea en ese gesto, nunca antes.
-- Botón: 44×44, arriba a la derecha con safe-area. Es la segunda excepción a "nada fijo" (la pedimos como control). Ecualizador de 4 barras verde neón que bailan al sonar y quedan quietas y tachadas en lima al pausar. `aria-pressed` y la etiqueta cambian entre "Poner música" y "Pausar música".
-- Si el usuario pausa, se guarda `localStorage["birthday24:music"] = "off"` y no vuelve a arrancar sola. Si la pone, se borra esa marca.
+- Pista: `public/birthday-24/gata-fiera.mp3`, en loop, `preload="none"`. El `<audio>` vive en `components/Music.astro`; el AudioContext, el AnalyserNode y el GainNode, en `lib/music.ts`.
+- Arranque: lo decide el splash (ver "Entrada"). **ENTRAR** arranca la música; **"entrar sin música"** no, y el botón queda en pausa. No hay autoplay al cargar ni arranque con el primer gesto en cualquier parte. El AudioContext se crea siempre dentro del gesto del usuario, nunca antes.
+- Sin persistencia: no se guarda ninguna preferencia de música; cada visita empieza en el splash.
+- Volumen: `MUSIC_VOLUME` (~45%) en el GainNode, y el AnalyserNode va antes del gain (el ritmo no depende del volumen).
+- Botón: 44×44, arriba a la derecha con safe-area. Es la segunda excepción a "nada fijo" (la pedimos como control). Ecualizador de 4 barras verde neón que bailan al sonar y quedan quietas y tachadas en lima al pausar. `aria-pressed` y la etiqueta ("Poner música" / "Pausar música") reflejan el estado real del `<audio>` (eventos `play` y `pause`).
+- Pausa manual: el botón alterna. Tocarlo otra vez reanuda el audio.
 - Ritmo del canvas: la energía de graves (primeros bins del FFT) se suaviza y su subida rápida cuenta como golpe. La energía sube la velocidad y el brillo de las partículas, la amplitud de las corrientes, y cada golpe lanza un anillo verde neón desde el centro.
-- Sin música (pausada o antes del primer gesto), el canvas se queda como estaba.
+- Sin música (pausada o nunca arrancada), el canvas se queda como estaba.
 - `prefers-reduced-motion`: la música suena, pero el canvas no reacciona al ritmo ni dibuja anillos; el botón deja de animar sus barras.
-- Pestaña oculta: se pausa. Al volver se reanuda solo si sonaba y el usuario no la había apagado.
+- Pestaña oculta: se pausa. Al volver, se reanuda solo si sonaba.
+
+### Entrada
+
+- Splash (`components/Intro.astro`) en cada visita, salvo con `?nointro` (para pruebas y capturas). Overlay a pantalla completa con fondo `rgba(4, 10, 6, 0.9)` sobre el canvas. Arriba, "PEDRO CUMPLE" en lima; al centro, "BIRTHDAY" y un "24" en verde neón con glow (mismas medidas que el hero); abajo, **ENTRAR** (el mismo bloque y glow que el CTA del hero, con el ícono de sonido) y "entrar sin música" como link de texto.
+- Oculto por defecto (`hidden`): sin JS la página se ve completa. Solo el script lo abre, así que si el JS falla no queda ninguna pantalla que bloquee.
+- Accesibilidad: `role="dialog"`, `aria-modal="true"`, `aria-labelledby` apunta al título. Foco inicial en ENTRAR; Tab cicla entre los dos botones; Enter y Espacio funcionan por ser botones nativos. Mientras está abierto, el resto de la página queda `inert` y el body no hace scroll.
+- Salida (~680 ms): el "24" crece y se funde en un flash verde neón; el resto del splash se desvanece. Sin anillos ni círculos.
+- Entrada del hero en cascada (~1,4 s en total): el kicker desliza desde la izquierda; "BIRTHDAY" cae con desaceleración; el "24" escala desde la mitad con un golpe de glow; la línea de fecha aparece; las cuatro cajas del countdown suben una tras otra; el CTA sube al final. A los ~260 ms, el canvas hace un burst radial de partículas desde el centro (`birthday24:intro`), que decae.
+- Easing `cubic-bezier(0.16, 1, 0.3, 1)` (ease-out-expo): sin rebote; el impacto viene del golpe de escala y glow del "24" y del stagger. Solo `transform` y `opacity`, salvo el glow del "24", que es un golpe puntual.
+- Estados en `<html>`: `b24-intro-on` (splash abierto, el `<main>` queda oculto) y `b24-intro-enter` (dispara la cascada). Sin JS o con `?nointro` no se pone ninguna clase y la página se ve directa.
+- `prefers-reduced-motion`: sin desplazamientos ni rebotes; solo fundidos cortos del splash y del contenido; sin burst del canvas.
 
 ### Signature Component: Canvas de partículas neón
 

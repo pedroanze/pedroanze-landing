@@ -63,6 +63,8 @@
       pulseOffset: number;
       vx: number;
       vy: number;
+      bvx: number; // impulso del burst de entrada, decae a 0
+      bvy: number;
       color: string;
     }
 
@@ -143,6 +145,8 @@
           pulseOffset: Math.random() * Math.PI * 2,
           vx: 0.08 + Math.random() * 0.18,
           vy: -0.04 + (Math.random() - 0.5) * 0.08,
+          bvx: 0,
+          bvy: 0,
           color: colors[Math.floor(Math.random() * colors.length)] ?? "#39FF14",
         });
       }
@@ -241,6 +245,22 @@
 
     window.addEventListener("birthday24:reveal", () => {
       startConvergence();
+    });
+
+    // Burst al entrar (Intro.astro): impulso radial desde el centro que decae.
+    // Solo velocidad de las partículas; no dibuja nada nuevo.
+    window.addEventListener("birthday24:intro", () => {
+      if (reducedMotion) return;
+      const cx = width / 2;
+      const cy = height * 0.42;
+      for (const p of ambientParticles) {
+        const dx = p.x - cx;
+        const dy = p.y - cy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const force = 3 + Math.random() * 4; // px por frame, al decaer ~70 px en total
+        p.bvx += (dx / dist) * force;
+        p.bvy += (dy / dist) * force;
+      }
     });
 
     window.addEventListener("birthday24:mapped", () => {
@@ -384,8 +404,10 @@
       for (let i = 0; i < ambientParticles.length; i++) {
         const p = ambientParticles[i];
         if (!p) continue;
-        p.x += p.vx * speedMul;
-        p.y += p.vy * speedMul;
+        p.x += p.vx * speedMul + p.bvx;
+        p.y += p.vy * speedMul + p.bvy;
+        p.bvx *= 0.93;
+        p.bvy *= 0.93;
 
         // Rebote en bordes
         if (p.x > width + 10) p.x = -10;
