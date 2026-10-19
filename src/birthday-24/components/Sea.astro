@@ -6,6 +6,8 @@
 <canvas id="sea-canvas" class="b24-sea-canvas" aria-hidden="true"></canvas>
 
 <script>
+  import { SILENT_RHYTHM, sampleRhythm } from "@/birthday-24/lib/music";
+
   interface SavedRsvp {
     v: 1;
     name: string;
@@ -247,7 +249,8 @@
     });
 
     // Dibujar líneas de corriente oceánicas (bathymetric currents)
-    function drawCurrents(time: number) {
+    // amp y level vienen del ritmo de la música; sin música valen 1 y 0
+    function drawCurrents(time: number, amp = 1, level = 0) {
       if (!ctx) return;
       ctx.save();
       ctx.lineWidth = 1;
@@ -256,14 +259,16 @@
       for (let i = 0; i < lineCount; i++) {
         const yOffset = height * (0.28 + i * 0.26);
         ctx.strokeStyle =
-          i % 2 === 0 ? "rgba(57, 255, 20, 0.12)" : "rgba(123, 43, 255, 0.16)";
+          i % 2 === 0
+            ? `rgba(57, 255, 20, ${0.12 + level * 0.1})`
+            : `rgba(123, 43, 255, ${0.16 + level * 0.1})`;
         ctx.beginPath();
         ctx.moveTo(0, yOffset);
 
         for (let x = 0; x <= width; x += 40) {
           const wave =
-            Math.sin(x * 0.004 + time * 0.0006 + i * 1.5) * 18 +
-            Math.cos(x * 0.008 - time * 0.0004) * 8;
+            Math.sin(x * 0.004 + time * 0.0006 + i * 1.5) * 18 * amp +
+            Math.cos(x * 0.008 - time * 0.0004) * 8 * amp;
           ctx.lineTo(x, yOffset + wave);
         }
         ctx.stroke();
@@ -361,16 +366,26 @@
       // Limpieza con rastro suave para fluidez
       ctx.clearRect(0, 0, width, height);
 
+      // Ritmo de la música (sin reacción con movimiento reducido)
+      const rhythm = reducedMotion ? SILENT_RHYTHM : sampleRhythm(time);
+      const speedMul = 1 + rhythm.level * 0.9;
+      const alphaMul = 1 + rhythm.level * 0.9 + rhythm.pulse * 0.5;
+      const radiusMul = 1 + rhythm.level * 0.5 + rhythm.pulse * 0.4;
+
       // 1. Líneas de corriente
-      drawCurrents(time);
+      drawCurrents(
+        time,
+        1 + rhythm.level * 0.9 + rhythm.pulse * 0.5,
+        rhythm.level,
+      );
 
       // 2. Partículas ambientales
       ctx.globalCompositeOperation = "lighter";
       for (let i = 0; i < ambientParticles.length; i++) {
         const p = ambientParticles[i];
         if (!p) continue;
-        p.x += p.vx;
-        p.y += p.vy;
+        p.x += p.vx * speedMul;
+        p.y += p.vy * speedMul;
 
         // Rebote en bordes
         if (p.x > width + 10) p.x = -10;
@@ -383,9 +398,9 @@
         const currentAlpha = p.baseAlpha * pulse;
 
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = currentAlpha;
+        ctx.globalAlpha = Math.min(1, currentAlpha * alphaMul);
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.radius * radiusMul, 0, Math.PI * 2);
         ctx.fill();
       }
 

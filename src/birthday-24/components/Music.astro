@@ -1,0 +1,249 @@
+---
+// Music.astro — Música de fondo y botón de ecualizador (arriba a la derecha).
+// El audio y el AnalyserNode viven en lib/music.ts; aquí solo el botón,
+// el autoplay (con el primer gesto) y la visibilidad de la pestaña.
+---
+
+<audio id="b24-music" src="/birthday-24/gata-fiera.mp3" loop preload="none"
+></audio>
+
+<button
+  type="button"
+  id="b24-music-toggle"
+  class="b24-music-toggle"
+  data-music-toggle
+  aria-pressed="false"
+  aria-label="Poner música"
+>
+  <span class="b24-eq" aria-hidden="true">
+    <span class="b24-eq-bar"></span>
+    <span class="b24-eq-bar"></span>
+    <span class="b24-eq-bar"></span>
+    <span class="b24-eq-bar"></span>
+  </span>
+  <span class="b24-eq-slash" aria-hidden="true"></span>
+</button>
+
+<script>
+  import {
+    ensureAudioGraph,
+    getMusicEl,
+    isUserOff,
+    pauseMusic,
+    playMusic,
+    setUserOff,
+  } from "@/birthday-24/lib/music";
+
+  // Primer gesto en cualquier parte: arranca la música (sin cancelar el toque)
+  const UNLOCK_EVENTS = [
+    "pointerdown",
+    "touchstart",
+    "keydown",
+    "click",
+  ] as const;
+
+  function initMusic() {
+    const audio = getMusicEl();
+    const button =
+      document.querySelector<HTMLButtonElement>("#b24-music-toggle");
+    if (!audio || !button) return;
+
+    const render = () => {
+      const on = !audio.paused;
+      button.setAttribute("aria-pressed", String(on));
+      button.setAttribute("aria-label", on ? "Pausar música" : "Poner música");
+    };
+
+    audio.addEventListener("play", render);
+    audio.addEventListener("pause", render);
+    render();
+
+    // Botón: alterna. El click decide según el estado actual de la pista.
+    button.addEventListener("click", () => {
+      if (!audio.paused) {
+        setUserOff(true);
+        pauseMusic();
+        render();
+        return;
+      }
+      setUserOff(false);
+      ensureAudioGraph();
+      void playMusic().finally(render);
+    });
+
+    // Autoplay: un intento al cargar. Si el navegador lo bloquea, en silencio.
+    if (!isUserOff()) void playMusic().finally(render);
+
+    const unlock = (e: Event) => {
+      // Un toque en el botón lo maneja su propio click, no este listener
+      if (
+        e.target instanceof Element &&
+        e.target.closest("[data-music-toggle]")
+      ) {
+        return;
+      }
+      for (const type of UNLOCK_EVENTS) {
+        window.removeEventListener(type, unlock);
+      }
+      ensureAudioGraph();
+      if (!isUserOff()) void playMusic().finally(render);
+    };
+    for (const type of UNLOCK_EVENTS) {
+      window.addEventListener(type, unlock, { passive: true });
+    }
+
+    // Pestaña oculta: pausar. Al volver, reanudar solo si sonaba y no se apagó a propósito.
+    let resumeOnShow = false;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        resumeOnShow = !audio.paused;
+        pauseMusic();
+      } else if (resumeOnShow) {
+        resumeOnShow = false;
+        if (!isUserOff()) void playMusic().finally(render);
+      }
+    });
+  }
+
+  initMusic();
+</script>
+
+<style>
+  .b24-music-toggle {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    right: calc(env(safe-area-inset-right, 0px) + 12px);
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border-radius: 9999px;
+    border: 1.5px solid var(--color-b24-neon);
+    background: rgba(4, 10, 6, 0.72);
+    color: var(--color-b24-neon);
+    box-shadow:
+      0 0 0 1px rgba(57, 255, 20, 0.15),
+      0 0 14px rgba(57, 255, 20, 0.35),
+      inset 0 0 8px rgba(57, 255, 20, 0.15);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .b24-music-toggle:hover {
+    background: rgba(16, 38, 26, 0.85);
+    box-shadow:
+      0 0 0 1px rgba(57, 255, 20, 0.25),
+      0 0 20px rgba(57, 255, 20, 0.5),
+      inset 0 0 10px rgba(57, 255, 20, 0.2);
+  }
+
+  .b24-music-toggle:focus-visible {
+    outline: 3px solid var(--color-b24-lime);
+    outline-offset: 3px;
+  }
+
+  .b24-eq {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    width: 20px;
+    height: 18px;
+    opacity: 0.55;
+  }
+
+  .b24-music-toggle[aria-pressed="true"] .b24-eq {
+    opacity: 1;
+  }
+
+  .b24-eq-bar {
+    display: block;
+    width: 3px;
+    height: 100%;
+    border-radius: 1px;
+    background: currentColor;
+    box-shadow: 0 0 6px rgba(57, 255, 20, 0.7);
+    transform-origin: bottom center;
+    transform: scaleY(0.35);
+  }
+
+  .b24-eq-bar:nth-child(1) {
+    transform: scaleY(0.55);
+    --dur: 0.7s;
+  }
+  .b24-eq-bar:nth-child(2) {
+    transform: scaleY(0.9);
+    --dur: 0.55s;
+  }
+  .b24-eq-bar:nth-child(3) {
+    transform: scaleY(0.35);
+    --dur: 0.85s;
+  }
+  .b24-eq-bar:nth-child(4) {
+    transform: scaleY(0.7);
+    --dur: 0.62s;
+  }
+
+  .b24-music-toggle[aria-pressed="true"] .b24-eq-bar {
+    animation: b24-eq var(--dur) ease-in-out infinite alternate;
+  }
+
+  .b24-eq-bar:nth-child(2) {
+    animation-delay: -0.2s;
+  }
+  .b24-eq-bar:nth-child(3) {
+    animation-delay: -0.45s;
+  }
+  .b24-eq-bar:nth-child(4) {
+    animation-delay: -0.1s;
+  }
+
+  @keyframes b24-eq {
+    from {
+      transform: scaleY(0.2);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  /* Pausada: barras quietas y una línea lima que la tacha */
+  .b24-eq-slash {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    top: 50%;
+    height: 2px;
+    background: var(--color-b24-lime);
+    box-shadow: 0 0 6px rgba(198, 255, 0, 0.8);
+    transform: rotate(-45deg);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .b24-music-toggle[aria-pressed="false"] .b24-eq-slash {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .b24-music-toggle[aria-pressed="true"] .b24-eq-bar {
+      animation: none;
+    }
+
+    .b24-music-toggle,
+    .b24-music-toggle:hover {
+      transition: none;
+    }
+  }
+</style>

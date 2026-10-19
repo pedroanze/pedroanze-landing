@@ -211,9 +211,20 @@ La profundidad es de flyer: bloques duros con sombra desplazada, sin desenfoque.
 - Bloques de `#0A1A10` con borde violeta de 2 px. Dígitos Unbounded 800 en lima, unidades en `#A9C4B2`.
 - En vivo o terminado: texto lima en mayúsculas, Archivo 700.
 
+### Música
+
+- Pista: `public/birthday-24/gata-fiera.mp3`, en loop, `preload="none"`. El `<audio>` y el AnalyserNode viven en `lib/music.ts`.
+- Autoplay: se intenta al cargar. Si el navegador lo bloquea (iOS, Chrome Android, WhatsApp), no hay error. El primer gesto en cualquier parte (pointerdown, touchstart, keydown o click) la arranca sin cancelar el toque: el CTA, los inputs y Confirmar siguen funcionando. El AudioContext se crea en ese gesto, nunca antes.
+- Botón: 44×44, arriba a la derecha con safe-area. Es la segunda excepción a "nada fijo" (la pedimos como control). Ecualizador de 4 barras verde neón que bailan al sonar y quedan quietas y tachadas en lima al pausar. `aria-pressed` y la etiqueta cambian entre "Poner música" y "Pausar música".
+- Si el usuario pausa, se guarda `localStorage["birthday24:music"] = "off"` y no vuelve a arrancar sola. Si la pone, se borra esa marca.
+- Ritmo del canvas: la energía de graves (primeros bins del FFT) se suaviza y su subida rápida cuenta como golpe. La energía sube la velocidad y el brillo de las partículas, la amplitud de las corrientes, y cada golpe lanza un anillo verde neón desde el centro.
+- Sin música (pausada o antes del primer gesto), el canvas se queda como estaba.
+- `prefers-reduced-motion`: la música suena, pero el canvas no reacciona al ritmo ni dibuja anillos; el botón deja de animar sus barras.
+- Pestaña oculta: se pausa. Al volver se reanuda solo si sonaba y el usuario no la había apagado.
+
 ### Signature Component: Canvas de partículas neón
 
-- **Canvas 2D fijo de fondo** (`position: fixed`, `pointer-events: none`, `z-index: 0`). Es el único elemento fijo de la página y no captura toques.
+- **Canvas 2D fijo de fondo** (`position: fixed`, `pointer-events: none`, `z-index: 0`). Junto con el botón de música, es el único elemento fijo de la página, y no captura toques.
 - Partículas ambientales verde neón (dominante), violeta y lima (1 de cada 5). Mezcla `lighter`.
 - Estela táctil: verde neón, verde claro (neon-glow) y lima.
 - Convergencia al confirmar (`birthday24:reveal`): 60 a 90 partículas verde neón, lima y violeta siguen un arco hasta el waypoint de Alto Senac, con un pulso radar lima. En visitas repetidas, la ruta y el waypoint aparecen de inmediato.
@@ -236,7 +247,7 @@ La profundidad es de flyer: bloques duros con sombra desplazada, sin desenfoque.
 - **Don't** usar blanco puro (`#FFFFFF`), crema ni superficies claras.
 - **Don't** usar azules o cianes calmados: el esquema anterior (cian eléctrico) se retiró.
 - **Don't** usar pesos thin ni light.
-- **Don't** poner nada fijo o flotante sobre el contenido. El canvas de fondo es la única excepción.
+- **Don't** poner nada fijo o flotante sobre el contenido. Excepciones: el canvas de fondo y el botón de música (ver "Música").
 - **Don't** usar texto con degradado (`background-clip: text`).
 - **Don't** usar emojis como iconos.
 - **Don't** romper la privacidad: la ubicación exacta solo llega en la respuesta del API tras un RSVP válido.

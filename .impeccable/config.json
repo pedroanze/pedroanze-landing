@@ -74,6 +74,51 @@
         ],
         "createdAt": "2026-10-19T01:53:14.319Z",
         "reason": "Claude: documented in the feature-scoped src/birthday-24/DESIGN.md (green party palette); root DESIGN.md declares /birthday-24/ a scoped exception"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "unbounded",
+        "files": [
+          "src/birthday-24/Page.astro"
+        ],
+        "createdAt": "2026-10-19T02:07:15.520Z",
+        "reason": "Claude: documented in feature-scoped src/birthday-24/DESIGN.md; root DESIGN.md declares /birthday-24/ a scoped exception"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "archivo",
+        "files": [
+          "src/birthday-24/Page.astro"
+        ],
+        "createdAt": "2026-10-19T02:07:15.552Z",
+        "reason": "Claude: documented in feature-scoped src/birthday-24/DESIGN.md; root DESIGN.md declares /birthday-24/ a scoped exception"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(16, 38, 26, 0.85)",
+        "files": [
+          "src/birthday-24/components/Music.astro"
+        ],
+        "createdAt": "2026-10-19T02:07:15.585Z",
+        "reason": "Claude: documented in feature-scoped src/birthday-24/DESIGN.md; root DESIGN.md declares /birthday-24/ a scoped exception"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "1px",
+        "files": [
+          "src/birthday-24/components/Music.astro"
+        ],
+        "createdAt": "2026-10-19T02:07:15.616Z",
+        "reason": "Claude: documented in feature-scoped src/birthday-24/DESIGN.md; root DESIGN.md declares /birthday-24/ a scoped exception"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(57, 255, 20, 0.7)",
+        "files": [
+          "src/birthday-24/components/Music.astro"
+        ],
+        "createdAt": "2026-10-19T02:07:15.649Z",
+        "reason": "Claude: documented in feature-scoped src/birthday-24/DESIGN.md; root DESIGN.md declares /birthday-24/ a scoped exception"
       }
     ]
   }
