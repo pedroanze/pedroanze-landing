@@ -20,7 +20,7 @@ El otro usuario es **Pedro**: necesita la lista de quiénes van (y si van con +1
 
 ## Product Purpose
 
-Una landing de invitación para **Birthday 24**, la fiesta del cumple 24 de Pedro (domingo 1 de noviembre de 2026, 21:00, en su casa).
+Una landing de invitación para **Birthday 24**, la fiesta del cumple 24 de Pedro (domingo 1 de noviembre de 2026, 22:00, en su casa).
 
 Tiene éxito si:
 
@@ -51,7 +51,7 @@ No es un Evite, ni un Partiful, ni una tarjeta de Canva: es la invitación de Pe
 **Tiene que funcionar:**
 
 - Info de la fiesta: fecha, hora, zona pública, "es con traje", sin dress code, cosas a saber.
-- Countdown al domingo 1-nov-2026 21:00, hora de Bolivia (UTC-4).
+- Countdown al domingo 1-nov-2026 22:00, hora de Bolivia (UTC-4).
 - RSVP: nombre (obligatorio) + ¿vas con +1? (sí/no, obligatorio) + canción (opcional). Si alguien quiere ir con 2 o más personas, se le manda a hablar con Pedro por WhatsApp.
 - Ubicación exacta (link de Maps + referencia) que aparece **solo después de confirmar**.
 - Link a la playlist colaborativa de Spotify (cuando Pedro la cree).
@@ -86,7 +86,7 @@ No es un Evite, ni un Partiful, ni una tarjeta de Canva: es la invitación de Pe
 
 Datos reales confirmados por Pedro (detalle en `EVENTO.md`):
 
-- Fecha y hora: domingo 1-nov-2026, 21:00 (hora de Bolivia). El cumple es el miércoles 28-oct.
+- Fecha y hora: domingo 1-nov-2026, 22:00 (hora de Bolivia). El cumple es el miércoles 28-oct.
 - Lugar: casa de Pedro. Zona pública: **Barrio Alto Senac**. La ubicación exacta y la referencia son privadas y van detrás del RSVP.
 - Cosas a saber: es con traje · no vengas disfrazado · sin hora de cierre · llega puntual-ish · cualquier duda, con Pedro.
 - Contacto: WhatsApp de Pedro (link en `EVENTO.md`).
@@ -96,7 +96,7 @@ Datos reales confirmados por Pedro (detalle en `EVENTO.md`):
 ## Product Principles
 
 1. **Confirmar con un pulgar.** El RSVP se completa en una pantalla de celular, con una mano, en menos de 30 segundos. Cualquier campo extra tiene que justificar su lugar.
-2. **La primera pantalla responde qué, cuándo y dónde.** Si alguien solo mira el primer viewport, ya sabe que es el cumple de Pedro, el domingo 1-nov a las 21:00, en Alto Senac.
+2. **La primera pantalla responde qué, cuándo y dónde.** Si alguien solo mira el primer viewport, ya sabe que es el cumple de Pedro, el domingo 1-nov a las 22:00, en Alto Senac.
 3. **La ubicación se gana.** La dirección exacta es la recompensa de confirmar, y vuelve a aparecer cada vez que esa persona abre la página.
 4. **Suena a Pedro con sus amigos, no a Pedro en LinkedIn.**
 5. **Desechable por diseño.** Todo vive en `src/birthday-24/` y se borra entero después de la fiesta.

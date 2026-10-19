@@ -90,8 +90,8 @@ Todo el copy y los datos **públicos**. El copy va aquí y no en `src/i18n/ui.ts
 export const event = {
   name: "Birthday 24",
   age: 24,
-  startsAt: "2026-11-01T21:00:00-04:00", // hora Bolivia (UTC-4, sin DST)
-  startsAtMs: 1793581200000, // = Date.parse(startsAt); dom 21:00 La Paz = 2026-11-02T01:00Z
+  startsAt: "2026-11-01T22:00:00-04:00", // hora Bolivia (UTC-4, sin DST)
+  startsAtMs: 1793584800000, // = Date.parse(startsAt); dom 22:00 La Paz = 2026-11-02T02:00Z
   rsvpClosesAt: "2026-11-02T10:00:00-04:00", // después de esto el API responde 410
   zone: "Barrio Alto Senac",
   whatsappPlusTwoUrl:
@@ -109,14 +109,14 @@ Además, un objeto `copy` con los textos de la página. Usa este **borrador func
 | ----------------- | ------------------------------------------------------------------------------------------------ |
 | kicker            | "Pedro cumple 24"                                                                                |
 | title             | "Birthday 24"                                                                                    |
-| when              | "Domingo 1 de noviembre · 21:00"                                                                 |
+| when              | "Domingo 1 de noviembre · 22:00"                                                                 |
 | ctaConfirm        | "Confirmo que voy"                                                                               |
 | ctaSeeLocation    | "Ver la ubicación" (cuando ya confirmó)                                                          |
-| countdownFallback | "DOM 01.11 · 21:00"                                                                              |
+| countdownFallback | "DOM 01.11 · 22:00"                                                                              |
 | countdownLive     | "Ya empezó. Te estamos esperando"                                                                |
 | countdownOver     | "La fiesta ya fue. Gracias por venir"                                                            |
 | info.date         | "Domingo 1-nov"                                                                                  |
-| info.time         | "21:00, sin hora de cierre"                                                                      |
+| info.time         | "22:00, sin hora de cierre"                                                                      |
 | info.place        | "Casa de Pedro, Barrio Alto Senac. La ubicación exacta te llega al confirmar"                    |
 | info.dress        | "Sin dress code. Es el finde de Halloween, pero **no** es de disfraces"                          |
 | traje.title       | "Es con traje"                                                                                   |
@@ -310,7 +310,7 @@ Es un documento HTML **propio**. **No** usa `Layout.astro`, `SEO.astro`, `global
 **`<head>`:**
 
 - `<html lang="es">`, `charset`, `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
-- `<title>Birthday 24 · Pedro</title>` y `description`: "Domingo 1 de noviembre, 21:00. Es con traje. Confirma y te llega la ubicación." (sin la ubicación exacta).
+- `<title>Birthday 24 · Pedro</title>` y `description`: "Domingo 1 de noviembre, 22:00. Es con traje. Confirma y te llega la ubicación." (sin la ubicación exacta).
 - `<meta name="robots" content="noindex, nofollow">`. **Sin** canonical ni hreflang.
 - `<meta name="theme-color" content="#000000">`.
 - Open Graph y Twitter **con texto, sin imagen todavía** (la og:image es de la fase 3): `og:type=website`, `og:title`, `og:description`, `og:url=https://pedroanze.com/birthday-24/` (con barra), `og:locale=es_BO`, `twitter:card=summary_large_image`.

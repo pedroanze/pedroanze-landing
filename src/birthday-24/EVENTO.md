@@ -15,7 +15,7 @@ Si cambia algo, se actualiza aquí primero.
 | Nombre             | **Birthday 24**                                                                         |
 | Motivo             | Pedro cumple 24 el **miércoles 28-oct-2026**                                            |
 | Fecha de la fiesta | **Domingo 1-nov-2026**                                                                  |
-| Hora               | **21:00**, hora de Bolivia (UTC-4, sin horario de verano) → `2026-11-01T21:00:00-04:00` |
+| Hora               | **22:00**, hora de Bolivia (UTC-4, sin horario de verano) → `2026-11-01T22:00:00-04:00` |
 | Hora de cierre     | No hay ("sin hora de cierre")                                                           |
 | Lugar              | Casa de Pedro                                                                           |
 | Temática           | Ninguna. **No es de disfraces**, aunque sea el finde de Halloween                       |

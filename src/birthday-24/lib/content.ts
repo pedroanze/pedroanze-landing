@@ -1,8 +1,8 @@
 export const event = {
   name: "Birthday 24",
   age: 24,
-  startsAt: "2026-11-01T21:00:00-04:00", // hora Bolivia (UTC-4, sin DST)
-  startsAtMs: 1793581200000, // = Date.parse(startsAt); dom 21:00 La Paz = 2026-11-02T01:00Z
+  startsAt: "2026-11-01T22:00:00-04:00", // hora Bolivia (UTC-4, sin DST)
+  startsAtMs: 1793584800000, // = Date.parse(startsAt); dom 22:00 La Paz = 2026-11-02T02:00Z
   rsvpClosesAt: "2026-11-02T10:00:00-04:00", // después de esto el API responde 410
   zone: "Barrio Alto Senac",
   whatsappPlusTwoUrl:
@@ -21,15 +21,15 @@ export const copy = {
     enter: "Entrar",
     skipMusic: "entrar sin música",
   },
-  when: "Dom 01.11 · 21:00 · Alto Senac",
+  when: "Dom 01.11 · 22:00 · Alto Senac",
   ctaConfirm: "Confirmo que voy",
   ctaSeeLocation: "Ver la ubicación",
-  countdownFallback: "DOM 01.11 · 21:00",
+  countdownFallback: "DOM 01.11 · 22:00",
   countdownLive: "Ya empezó. Te estamos esperando",
   countdownOver: "La fiesta ya fue. Gracias por venir",
   info: {
     date: "Domingo 1-nov",
-    time: "21:00, sin hora de cierre",
+    time: "22:00, sin hora de cierre",
     place:
       "Casa de Pedro, Barrio Alto Senac. La ubicación exacta te llega al confirmar",
     dress: "Sin dress code. Es el finde de Halloween, pero no es de disfraces",
