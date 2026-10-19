@@ -5,6 +5,7 @@ import Sea from "@/birthday-24/components/Sea.astro";
 import Countdown from "@/birthday-24/components/Countdown.astro";
 import Rsvp from "@/birthday-24/components/Rsvp.astro";
 import Music from "@/birthday-24/components/Music.astro";
+import Beat from "@/birthday-24/components/Beat.astro";
 import Intro from "@/birthday-24/components/Intro.astro";
 
 // Mapa embebido sin API key (ubicación pública por decisión de Pedro, 18-oct)
@@ -83,6 +84,7 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${event.location.lat},${even
     <!-- Canvas de plancton y corrientes oceánicas -->
     <Sea />
     <Music />
+    <Beat />
     <!-- Splash de entrada: ENTRAR arranca la música y lanza la animación -->
     <Intro />
 

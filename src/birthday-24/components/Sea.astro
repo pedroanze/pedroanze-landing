@@ -21,6 +21,14 @@
   const CURRENT_KICK_JUMP = 16; // px que la línea salta hacia arriba en cada golpe
   const CURRENT_KICK_WIDTH = 1.2; // grosor extra (px) en el golpe
   const CURRENT_BRIGHT = 0.14; // brillo extra con medios y con el golpe
+  // ---- Móvil: que se note que todo baila (afinar aquí) --------------------------
+  // Por debajo de 768 px de ancho la reacción se multiplica por MOBILE_BEAT_BOOST
+  // (líneas y partículas). Las amplitudes y saltos en px escalan con el lado corto
+  // del viewport: vpScale = clamp(VP_REF_MIN_DIM / min(w, h), 1, VP_SCALE_MAX).
+  // En escritorio (lado corto >= 800 px) vpScale vale 1 y no cambia nada.
+  const MOBILE_BEAT_BOOST = 1.6;
+  const VP_REF_MIN_DIM = 800;
+  const VP_SCALE_MAX = 1.3;
   // Cuánto reacciona cada línea a graves, medios y golpe (0-1). Desfasadas a propósito.
   const CURRENT_LINES = [
     { bass: 1, mid: 0.25, kick: 1 }, // verde: manda el bombo
@@ -50,6 +58,9 @@
     let width = 0;
     let height = 0;
     let dpr = 1;
+    // Escala por viewport (px) y multiplicador de reacción (1 salvo móvil)
+    let vpScale = 1;
+    let beatBoost = 1;
 
     // Partículas ambientales de plancton
     interface AmbientParticle {
@@ -104,6 +115,11 @@
       width = window.innerWidth;
       height = window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
+      vpScale = Math.min(
+        VP_SCALE_MAX,
+        Math.max(1, VP_REF_MIN_DIM / Math.min(width, height)),
+      );
+      beatBoost = width < 768 ? MOBILE_BEAT_BOOST : 1;
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -124,16 +140,18 @@
       // Verde neón domina, violeta de apoyo, lima como choque (1 de cada 5)
       const colors = ["#39FF14", "#39FF14", "#B45CFF", "#7B2BFF", "#C6FF00"];
 
+      // En pantallas pequeñas, tamaño y velocidad escalan con el viewport (px fijos se ven chicos)
+      const sizeScale = Math.sqrt(vpScale);
       for (let i = 0; i < count; i++) {
         ambientParticles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          radius: 0.8 + Math.random() * 1.6,
+          radius: (0.8 + Math.random() * 1.6) * sizeScale,
           baseAlpha: 0.12 + Math.random() * 0.45,
           pulseSpeed: 0.001 + Math.random() * 0.002,
           pulseOffset: Math.random() * Math.PI * 2,
-          vx: 0.08 + Math.random() * 0.18,
-          vy: -0.04 + (Math.random() - 0.5) * 0.08,
+          vx: (0.08 + Math.random() * 0.18) * vpScale,
+          vy: (-0.04 + (Math.random() - 0.5) * 0.08) * vpScale,
           bvx: 0,
           bvy: 0,
           color: colors[Math.floor(Math.random() * colors.length)] ?? "#39FF14",
@@ -254,7 +272,7 @@
         const dx = p.x - cx;
         const dy = p.y - cy;
         const dist = Math.hypot(dx, dy) || 1;
-        const force = 3 + Math.random() * 4; // px por frame, al decaer ~70 px en total
+        const force = (3 + Math.random() * 4) * vpScale; // px por frame, al decaer ~70 px en total
         p.bvx += (dx / dist) * force;
         p.bvy += (dy / dist) * force;
       }
@@ -272,18 +290,22 @@
       for (let i = 0; i < CURRENT_LINES.length; i++) {
         const cfg = CURRENT_LINES[i];
         if (!cfg) continue;
-        const bass = rhythm.bass * cfg.bass;
-        const mid = rhythm.mid * cfg.mid;
+        // Graves y medios saturan en 1 tras el multiplicador (móvil): la reacción llega más llena
+        const bass = Math.min(1, rhythm.bass * cfg.bass * beatBoost);
+        const mid = Math.min(1, rhythm.mid * cfg.mid * beatBoost);
+        // El golpe no satura: su salto y grosor crecen directamente con el multiplicador
         const kick = rhythm.pulse * cfg.kick;
+        const kickBoost = kick * beatBoost;
 
         const amp = 1 + bass * (CURRENT_AMP_MAX - 1);
         const freq = 1 + mid * CURRENT_FREQ_GAIN;
         lineFlow[i] = (lineFlow[i] ?? 0) + dt * (1 + mid * CURRENT_SPEED_GAIN);
         const flow = lineFlow[i] ?? 0;
 
-        const yOffset = height * (0.28 + i * 0.26) - kick * CURRENT_KICK_JUMP;
-        ctx.lineWidth = 1 + kick * CURRENT_KICK_WIDTH;
-        const bright = mid * CURRENT_BRIGHT + kick * CURRENT_BRIGHT;
+        const yOffset =
+          height * (0.28 + i * 0.26) - kickBoost * CURRENT_KICK_JUMP * vpScale;
+        ctx.lineWidth = 1 + kickBoost * CURRENT_KICK_WIDTH;
+        const bright = mid * CURRENT_BRIGHT + kickBoost * CURRENT_BRIGHT;
         ctx.strokeStyle =
           i % 2 === 0
             ? `rgba(57, 255, 20, ${0.12 + bright})`
@@ -293,8 +315,10 @@
 
         for (let x = 0; x <= width; x += 40) {
           const wave =
-            Math.sin(x * 0.004 * freq + flow * 0.0006 + i * 1.5) * 18 * amp +
-            Math.cos(x * 0.008 * freq - flow * 0.0004) * 8 * amp;
+            (Math.sin(x * 0.004 * freq + flow * 0.0006 + i * 1.5) * 18 +
+              Math.cos(x * 0.008 * freq - flow * 0.0004) * 8) *
+            amp *
+            vpScale;
           ctx.lineTo(x, yOffset + wave);
         }
         ctx.stroke();
@@ -368,9 +392,10 @@
 
       // Ritmo de la música (sin reacción con movimiento reducido)
       const rhythm = reducedMotion ? SILENT_RHYTHM : sampleRhythm(time);
-      const speedMul = 1 + rhythm.bass * 0.9;
-      const alphaMul = 1 + rhythm.bass * 0.9 + rhythm.pulse * 0.5;
-      const radiusMul = 1 + rhythm.bass * 0.5 + rhythm.pulse * 0.4;
+      const bassP = Math.min(1, rhythm.bass * beatBoost);
+      const speedMul = 1 + bassP * 0.9;
+      const alphaMul = 1 + bassP * 0.9 + rhythm.pulse * 0.5 * beatBoost;
+      const radiusMul = 1 + bassP * 0.5 + rhythm.pulse * 0.4 * beatBoost;
 
       // 1. Líneas de corriente
       drawCurrents(dt, rhythm);

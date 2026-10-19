@@ -1,0 +1,250 @@
+---
+// Beat.astro — Hace que la página entera lata con la música. Un solo rAF lee el ritmo de
+// lib/music.ts y escribe --b24-bass y --b24-pulse (0..1) en :root. Los estilos (is:global)
+// usan esas variables: el "24" del hero late, el CTA brilla más y una luz verde respira
+// en el fondo. Sin música, las variables vuelven a 0 y el rAF se detiene.
+// Con prefers-reduced-motion no se escribe nada. Con ?beatdebug aparece un medidor abajo a la izquierda.
+---
+
+<div class="b24-beat-light" aria-hidden="true"></div>
+
+<style is:global>
+  /* Luz de fondo: un brillo verde neón que respira con los graves y destella en cada golpe.
+     Va por encima del canvas (z 0) y por debajo del contenido (main z 10). */
+  .b24-beat-light {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: calc(var(--b24-bass, 0) * 0.28 + var(--b24-pulse, 0) * 0.07);
+    background: radial-gradient(
+      ellipse 70% 55% at 50% 40%,
+      rgba(57, 255, 20, 0.5),
+      rgba(57, 255, 20, 0) 70%
+    );
+  }
+
+  /* "24" del hero: escala con scale (no transform, que usan las animaciones de ENTRADA)
+     y el glow sale de filter, porque el keyframe de entrada fija text-shadow. */
+  .b24-title-huge {
+    scale: calc(1 + var(--b24-pulse, 0) * 0.06);
+    filter: drop-shadow(
+      0 0 calc(var(--b24-pulse, 0) * 18px)
+        rgba(57, 255, 20, calc(0.4 + var(--b24-pulse, 0) * 0.5))
+    );
+  }
+
+  /* CTA del hero: el halo se intensifica con el golpe (filter, no toca sus animaciones) */
+  .b24-hero-cta {
+    filter: drop-shadow(
+      0 0 calc(var(--b24-pulse, 0) * 12px)
+        rgba(57, 255, 20, calc(var(--b24-pulse, 0) * 0.9))
+    );
+  }
+
+  /* Medidor de depuración (?beatdebug). Solo existe si la URL lo pide. */
+  .b24-beat-debug {
+    position: fixed;
+    left: calc(env(safe-area-inset-left, 0px) + 8px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+    z-index: 200;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 8px 10px;
+    background: rgba(0, 0, 0, 0.78);
+    border: 1px solid var(--color-b24-neon);
+    color: var(--color-b24-lime);
+    font:
+      11px/1.35 ui-monospace,
+      Menlo,
+      monospace;
+    pointer-events: none;
+  }
+
+  .b24-beat-debug-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 64px;
+  }
+
+  .b24-beat-debug-bar {
+    position: relative;
+    width: 14px;
+    height: 100%;
+    background: color-mix(in srgb, var(--color-b24-neon) 15%, transparent);
+  }
+
+  .b24-beat-debug-bar i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0%;
+    background: var(--color-b24-neon);
+  }
+
+  .b24-beat-debug-status {
+    margin: 0;
+    white-space: pre;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .b24-beat-light {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import {
+    audioStatus,
+    getMusicEl,
+    isPlaying,
+    sampleRhythm,
+  } from "@/birthday-24/lib/music";
+
+  // Suavizado propio de la capa visual (sobre el que ya hace music.ts)
+  const BASS_ATTACK_MS = 30;
+  const BASS_RELEASE_MS = 160;
+  const PULSE_ATTACK_MS = 15;
+  const PULSE_RELEASE_MS = 90;
+  const SETTLE = 0.002; // por debajo de esto, con la música parada, el rAF se detiene
+  const WRITE_EPS = 0.002; // no reescribir la variable si casi no cambió
+
+  function step(dtMs: number, tauMs: number): number {
+    return 1 - Math.exp(-dtMs / tauMs);
+  }
+
+  function initBeat() {
+    const root = document.documentElement;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const debug = new URLSearchParams(window.location.search).has("beatdebug");
+
+    let bass = 0;
+    let pulse = 0;
+    let lastBass = -1;
+    let lastPulse = -1;
+    let raf = 0;
+    let running = false;
+    let last: number | null = null;
+
+    const writeVars = (b: number, p: number) => {
+      if (
+        Math.abs(b - lastBass) < WRITE_EPS &&
+        Math.abs(p - lastPulse) < WRITE_EPS
+      ) {
+        return;
+      }
+      lastBass = b;
+      lastPulse = p;
+      root.style.setProperty("--b24-bass", b.toFixed(3));
+      root.style.setProperty("--b24-pulse", p.toFixed(3));
+    };
+
+    // Medidor de depuración (solo con ?beatdebug)
+    let bars: Record<"bass" | "mid" | "kick", HTMLElement> | null = null;
+    let statusEl: HTMLElement | null = null;
+    let lastMid = 0;
+    const showBars = (b: number, m: number, k: number) => {
+      if (!bars) return;
+      bars.bass.style.height = `${(b * 100).toFixed(1)}%`;
+      bars.mid.style.height = `${(m * 100).toFixed(1)}%`;
+      bars.kick.style.height = `${(k * 100).toFixed(1)}%`;
+    };
+    const refreshStatus = () => {
+      if (!statusEl) return;
+      const s = audioStatus();
+      statusEl.textContent =
+        `ctx: ${s.state}\n` +
+        `datos: ${s.data ? "sí" : "no"}${s.graph ? "" : " (sin grafo)"}\n` +
+        `audio: ${s.playing ? "suena" : "pausa"}\n` +
+        `bass ${bass.toFixed(2)}  mid ${lastMid.toFixed(2)}  kick ${pulse.toFixed(2)}`;
+    };
+
+    function frame(now: number) {
+      raf = 0;
+      const dt = last === null ? 16 : Math.min(100, Math.max(0, now - last));
+      last = now;
+
+      // Mismo timestamp que el canvas: sampleRhythm lo cachea, no se analiza dos veces
+      const r = sampleRhythm(now);
+      bass +=
+        (r.bass - bass) *
+        step(dt, r.bass > bass ? BASS_ATTACK_MS : BASS_RELEASE_MS);
+      pulse +=
+        (r.pulse - pulse) *
+        step(dt, r.pulse > pulse ? PULSE_ATTACK_MS : PULSE_RELEASE_MS);
+      lastMid = r.mid;
+
+      if (!isPlaying() && bass < SETTLE && pulse < SETTLE) {
+        // Parada y ya apagada: dejar las variables en 0 y soltar el rAF
+        bass = 0;
+        pulse = 0;
+        writeVars(0, 0);
+        showBars(0, 0, 0);
+        running = false;
+        last = null;
+        return;
+      }
+
+      writeVars(bass, pulse);
+      showBars(bass, r.mid, pulse);
+      raf = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      // Con movimiento reducido nada late: no se escriben variables ni se corre el rAF
+      if (reducedMotion || running || document.hidden) return;
+      running = true;
+      last = null;
+      raf = requestAnimationFrame(frame);
+    }
+
+    const audio = getMusicEl();
+    audio?.addEventListener("play", start);
+    // Al pausar, el rAF corre hasta que las variables vuelven a 0 y luego se detiene
+    audio?.addEventListener("pause", start);
+
+    // Pestaña oculta: parar el rAF. Al volver, decae desde el valor actual.
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        running = false;
+        last = null;
+      } else {
+        start();
+      }
+    });
+
+    if (debug) {
+      const box = document.createElement("div");
+      box.className = "b24-beat-debug";
+      box.setAttribute("aria-hidden", "true");
+      box.innerHTML =
+        '<div class="b24-beat-debug-bars">' +
+        ["bass", "mid", "kick"]
+          .map(
+            (k) =>
+              `<div class="b24-beat-debug-bar" data-k="${k}"><i></i></div>`,
+          )
+          .join("") +
+        '</div><pre class="b24-beat-debug-status"></pre>';
+      document.body.appendChild(box);
+      const q = (k: string) =>
+        box.querySelector<HTMLElement>(`[data-k="${k}"] i`) as HTMLElement;
+      bars = { bass: q("bass"), mid: q("mid"), kick: q("kick") };
+      statusEl = box.querySelector<HTMLElement>(".b24-beat-debug-status");
+      refreshStatus();
+      window.setInterval(refreshStatus, 250);
+    }
+
+    if (isPlaying()) start();
+  }
+
+  initBeat();
+</script>

@@ -168,7 +168,9 @@ export function ensureAudioGraph(): void {
       };
       el.volume = 1; // el GainNode ya controla el nivel; evita multiplicar
     }
-    if (ctx.state === "suspended") {
+    // iOS deja el contexto en "suspended" o "interrupted" (llamadas, segundo plano, silencio):
+    // cualquier estado distinto de "running" se reanuda dentro del gesto.
+    if (ctx.state !== "running") {
       void ctx.resume().catch(() => undefined);
     }
   } catch {
@@ -272,6 +274,31 @@ export function sampleRhythm(now: number): Rhythm {
     kick: isKick,
   };
   return s.out;
+}
+
+// Solo para el medidor de ?beatdebug (Beat.astro): estado del AudioContext y si el
+// analizador recibe algún dato distinto de cero ahora mismo.
+export function audioStatus(): {
+  state: string;
+  graph: boolean;
+  data: boolean;
+  playing: boolean;
+} {
+  const playing = isPlaying();
+  if (!ctx || !analyser || !freqData) {
+    return {
+      state: ctx ? ctx.state : "sin grafo",
+      graph: false,
+      data: false,
+      playing,
+    };
+  }
+  analyser.getByteFrequencyData(freqData);
+  let max = 0;
+  for (let i = 0; i < freqData.length; i++) {
+    if ((freqData[i] ?? 0) > max) max = freqData[i] ?? 0;
+  }
+  return { state: ctx.state, graph: true, data: max > 0, playing };
 }
 
 // Solo para depurar/verificar en el navegador: estado interno y contador de golpes.
