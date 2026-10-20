@@ -6,6 +6,9 @@
 // funde a negro (capa .b24-intro-veil), hace una pausa y la página vuelve desde el negro,
 // con la entrada del hero (animaciones en birthday-24.css, sección ENTRADA).
 import { copy } from "@/birthday-24/lib/content";
+
+// Barras del ecualizador del opening (decorativo)
+const EQ_BARS = 16;
 ---
 
 <div
@@ -47,6 +50,16 @@ import { copy } from "@/birthday-24/lib/content";
       {copy.intro.skipMusic}
     </button>
   </div>
+
+  <!-- Ecualizador del opening: ocupa el lugar de los botones mientras suena la música. Decorativo -->
+  <div class="b24-intro-eq" aria-hidden="true">
+    <div class="b24-intro-eq-bars">
+      {Array.from({ length: EQ_BARS }, () => <span class="b24-intro-eq-bar" />)}
+    </div>
+    <div class="b24-intro-eq-track">
+      <span class="b24-intro-eq-fill"></span>
+    </div>
+  </div>
 </div>
 <!-- Capa negra de la transición: hermana del splash (no hija) para sobrevivir a su cierre -->
 <div id="b24-intro-veil" class="b24-intro-veil" aria-hidden="true"></div>
@@ -65,9 +78,10 @@ import { copy } from "@/birthday-24/lib/content";
   const OPENING_FALLBACK_MS = 400;
   // Suavizado del parpadeo del 24 con los medios (0..1; más alto = más nervioso)
   const OPENING_MID_SMOOTHING = 0.3;
-  // Curvas: se oscurece con ease-in; vuelve con ease-out-expo (sin rebote)
-  const EASE_IN = "cubic-bezier(0.7, 0, 0.84, 0)";
-  const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+  // Curvas: se oscurece con ease-in; vuelve con ease-in-out suave (el expo concentraba
+  // todo el cambio en los primeros ms y la subida lenta se sentía como un corte)
+  const EASE_IN = "cubic-bezier(0.55, 0, 0.8, 0.3)";
+  const EASE_OUT = "cubic-bezier(0.4, 0, 0.2, 1)";
 
   // Tiempos de la transición negra (ms): bajada, pausa en negro y subida
   function fadeTimes(withMusic: boolean, reducedMotion: boolean) {
@@ -77,8 +91,8 @@ import { copy } from "@/birthday-24/lib/content";
         : { down: 200, hold: 0, up: 200 };
     }
     return withMusic
-      ? { down: 550, hold: 150, up: 750 }
-      : { down: 300, hold: 0, up: 400 };
+      ? { down: 1100, hold: 300, up: 1600 }
+      : { down: 600, hold: 100, up: 900 };
   }
 
   function initIntro() {
@@ -91,6 +105,10 @@ import { copy } from "@/birthday-24/lib/content";
       "b24-intro-skip",
     ) as HTMLButtonElement | null;
     const actions = intro?.querySelector<HTMLElement>(".b24-intro-actions");
+    const eqBars = Array.from(
+      intro?.querySelectorAll<HTMLElement>(".b24-intro-eq-bar") ?? [],
+    );
+    const eqFill = intro?.querySelector<HTMLElement>(".b24-intro-eq-fill");
     if (!intro || !veil || !enterBtn || !skipBtn || !actions) return;
     // Señal para el failsafe del <head> (Page.astro): el módulo sí arrancó
     document.documentElement.dataset.b24Intro = "ready";
@@ -152,6 +170,8 @@ import { copy } from "@/birthday-24/lib/content";
       for (const v of ["--b24-mid", "--b24-glow"]) {
         intro.style.removeProperty(v);
       }
+      // El ecualizador se apaga (las barras bajan) mientras la capa negra se cierra
+      intro.classList.add("is-leaving");
     };
 
     // Cierre del splash: se llama con la capa ya opaca, así que no se ve el cambio
@@ -214,6 +234,22 @@ import { copy } from "@/birthday-24/lib/content";
         const glow = Math.min(1, 0.3 + progress * 0.25 + midSmooth * 0.3);
         intro.style.setProperty("--b24-mid", midSmooth.toFixed(3));
         intro.style.setProperty("--b24-glow", glow.toFixed(3));
+
+        // Ecualizador: graves a la izquierda, medios a la derecha, golpe de bombo en todas.
+        // Un seno por barra evita que se vean todas iguales. Solo transform (compositor).
+        const t = now / 1000;
+        const n = eqBars.length;
+        eqBars.forEach((bar, i) => {
+          const x = i / (n - 1);
+          const band = r.bass * (1 - x) + r.mid * x;
+          const wobble = 0.5 + 0.5 * Math.sin(t * 5 + i * 1.7);
+          const h = 0.12 + 0.6 * band + 0.2 * r.pulse + 0.08 * wobble * band;
+          bar.style.transform = `scaleY(${Math.min(1, h).toFixed(3)})`;
+        });
+        eqFill?.style.setProperty(
+          "transform",
+          `scaleX(${progress.toFixed(3)})`,
+        );
       }
       openingRaf = requestAnimationFrame(tickOpening);
     };
@@ -224,7 +260,7 @@ import { copy } from "@/birthday-24/lib/content";
       midSmooth = 0;
       // El foco pasa al diálogo (los botones van a quedar inert); aria-busy hasta que cierre
       intro.setAttribute("aria-busy", "true");
-      intro.classList.add("is-opening");
+      intro.classList.add("is-opening", "eq-on");
       intro.focus({ preventScroll: true });
       actions.setAttribute("inert", "");
       document.addEventListener("keydown", blockTab);
@@ -490,6 +526,71 @@ import { copy } from "@/birthday-24/lib/content";
   .b24-intro.is-opening .b24-intro-actions {
     animation: b24-intro-fadeout 200ms ease-in forwards;
     pointer-events: none;
+  }
+
+  /* Ecualizador del opening: aparece donde estaban los botones, mientras suena la música.
+     Las barras y la línea de progreso las mueve el script (solo transform). */
+  .b24-intro-eq {
+    position: absolute;
+    left: max(1.25rem, env(safe-area-inset-left, 0px));
+    right: max(1.25rem, env(safe-area-inset-right, 0px));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 400ms ease-out 150ms;
+  }
+
+  .b24-intro.eq-on .b24-intro-eq {
+    opacity: 1;
+  }
+
+  .b24-intro-eq-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 72px;
+  }
+
+  .b24-intro-eq-bar {
+    flex: 1;
+    height: 100%;
+    background-color: var(--color-b24-neon);
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+    transform: scaleY(0.12);
+    transform-origin: 50% 100%;
+  }
+
+  .b24-intro-eq-bar:nth-child(3n) {
+    background-color: var(--color-b24-lime);
+  }
+
+  .b24-intro-eq-track {
+    height: 4px;
+    background-color: rgba(57, 255, 20, 0.18);
+  }
+
+  .b24-intro-eq-fill {
+    display: block;
+    height: 100%;
+    background-color: var(--color-b24-lime);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  /* Al irse a negro, las barras bajan solas (gana al transform inline del script) */
+  .b24-intro.is-leaving .b24-intro-eq-bar {
+    transform: scaleY(0.12) !important;
+    transition: transform 500ms ease-out;
+  }
+
+  /* Sin movimiento reducido no se escribe nada: el ecualizador no se muestra */
+  @media (prefers-reduced-motion: reduce) {
+    .b24-intro-eq {
+      display: none;
+    }
   }
 
   @keyframes b24-intro-in {

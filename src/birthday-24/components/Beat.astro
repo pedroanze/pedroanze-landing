@@ -40,33 +40,52 @@
   }
 
   /* Tags de sección (kicker del hero, chips de DETALLES / ¿DÓNDE ES? / PLAYLIST e IMPORTANTE).
-     Parpadean con el golpe, más suave que el hero (~1/3): brillo leve + halo corto de su color.
-     Solo filter y box-shadow: el kicker tiene una animación de entrada con transform y opacity
-     (fill both), así que no se les toca. Sin música las variables valen 0 y no cambian nada. */
+     Su fondo parpadea con el golpe: se aclara hacia blanco (kicker y chips) o se invierte con
+     el texto (IMPORTANTE), más un halo corto de su color. Solo color y box-shadow: el kicker
+     tiene una animación de entrada con transform y opacity (fill both), así que no se toca.
+     Sin música --b24-pulse vale 0 y quedan en su color base. */
   .b24-kicker,
   .b24-card-tag,
   .b24-traje-badge {
     transition:
-      filter 80ms ease-out,
+      background-color 80ms ease-out,
+      color 80ms ease-out,
       box-shadow 80ms ease-out;
   }
 
   .b24-kicker {
-    filter: brightness(calc(1 + var(--b24-pulse, 0) * 0.15));
-    box-shadow: 0 0 calc(var(--b24-pulse, 0) * 6px)
-      rgba(198, 255, 0, calc(var(--b24-pulse, 0) * 0.3));
+    background-color: color-mix(
+      in srgb,
+      var(--color-b24-lime) calc(100% - var(--b24-pulse, 0) * 60%),
+      #ffffff
+    );
+    box-shadow: 0 0 calc(var(--b24-pulse, 0) * 14px)
+      rgba(198, 255, 0, calc(var(--b24-pulse, 0) * 0.7));
   }
 
   .b24-card-tag {
-    filter: brightness(calc(1 + var(--b24-pulse, 0) * 0.15));
-    box-shadow: 0 0 calc(var(--b24-pulse, 0) * 6px)
-      rgba(57, 255, 20, calc(var(--b24-pulse, 0) * 0.3));
+    background-color: color-mix(
+      in srgb,
+      var(--color-b24-neon) calc(100% - var(--b24-pulse, 0) * 60%),
+      #ffffff
+    );
+    box-shadow: 0 0 calc(var(--b24-pulse, 0) * 12px)
+      rgba(57, 255, 20, calc(var(--b24-pulse, 0) * 0.7));
   }
 
   .b24-traje-badge {
-    filter: brightness(calc(1 + var(--b24-pulse, 0) * 0.15));
-    box-shadow: 0 0 calc(var(--b24-pulse, 0) * 6px)
-      rgba(57, 255, 20, calc(var(--b24-pulse, 0) * 0.3));
+    background-color: color-mix(
+      in srgb,
+      var(--color-b24-bg) calc(100% - var(--b24-pulse, 0) * 100%),
+      var(--color-b24-neon)
+    );
+    color: color-mix(
+      in srgb,
+      var(--color-b24-neon) calc(100% - var(--b24-pulse, 0) * 100%),
+      var(--color-b24-bg)
+    );
+    box-shadow: 0 0 calc(var(--b24-pulse, 0) * 12px)
+      rgba(57, 255, 20, calc(var(--b24-pulse, 0) * 0.7));
   }
 
   /* Medidor de depuración (?beatdebug). Solo existe si la URL lo pide. */
@@ -127,7 +146,6 @@
     .b24-card-tag,
     .b24-traje-badge {
       transition: none;
-      filter: none;
       box-shadow: none;
     }
   }
