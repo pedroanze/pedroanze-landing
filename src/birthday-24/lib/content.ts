@@ -20,6 +20,25 @@ export const event = {
   dynamic: null as { title: string; body: string } | null, // opcional, por definir
 };
 
+const WHATSAPP_URL = "https://api.whatsapp.com/send?phone=59179288990";
+
+// Plan B del RSVP: si no se pudo guardar, el invitado le avisa a Pedro por WhatsApp
+// con el mensaje ya armado (nombre, +1 y canción)
+export const whatsappRsvpUrl = ({
+  name,
+  plusOne,
+  song,
+}: {
+  name: string;
+  plusOne: boolean;
+  song: string;
+}) => {
+  const text =
+    `Hola Pedro, no pude confirmar en la página. Soy ${name}, voy ${plusOne ? "con +1" : "sin +1"}.` +
+    (song ? ` Mi canción para la noche: ${song}` : "");
+  return `${WHATSAPP_URL}&text=${encodeURIComponent(text)}`;
+};
+
 export const copy = {
   kicker: "PEDRO CUMPLE",
   title: "Birthday",
@@ -70,6 +89,10 @@ export const copy = {
     changeHint:
       "Si confirmas de nuevo con el mismo nombre, se actualiza tu respuesta",
     errorGeneric: "Algo falló. Intenta de nuevo o escríbele a Pedro",
+    fallbackTitle: "No se pudo mandar tu confirmación",
+    fallbackBody:
+      "Avísale a Pedro por WhatsApp que irás y ya. El mensaje sale armado con tus datos",
+    fallbackCta: "Avisar por WhatsApp",
     errorName: "Pon tu nombre (mínimo 2 letras)",
     errorPlusOne: "Dinos si irás con alguien más",
     closed: "Las confirmaciones ya cerraron",

@@ -986,6 +986,48 @@ body.b24-body {
   text-underline-offset: 3px;
 }
 
+/* Plan B del RSVP: no se pudo guardar, avisar por WhatsApp */
+.b24-fallback {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--color-b24-bg);
+  border: 2px solid var(--color-b24-error);
+}
+
+.b24-fallback-title {
+  margin: 0 0 0.25rem 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-b24-error);
+}
+
+.b24-fallback-body {
+  margin: 0 0 0.9rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-b24-text);
+}
+
+.b24-fallback-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1rem;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-b24-bg);
+  background-color: var(--color-b24-lime);
+  box-shadow: 4px 4px 0 var(--color-b24-violet);
+}
+
 /* ==========================================================================
    ESTADO CONFIRMADO dentro de la sección RSVP (la ubicación vive en #ubicacion)
    ========================================================================== */
@@ -1182,7 +1224,7 @@ body.b24-body {
 
 .b24-footer-gif img {
   display: block;
-  width: 96px;
+  width: 80px;
   height: auto;
   margin-inline: auto;
   border: 2px solid var(--color-b24-neon);
@@ -1191,7 +1233,7 @@ body.b24-body {
 
 @media (min-width: 768px) {
   .b24-footer-gif img {
-    width: 128px;
+    width: 104px;
   }
 }
 

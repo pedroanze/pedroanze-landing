@@ -1,5 +1,5 @@
 ---
-import { event, copy } from "@/birthday-24/lib/content";
+import { event, copy, whatsappRsvpUrl } from "@/birthday-24/lib/content";
 ---
 
 <div class="b24-rsvp-card">
@@ -136,6 +136,20 @@ import { event, copy } from "@/birthday-24/lib/content";
       class="b24-status-link"></a>
   </p>
 
+  <!-- Plan B: si el API/Notion falla, el invitado avisa por WhatsApp con el mensaje armado -->
+  <div id="rsvp-fallback" role="alert" hidden class="b24-fallback">
+    <p class="b24-fallback-title">{copy.rsvp.fallbackTitle}</p>
+    <p class="b24-fallback-body">{copy.rsvp.fallbackBody}</p>
+    <a
+      id="rsvp-fallback-link"
+      target="_blank"
+      rel="noopener"
+      class="b24-fallback-btn"
+    >
+      <span>{copy.rsvp.fallbackCta}</span>
+    </a>
+  </div>
+
   <div data-rsvp-done hidden class="b24-rsvp-done">
     <div class="b24-done-card">
       <div class="b24-done-header">
@@ -264,7 +278,16 @@ import { event, copy } from "@/birthday-24/lib/content";
       }
     });
 
+    const fallback = document.getElementById("rsvp-fallback");
+    const fallbackLink = document.getElementById(
+      "rsvp-fallback-link",
+    ) as HTMLAnchorElement | null;
+    // Datos del último intento: arman el mensaje de WhatsApp del plan B
+    let lastAttempt: { name: string; plusOne: boolean; song: string } | null =
+      null;
+
     function clearStatus() {
+      if (fallback) fallback.hidden = true;
       if (statusText) statusText.textContent = "";
       if (statusLink) {
         statusLink.textContent = "";
@@ -282,7 +305,14 @@ import { event, copy } from "@/birthday-24/lib/content";
       inputElement?.focus();
     }
 
+    // Falló el guardado (Notion, red, timeout): botón de WhatsApp con el mensaje armado.
+    // El formulario queda a la vista por si prefiere reintentar.
     function showGenericError() {
+      if (fallback && fallbackLink && lastAttempt) {
+        fallbackLink.href = whatsappRsvpUrl(lastAttempt);
+        fallback.hidden = false;
+        return;
+      }
       if (statusText) statusText.textContent = `${copy.rsvp.errorGeneric} `;
       if (statusLink) {
         statusLink.textContent = "WhatsApp";
@@ -394,6 +424,8 @@ import { event, copy } from "@/birthday-24/lib/content";
       }
 
       const plusOne = selectedPlusOne.value === "yes";
+
+      lastAttempt = { name, plusOne, song };
 
       if (!submitBtn) return;
       const originalBtnText = submitBtn.innerHTML;
