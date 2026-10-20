@@ -106,13 +106,38 @@ export function isPlaying(): boolean {
   return !!el && !el.paused;
 }
 
+// La canción arranca en este segundo (se salta el silencio/intro del archivo).
+// Solo aplica a la primera reproducción; el loop vuelve al segundo 0.
+const START_OFFSET_S = 1;
+let startApplied = false;
+
+// Carga los metadatos del audio sin reproducir (llamar al abrir el splash). Con
+// preload="none" iOS Safari ignora currentTime hasta tener metadatos, y el salto
+// al segundo START_OFFSET_S se oiría como un tropiezo al darle a ENTRAR.
+export function preloadMusic(): void {
+  const el = getMusicEl();
+  if (!el || el.preload === "auto") return;
+  el.preload = "auto";
+  el.load();
+}
+
+function applyStartOffset(el: HTMLAudioElement): void {
+  if (startApplied || el.readyState < 1) return;
+  startApplied = true;
+  el.currentTime = START_OFFSET_S;
+}
+
 // Intenta reproducir. Llamar solo desde un gesto del usuario (ENTRAR o el botón):
 // si el navegador lo bloquea, no hay error visible. Siempre resuelve.
 export function playMusic(): Promise<void> {
   const el = getMusicEl();
   if (!el) return Promise.resolve();
+  applyStartOffset(el);
   return el.play().then(
-    () => undefined,
+    () => {
+      // Sin metadatos al pulsar (conexión lenta): se aplica en cuanto arranca
+      applyStartOffset(el);
+    },
     () => undefined,
   );
 }

@@ -68,6 +68,7 @@ const EQ_BARS = 16;
   import {
     ensureAudioGraph,
     playMusic,
+    preloadMusic,
     sampleRhythm,
   } from "@/birthday-24/lib/music";
 
@@ -147,6 +148,7 @@ const EQ_BARS = 16;
     };
 
     const open = () => {
+      preloadMusic();
       root.classList.add("b24-intro-on");
       body.classList.add("b24-intro-open");
       setInert(true);
