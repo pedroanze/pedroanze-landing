@@ -22,9 +22,14 @@ const EQ_BARS = 16;
 >
   <p class="b24-intro-kicker">{copy.kicker}</p>
 
-  <h2 id="b24-intro-title" class="b24-intro-mark">
-    <span class="b24-intro-word">{copy.title}</span>
-    <span class="b24-intro-num">{copy.number}</span>
+  <h2 id="b24-intro-title" class="b24-intro-mark" aria-label={copy.hero.title}>
+    <span class="b24-intro-num b24-intro-fest" aria-hidden="true">
+      {
+        copy.hero.lines.map((line) => (
+          <span class="b24-intro-fest-line">{line}</span>
+        ))
+      }
+    </span>
   </h2>
 
   <div class="b24-intro-actions">
@@ -412,6 +417,18 @@ const EQ_BARS = 16;
     transform: scale(calc(1 + var(--b24-mid, 0) * 0.015));
   }
 
+  /* ANZEFEST en dos líneas (ANZE / FEST): mismas medidas que el hero */
+  .b24-intro-num.b24-intro-fest {
+    font-size: min(23.5vw, 9rem);
+    line-height: 0.86;
+    letter-spacing: 0.01em;
+    margin-left: -0.03em;
+  }
+
+  .b24-intro-fest-line {
+    display: block;
+  }
+
   .b24-intro-num::before {
     content: "";
     position: absolute;
@@ -668,6 +685,10 @@ const EQ_BARS = 16;
       margin-left: -0.05em; /* compensa el tracking negativo final: el 24 queda centrado */
       font-size: min(34vw, 40vh);
       transform-origin: 50% 50%;
+    }
+
+    .b24-intro-num.b24-intro-fest {
+      font-size: min(15vw, 21vh);
     }
 
     .b24-intro-actions {
