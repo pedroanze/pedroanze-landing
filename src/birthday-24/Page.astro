@@ -224,6 +224,20 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${event.location.lat},${even
           </div>
           <p class="b24-playlist-body">{copy.playlist.body}</p>
 
+          {
+            event.playlistUrl && (
+              <div class="b24-playlist-embed">
+                <iframe
+                  class="b24-playlist-frame"
+                  src={event.playlistEmbedUrl}
+                  title={copy.playlist.embedTitle}
+                  loading="lazy"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                />
+              </div>
+            )
+          }
+
           <div class="b24-playlist-action">
             {
               event.playlistUrl ? (
@@ -249,7 +263,7 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${event.location.lat},${even
                     <circle cx="6" cy="18" r="3" />
                     <circle cx="18" cy="16" r="3" />
                   </svg>
-                  <span>Abrir playlist colaborativa</span>
+                  <span>{copy.playlist.cta}</span>
                 </a>
               ) : (
                 <div class="b24-pending-chip">

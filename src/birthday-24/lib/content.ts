@@ -20,25 +20,24 @@ export const event = {
   playlistUrl:
     "https://open.spotify.com/playlist/4pPHBF36njJmS3zVNspLYT?si=LhCiz-PjSH-5uH2JQKWoVg&utm_source=copy-link&pt=e1ee5271ad95ec6fa8b5999045284cd9&pi=tTNRP7wJT46ic" as
       string | null,
+  // Reproductor embebido de la misma playlist (id del link de arriba)
+  playlistEmbedUrl:
+    "https://open.spotify.com/embed/playlist/4pPHBF36njJmS3zVNspLYT?utm_source=generator&theme=0",
   dynamic: null as { title: string; body: string } | null, // opcional, por definir
 };
 
 const WHATSAPP_URL = "https://api.whatsapp.com/send?phone=59179288990";
 
 // Plan B del RSVP: si no se pudo guardar, el invitado le avisa a Pedro por WhatsApp
-// con el mensaje ya armado (nombre, +1 y canción)
+// con el mensaje ya armado (nombre y +1)
 export const whatsappRsvpUrl = ({
   name,
   plusOne,
-  song,
 }: {
   name: string;
   plusOne: boolean;
-  song: string;
 }) => {
-  const text =
-    `Hola Pedro, no pude confirmar en la página. Soy ${name}, voy ${plusOne ? "con +1" : "sin +1"}.` +
-    (song ? ` Mi canción para la noche: ${song}` : "");
+  const text = `Hola Pedro, no pude confirmar en la página. Soy ${name}, voy ${plusOne ? "con +1" : "sin +1"}.`;
   return `${WHATSAPP_URL}&text=${encodeURIComponent(text)}`;
 };
 
@@ -75,6 +74,8 @@ export const copy = {
   playlist: {
     title: "Pon tu música",
     body: "Suma tus temitas pa esa noche",
+    cta: "Pon tu canción",
+    embedTitle: "Playlist colaborativa de Spotify",
     pending: "Link pronto",
   },
   rsvp: {
@@ -82,8 +83,6 @@ export const copy = {
     name: "Nombre y apellido",
     plusOne: "¿Irás con alguien más?",
     plusTwo: "¿Vas con más de una persona? Escríbele a Pedro",
-    song: "Tu canción para la noche",
-    songOptional: "(opcional)",
     submit: "Confirmar",
     sending: "Enviando…",
     done: "Estás en la lista, {nombre}",
