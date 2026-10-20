@@ -24,14 +24,11 @@
     );
   }
 
-  /* "24" del hero: escala con scale (no transform, que usan las animaciones de ENTRADA)
-     y el glow sale de filter, porque el keyframe de entrada fija text-shadow. */
+  /* "24" del hero: escala con scale (no transform, que usan las animaciones de ENTRADA).
+     El halo lo pinta .b24-title-huge::before con --b24-pulse (solo opacity, ver birthday-24.css):
+     un drop-shadow con radio variable por frame se rasteriza a baja resolución en iOS. */
   .b24-title-huge {
-    scale: calc(1 + var(--b24-pulse, 0) * 0.06);
-    filter: drop-shadow(
-      0 0 calc(var(--b24-pulse, 0) * 18px)
-        rgba(57, 255, 20, calc(0.4 + var(--b24-pulse, 0) * 0.5))
-    );
+    scale: calc(1 + var(--b24-pulse, 0) * 0.04);
   }
 
   /* CTA del hero: el halo se intensifica con el golpe (filter, no toca sus animaciones) */
