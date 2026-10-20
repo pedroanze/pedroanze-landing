@@ -88,6 +88,35 @@
       rgba(57, 255, 20, calc(var(--b24-pulse, 0) * 0.7));
   }
 
+  /* Formulario RSVP: parpadeo suave con el golpe (más discreto que los tags). La tarjeta y el
+     botón sacan un halo neón y los campos aclaran apenas el borde. Solo box-shadow y
+     border-color; sin música --b24-pulse vale 0 y quedan como en el CSS base. */
+  .b24-rsvp-section .b24-rsvp-card {
+    box-shadow:
+      8px 8px 0 var(--color-b24-violet),
+      0 0 calc(var(--b24-pulse, 0) * 18px)
+        rgba(57, 255, 20, calc(var(--b24-pulse, 0) * 0.3));
+    transition: box-shadow 80ms ease-out;
+  }
+
+  .b24-rsvp-section .b24-submit-btn:not(:disabled) {
+    box-shadow:
+      6px 6px 0 var(--color-b24-lime),
+      0 0 calc(var(--b24-pulse, 0) * 16px)
+        rgba(57, 255, 20, calc(var(--b24-pulse, 0) * 0.55));
+    transition:
+      transform 0.15s ease,
+      box-shadow 80ms ease-out;
+  }
+
+  .b24-rsvp-section .b24-input:not(:focus) {
+    border-color: color-mix(
+      in srgb,
+      var(--color-b24-violet) calc(100% - var(--b24-pulse, 0) * 40%),
+      var(--color-b24-violet-light)
+    );
+  }
+
   /* Medidor de depuración (?beatdebug). Solo existe si la URL lo pide. */
   .b24-beat-debug {
     position: fixed;
@@ -147,6 +176,11 @@
     .b24-traje-badge {
       transition: none;
       box-shadow: none;
+    }
+
+    .b24-rsvp-section .b24-rsvp-card,
+    .b24-rsvp-section .b24-submit-btn:not(:disabled) {
+      transition: none;
     }
   }
 </style>

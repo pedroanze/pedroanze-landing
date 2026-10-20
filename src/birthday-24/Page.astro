@@ -208,6 +208,7 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${event.location.lat},${even
             <div class="b24-traje-badge">IMPORTANTE</div>
             <h2 class="b24-traje-title">{copy.traje.title}</h2>
             <p class="b24-traje-body">{copy.traje.body}</p>
+            <p class="b24-traje-note">{copy.traje.note}</p>
           </div>
         </section>
 
@@ -280,6 +281,18 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${event.location.lat},${even
 
         <!-- CIERRE CON WHATSAPP -->
         <footer id="footer" data-section="footer" class="b24-footer">
+          <picture class="b24-footer-gif">
+            <source type="image/webp" srcset="/birthday-24/gif-fin.webp" />
+            <img
+              src="/birthday-24/gif-fin.gif"
+              alt="Homer Simpson en 3D tapándose la cara con las manos"
+              width="200"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+
           <a
             href={event.whatsappQuestionUrl}
             target="_blank"
@@ -304,18 +317,6 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${event.location.lat},${even
             </svg>
             <span>{copy.footer}</span>
           </a>
-
-          <picture class="b24-footer-gif">
-            <source type="image/webp" srcset="/birthday-24/gif-fin.webp" />
-            <img
-              src="/birthday-24/gif-fin.gif"
-              alt="Homer Simpson en 3D tapándose la cara con las manos"
-              width="200"
-              height="360"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
         </footer>
       </div>
     </main>

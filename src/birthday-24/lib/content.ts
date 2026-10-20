@@ -36,7 +36,7 @@ export const copy = {
   countdownOver: "La fiesta ya fue. Gracias por venir",
   info: {
     date: "Domingo 1 de noviembre",
-    time: "22:00, sin hora de cierre",
+    time: "Desde las 22:00 hasta donde dure la fiesta",
     place: "Casa de Pedro, Barrio Alto Senac. Mapa más abajo",
   },
   location: {
@@ -48,6 +48,7 @@ export const copy = {
   traje: {
     title: "Es con traje",
     body: "Habrá trago, pero trae el tuyo para que dure toda la noche",
+    note: "Si quieres traerle algo a Pedro, un recuerdito, siempre bienvenido :)",
   },
   playlist: {
     title: "Pon tu música",
