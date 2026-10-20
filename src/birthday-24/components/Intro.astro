@@ -91,7 +91,7 @@ const EQ_BARS = 16;
         : { down: 200, hold: 0, up: 200 };
     }
     return withMusic
-      ? { down: 1100, hold: 300, up: 1600 }
+      ? { down: 1500, hold: 700, up: 2800 }
       : { down: 600, hold: 100, up: 900 };
   }
 
@@ -522,8 +522,10 @@ const EQ_BARS = 16;
     touch-action: manipulation;
   }
 
-  /* Opening (ENTRAR con música): los botones se desvanecen rápido; el resto late */
-  .b24-intro.is-opening .b24-intro-actions {
+  /* Opening (ENTRAR con música): los botones se desvanecen rápido y ya no vuelven. Va con eq-on
+     (no se quita), no con is-opening: endOpening() lo quita al irse a negro y los botones
+     reaparecían a opacidad 1 durante el fundido. */
+  .b24-intro.eq-on .b24-intro-actions {
     animation: b24-intro-fadeout 200ms ease-in forwards;
     pointer-events: none;
   }
