@@ -67,7 +67,7 @@ export const copy = {
   traje: {
     title: "Es con traje",
     body: "Habrá trago, pero trae el tuyo para que dure toda la noche",
-    note: "Si quieres traerle algo a Pedro, un recuerdito, siempre bienvenido :)",
+    note: "Si quieres traerle un regalo a Pedro, siempre bienvenido :)",
   },
   playlist: {
     title: "Pon tu música",
