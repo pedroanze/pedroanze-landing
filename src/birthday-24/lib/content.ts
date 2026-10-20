@@ -16,7 +16,10 @@ export const event = {
     "https://api.whatsapp.com/send?phone=59179288990&text=Hola%20Pedro%2C%20quiero%20ir%20con%20unos%20amigos%20mas!",
   whatsappQuestionUrl:
     "https://api.whatsapp.com/send?phone=59179288990&text=Hola%20Pedro%2C%20tengo%20una%20duda%20sobre%20el%20cumple",
-  playlistUrl: null as string | null, // pendiente: link de invitación de la playlist colaborativa
+  // Playlist colaborativa de Spotify (el link de invitación puede expirar: regenerarlo si hace falta)
+  playlistUrl:
+    "https://open.spotify.com/playlist/4pPHBF36njJmS3zVNspLYT?si=LhCiz-PjSH-5uH2JQKWoVg&utm_source=copy-link&pt=e1ee5271ad95ec6fa8b5999045284cd9&pi=tTNRP7wJT46ic" as
+      string | null,
   dynamic: null as { title: string; body: string } | null, // opcional, por definir
 };
 
@@ -71,7 +74,7 @@ export const copy = {
   },
   playlist: {
     title: "Pon tu música",
-    body: "Súmate a la playlist colaborativa y agrega tus temas",
+    body: "Suma tus temitas pa esa noche",
     pending: "Link pronto",
   },
   rsvp: {
