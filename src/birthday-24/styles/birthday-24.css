@@ -184,6 +184,18 @@ body.b24-body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Hero "ANZEFEST": dos líneas (ANZE / FEST) con el mismo tratamiento neón del antiguo "24" */
+.b24-title-huge.b24-title-fest {
+  font-size: min(23.5vw, 9rem);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  margin-left: -0.03em;
+}
+
+.b24-fest-line {
+  display: block;
+}
+
 /* Halo ancho del "24": degradado radial (independiente de la resolución). Solo anima opacity;
    el golpe de la música (--b24-pulse, ver Beat.astro) lo intensifica. */
 .b24-title-huge::before {
@@ -428,6 +440,10 @@ body.b24-body {
     margin-left: -0.05em; /* compensa el tracking negativo final: el 24 queda centrado */
     font-size: min(34vw, 40vh);
     transform-origin: 50% 50%;
+  }
+
+  .b24-title-huge.b24-title-fest {
+    font-size: min(15vw, 21vh);
   }
 
   .b24-countdown-block {

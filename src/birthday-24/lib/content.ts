@@ -42,7 +42,13 @@ export const whatsappRsvpUrl = ({
 };
 
 export const copy = {
-  kicker: "ANZEFEST",
+  kicker: "PEDRO CUMPLE",
+  // Hero (el splash de entrada sigue con kicker/title/number de arriba)
+  hero: {
+    kicker: "PEDRO CUMPLE",
+    title: "Anzefest",
+    lines: ["ANZE", "FEST"],
+  },
   title: "Birthday",
   number: "24",
   intro: {

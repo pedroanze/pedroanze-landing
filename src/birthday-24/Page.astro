@@ -92,11 +92,16 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${event.location.lat},${even
       <!-- FIRST VIEWPORT: título, countdown y CTA que lleva al form (sin nada fijo) -->
       <section id="hero" data-section="hero" class="b24-hero-section">
         <div class="b24-hero-content">
-          <p class="b24-kicker">{copy.kicker}</p>
+          <p class="b24-kicker">{copy.hero.kicker}</p>
 
-          <h1 class="b24-title-group">
-            <span class="b24-title-word">{copy.title}</span>
-            <span class="b24-title-huge">{copy.number}</span>
+          <h1 class="b24-title-group" aria-label={copy.hero.title}>
+            <span class="b24-title-huge b24-title-fest" aria-hidden="true">
+              {
+                copy.hero.lines.map((line) => (
+                  <span class="b24-fest-line">{line}</span>
+                ))
+              }
+            </span>
           </h1>
 
           <p class="b24-when-line">{copy.when}</p>
