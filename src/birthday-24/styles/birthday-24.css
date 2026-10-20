@@ -359,16 +359,20 @@ body.b24-body {
   }
 }
 
-.b24-hero-cta:hover {
-  transform: translate(-2px, -2px);
-  box-shadow:
-    8px 8px 0 var(--color-b24-lime),
-    0 0 18px rgba(57, 255, 20, 0.95),
-    0 0 46px rgba(57, 255, 20, 0.6);
+@media (hover: hover) and (pointer: fine) {
+  .b24-hero-cta:hover {
+    transform: translate(-2px, -2px);
+    box-shadow:
+      8px 8px 0 var(--color-b24-lime),
+      0 0 18px rgba(57, 255, 20, 0.95),
+      0 0 46px rgba(57, 255, 20, 0.6);
+  }
 }
 
-.b24-hero-cta:hover::after {
-  animation-duration: 0.9s;
+@media (hover: hover) and (pointer: fine) {
+  .b24-hero-cta:hover::after {
+    animation-duration: 0.9s;
+  }
 }
 
 .b24-hero-cta:active {
@@ -632,8 +636,10 @@ body.b24-body {
   transition: transform 0.15s ease;
 }
 
-.b24-location-btn:hover {
-  transform: translate(-1px, -1px);
+@media (hover: hover) and (pointer: fine) {
+  .b24-location-btn:hover {
+    transform: translate(-1px, -1px);
+  }
 }
 
 /* Playlist */
@@ -879,11 +885,18 @@ body.b24-body {
     color 0.15s ease;
 }
 
-.b24-song-chip:hover,
 .b24-song-chip.b24-chip-active {
   color: var(--color-b24-bg);
   background-color: var(--color-b24-neon);
   border-style: solid;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .b24-song-chip:hover {
+    color: var(--color-b24-bg);
+    background-color: var(--color-b24-neon);
+    border-style: solid;
+  }
 }
 
 .b24-song-wrapper {
@@ -944,11 +957,13 @@ body.b24-body {
     box-shadow 0.15s ease;
 }
 
-.b24-submit-btn:hover:not(:disabled) {
-  transform: translate(-2px, -2px);
-  box-shadow:
-    8px 8px 0 var(--color-b24-lime),
-    0 0 28px rgba(57, 255, 20, 0.5);
+@media (hover: hover) and (pointer: fine) {
+  .b24-submit-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow:
+      8px 8px 0 var(--color-b24-lime),
+      0 0 28px rgba(57, 255, 20, 0.5);
+  }
 }
 
 .b24-submit-btn:active:not(:disabled) {
@@ -965,8 +980,10 @@ body.b24-body {
   transition: transform 0.2s ease;
 }
 
-.b24-submit-btn:hover:not(:disabled) .b24-submit-arrow {
-  transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+  .b24-submit-btn:hover:not(:disabled) .b24-submit-arrow {
+    transform: translateX(3px);
+  }
 }
 
 /* Región aria-live para estados y errores */
@@ -1173,9 +1190,11 @@ body.b24-body {
     color 0.15s ease;
 }
 
-.b24-done-link:hover {
-  background-color: var(--color-b24-lime);
-  color: var(--color-b24-bg);
+@media (hover: hover) and (pointer: fine) {
+  .b24-done-link:hover {
+    background-color: var(--color-b24-lime);
+    color: var(--color-b24-bg);
+  }
 }
 
 .b24-change-btn {
@@ -1194,9 +1213,11 @@ body.b24-body {
     color 0.15s ease;
 }
 
-.b24-change-btn:hover {
-  background-color: var(--color-b24-violet);
-  color: var(--color-b24-text);
+@media (hover: hover) and (pointer: fine) {
+  .b24-change-btn:hover {
+    background-color: var(--color-b24-violet);
+    color: var(--color-b24-text);
+  }
 }
 
 .b24-change-hint {
@@ -1211,8 +1232,8 @@ body.b24-body {
    ========================================================================== */
 
 .b24-footer {
-  margin-top: 2.5rem;
-  padding-block: 1rem 0;
+  margin-top: 1.25rem;
+  padding-block: 0.25rem 0;
   text-align: center;
 }
 
@@ -1224,7 +1245,7 @@ body.b24-body {
 
 .b24-footer-gif img {
   display: block;
-  width: 80px;
+  width: 68px;
   height: auto;
   margin-inline: auto;
   border: 2px solid var(--color-b24-neon);
@@ -1233,7 +1254,7 @@ body.b24-body {
 
 @media (min-width: 768px) {
   .b24-footer-gif img {
-    width: 104px;
+    width: 88px;
   }
 }
 
