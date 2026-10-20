@@ -42,7 +42,7 @@ export const whatsappRsvpUrl = ({
 };
 
 export const copy = {
-  kicker: "PEDRO CUMPLE",
+  kicker: "ANZEFEST",
   title: "Birthday",
   number: "24",
   intro: {
