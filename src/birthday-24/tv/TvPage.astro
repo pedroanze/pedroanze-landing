@@ -95,9 +95,10 @@ const GIF_SLOTS = [
   { x0: "70vw", y0: "-8vh", x1: "12vw", y1: "70vh", dur: 54, delay: -30 },
 ];
 const gifCount = Math.min(4, Math.max(2, tv.gifSlots));
-const gifs = tv.gifs.length
+const floatSrcs = tv.floaters.length ? tv.floaters : tv.gifs;
+const gifs = floatSrcs.length
   ? Array.from({ length: gifCount }, (_, i) => ({
-      src: tv.gifs[i % tv.gifs.length],
+      src: floatSrcs[i % floatSrcs.length],
       ...GIF_SLOTS[i],
     }))
   : [];

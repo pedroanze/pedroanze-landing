@@ -432,7 +432,7 @@ body {
 }
 
 /* ==========================================================================
-   CARRUSEL DE FRASES: una a la vez, barra oscura con borde y texto del acento.
+   CARRUSEL DE FRASES: una a la vez, barra del color de acento (el mismo del 24) y texto oscuro.
    Cambio limpio por fundido, sin movimiento.
    ========================================================================== */
 
@@ -444,8 +444,7 @@ body {
   z-index: 5;
   height: var(--ticker-h);
   overflow: hidden;
-  background: #050805;
-  border-top: 2px solid var(--tv-accent);
+  background: var(--tv-accent);
 }
 
 .tv-slot {
@@ -498,7 +497,7 @@ body {
 /* El font-size base va inline (tv.phraseVh); fitPhrases() lo baja si no entra */
 .tv-phrase-text {
   flex: none;
-  color: var(--tv-accent);
+  color: var(--tv-bg);
   font-family: var(--font-display);
   font-weight: 900;
   line-height: 1;

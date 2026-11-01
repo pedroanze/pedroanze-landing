@@ -36,12 +36,20 @@ export const tv = {
     "EN EL CUMPLE DE PEDRO SE INICIARON VARIAS PAREJITAS",
   ],
 
-  // GIF (.gif/.webp) o clip .mp4 (se muestra como video mudo en loop; pesa ~10x menos que un GIF)
+  // Clips del centro (spotlight): GIF (.gif/.webp) o .mp4 (video mudo en loop; pesa ~10x menos que un GIF)
   gifs: [
     "/birthday-24/tv/randy.mp4",
     "/birthday-24/tv/gato-perro.mp4",
     "/birthday-24/gif-fin.webp",
     "/birthday-24/tv/pkxd.mp4",
+  ],
+  // Flotantes: WebP animados chicos (~200 px). Se animan como imagen, sin ocupar
+  // decodificadores de video (el Fire TV se trababa con varios videos a la vez).
+  floaters: [
+    "/birthday-24/tv/randy.webp",
+    "/birthday-24/tv/gato-perro.webp",
+    "/birthday-24/gif-fin.webp",
+    "/birthday-24/tv/pkxd.webp",
   ],
   gifSlots: 4, // instancias flotando a la vez (2 a 4; si hay pocos GIFs se repiten)
 
@@ -51,42 +59,36 @@ export const tv = {
       accent: "#ff7a1a",
       accent2: "#d97757",
       glow: "#ffa35c",
-      bar: "#c6ff00",
     }, // naranja neón
     {
       bg: "#040a06",
       accent: "#39ff14",
       accent2: "#c6ff00",
       glow: "#a6ff8a",
-      bar: "#ff7a1a",
     }, // verde neón + lima
     {
       bg: "#07050a",
       accent: "#ff7a1a",
       accent2: "#ffc21a",
       glow: "#ffb35c",
-      bar: "#39ff14",
     }, // naranja + amarillo
     {
       bg: "#07050a",
       accent: "#7b2bff",
       accent2: "#ff7a1a",
       glow: "#a46bff",
-      bar: "#ff7a1a",
     }, // violeta + naranja
     {
       bg: "#040a06",
       accent: "#d97757",
       accent2: "#ff7a1a",
       glow: "#f0a070",
-      bar: "#ffc21a",
     }, // naranja Claude
     {
       bg: "#040a06",
       accent: "#c6ff00",
       accent2: "#39ff14",
       glow: "#e4ff6a",
-      bar: "#ff7a1a",
     }, // lima + verde
   ],
 };
