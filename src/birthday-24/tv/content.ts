@@ -21,8 +21,8 @@ export const tv = {
 
   // Spotlight: en el segundo spotlightAtMs de cada ciclo, un clip de `gifs` pasa al centro durante spotlightMs.
   // Requisito: spotlightAtMs + spotlightMs <= cycleMs.
-  spotlightAtMs: 10_000,
-  spotlightMs: 6_000,
+  spotlightAtMs: 7_000,
+  spotlightMs: 12_000,
 
   // Frases del carrusel: tamaño base en vh; si no entra en una línea, baja hasta phraseMinVh.
   phraseVh: 4.2,
@@ -34,7 +34,6 @@ export const tv = {
     "CLAUDE CODE PATROCINÓ ESTA CHUPA",
     "EL LARA MÁS QUE VOILE",
     "EN EL CUMPLE DE PEDRO SE INICIARON VARIAS PAREJITAS",
-    "BIRTHDAY 24",
   ],
 
   // GIF (.gif/.webp) o clip .mp4 (se muestra como video mudo en loop; pesa ~10x menos que un GIF)
@@ -47,11 +46,47 @@ export const tv = {
   gifSlots: 4, // instancias flotando a la vez (2 a 4; si hay pocos GIFs se repiten)
 
   palettes: [
-    { bg: "#040a06", accent: "#ff7a1a", accent2: "#d97757", glow: "#ffa35c" }, // naranja neón
-    { bg: "#040a06", accent: "#39ff14", accent2: "#c6ff00", glow: "#a6ff8a" }, // verde neón + lima
-    { bg: "#07050a", accent: "#ff7a1a", accent2: "#ffc21a", glow: "#ffb35c" }, // naranja + amarillo
-    { bg: "#07050a", accent: "#7b2bff", accent2: "#ff7a1a", glow: "#a46bff" }, // violeta + naranja
-    { bg: "#040a06", accent: "#d97757", accent2: "#ff7a1a", glow: "#f0a070" }, // naranja Claude
-    { bg: "#040a06", accent: "#c6ff00", accent2: "#39ff14", glow: "#e4ff6a" }, // lima + verde
+    {
+      bg: "#040a06",
+      accent: "#ff7a1a",
+      accent2: "#d97757",
+      glow: "#ffa35c",
+      bar: "#c6ff00",
+    }, // naranja neón
+    {
+      bg: "#040a06",
+      accent: "#39ff14",
+      accent2: "#c6ff00",
+      glow: "#a6ff8a",
+      bar: "#ff7a1a",
+    }, // verde neón + lima
+    {
+      bg: "#07050a",
+      accent: "#ff7a1a",
+      accent2: "#ffc21a",
+      glow: "#ffb35c",
+      bar: "#39ff14",
+    }, // naranja + amarillo
+    {
+      bg: "#07050a",
+      accent: "#7b2bff",
+      accent2: "#ff7a1a",
+      glow: "#a46bff",
+      bar: "#ff7a1a",
+    }, // violeta + naranja
+    {
+      bg: "#040a06",
+      accent: "#d97757",
+      accent2: "#ff7a1a",
+      glow: "#f0a070",
+      bar: "#ffc21a",
+    }, // naranja Claude
+    {
+      bg: "#040a06",
+      accent: "#c6ff00",
+      accent2: "#39ff14",
+      glow: "#e4ff6a",
+      bar: "#ff7a1a",
+    }, // lima + verde
   ],
 };

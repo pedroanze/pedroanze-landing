@@ -12,7 +12,6 @@ const rnd = () => {
   return seed / 2147483647;
 };
 const f = (n: number, d = 2) => n.toFixed(d);
-const pad = (n: number) => String(n).padStart(2, "0");
 
 // Pulso: un golpe = 60 / bpm. El golpe fuerte cae cada accentEveryBars compases (16 beats a 4/4).
 const beat = 60 / tv.bpm;
@@ -103,7 +102,6 @@ const gifs = tv.gifs.length
   : [];
 
 // Carrusel de frases: una visible a la vez. El contador arranca en la primera.
-const phraseCount = `01/${pad(tv.phrases.length)}`;
 ---
 
 <!doctype html>
@@ -200,7 +198,6 @@ const phraseCount = `01/${pad(tv.phrases.length)}`;
 
       <div class="tv-spot-wrap" aria-hidden="true">
         <div class="tv-spot">
-          <span class="tv-spot-chip">★ EN PANTALLA</span>
           <div class="tv-spot-frame">
             <video class="tv-spot-media" muted loop playsinline preload="auto"
             ></video>
@@ -209,7 +206,6 @@ const phraseCount = `01/${pad(tv.phrases.length)}`;
       </div>
 
       <div class="tv-ticker" aria-hidden="true">
-        <span class="tv-star"></span>
         <div class="tv-slot">
           {
             tv.phrases.map((p, i) => (
@@ -222,7 +218,6 @@ const phraseCount = `01/${pad(tv.phrases.length)}`;
             ))
           }
         </div>
-        <span class="tv-count">{phraseCount}</span>
       </div>
 
       <p id="tv-hint" class="tv-hint">Presiona OK para pantalla completa</p>
@@ -246,9 +241,7 @@ const phraseCount = `01/${pad(tv.phrases.length)}`;
         var screen = document.querySelector(".tv-screen");
         var hint = document.getElementById("tv-hint");
         var stage = document.querySelector(".tv-stage");
-        var ticker = document.querySelector(".tv-ticker");
         var slot = document.querySelector(".tv-slot");
-        var counter = document.querySelector(".tv-count");
         var phraseEls = Array.prototype.slice.call(
           document.querySelectorAll(".tv-phrase"),
         );
@@ -270,29 +263,18 @@ const phraseCount = `01/${pad(tv.phrases.length)}`;
           root.style.setProperty("--tv-bg", p.bg);
           root.style.setProperty("--tv-accent", p.accent);
           root.style.setProperty("--tv-accent-2", p.accent2);
+          root.style.setProperty("--tv-bar", p.bar);
           root.style.setProperty("--tv-glow", p.glow);
         }
         paint(palettes[0]);
 
-        // Carrusel: la frase actual sale hacia arriba, la nueva entra desde abajo y la barra destella.
+        // Carrusel: una frase a la vez, cambio limpio por fundido.
         var phraseIdx = 0;
-        function flash() {
-          ticker.classList.remove("is-flash");
-          void ticker.offsetWidth;
-          ticker.classList.add("is-flash");
-        }
         function setPhrase(j) {
           if (j === phraseIdx) return;
           phraseEls[phraseIdx].className = "tv-phrase is-out";
           phraseEls[j].className = "tv-phrase is-in";
           phraseIdx = j;
-          counter.textContent =
-            (j + 1 < 10 ? "0" : "") +
-            (j + 1) +
-            "/" +
-            (phraseEls.length < 10 ? "0" : "") +
-            phraseEls.length;
-          flash();
         }
 
         // Frase que no entra en una línea: baja su font-size hasta entrar (sin bajar de phraseMinVh).
