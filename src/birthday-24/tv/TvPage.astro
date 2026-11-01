@@ -1,0 +1,289 @@
+---
+// TvPage.astro: pantalla de ambiente para la tele (Fire TV, Silk, 1920×1080). Loop infinito, sin interacción.
+// Documento propio como Page.astro: sin Layout, sin global.css, sin Mixpanel, sin audio.
+// Todo lo animado usa transform/opacity (compositor). Sin blur animado ni box-shadow animado.
+import "./tv.css";
+import { tv } from "@/birthday-24/tv/content";
+
+// Números desde una semilla fija: el markup sale igual en cada build (no hay Math.random).
+let seed = 2401;
+const rnd = () => {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+};
+const f = (n: number, d = 2) => n.toFixed(d);
+
+// Pulso: un golpe = 60 / bpm. El golpe fuerte cae cada accentEveryBars compases (16 beats a 4/4).
+const beat = 60 / tv.bpm;
+const bar = beat * tv.beatsPerBar * tv.accentEveryBars;
+
+// 52 partículas que suben y titilan.
+const sparks = Array.from({ length: 52 }, (_, i) => ({
+  x: f(rnd() * 100),
+  size: f(2 + rnd() * 4, 1),
+  rise: f(14 + rnd() * 16, 1),
+  delay: f(-rnd() * 30, 1),
+  drift: f((rnd() - 0.5) * 14, 1),
+  twinkle: f(1.4 + rnd() * 2.6),
+  twinkleDelay: f(-rnd() * 4),
+  color: i % 2 ? "var(--tv-accent)" : "var(--tv-glow)",
+}));
+
+// Ondas: un path de 2400 unidades que se repite cada 480. Desplazar 480 (25vw) cierra el loop sin salto.
+const WAVE_W = 2400;
+const WAVE_H = 260;
+const wavePath = (amp: number, cy: number, phase: number) => {
+  let d = "";
+  for (let x = 0; x <= WAVE_W; x += 16) {
+    const y =
+      cy +
+      amp * Math.sin((2 * Math.PI * x) / 480 + phase) +
+      amp * 0.45 * Math.sin((2 * Math.PI * x) / 240 + phase * 1.7);
+    d += `${x === 0 ? "M" : "L"}${x} ${f(y, 1)}`;
+  }
+  return d;
+};
+const bands = [
+  {
+    top: 4,
+    cy: 110,
+    amp: 60,
+    phase: 0,
+    dur: 52,
+    delay: -10,
+    cls: "a",
+    op: 0.45,
+  },
+  {
+    top: 26,
+    cy: 120,
+    amp: 46,
+    phase: 1.3,
+    dur: 64,
+    delay: -30,
+    cls: "b",
+    op: 0.35,
+  },
+  {
+    top: 52,
+    cy: 110,
+    amp: 70,
+    phase: 2.6,
+    dur: 58,
+    delay: -4,
+    cls: "a",
+    op: 0.3,
+  },
+  {
+    top: 74,
+    cy: 120,
+    amp: 52,
+    phase: 4.1,
+    dur: 70,
+    delay: -22,
+    cls: "b",
+    op: 0.4,
+  },
+].map((b) => ({ ...b, d: wavePath(b.amp, b.cy, b.phase) }));
+
+// GIFs a la deriva: cada slot tiene su trayectoria (x0,y0 → x1,y1) y su ritmo. Van detrás del 24.
+const GIF_SLOTS = [
+  { x0: "-14vw", y0: "10vh", x1: "80vw", y1: "56vh", dur: 58, delay: -6 },
+  { x0: "92vw", y0: "66vh", x1: "4vw", y1: "12vh", dur: 46, delay: -20 },
+  { x0: "30vw", y0: "76vh", x1: "66vw", y1: "6vh", dur: 66, delay: -38 },
+  { x0: "70vw", y0: "-8vh", x1: "12vw", y1: "70vh", dur: 54, delay: -30 },
+];
+const gifCount = Math.min(4, Math.max(2, tv.gifSlots));
+const gifs = tv.gifs.length
+  ? Array.from({ length: gifCount }, (_, i) => ({
+      src: tv.gifs[i % tv.gifs.length],
+      ...GIF_SLOTS[i],
+    }))
+  : [];
+
+// Ticker: dos tiras idénticas; el track se mueve -50% en loop lineal.
+const tickerStrips = [0, 1];
+---
+
+<!doctype html>
+<html lang="es" style={`--beat:${f(beat, 4)}s;--bar:${f(bar, 3)}s`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Birthday 24 · TV</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#040A06" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Archivo:wght@700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="tv-screen">
+      <div class="tv-halo" aria-hidden="true"></div>
+
+      <div class="tv-waves" aria-hidden="true">
+        {
+          bands.map((b) => (
+            <div
+              class={`tv-wave tv-wave-${b.cls}`}
+              style={`top:${b.top}vh;opacity:${b.op};--dur:${b.dur}s;--delay:${b.delay}s`}
+            >
+              <svg
+                viewBox={`0 0 ${WAVE_W} ${WAVE_H}`}
+                preserveAspectRatio="none"
+              >
+                <path class="w-glow" d={b.d} />
+                <path class="w-core" d={b.d} />
+              </svg>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="tv-sparks" aria-hidden="true">
+        {
+          sparks.map((s) => (
+            <span
+              class="tv-spark"
+              style={`left:${s.x}vw;--s:${s.size}px;--rise:${s.rise}s;--delay:${s.delay}s;--drift:${s.drift}vw;--tw:${s.twinkle}s;--twd:${s.twinkleDelay}s;--c:${s.color}`}
+            />
+          ))
+        }
+      </div>
+
+      {
+        gifs.map((g) => {
+          const style = `--x0:${g.x0};--y0:${g.y0};--x1:${g.x1};--y1:${g.y1};--dur:${g.dur}s;--delay:${g.delay}s`;
+          // Los clips .mp4 (mucho más livianos que un GIF) van como video mudo en loop
+          return g.src.endsWith(".mp4") ? (
+            <video
+              class="tv-gif"
+              src={g.src}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              aria-hidden="true"
+              style={style}
+            />
+          ) : (
+            <img
+              class="tv-gif"
+              src={g.src}
+              alt=""
+              loading="eager"
+              decoding="async"
+              style={style}
+            />
+          );
+        })
+      }
+
+      <div class="tv-stage">
+        <p class="tv-chip">{tv.kicker}</p>
+        <p class="tv-birthday">{tv.title}</p>
+        <div class="tv-num-bar">
+          <div class="tv-num-beat">
+            <span class="tv-num-glow" aria-hidden="true">{tv.number}</span>
+            <span class="tv-num">{tv.number}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tv-ticker" aria-hidden="true">
+        <div class="tv-track">
+          {
+            tickerStrips.map(() => (
+              <div class="tv-strip">
+                {tv.phrases.map((p) => (
+                  <span class="tv-item">
+                    {p}
+                    <i class="tv-sep" />
+                  </span>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <p id="tv-hint" class="tv-hint">Presiona OK para pantalla completa</p>
+    </div>
+
+    <script
+      define:vars={{ palettes: tv.palettes, paletteMs: tv.paletteEveryMs }}
+    >
+      (function () {
+        var root = document.documentElement;
+        var hint = document.getElementById("tv-hint");
+
+        // Paletas: cambian las variables; @property + transition las funde en tv.css.
+        var i = 0;
+        function paint(p) {
+          root.style.setProperty("--tv-bg", p.bg);
+          root.style.setProperty("--tv-accent", p.accent);
+          root.style.setProperty("--tv-accent-2", p.accent2);
+          root.style.setProperty("--tv-glow", p.glow);
+        }
+        paint(palettes[0]);
+        setInterval(function () {
+          i = (i + 1) % palettes.length;
+          paint(palettes[i]);
+        }, paletteMs);
+
+        // Aviso chico: se va solo a los 6 s o al entrar en pantalla completa.
+        function hideHint() {
+          if (hint) hint.classList.add("is-gone");
+        }
+        var hintTimer = setTimeout(hideHint, 6000);
+
+        // Wake lock: que la tele no se apague. Se vuelve a pedir al volver a la pestaña.
+        var wakeLock = null;
+        function keepAwake() {
+          try {
+            if (!navigator.wakeLock) return;
+            if (wakeLock && !wakeLock.released) return;
+            navigator.wakeLock
+              .request("screen")
+              .then(function (sentinel) {
+                wakeLock = sentinel;
+              })
+              .catch(function () {});
+          } catch {}
+        }
+        keepAwake();
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") keepAwake();
+        });
+
+        // Primer OK (keydown) o click: pantalla completa. Sigue intentando hasta que entre.
+        function goFullscreen() {
+          keepAwake();
+          if (document.fullscreenElement) return;
+          try {
+            var req = root.requestFullscreen && root.requestFullscreen();
+            if (req && req.catch) req.catch(function () {});
+          } catch {}
+        }
+        function onGesture() {
+          goFullscreen();
+        }
+        document.addEventListener("keydown", onGesture);
+        document.addEventListener("click", onGesture);
+        document.addEventListener("fullscreenchange", function () {
+          if (document.fullscreenElement) {
+            clearTimeout(hintTimer);
+            hideHint();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -9,6 +9,16 @@
       "source": "/",
       "destination": "/es/",
       "permanent": true
+    },
+    {
+      "source": "/tv",
+      "destination": "/birthday-24/tv/",
+      "permanent": false
+    },
+    {
+      "source": "/tv/",
+      "destination": "/birthday-24/tv/",
+      "permanent": false
     }
   ],
   "headers": [

@@ -79,6 +79,14 @@ Schema. **No renombrar columnas**, porque el código depende de estos nombres:
 
 Total de personas = filas + filas con `+1` marcado.
 
+## Pantalla TV
+
+Pantalla de ambiente para la tele, en loop, sin audio ni interacción. Vive en `/birthday-24/tv/` (noindex, fuera del sitemap) y `pedroanze.com/tv` redirige ahí (temporal, 307).
+
+- **Cómo abrirla:** en el Fire TV, abre Silk y escribe `pedroanze.com/tv`. Presiona **OK** para pantalla completa (el aviso se va solo a los 6 s). La pantalla pide wake lock para que no se apague.
+- **Frases del ticker, GIFs y paletas:** edita `src/birthday-24/tv/content.ts` (`phrases`, `gifs`, `palettes`). Los GIFs van en `public/birthday-24/` y se listan en `gifs` con su ruta pública (`/birthday-24/nombre.gif`).
+- Cambiar `content.ts` o los GIFs necesita **redeploy en Vercel**, igual que el resto de la página.
+
 ## Pendientes
 
 - [x] Crear la base de Notion y conectarle la integración

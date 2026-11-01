@@ -128,6 +128,24 @@
         ],
         "createdAt": "2026-10-19T02:27:21.872Z",
         "reason": "Claude: the neon glow on the splash '24' is the feature's documented One-Glow signature (src/birthday-24/DESIGN.md), mirrored from the hero"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "unbounded",
+        "files": [
+          "src/birthday-24/tv/TvPage.astro"
+        ],
+        "createdAt": "2026-11-01T21:48:37.245Z",
+        "reason": "Claude: feature-scoped fonts documented in src/birthday-24/DESIGN.md; /birthday-24/ is a scoped exception to root DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "archivo",
+        "files": [
+          "src/birthday-24/tv/TvPage.astro"
+        ],
+        "createdAt": "2026-11-01T21:48:37.311Z",
+        "reason": "Claude: feature-scoped fonts documented in src/birthday-24/DESIGN.md; /birthday-24/ is a scoped exception to root DESIGN.md"
       }
     ]
   }

@@ -1,0 +1,490 @@
+/* Pantalla TV de Birthday 24 (/birthday-24/tv/). Documento propio: no entra global.css ni Tailwind.
+   Animaciones solo con transform/opacity. Los glows son text-shadow estático sobre una capa con opacity animada. */
+
+/* Variables de paleta registradas: así `transition` las funde (el color cambia suave, no salta). */
+@property --tv-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #040a06;
+}
+@property --tv-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff7a1a;
+}
+@property --tv-accent-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d97757;
+}
+@property --tv-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffa35c;
+}
+
+:root {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-body: "Archivo", system-ui, -apple-system, sans-serif;
+  --tv-text: #ddefe3;
+  --tv-muted: #a9c4b2;
+  --ticker-h: 9vh;
+  --marquee: 30s;
+  color-scheme: dark;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+  cursor: none;
+  background-color: var(--tv-bg);
+  transition:
+    --tv-bg 1.5s ease,
+    --tv-accent 1.5s ease,
+    --tv-accent-2 1.5s ease,
+    --tv-glow 1.5s ease;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  cursor: none;
+  font-family: var(--font-body);
+  color: var(--tv-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.tv-screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  animation: tv-in 1.4s ease both;
+}
+
+@keyframes tv-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   FONDO: halo del acento que respira con el pulso
+   ========================================================================== */
+
+.tv-halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 52% 58% at 50% 44%,
+    var(--tv-accent),
+    transparent 100%
+  );
+  opacity: 0.2;
+  will-change: opacity;
+  animation: tv-breathe var(--beat, 0.6316s) cubic-bezier(0.16, 1, 0.3, 1)
+    infinite;
+}
+
+@keyframes tv-breathe {
+  from {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 0.14;
+  }
+}
+
+/* ==========================================================================
+   ONDAS: bandas neón que se desplazan lento (loop de 25vw sin salto)
+   ========================================================================== */
+
+.tv-waves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tv-wave {
+  position: absolute;
+  left: 0;
+  width: 125vw;
+  height: 26vh;
+  will-change: transform;
+  animation: tv-wave var(--dur) linear var(--delay) infinite;
+}
+
+.tv-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tv-wave path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.tv-wave .w-glow {
+  stroke: var(--tv-accent);
+  stroke-width: 14px;
+  opacity: 0.14;
+}
+
+.tv-wave .w-core {
+  stroke-width: 2.5px;
+}
+
+.tv-wave-a .w-core {
+  stroke: var(--tv-accent);
+}
+
+.tv-wave-b .w-core {
+  stroke: var(--tv-accent-2);
+}
+
+.tv-wave-b .w-glow {
+  stroke: var(--tv-accent-2);
+}
+
+@keyframes tv-wave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-25vw, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   PARTÍCULAS: suben y titilan (transform + opacity)
+   ========================================================================== */
+
+.tv-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tv-spark {
+  position: absolute;
+  bottom: -4vh;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--c);
+  will-change: transform, opacity;
+  animation:
+    tv-rise var(--rise) linear var(--delay) infinite,
+    tv-twinkle var(--tw) ease-in-out var(--twd) infinite;
+}
+
+@keyframes tv-rise {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), -112vh, 0);
+  }
+}
+
+@keyframes tv-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   GIFS: a la deriva lenta, con borde neón fino. Detrás del 24 (z-index 1).
+   ========================================================================== */
+
+.tv-gif {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  height: 16vh;
+  width: auto;
+  padding: 0;
+  border: 2px solid var(--tv-accent);
+  opacity: 0.85;
+  will-change: transform;
+  animation: tv-drift var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes tv-drift {
+  from {
+    transform: translate3d(var(--x0), var(--y0), 0) rotate(-4deg);
+  }
+  to {
+    transform: translate3d(var(--x1), var(--y1), 0) rotate(4deg);
+  }
+}
+
+/* ==========================================================================
+   CENTRO: chip + BIRTHDAY + 24 gigante con pulso (95 BPM) y golpe cada 16 beats
+   ========================================================================== */
+
+.tv-stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: var(--ticker-h);
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4vh;
+  pointer-events: none;
+}
+
+.tv-chip {
+  margin: 0;
+  padding: 1vh 1.6vw;
+  border: 2px solid var(--tv-accent);
+  background: var(--tv-bg);
+  color: var(--tv-accent);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 2.3vh;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tv-birthday {
+  margin: 0;
+  color: var(--tv-text);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 8.2vw;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Golpe fuerte cada 16 beats: escala de la capa exterior, un pulso corto al inicio del loop */
+.tv-num-bar {
+  will-change: transform;
+  animation: tv-bar var(--bar, 10.105s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Pulso de cada golpe: 1 → 1.03 con ease-out, sin rebote */
+.tv-num-beat {
+  display: grid;
+  will-change: transform;
+  animation: tv-beat var(--beat, 0.6316s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.tv-num-beat > span {
+  grid-area: 1 / 1;
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 76vh;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Glow: texto transparente con text-shadow estático; solo cambia su opacity (compositor) */
+.tv-num-glow {
+  z-index: 0;
+  color: transparent;
+  text-shadow:
+    0 0 0.02em var(--tv-glow),
+    0 0 0.08em var(--tv-accent),
+    0 0 0.18em var(--tv-accent);
+  will-change: opacity;
+  animation: tv-glow var(--beat, 0.6316s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* El núcleo va encima de la capa de glow: su color tiene que quedar saturado, no lavado */
+.tv-num {
+  position: relative;
+  z-index: 1;
+  color: var(--tv-accent);
+}
+
+@keyframes tv-beat {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes tv-glow {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+@keyframes tv-bar {
+  0% {
+    transform: scale(1.02);
+  }
+  4% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   TICKER: franja inferior con marquee de frases
+   ========================================================================== */
+
+.tv-ticker {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  height: var(--ticker-h);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #050805;
+  border-top: 2px solid var(--tv-accent);
+}
+
+.tv-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: tv-marquee var(--marquee) linear infinite;
+}
+
+.tv-strip {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.tv-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2vw;
+  padding-right: 2.2vw;
+  color: var(--tv-accent);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3.4vh;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Separador de 4 puntas en CSS (no depende de que la fuente tenga el glifo) */
+.tv-sep {
+  display: inline-block;
+  width: 1.5vh;
+  height: 1.5vh;
+  background: var(--tv-glow);
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+}
+
+@keyframes tv-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   AVISO de pantalla completa
+   ========================================================================== */
+
+.tv-hint {
+  position: absolute;
+  right: 3vw;
+  bottom: calc(var(--ticker-h) + 2.5vh);
+  z-index: 6;
+  margin: 0;
+  color: var(--tv-muted);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 2vh;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: opacity 0.8s ease;
+}
+
+.tv-hint.is-gone {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   MOVIMIENTO REDUCIDO: el ambiente sigue, pero sin parpadeos fuertes ni golpes
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-num-beat {
+    animation-name: tv-beat-soft;
+  }
+
+  .tv-num-bar {
+    animation: none;
+  }
+
+  .tv-spark {
+    animation-name: tv-rise, tv-twinkle-soft;
+  }
+}
+
+@keyframes tv-beat-soft {
+  from {
+    transform: scale(1.012);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes tv-twinkle-soft {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
