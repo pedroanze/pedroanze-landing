@@ -5,7 +5,7 @@
 
 export const tv = {
   kicker: "PEDRO CUMPLE",
-  title: "BIRTHDAY",
+  title: "ANZEFEST",
   number: "24",
 
   // Ritmo simulado: golpe = 60 / bpm (0.6316 s a 95). El golpe fuerte cae cada accentEveryBars compases.
