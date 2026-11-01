@@ -12,6 +12,7 @@ const rnd = () => {
   return seed / 2147483647;
 };
 const f = (n: number, d = 2) => n.toFixed(d);
+const pad = (n: number) => String(n).padStart(2, "0");
 
 // Pulso: un golpe = 60 / bpm. El golpe fuerte cae cada accentEveryBars compases (16 beats a 4/4).
 const beat = 60 / tv.bpm;
@@ -101,8 +102,8 @@ const gifs = tv.gifs.length
     }))
   : [];
 
-// Ticker: dos tiras idénticas; el track se mueve -50% en loop lineal.
-const tickerStrips = [0, 1];
+// Carrusel de frases: una visible a la vez. El contador arranca en la primera.
+const phraseCount = `01/${pad(tv.phrases.length)}`;
 ---
 
 <!doctype html>
@@ -197,35 +198,74 @@ const tickerStrips = [0, 1];
         </div>
       </div>
 
+      <div class="tv-spot-wrap" aria-hidden="true">
+        <div class="tv-spot">
+          <span class="tv-spot-chip">★ EN PANTALLA</span>
+          <div class="tv-spot-frame">
+            <video class="tv-spot-media" muted loop playsinline preload="auto"
+            ></video>
+          </div>
+        </div>
+      </div>
+
       <div class="tv-ticker" aria-hidden="true">
-        <div class="tv-track">
+        <span class="tv-star"></span>
+        <div class="tv-slot">
           {
-            tickerStrips.map(() => (
-              <div class="tv-strip">
-                {tv.phrases.map((p) => (
-                  <span class="tv-item">
-                    {p}
-                    <i class="tv-sep" />
-                  </span>
-                ))}
-              </div>
+            tv.phrases.map((p, i) => (
+              <p
+                class={i === 0 ? "tv-phrase is-in" : "tv-phrase"}
+                style={`font-size:${f(tv.phraseVh, 1)}vh`}
+              >
+                <span class="tv-phrase-text">{p}</span>
+              </p>
             ))
           }
         </div>
+        <span class="tv-count">{phraseCount}</span>
       </div>
 
       <p id="tv-hint" class="tv-hint">Presiona OK para pantalla completa</p>
     </div>
 
     <script
-      define:vars={{ palettes: tv.palettes, paletteMs: tv.paletteEveryMs }}
+      define:vars={{
+        palettes: tv.palettes,
+        clips: tv.gifs,
+        cycleMs: tv.cycleMs,
+        phraseEveryMs: tv.phraseEveryMs,
+        paletteEveryMs: tv.paletteEveryMs,
+        spotlightAtMs: tv.spotlightAtMs,
+        spotlightMs: tv.spotlightMs,
+        phraseVh: tv.phraseVh,
+        phraseMinVh: tv.phraseMinVh,
+      }}
     >
       (function () {
         var root = document.documentElement;
+        var screen = document.querySelector(".tv-screen");
         var hint = document.getElementById("tv-hint");
+        var stage = document.querySelector(".tv-stage");
+        var ticker = document.querySelector(".tv-ticker");
+        var slot = document.querySelector(".tv-slot");
+        var counter = document.querySelector(".tv-count");
+        var phraseEls = Array.prototype.slice.call(
+          document.querySelectorAll(".tv-phrase"),
+        );
+        var spot = document.querySelector(".tv-spot");
+        var frame = document.querySelector(".tv-spot-frame");
+        var spotV = document.querySelector("video.tv-spot-media");
+        // El <img> del spotlight se crea aquí: su src solo existe cuando hay un clip que mostrar.
+        var spotI = document.createElement("img");
+        spotI.className = "tv-spot-media";
+        spotI.alt = "";
+        spotI.decoding = "async";
+        frame.appendChild(spotI);
+        var floaters = Array.prototype.slice.call(
+          document.querySelectorAll("video.tv-gif"),
+        );
 
         // Paletas: cambian las variables; @property + transition las funde en tv.css.
-        var i = 0;
         function paint(p) {
           root.style.setProperty("--tv-bg", p.bg);
           root.style.setProperty("--tv-accent", p.accent);
@@ -233,10 +273,186 @@ const tickerStrips = [0, 1];
           root.style.setProperty("--tv-glow", p.glow);
         }
         paint(palettes[0]);
-        setInterval(function () {
-          i = (i + 1) % palettes.length;
-          paint(palettes[i]);
-        }, paletteMs);
+
+        // Carrusel: la frase actual sale hacia arriba, la nueva entra desde abajo y la barra destella.
+        var phraseIdx = 0;
+        function flash() {
+          ticker.classList.remove("is-flash");
+          void ticker.offsetWidth;
+          ticker.classList.add("is-flash");
+        }
+        function setPhrase(j) {
+          if (j === phraseIdx) return;
+          phraseEls[phraseIdx].className = "tv-phrase is-out";
+          phraseEls[j].className = "tv-phrase is-in";
+          phraseIdx = j;
+          counter.textContent =
+            (j + 1 < 10 ? "0" : "") +
+            (j + 1) +
+            "/" +
+            (phraseEls.length < 10 ? "0" : "") +
+            phraseEls.length;
+          flash();
+        }
+
+        // Frase que no entra en una línea: baja su font-size hasta entrar (sin bajar de phraseMinVh).
+        function fitPhrases() {
+          var avail = slot.clientWidth;
+          phraseEls.forEach(function (p) {
+            var text = p.firstElementChild;
+            var size = phraseVh;
+            p.style.fontSize = size + "vh";
+            for (
+              var k = 0;
+              k < 6 && text.offsetWidth > avail && size > phraseMinVh;
+              k++
+            ) {
+              size = Math.max(
+                phraseMinVh,
+                size * (avail / text.offsetWidth) * 0.97,
+              );
+              p.style.fontSize = size + "vh";
+            }
+          });
+        }
+        fitPhrases();
+        window.addEventListener("resize", fitPhrases);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(fitPhrases);
+        }
+
+        // Spotlight: un clip al centro. Un <video> y un <img> reusados; el siguiente clip se precarga al inicio del ciclo.
+        var spotOn = false;
+        var spotShown = false;
+        var spotMedia = null;
+        function isVideo(src) {
+          return /\.mp4$/i.test(src);
+        }
+        function loadClip(src) {
+          var m = isVideo(src) ? spotV : spotI;
+          if (m.getAttribute("data-src") !== src) {
+            m.setAttribute("data-src", src);
+            m.src = src;
+          }
+          return m;
+        }
+        function isReady(m) {
+          return m === spotV
+            ? m.readyState >= 2
+            : m.complete && m.naturalWidth > 0;
+        }
+        function revealSpot() {
+          var m = spotMedia;
+          var w = m.videoWidth || m.naturalWidth;
+          var h = m.videoHeight || m.naturalHeight;
+          if (w && h) frame.style.aspectRatio = w + " / " + h;
+          spotV.classList.toggle("is-show", m === spotV);
+          spotI.classList.toggle("is-show", m === spotI);
+          if (m === spotV) {
+            try {
+              spotV.currentTime = 0;
+              var p = spotV.play();
+              if (p && p.catch) p.catch(function () {});
+            } catch {}
+          }
+          spot.classList.remove("is-out");
+          void spot.offsetWidth;
+          spot.classList.add("is-in");
+          stage.classList.add("is-dim");
+          screen.classList.add("is-spot");
+          spotShown = true;
+        }
+        function trySpotReveal() {
+          if (!spotOn || spotShown || !spotMedia) return;
+          if (isReady(spotMedia)) revealSpot();
+        }
+        spotV.addEventListener("loadeddata", trySpotReveal);
+        spotI.addEventListener("load", trySpotReveal);
+        function startSpot(cycleN) {
+          if (!clips.length) return;
+          spotOn = true;
+          spotShown = false;
+          spotMedia = loadClip(clips[cycleN % clips.length]);
+          trySpotReveal();
+        }
+        function endSpot() {
+          spotOn = false;
+          if (!spotShown) return;
+          spotShown = false;
+          spot.classList.remove("is-in");
+          void spot.offsetWidth;
+          spot.classList.add("is-out");
+          stage.classList.remove("is-dim");
+          screen.classList.remove("is-spot");
+          spotV.pause();
+        }
+
+        // Reloj maestro: un solo intervalo. Solo cuenta mientras la pestaña está visible.
+        var clock = 0;
+        var lastT = 0;
+        var timer = null;
+        var lastPalette = 0;
+        var lastPhrase = 0;
+        var lastCycle = -1;
+        function step() {
+          var cycleN = Math.floor(clock / cycleMs);
+          var paletteN = Math.floor(clock / paletteEveryMs);
+          var phraseN = Math.floor(clock / phraseEveryMs);
+          if (paletteN !== lastPalette) {
+            lastPalette = paletteN;
+            paint(palettes[paletteN % palettes.length]);
+          }
+          if (phraseN !== lastPhrase) {
+            lastPhrase = phraseN;
+            setPhrase(phraseN % phraseEls.length);
+          }
+          if (cycleN !== lastCycle) {
+            lastCycle = cycleN;
+            if (clips.length) loadClip(clips[cycleN % clips.length]);
+          }
+          var pos = clock - cycleN * cycleMs;
+          var inSpot =
+            pos >= spotlightAtMs && pos < spotlightAtMs + spotlightMs;
+          if (inSpot && !spotOn) startSpot(cycleN);
+          else if (!inSpot && spotOn) endSpot();
+        }
+        function tick() {
+          var now = performance.now();
+          clock += now - lastT;
+          lastT = now;
+          step();
+        }
+        function run() {
+          if (timer) return;
+          lastT = performance.now();
+          timer = setInterval(tick, 100);
+        }
+        function halt() {
+          if (!timer) return;
+          clearInterval(timer);
+          timer = null;
+        }
+        function playMedia(m) {
+          try {
+            var p = m.play();
+            if (p && p.catch) p.catch(function () {});
+          } catch {}
+        }
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "hidden") {
+            halt();
+            floaters.forEach(function (v) {
+              v.pause();
+            });
+            spotV.pause();
+          } else {
+            run();
+            floaters.forEach(playMedia);
+            if (spotShown && spotMedia === spotV) playMedia(spotV);
+          }
+        });
+        step();
+        if (document.visibilityState !== "hidden") run();
 
         // Aviso chico: se va solo a los 6 s o al entrar en pantalla completa.
         function hideHint() {

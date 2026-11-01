@@ -13,14 +13,27 @@ export const tv = {
   beatsPerBar: 4,
   accentEveryBars: 4,
 
-  paletteEveryMs: 20_000,
+  // Reloj maestro: cada cycleMs empieza un ciclo. En el segundo 0 de cada ciclo cambian la frase y la paleta.
+  // Por eso phraseEveryMs y paletteEveryMs van iguales a cycleMs: si los separas, dejan de cambiar juntas.
+  cycleMs: 20_000,
+  phraseEveryMs: 20_000, // = cycleMs
+  paletteEveryMs: 20_000, // = cycleMs
+
+  // Spotlight: en el segundo spotlightAtMs de cada ciclo, un clip de `gifs` pasa al centro durante spotlightMs.
+  // Requisito: spotlightAtMs + spotlightMs <= cycleMs.
+  spotlightAtMs: 10_000,
+  spotlightMs: 6_000,
+
+  // Frases del carrusel: tamaño base en vh; si no entra en una línea, baja hasta phraseMinVh.
+  phraseVh: 4.2,
+  phraseMinVh: 2.8,
 
   phrases: [
     "OJITO CON EL JAGGER",
-    "MOLLES, ¿QUIÉN TE CONOCE?",
-    "CLAUDE CODE PATROCINÓ ESTA FIESTA",
-    "EL LARA MÁS QUE BAILE",
-    "EN EL CUMPLEAÑOS DE PEDRO SE INICIARON VARIAS PAREJITAS",
+    "MOLLES, QUIÉN TE CONOCE?",
+    "CLAUDE CODE PATROCINÓ ESTA CHUPA",
+    "EL LARA MÁS QUE VOILE",
+    "EN EL CUMPLE DE PEDRO SE INICIARON VARIAS PAREJITAS",
     "BIRTHDAY 24",
   ],
 
