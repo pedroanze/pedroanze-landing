@@ -1,27 +1,7 @@
 /* Pantalla TV de Birthday 24 (/birthday-24/tv/). Documento propio: no entra global.css ni Tailwind.
    Animaciones solo con transform/opacity. Los glows son text-shadow estático sobre una capa con opacity animada. */
 
-/* Variables de paleta registradas: así `transition` las funde (el color cambia suave, no salta). */
-@property --tv-bg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #040a06;
-}
-@property --tv-accent {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #ff7a1a;
-}
-@property --tv-accent-2 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #d97757;
-}
-@property --tv-glow {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #ffa35c;
-}
+/* La paleta cambia de golpe (un solo repintado): sin transition sobre colores, cada frame repintaría los glows. */
 
 :root {
   --font-display: "Unbounded", system-ui, sans-serif;
@@ -37,11 +17,6 @@ html {
   overflow: hidden;
   cursor: none;
   background-color: var(--tv-bg);
-  transition:
-    --tv-bg 1.5s ease,
-    --tv-accent 1.5s ease,
-    --tv-accent-2 1.5s ease,
-    --tv-glow 1.5s ease;
 }
 
 body {
@@ -184,7 +159,6 @@ body {
   height: var(--s);
   border-radius: 50%;
   background: var(--c);
-  will-change: transform, opacity;
   animation:
     tv-rise var(--rise) linear var(--delay) infinite,
     tv-twinkle var(--tw) ease-in-out var(--twd) infinite;
@@ -229,6 +203,11 @@ body {
   animation: tv-drift var(--dur) ease-in-out var(--delay) infinite alternate;
 }
 
+/* Hasta tener frame (o imagen cargada) no se ve: sin esto el canvas vacío se dibujaría como recuadro. */
+.tv-gif:not(.is-ready) {
+  visibility: hidden;
+}
+
 .tv-screen.is-spot .tv-gif {
   opacity: 0.4;
 }
@@ -260,6 +239,7 @@ body {
   justify-content: center;
   gap: 1.4vh;
   pointer-events: none;
+  will-change: transform, opacity;
   transition:
     opacity 0.5s ease,
     transform 0.5s ease;
@@ -393,7 +373,7 @@ body {
 .tv-spot {
   position: relative;
   opacity: 0;
-  will-change: opacity;
+  will-change: transform, opacity;
 }
 
 .tv-spot.is-in {

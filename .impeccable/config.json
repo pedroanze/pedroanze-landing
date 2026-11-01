@@ -146,6 +146,15 @@
         ],
         "createdAt": "2026-11-01T21:48:37.311Z",
         "reason": "Claude: feature-scoped fonts documented in src/birthday-24/DESIGN.md; /birthday-24/ is a scoped exception to root DESIGN.md"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/birthday-24/tv/TvPage.astro"
+        ],
+        "createdAt": "2026-11-01T22:09:43.834Z",
+        "reason": "Claude: the spotlight <img> is created in JS (document.createElement) and gets its src at runtime; no empty-src img ships in markup"
       }
     ]
   }

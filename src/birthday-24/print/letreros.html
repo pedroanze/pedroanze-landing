@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANZEFEST letreros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Archivo:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --bg: #07050a;
+    --text: #DDEFE3;
+    --muted: #A9C4B2;
+    --neon: #39FF14;
+    --lime: #C6FF00;
+    --orange: #FF7A1A;
+    --claude: #D97757;
+    --violet: #7B2BFF;
+    --amber: #FFC21A;
+  }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+
+  /* Todo se mide en cqw del letrero: 1cqw = 2.1 mm en A4, y escala igual en la captura PNG. */
+  .sign {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    container-type: size;
+    break-after: page;
+  }
+  .sign:last-child { break-after: auto; }
+
+  .inner {
+    position: absolute;
+    inset: 0;
+    padding: 5.714cqw; /* 12 mm de margen de seguridad */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pic { flex: none; display: flex; gap: 6cqw; align-items: flex-start; color: var(--ac); }
+  .pic svg { display: block; width: 44cqw; height: 44cqw; overflow: visible; }
+  .pic.two svg { width: 34cqw; height: 34cqw; }
+  .pic.arrow svg { width: 80cqw; height: 40cqw; }
+
+  .mid { flex: 1; display: flex; align-items: center; min-height: 0; }
+
+  .word {
+    width: 100%;
+    margin: 0;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 40px; /* lo ajusta fitWords() al ancho */
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ac);
+    text-shadow: 0.045em 0.045em 0 var(--violet);
+  }
+  .ln { display: block; width: max-content; white-space: nowrap; }
+
+  .tag {
+    margin: 0 0 4cqw;
+    max-width: 86cqw;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 6.2cqw;
+    line-height: 1.22;
+    color: var(--text);
+  }
+
+  .foot {
+    margin: auto 0 0;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 3.6cqw;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Letrero de la playlist */
+  .sign.qr .mid { flex: none; }
+  .plate {
+    flex: none;
+    align-self: flex-start;
+    background: #fff;
+    border: 1.2cqw solid var(--neon);
+    box-shadow: 2.4cqw 2.4cqw 0 var(--violet);
+    margin: 2cqw 0 4cqw;
+  }
+  .plate svg { display: block; width: 55.2cqw; height: 55.2cqw; }
+  .cap {
+    margin: 0 0 3cqw;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 4.4cqw;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  /* Vista previa en pantalla (no afecta al PDF ni a los PNG) */
+  @media screen {
+    body { background: #1b1b1b; padding: 24px 0; }
+    .sign { margin: 0 auto 24px; box-shadow: 0 0 0 1px #333; }
+  }
+
+  @media print {
+    body { background: var(--bg); }
+  }
+
+  /* Modo captura: letreros.html?only=N muestra solo la página N, a tamaño de ventana */
+  html.only, html.only body { overflow: hidden; margin: 0; padding: 0; }
+  html.only .sign { width: 100vw; height: 100vh; margin: 0; box-shadow: none; }
+</style>
+</head>
+<body>
+
+<!-- 1. BAÑO -->
+<section class="sign" style="--ac:#FF7A1A">
+  <div class="inner">
+    <div class="pic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18"/>
+        <path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8"/>
+      </svg>
+    </div>
+    <div class="mid">
+      <h2 class="word"><span class="ln">BAÑO</span></h2>
+    </div>
+    <p class="tag">Prohibido entrar a chapar.</p>
+    <p class="foot">ANZEFEST · 01.11</p>
+  </div>
+</section>
+
+<!-- 2. ACÁ SE CHUPA -->
+<section class="sign" style="--ac:#39FF14">
+  <div class="inner">
+    <div class="pic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 11h1a3 3 0 0 1 0 6h-1"/>
+        <path d="M9 12v6"/>
+        <path d="M13 12v6"/>
+        <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/>
+        <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>
+      </svg>
+    </div>
+    <div class="mid">
+      <h2 class="word"><span class="ln">ACÁ SE</span><span class="ln">CHUPA</span></h2>
+    </div>
+    <p class="tag">Es con traje: el tuyo, acá.</p>
+    <p class="foot">ANZEFEST · 01.11</p>
+  </div>
+</section>
+
+<!-- 3. AGUA -->
+<section class="sign" style="--ac:#C6FF00">
+  <div class="inner">
+    <div class="pic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"/>
+        <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"/>
+      </svg>
+    </div>
+    <div class="mid">
+      <h2 class="word"><span class="ln">AGUA</span></h2>
+    </div>
+    <p class="tag">Hidrátate, campeón. Mañana me lo agradeces.</p>
+    <p class="foot">ANZEFEST · 01.11</p>
+  </div>
+</section>
+
+<!-- 4. PATIO -->
+<section class="sign" style="--ac:#D97757">
+  <div class="inner">
+    <div class="pic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/>
+        <path d="M7 16v6"/>
+        <path d="M13 19v3"/>
+        <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>
+      </svg>
+    </div>
+    <div class="mid">
+      <h2 class="word"><span class="ln">PATIO</span></h2>
+    </div>
+    <p class="tag">Aire libre.</p>
+    <p class="foot">ANZEFEST · 01.11</p>
+  </div>
+</section>
+
+<!-- 5. PATIO → (para pegar en el camino) -->
+<section class="sign" style="--ac:#FF7A1A">
+  <div class="inner">
+    <div class="pic arrow">
+      <svg viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true">
+        <path d="M3 25H86"/>
+        <path d="M62 5L92 25L62 45" stroke-linejoin="miter"/>
+      </svg>
+    </div>
+    <div class="mid">
+      <h2 class="word"><span class="ln">PATIO</span></h2>
+    </div>
+    <p class="tag">Aire libre.</p>
+    <p class="foot">ANZEFEST · 01.11</p>
+  </div>
+</section>
+
+<!-- 6. ← PATIO (para pegar en el camino) -->
+<section class="sign" style="--ac:#FF7A1A">
+  <div class="inner">
+    <div class="pic arrow">
+      <svg viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true">
+        <g transform="translate(100 0) scale(-1 1)">
+          <path d="M3 25H86"/>
+          <path d="M62 5L92 25L62 45" stroke-linejoin="miter"/>
+        </g>
+      </svg>
+    </div>
+    <div class="mid">
+      <h2 class="word"><span class="ln">PATIO</span></h2>
+    </div>
+    <p class="tag">Aire libre.</p>
+    <p class="foot">ANZEFEST · 01.11</p>
+  </div>
+</section>
+
+<!-- 7. BARRA -->
+<section class="sign" style="--ac:#FFC21A">
+  <div class="inner">
+    <div class="pic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 22h8"/>
+        <path d="M12 11v11"/>
+        <path d="m19 3-7 8-7-8Z"/>
+      </svg>
+    </div>
+    <div class="mid">
+      <h2 class="word"><span class="ln">BARRA</span></h2>
+    </div>
+    <p class="tag">Prepárate lo que gustes. Nomás no hagas despelote.</p>
+    <p class="foot">ANZEFEST · 01.11</p>
+  </div>
+</section>
+
+<!-- 8. PLAYLIST -->
+<section class="sign qr" style="--ac:#39FF14">
+  <div class="inner">
+    <div class="mid">
+      <h2 class="word"><span class="ln">PLAYLIST</span></h2>
+    </div>
+    <p class="tag">Escanea y mete tu tema.</p>
+    <div class="plate">
+      <svg id="qr" viewBox="0 0 10 10" shape-rendering="crispEdges" role="img" aria-label="Código QR de la playlist de Spotify"></svg>
+    </div>
+    <p class="cap">Spotify · ANZEFEST</p>
+    <p class="foot">ANZEFEST · 01.11</p>
+  </div>
+</section>
+
+<script>
+  // URL exacta de la playlist colaborativa. No quitar parámetros.
+  var PLAYLIST_URL = "https://open.spotify.com/playlist/4pPHBF36njJmS3zVNspLYT?si=LhCiz-PjSH-5uH2JQKWoVg&utm_source=copy-link&pt=e1ee5271ad95ec6fa8b5999045284cd9&pi=tTNRP7wJT46ic";
+
+  // Modo captura: deja solo el letrero N (1-based).
+  (function () {
+    var only = new URLSearchParams(location.search).get("only");
+    if (!only) return;
+    document.documentElement.classList.add("only");
+    document.querySelectorAll(".sign").forEach(function (s, i) {
+      if (i !== Number(only) - 1) s.remove();
+    });
+  })();
+
+  // Ajusta cada palabra para que su línea más ancha ocupe el ancho del margen interior.
+  // Todas las líneas de una misma palabra usan el mismo tamaño (el menor que cabe).
+  function fitWords() {
+    document.querySelectorAll(".word").forEach(function (w) {
+      w.style.fontSize = "100px";
+      var max = w.clientWidth * 0.995;
+      var size = Infinity;
+      w.querySelectorAll(".ln").forEach(function (l) {
+        size = Math.min(size, (100 * max) / l.getBoundingClientRect().width);
+      });
+      w.style.fontSize = size + "px";
+    });
+  }
+
+  // Dibuja el QR como SVG: módulos negros sobre blanco, zona silenciosa de 4 módulos.
+  function drawQR() {
+    var el = document.getElementById("qr");
+    if (!el || typeof qrcode !== "function") return;
+    window.__qrText = PLAYLIST_URL; // para verificar por CDP el texto que recibe qrcode()
+    var qr = qrcode(0, "M");
+    qr.addData(PLAYLIST_URL);
+    qr.make();
+    var n = qr.getModuleCount();
+    var q = 4;
+    var s = n + 2 * q;
+    var d = "";
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) d += "M" + (c + q) + " " + (r + q) + "h1v1h-1z";
+      }
+    }
+    el.setAttribute("viewBox", "0 0 " + s + " " + s);
+    el.innerHTML = '<rect width="' + s + '" height="' + s + '" fill="#fff"/><path fill="#000" d="' + d + '"/>';
+  }
+
+  Promise.all([
+    document.fonts.load("900 40px Unbounded"),
+    document.fonts.load("700 40px Archivo")
+  ]).catch(function () {}).then(function () {
+    fitWords();
+    drawQR();
+    fitWords();
+    document.documentElement.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 // TvPage.astro: pantalla de ambiente para la tele (Fire TV, Silk, 1920×1080). Loop infinito, sin interacción.
 // Documento propio como Page.astro: sin Layout, sin global.css, sin Mixpanel, sin audio.
 // Todo lo animado usa transform/opacity (compositor). Sin blur animado ni box-shadow animado.
+// Decodificadores: un solo <video> reproduce (el del spotlight). Los flotantes .mp4 son un frame fijo (canvas).
 import "./tv.css";
 import { tv } from "@/birthday-24/tv/content";
 
@@ -17,8 +18,8 @@ const f = (n: number, d = 2) => n.toFixed(d);
 const beat = 60 / tv.bpm;
 const bar = beat * tv.beatsPerBar * tv.accentEveryBars;
 
-// 52 partículas que suben y titilan.
-const sparks = Array.from({ length: 52 }, (_, i) => ({
+// 20 partículas que suben y titilan (transform + opacity; sin will-change por partícula).
+const sparks = Array.from({ length: 20 }, (_, i) => ({
   x: f(rnd() * 100),
   size: f(2 + rnd() * 4, 1),
   rise: f(14 + rnd() * 16, 1),
@@ -159,16 +160,12 @@ const gifs = tv.gifs.length
       {
         gifs.map((g) => {
           const style = `--x0:${g.x0};--y0:${g.y0};--x1:${g.x1};--y1:${g.y1};--dur:${g.dur}s;--delay:${g.delay}s`;
-          // Los clips .mp4 (mucho más livianos que un GIF) van como video mudo en loop
+          // Los clips .mp4 no se reproducen en la pantalla: el script pinta su primer frame en este canvas
+          // (un decoder a la vez, y luego se suelta). Las imágenes (.gif/.webp) siguen como <img>.
           return g.src.endsWith(".mp4") ? (
-            <video
+            <canvas
               class="tv-gif"
-              src={g.src}
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="auto"
+              data-clip={g.src}
               aria-hidden="true"
               style={style}
             />
@@ -248,17 +245,25 @@ const gifs = tv.gifs.length
         var spot = document.querySelector(".tv-spot");
         var frame = document.querySelector(".tv-spot-frame");
         var spotV = document.querySelector("video.tv-spot-media");
+        spotV.muted = true;
         // El <img> del spotlight se crea aquí: su src solo existe cuando hay un clip que mostrar.
         var spotI = document.createElement("img");
         spotI.className = "tv-spot-media";
         spotI.alt = "";
         spotI.decoding = "async";
         frame.appendChild(spotI);
-        var floaters = Array.prototype.slice.call(
-          document.querySelectorAll("video.tv-gif"),
-        );
 
-        // Paletas: cambian las variables; @property + transition las funde en tv.css.
+        var params = new URLSearchParams(location.search);
+        // ?lite: modo de emergencia. Sin partículas ni ondas; los flotantes quedan quietos (ver abajo).
+        var lite = params.has("lite");
+        if (lite) {
+          ["tv-waves", "tv-sparks"].forEach(function (cls) {
+            var el = document.querySelector("." + cls);
+            if (el) el.remove();
+          });
+        }
+
+        // Paletas: cambian las variables de golpe (sin transition: un solo repintado por cambio).
         function paint(p) {
           root.style.setProperty("--tv-bg", p.bg);
           root.style.setProperty("--tv-accent", p.accent);
@@ -268,7 +273,7 @@ const gifs = tv.gifs.length
         }
         paint(palettes[0]);
 
-        // Carrusel: una frase a la vez, cambio limpio por fundido.
+        // Carrusel: una frase a la vez, cambio limpio por fundido (solo opacity).
         var phraseIdx = 0;
         function setPhrase(j) {
           if (j === phraseIdx) return;
@@ -278,6 +283,7 @@ const gifs = tv.gifs.length
         }
 
         // Frase que no entra en una línea: baja su font-size hasta entrar (sin bajar de phraseMinVh).
+        // Corre una vez al cargar, al resize y al cargar las fuentes. Nunca en un cambio de frase.
         function fitPhrases() {
           var avail = slot.clientWidth;
           phraseEls.forEach(function (p) {
@@ -303,10 +309,80 @@ const gifs = tv.gifs.length
           document.fonts.ready.then(fitPhrases);
         }
 
-        // Spotlight: un clip al centro. Un <video> y un <img> reusados; el siguiente clip se precarga al inicio del ciclo.
+        // Flotantes .mp4: no reproducen. Cada uno muestra su primer frame en su <canvas> y el video se suelta.
+        // Se hace de a uno, con un <video> temporal: nunca hay más de un decoder por este lado.
+        var snapV = document.createElement("video");
+        snapV.muted = true;
+        snapV.playsInline = true;
+        snapV.preload = "auto";
+        function snapNext(queue) {
+          var c = queue.shift();
+          if (!c) {
+            snapV.removeAttribute("src");
+            snapV.load();
+            return;
+          }
+          var done = false;
+          var guard = setTimeout(finish, 10000);
+          function finish() {
+            if (done) return;
+            done = true;
+            clearTimeout(guard);
+            snapV.onloadeddata = null;
+            snapV.onerror = null;
+            snapV.removeAttribute("src");
+            snapV.load();
+            snapNext(queue);
+          }
+          snapV.onloadeddata = function () {
+            try {
+              c.width = snapV.videoWidth;
+              c.height = snapV.videoHeight;
+              c.getContext("2d").drawImage(snapV, 0, 0, c.width, c.height);
+              c.classList.add("is-ready");
+            } catch {}
+            finish();
+          };
+          snapV.onerror = finish;
+          snapV.src = c.getAttribute("data-clip");
+        }
+        snapNext(
+          Array.prototype.slice.call(
+            document.querySelectorAll("canvas.tv-gif[data-clip]"),
+          ),
+        );
+
+        // Imágenes flotantes (.gif/.webp). Normal: se ven tal cual. ?lite: se congelan en un canvas con su primer cuadro.
+        Array.prototype.slice
+          .call(document.querySelectorAll("img.tv-gif"))
+          .forEach(function (img) {
+            function ready() {
+              if (!lite) {
+                img.classList.add("is-ready");
+                return;
+              }
+              var c = document.createElement("canvas");
+              c.width = img.naturalWidth;
+              c.height = img.naturalHeight;
+              c.getContext("2d").drawImage(img, 0, 0);
+              c.className = img.className;
+              c.setAttribute("style", img.getAttribute("style"));
+              c.setAttribute("aria-hidden", "true");
+              c.classList.add("is-ready");
+              img.parentNode.replaceChild(c, img);
+            }
+            if (img.complete && img.naturalWidth > 0) ready();
+            else img.addEventListener("load", ready);
+          });
+
+        // Spotlight: un <video> y un <img> reusados. El clip se precalienta PREWARM_MS antes de spotlightAtMs
+        // (src + play() muted con el elemento invisible) y se revela cuando ya tiene datos para reproducir.
+        var PREWARM_MS = 1500;
         var spotOn = false;
         var spotShown = false;
         var spotMedia = null;
+        var prepCycle = -1;
+        var spotTok = 0;
         function isVideo(src) {
           return /\.mp4$/i.test(src);
         }
@@ -318,10 +394,28 @@ const gifs = tv.gifs.length
           }
           return m;
         }
-        function isReady(m) {
-          return m === spotV
-            ? m.readyState >= 2
-            : m.complete && m.naturalWidth > 0;
+        function playMedia(m) {
+          try {
+            var p = m.play();
+            if (p && p.catch) p.catch(function () {});
+          } catch {}
+        }
+        function prepSpot(cycleN) {
+          prepCycle = cycleN;
+          spotTok++;
+          spotMedia = loadClip(clips[cycleN % clips.length]);
+          if (spotMedia === spotV) {
+            if (spotV.readyState > 0) spotV.currentTime = 0;
+            playMedia(spotV);
+          }
+        }
+        function trySpotReveal(late) {
+          if (!spotMedia || spotShown) return;
+          var ok =
+            spotMedia === spotV
+              ? spotV.readyState >= 3 || (late && spotV.readyState >= 2)
+              : spotI.complete && spotI.naturalWidth > 0;
+          if (ok) revealSpot();
         }
         function revealSpot() {
           var m = spotMedia;
@@ -330,13 +424,7 @@ const gifs = tv.gifs.length
           if (w && h) frame.style.aspectRatio = w + " / " + h;
           spotV.classList.toggle("is-show", m === spotV);
           spotI.classList.toggle("is-show", m === spotI);
-          if (m === spotV) {
-            try {
-              spotV.currentTime = 0;
-              var p = spotV.play();
-              if (p && p.catch) p.catch(function () {});
-            } catch {}
-          }
+          if (m === spotV && spotV.paused) playMedia(spotV);
           spot.classList.remove("is-out");
           void spot.offsetWidth;
           spot.classList.add("is-in");
@@ -344,29 +432,41 @@ const gifs = tv.gifs.length
           screen.classList.add("is-spot");
           spotShown = true;
         }
-        function trySpotReveal() {
-          if (!spotOn || spotShown || !spotMedia) return;
-          if (isReady(spotMedia)) revealSpot();
-        }
-        spotV.addEventListener("loadeddata", trySpotReveal);
-        spotI.addEventListener("load", trySpotReveal);
-        function startSpot(cycleN) {
-          if (!clips.length) return;
-          spotOn = true;
-          spotShown = false;
-          spotMedia = loadClip(clips[cycleN % clips.length]);
-          trySpotReveal();
-        }
         function endSpot() {
           spotOn = false;
-          if (!spotShown) return;
+          var wasShown = spotShown;
+          var tok = spotTok;
           spotShown = false;
-          spot.classList.remove("is-in");
-          void spot.offsetWidth;
-          spot.classList.add("is-out");
-          stage.classList.remove("is-dim");
-          screen.classList.remove("is-spot");
-          spotV.pause();
+          if (spotMedia === spotV) spotV.pause();
+          if (wasShown) {
+            spot.classList.remove("is-in");
+            void spot.offsetWidth;
+            spot.classList.add("is-out");
+            stage.classList.remove("is-dim");
+            screen.classList.remove("is-spot");
+          }
+          // Tras la animación de salida (400 ms) se suelta el decoder. Si ya hubo otro precalentado, no se toca.
+          setTimeout(
+            function () {
+              if (tok === spotTok) releaseSpot();
+            },
+            wasShown ? 450 : 0,
+          );
+        }
+        function releaseSpot() {
+          spotMedia = null;
+          spotV.classList.remove("is-show");
+          spotI.classList.remove("is-show");
+          if (spotV.hasAttribute("src")) {
+            spotV.pause();
+            spotV.removeAttribute("data-src");
+            spotV.removeAttribute("src");
+            spotV.load();
+          }
+          if (spotI.hasAttribute("src")) {
+            spotI.removeAttribute("data-src");
+            spotI.removeAttribute("src");
+          }
         }
 
         // Reloj maestro: un solo intervalo. Solo cuenta mientras la pestaña está visible.
@@ -375,7 +475,6 @@ const gifs = tv.gifs.length
         var timer = null;
         var lastPalette = 0;
         var lastPhrase = 0;
-        var lastCycle = -1;
         function step() {
           var cycleN = Math.floor(clock / cycleMs);
           var paletteN = Math.floor(clock / paletteEveryMs);
@@ -388,15 +487,20 @@ const gifs = tv.gifs.length
             lastPhrase = phraseN;
             setPhrase(phraseN % phraseEls.length);
           }
-          if (cycleN !== lastCycle) {
-            lastCycle = cycleN;
-            if (clips.length) loadClip(clips[cycleN % clips.length]);
-          }
           var pos = clock - cycleN * cycleMs;
-          var inSpot =
-            pos >= spotlightAtMs && pos < spotlightAtMs + spotlightMs;
-          if (inSpot && !spotOn) startSpot(cycleN);
+          var endAt = spotlightAtMs + spotlightMs;
+          if (
+            clips.length &&
+            prepCycle !== cycleN &&
+            pos >= spotlightAtMs - PREWARM_MS &&
+            pos < endAt
+          ) {
+            prepSpot(cycleN);
+          }
+          var inSpot = clips.length > 0 && pos >= spotlightAtMs && pos < endAt;
+          if (inSpot && !spotOn) spotOn = true;
           else if (!inSpot && spotOn) endSpot();
+          if (spotOn && !spotShown) trySpotReveal(pos >= spotlightAtMs);
         }
         function tick() {
           var now = performance.now();
@@ -414,27 +518,45 @@ const gifs = tv.gifs.length
           clearInterval(timer);
           timer = null;
         }
-        function playMedia(m) {
-          try {
-            var p = m.play();
-            if (p && p.catch) p.catch(function () {});
-          } catch {}
-        }
         document.addEventListener("visibilitychange", function () {
           if (document.visibilityState === "hidden") {
             halt();
-            floaters.forEach(function (v) {
-              v.pause();
-            });
             spotV.pause();
           } else {
             run();
-            floaters.forEach(playMedia);
             if (spotShown && spotMedia === spotV) playMedia(spotV);
           }
         });
         step();
         if (document.visibilityState !== "hidden") run();
+
+        // ?fps: contador chico arriba a la izquierda (fps del último segundo y mínimo de los últimos 10 s).
+        // Sin ?fps no se crea nada.
+        if (params.has("fps")) {
+          var meter = document.createElement("div");
+          meter.id = "tv-fps";
+          meter.setAttribute("aria-hidden", "true");
+          meter.style.cssText =
+            "position:fixed;top:1vh;left:1vw;z-index:9;padding:0.4vh 0.8vw;background:rgba(0,0,0,0.7);color:#fff;font:700 2.2vh/1 ui-monospace,Menlo,Consolas,monospace;pointer-events:none;white-space:pre";
+          meter.textContent = "-- fps";
+          document.body.appendChild(meter);
+          var frames = 0;
+          var winStart = performance.now();
+          var recent = [];
+          (function count(now) {
+            frames++;
+            if (now - winStart >= 1000) {
+              var fps = Math.round((frames * 1000) / (now - winStart));
+              recent.push(fps);
+              if (recent.length > 10) recent.shift();
+              meter.textContent =
+                fps + " fps · min " + Math.min.apply(null, recent);
+              frames = 0;
+              winStart = now;
+            }
+            requestAnimationFrame(count);
+          })(winStart);
+        }
 
         // Aviso chico: se va solo a los 6 s o al entrar en pantalla completa.
         function hideHint() {
