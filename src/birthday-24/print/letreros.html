@@ -8,19 +8,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Archivo:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  // Tema claro por defecto (papel blanco, ahorra tinta). ?theme=dark activa el oscuro.
+  if (new URLSearchParams(location.search).get("theme") === "dark") document.documentElement.classList.add("theme-dark");
+</script>
 <style>
   @page { size: A4; margin: 0; }
 
+  /* Tema claro (default): papel blanco, tinta solo en letras, íconos y detalles finos. */
   :root {
+    --bg: #FFFFFF;
+    --text: #2A2A2A;
+    --muted: #767676;
+  }
+
+  /* Tema oscuro (letreros.html?theme=dark): fondo negro a sangre y colores neón. */
+  html.theme-dark {
     --bg: #07050a;
     --text: #DDEFE3;
     --muted: #A9C4B2;
     --neon: #39FF14;
-    --lime: #C6FF00;
-    --orange: #FF7A1A;
-    --claude: #D97757;
     --violet: #7B2BFF;
-    --amber: #FFC21A;
   }
 
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -38,6 +46,9 @@
     break-after: page;
   }
   .sign:last-child { break-after: auto; }
+  /* Color de acento: variante oscura para papel y variante neón para el tema oscuro. */
+  .sign { --ac: var(--ac-light); }
+  html.theme-dark .sign { --ac: var(--ac-dark); }
 
   .inner {
     position: absolute;
@@ -64,7 +75,6 @@
     letter-spacing: -0.02em;
     text-transform: uppercase;
     color: var(--ac);
-    text-shadow: 0.045em 0.045em 0 var(--violet);
   }
   .ln { display: block; width: max-content; white-space: nowrap; }
 
@@ -93,9 +103,6 @@
   .plate {
     flex: none;
     align-self: flex-start;
-    background: #fff;
-    border: 1.2cqw solid var(--neon);
-    box-shadow: 2.4cqw 2.4cqw 0 var(--violet);
     margin: 2cqw 0 4cqw;
   }
   .plate svg { display: block; width: 55.2cqw; height: 55.2cqw; }
@@ -107,6 +114,23 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--text);
+  }
+
+  /* Marco fino del color del letrero, dentro del margen de seguridad (solo tema claro). */
+  .frame {
+    position: absolute;
+    inset: 2.857cqw; /* 6 mm desde el borde */
+    border: 1.2cqw solid var(--ac); /* 2.5 mm */
+    pointer-events: none;
+  }
+  html.theme-dark .frame { display: none; }
+
+  /* Tema oscuro: sombra dura de la palabra y placa del QR, como antes. */
+  html.theme-dark .word { text-shadow: 0.045em 0.045em 0 var(--violet); }
+  html.theme-dark .plate {
+    background: #fff;
+    border: 1.2cqw solid var(--neon);
+    box-shadow: 2.4cqw 2.4cqw 0 var(--violet);
   }
 
   /* Vista previa en pantalla (no afecta al PDF ni a los PNG) */
@@ -127,7 +151,8 @@
 <body>
 
 <!-- 1. BAÑO -->
-<section class="sign" style="--ac:#FF7A1A">
+<section class="sign" style="--ac-light:#F26B0F;--ac-dark:#FF7A1A">
+  <div class="frame"></div>
   <div class="inner">
     <div class="pic">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -144,7 +169,8 @@
 </section>
 
 <!-- 2. ACÁ SE CHUPA -->
-<section class="sign" style="--ac:#39FF14">
+<section class="sign" style="--ac-light:#6A1FE0;--ac-dark:#39FF14">
+  <div class="frame"></div>
   <div class="inner">
     <div class="pic">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -164,7 +190,8 @@
 </section>
 
 <!-- 3. AGUA -->
-<section class="sign" style="--ac:#C6FF00">
+<section class="sign" style="--ac-light:#15A24A;--ac-dark:#C6FF00">
+  <div class="frame"></div>
   <div class="inner">
     <div class="pic">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -181,7 +208,8 @@
 </section>
 
 <!-- 4. PATIO -->
-<section class="sign" style="--ac:#D97757">
+<section class="sign" style="--ac-light:#C9623F;--ac-dark:#D97757">
+  <div class="frame"></div>
   <div class="inner">
     <div class="pic">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -200,7 +228,8 @@
 </section>
 
 <!-- 5. PATIO → (para pegar en el camino) -->
-<section class="sign" style="--ac:#FF7A1A">
+<section class="sign" style="--ac-light:#F26B0F;--ac-dark:#FF7A1A">
+  <div class="frame"></div>
   <div class="inner">
     <div class="pic arrow">
       <svg viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true">
@@ -217,7 +246,8 @@
 </section>
 
 <!-- 6. ← PATIO (para pegar en el camino) -->
-<section class="sign" style="--ac:#FF7A1A">
+<section class="sign" style="--ac-light:#F26B0F;--ac-dark:#FF7A1A">
+  <div class="frame"></div>
   <div class="inner">
     <div class="pic arrow">
       <svg viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true">
@@ -236,7 +266,8 @@
 </section>
 
 <!-- 7. BARRA -->
-<section class="sign" style="--ac:#FFC21A">
+<section class="sign" style="--ac-light:#D98A00;--ac-dark:#FFC21A">
+  <div class="frame"></div>
   <div class="inner">
     <div class="pic">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -254,7 +285,8 @@
 </section>
 
 <!-- 8. PLAYLIST -->
-<section class="sign qr" style="--ac:#39FF14">
+<section class="sign qr" style="--ac-light:#15A24A;--ac-dark:#39FF14">
+  <div class="frame"></div>
   <div class="inner">
     <div class="mid">
       <h2 class="word"><span class="ln">PLAYLIST</span></h2>
