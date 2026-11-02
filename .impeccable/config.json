@@ -155,6 +155,33 @@
         ],
         "createdAt": "2026-11-01T22:09:43.834Z",
         "reason": "Claude: the spotlight <img> is created in JS (document.createElement) and gets its src at runtime; no empty-src img ships in markup"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "unbounded",
+        "files": [
+          "src/birthday-24/print/letreros.html"
+        ],
+        "createdAt": "2026-11-02T00:39:56.330Z",
+        "reason": "Claude: print-only sign source for the party; uses the feature fonts (src/birthday-24/DESIGN.md) and a JS-fitted 40px base size"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "archivo",
+        "files": [
+          "src/birthday-24/print/letreros.html"
+        ],
+        "createdAt": "2026-11-02T00:39:56.388Z",
+        "reason": "Claude: print-only sign source for the party; uses the feature fonts (src/birthday-24/DESIGN.md) and a JS-fitted 40px base size"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "40px",
+        "files": [
+          "src/birthday-24/print/letreros.html"
+        ],
+        "createdAt": "2026-11-02T00:39:56.449Z",
+        "reason": "Claude: print-only sign source for the party; uses the feature fonts (src/birthday-24/DESIGN.md) and a JS-fitted 40px base size"
       }
     ]
   }
