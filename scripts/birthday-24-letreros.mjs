@@ -1,7 +1,7 @@
 // Genera los letreros imprimibles de ANZEFEST desde src/birthday-24/print/letreros.html:
 // - out/letreros-anzefest.pdf: 4 hojas (a sangre): la 1 es A4 vertical (baño) y la 2-4 son
 //   A4 horizontal con dos A5 cada una, con línea de corte. Mixto vía páginas nombradas (@page full / duo).
-// - out/hoja-N-nombre.png: una captura por hoja (abre letreros.html?only=N): 1240×1754 la 1, 1754×1240 la 2-4.
+// - out/hoja-N-nombre.png: una captura por hoja (abre letreros.html?only=N): 1240×1754 la 1, 1754×1240 la 2-3.
 // Se corre a mano (necesita Chrome local): node scripts/birthday-24-letreros.mjs
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -22,7 +22,6 @@ const SHEETS = [
   { slug: "hoja-1-bano", width: 1240, height: 1754 },
   { slug: "hoja-2-chupa-agua", width: 1754, height: 1240 },
   { slug: "hoja-3-barra-playlist", width: 1754, height: 1240 },
-  { slug: "hoja-4-patio-flechas", width: 1754, height: 1240 },
 ];
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
