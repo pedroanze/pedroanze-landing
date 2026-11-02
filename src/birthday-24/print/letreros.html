@@ -13,13 +13,18 @@
   if (new URLSearchParams(location.search).get("theme") === "dark") document.documentElement.classList.add("theme-dark");
 </script>
 <style>
-  @page { size: A4; margin: 0; }
+  /* Dos tamaños de página: baño a A4 vertical; el resto, A4 horizontal con dos A5 lado a lado. */
+  @page full { size: A4 portrait; margin: 0; }
+  @page duo { size: A4 landscape; margin: 0; }
+  @page { margin: 0; }
 
   /* Tema claro (default): papel blanco, tinta solo en letras, íconos y detalles finos. */
   :root {
     --bg: #FFFFFF;
     --text: #2A2A2A;
     --muted: #767676;
+    --cut: #C4C4C4;
+    --cut-ink: #9A9A9A;
   }
 
   /* Tema oscuro (letreros.html?theme=dark): fondo negro a sangre y colores neón. */
@@ -29,23 +34,36 @@
     --muted: #A9C4B2;
     --neon: #39FF14;
     --violet: #7B2BFF;
+    --cut: #4A4A4A;
+    --cut-ink: #6A6A6A;
   }
 
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html, body { margin: 0; padding: 0; background: var(--bg); }
 
-  /* Todo se mide en cqw del letrero: 1cqw = 2.1 mm en A4, y escala igual en la captura PNG. */
+  /* Hoja de papel: contenedor de página. Todo dentro se mide en cqw de la hoja o del letrero. */
+  .sheet {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    container-type: size;
+    break-after: page;
+  }
+  .sheet:last-of-type { break-after: auto; }
+  .sheet.full { page: full; width: 210mm; height: 297mm; }
+  .sheet.duo { page: duo; width: 297mm; height: 210mm; display: flex; }
+
+  /* Letrero: 1cqw = 2.1 mm en A4 vertical y 1.485 mm en cada mitad de la hoja horizontal. */
   .sign {
     position: relative;
-    width: 210mm;
-    height: 297mm;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     background: var(--bg);
     color: var(--text);
     container-type: size;
-    break-after: page;
   }
-  .sign:last-child { break-after: auto; }
+  .sheet.duo .sign.half { flex: none; width: 50%; height: 100%; }
   /* Color de acento: variante oscura para papel y variante neón para el tema oscuro. */
   .sign { --ac: var(--ac-light); }
   html.theme-dark .sign { --ac: var(--ac-dark); }
@@ -57,10 +75,11 @@
     display: flex;
     flex-direction: column;
   }
+  /* Mitad de hoja A5: margen de 11 mm para que quede libre el marco. */
+  .sign.half .inner { padding: 7.4cqw; }
 
   .pic { flex: none; display: flex; gap: 6cqw; align-items: flex-start; color: var(--ac); }
   .pic svg { display: block; width: 44cqw; height: 44cqw; overflow: visible; }
-  .pic.two svg { width: 34cqw; height: 34cqw; }
   .pic.arrow svg { width: 80cqw; height: 40cqw; }
 
   .mid { flex: 1; display: flex; align-items: center; min-height: 0; }
@@ -70,7 +89,7 @@
     margin: 0;
     font-family: 'Unbounded', sans-serif;
     font-weight: 900;
-    font-size: 40px; /* lo ajusta fitWords() al ancho */
+    font-size: 40px; /* lo ajusta fitWords() al ancho (y al alto del bloque) */
     line-height: 0.92;
     letter-spacing: -0.02em;
     text-transform: uppercase;
@@ -98,14 +117,15 @@
     color: var(--muted);
   }
 
-  /* Letrero de la playlist */
+  /* Letrero de la playlist (mitad A5) */
   .sign.qr .mid { flex: none; }
   .plate {
     flex: none;
     align-self: flex-start;
     margin: 2cqw 0 4cqw;
   }
-  .plate svg { display: block; width: 55.2cqw; height: 55.2cqw; }
+  /* 70cqw de mitad A5 = 104 mm con zona silenciosa (53 módulos ≈ 90 mm de lado negro). */
+  .plate svg { display: block; width: 70cqw; height: 70cqw; }
   .cap {
     margin: 0 0 3cqw;
     font-family: 'Archivo', sans-serif;
@@ -116,14 +136,39 @@
     color: var(--text);
   }
 
-  /* Marco fino del color del letrero, dentro del margen de seguridad (solo tema claro). */
+  /* Marco fino del color del letrero, dentro del margen de seguridad (solo tema claro).
+     En mitades A5: 6 mm desde el borde y de la línea de corte, 2 mm de grosor. */
   .frame {
     position: absolute;
-    inset: 2.857cqw; /* 6 mm desde el borde */
+    inset: 2.857cqw; /* 6 mm desde el borde en A4 vertical */
     border: 1.2cqw solid var(--ac); /* 2.5 mm */
     pointer-events: none;
   }
+  .sign.half .frame { inset: 4.04cqw; border-width: 1.35cqw; }
   html.theme-dark .frame { display: none; }
+
+  /* Línea de corte entre las dos mitades de la hoja horizontal (0.3 mm, punteada, de arriba abajo). */
+  .cut {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0.101cqw;
+    margin-left: -0.0505cqw;
+    background: repeating-linear-gradient(to bottom, var(--cut) 0, var(--cut) 0.55cqw, transparent 0.55cqw, transparent 1.1cqw);
+    pointer-events: none;
+  }
+  .scissors {
+    position: absolute;
+    top: 0.6cqw;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 0.5cqw;
+    background: var(--bg);
+    color: var(--cut-ink);
+    font-size: 1.9cqw;
+    line-height: 1;
+  }
 
   /* Tema oscuro: sombra dura de la palabra y placa del QR, como antes. */
   html.theme-dark .word { text-shadow: 0.045em 0.045em 0 var(--violet); }
@@ -136,202 +181,229 @@
   /* Vista previa en pantalla (no afecta al PDF ni a los PNG) */
   @media screen {
     body { background: #1b1b1b; padding: 24px 0; }
-    .sign { margin: 0 auto 24px; box-shadow: 0 0 0 1px #333; }
+    .sheet { margin: 0 auto 24px; box-shadow: 0 0 0 1px #333; }
   }
 
   @media print {
     body { background: var(--bg); }
   }
 
-  /* Modo captura: letreros.html?only=N muestra solo la página N, a tamaño de ventana */
+  /* Modo captura: letreros.html?only=N muestra solo la hoja N, a tamaño de ventana */
   html.only, html.only body { overflow: hidden; margin: 0; padding: 0; }
-  html.only .sign { width: 100vw; height: 100vh; margin: 0; box-shadow: none; }
+  html.only .sheet { width: 100vw; height: 100vh; margin: 0; box-shadow: none; }
 </style>
 </head>
 <body>
 
-<!-- 1. BAÑO -->
-<section class="sign" style="--ac-light:#F26B0F;--ac-dark:#FF7A1A">
-  <div class="frame"></div>
-  <div class="inner">
-    <div class="pic">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18"/>
-        <path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8"/>
-      </svg>
+<!-- HOJA 1. BAÑO (A4 vertical, completo) -->
+<div class="sheet full">
+  <section class="sign" style="--ac-light:#F26B0F;--ac-dark:#FF7A1A">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="pic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18"/>
+          <path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8"/>
+        </svg>
+      </div>
+      <div class="mid">
+        <h2 class="word"><span class="ln">BAÑO</span></h2>
+      </div>
+      <p class="tag">Prohibido entrar a chapar.</p>
+      <p class="foot">ANZEFEST · 01.11</p>
     </div>
-    <div class="mid">
-      <h2 class="word"><span class="ln">BAÑO</span></h2>
-    </div>
-    <p class="tag">Prohibido entrar a chapar.</p>
-    <p class="foot">ANZEFEST · 01.11</p>
-  </div>
-</section>
+  </section>
+</div>
 
-<!-- 2. ACÁ SE CHUPA -->
-<section class="sign" style="--ac-light:#6A1FE0;--ac-dark:#39FF14">
-  <div class="frame"></div>
-  <div class="inner">
-    <div class="pic">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M17 11h1a3 3 0 0 1 0 6h-1"/>
-        <path d="M9 12v6"/>
-        <path d="M13 12v6"/>
-        <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/>
-        <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>
-      </svg>
+<!-- HOJA 2. ACÁ SE CHUPA | AGUA (A4 horizontal, dos A5) -->
+<div class="sheet duo">
+  <section class="sign half" style="--ac-light:#6A1FE0;--ac-dark:#39FF14">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="pic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 11h1a3 3 0 0 1 0 6h-1"/>
+          <path d="M9 12v6"/>
+          <path d="M13 12v6"/>
+          <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/>
+          <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>
+        </svg>
+      </div>
+      <div class="mid">
+        <h2 class="word"><span class="ln">ACÁ SE</span><span class="ln">CHUPA</span></h2>
+      </div>
+      <p class="tag">Es con traje: el tuyo, acá.</p>
+      <p class="foot">ANZEFEST · 01.11</p>
     </div>
-    <div class="mid">
-      <h2 class="word"><span class="ln">ACÁ SE</span><span class="ln">CHUPA</span></h2>
+  </section>
+  <section class="sign half" style="--ac-light:#15A24A;--ac-dark:#C6FF00">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="pic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"/>
+          <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"/>
+        </svg>
+      </div>
+      <div class="mid">
+        <h2 class="word"><span class="ln">AGUA</span></h2>
+      </div>
+      <p class="tag">Hidrátate, campeón. Mañana me lo agradeces.</p>
+      <p class="foot">ANZEFEST · 01.11</p>
     </div>
-    <p class="tag">Es con traje: el tuyo, acá.</p>
-    <p class="foot">ANZEFEST · 01.11</p>
-  </div>
-</section>
+  </section>
+  <div class="cut" aria-hidden="true"><span class="scissors">✂</span></div>
+</div>
 
-<!-- 3. AGUA -->
-<section class="sign" style="--ac-light:#15A24A;--ac-dark:#C6FF00">
-  <div class="frame"></div>
-  <div class="inner">
-    <div class="pic">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"/>
-        <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"/>
-      </svg>
+<!-- HOJA 3. PATIO | BARRA (A4 horizontal, dos A5) -->
+<div class="sheet duo">
+  <section class="sign half" style="--ac-light:#C9623F;--ac-dark:#D97757">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="pic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/>
+          <path d="M7 16v6"/>
+          <path d="M13 19v3"/>
+          <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>
+        </svg>
+      </div>
+      <div class="mid">
+        <h2 class="word"><span class="ln">PATIO</span></h2>
+      </div>
+      <p class="tag">Aire libre.</p>
+      <p class="foot">ANZEFEST · 01.11</p>
     </div>
-    <div class="mid">
-      <h2 class="word"><span class="ln">AGUA</span></h2>
+  </section>
+  <section class="sign half" style="--ac-light:#D98A00;--ac-dark:#FFC21A">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="pic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 22h8"/>
+          <path d="M12 11v11"/>
+          <path d="m19 3-7 8-7-8Z"/>
+        </svg>
+      </div>
+      <div class="mid">
+        <h2 class="word"><span class="ln">BARRA</span></h2>
+      </div>
+      <p class="tag">Prepárate lo que gustes. Nomás no hagas despelote.</p>
+      <p class="foot">ANZEFEST · 01.11</p>
     </div>
-    <p class="tag">Hidrátate, campeón. Mañana me lo agradeces.</p>
-    <p class="foot">ANZEFEST · 01.11</p>
-  </div>
-</section>
+  </section>
+  <div class="cut" aria-hidden="true"><span class="scissors">✂</span></div>
+</div>
 
-<!-- 4. PATIO -->
-<section class="sign" style="--ac-light:#C9623F;--ac-dark:#D97757">
-  <div class="frame"></div>
-  <div class="inner">
-    <div class="pic">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/>
-        <path d="M7 16v6"/>
-        <path d="M13 19v3"/>
-        <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>
-      </svg>
-    </div>
-    <div class="mid">
-      <h2 class="word"><span class="ln">PATIO</span></h2>
-    </div>
-    <p class="tag">Aire libre.</p>
-    <p class="foot">ANZEFEST · 01.11</p>
-  </div>
-</section>
-
-<!-- 5. PATIO → (para pegar en el camino) -->
-<section class="sign" style="--ac-light:#F26B0F;--ac-dark:#FF7A1A">
-  <div class="frame"></div>
-  <div class="inner">
-    <div class="pic arrow">
-      <svg viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true">
-        <path d="M3 25H86"/>
-        <path d="M62 5L92 25L62 45" stroke-linejoin="miter"/>
-      </svg>
-    </div>
-    <div class="mid">
-      <h2 class="word"><span class="ln">PATIO</span></h2>
-    </div>
-    <p class="tag">Aire libre.</p>
-    <p class="foot">ANZEFEST · 01.11</p>
-  </div>
-</section>
-
-<!-- 6. ← PATIO (para pegar en el camino) -->
-<section class="sign" style="--ac-light:#F26B0F;--ac-dark:#FF7A1A">
-  <div class="frame"></div>
-  <div class="inner">
-    <div class="pic arrow">
-      <svg viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true">
-        <g transform="translate(100 0) scale(-1 1)">
+<!-- HOJA 4. PATIO → | ← PATIO (A4 horizontal, dos A5; para pegar en el camino) -->
+<div class="sheet duo">
+  <section class="sign half" style="--ac-light:#F26B0F;--ac-dark:#FF7A1A">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="pic arrow">
+        <svg viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true">
           <path d="M3 25H86"/>
           <path d="M62 5L92 25L62 45" stroke-linejoin="miter"/>
-        </g>
-      </svg>
+        </svg>
+      </div>
+      <div class="mid">
+        <h2 class="word"><span class="ln">PATIO</span></h2>
+      </div>
+      <p class="tag">Aire libre.</p>
+      <p class="foot">ANZEFEST · 01.11</p>
     </div>
-    <div class="mid">
-      <h2 class="word"><span class="ln">PATIO</span></h2>
+  </section>
+  <section class="sign half" style="--ac-light:#F26B0F;--ac-dark:#FF7A1A">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="pic arrow">
+        <svg viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true">
+          <g transform="translate(100 0) scale(-1 1)">
+            <path d="M3 25H86"/>
+            <path d="M62 5L92 25L62 45" stroke-linejoin="miter"/>
+          </g>
+        </svg>
+      </div>
+      <div class="mid">
+        <h2 class="word"><span class="ln">PATIO</span></h2>
+      </div>
+      <p class="tag">Aire libre.</p>
+      <p class="foot">ANZEFEST · 01.11</p>
     </div>
-    <p class="tag">Aire libre.</p>
-    <p class="foot">ANZEFEST · 01.11</p>
-  </div>
-</section>
+  </section>
+  <div class="cut" aria-hidden="true"><span class="scissors">✂</span></div>
+</div>
 
-<!-- 7. BARRA -->
-<section class="sign" style="--ac-light:#D98A00;--ac-dark:#FFC21A">
-  <div class="frame"></div>
-  <div class="inner">
-    <div class="pic">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M8 22h8"/>
-        <path d="M12 11v11"/>
-        <path d="m19 3-7 8-7-8Z"/>
-      </svg>
+<!-- HOJA 5. PLAYLIST | PLAYLIST (A4 horizontal, dos A5 con el mismo QR) -->
+<div class="sheet duo">
+  <section class="sign half qr" style="--ac-light:#15A24A;--ac-dark:#39FF14">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="mid">
+        <h2 class="word"><span class="ln">PLAYLIST</span></h2>
+      </div>
+      <p class="tag">Escanea y mete tu tema.</p>
+      <div class="plate">
+        <svg class="qr-svg" viewBox="0 0 10 10" shape-rendering="crispEdges" role="img" aria-label="Código QR de la playlist de Spotify"></svg>
+      </div>
+      <p class="cap">Spotify · ANZEFEST</p>
+      <p class="foot">ANZEFEST · 01.11</p>
     </div>
-    <div class="mid">
-      <h2 class="word"><span class="ln">BARRA</span></h2>
+  </section>
+  <section class="sign half qr" style="--ac-light:#15A24A;--ac-dark:#39FF14">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="mid">
+        <h2 class="word"><span class="ln">PLAYLIST</span></h2>
+      </div>
+      <p class="tag">Escanea y mete tu tema.</p>
+      <div class="plate">
+        <svg class="qr-svg" viewBox="0 0 10 10" shape-rendering="crispEdges" role="img" aria-label="Código QR de la playlist de Spotify"></svg>
+      </div>
+      <p class="cap">Spotify · ANZEFEST</p>
+      <p class="foot">ANZEFEST · 01.11</p>
     </div>
-    <p class="tag">Prepárate lo que gustes. Nomás no hagas despelote.</p>
-    <p class="foot">ANZEFEST · 01.11</p>
-  </div>
-</section>
-
-<!-- 8. PLAYLIST -->
-<section class="sign qr" style="--ac-light:#15A24A;--ac-dark:#39FF14">
-  <div class="frame"></div>
-  <div class="inner">
-    <div class="mid">
-      <h2 class="word"><span class="ln">PLAYLIST</span></h2>
-    </div>
-    <p class="tag">Escanea y mete tu tema.</p>
-    <div class="plate">
-      <svg id="qr" viewBox="0 0 10 10" shape-rendering="crispEdges" role="img" aria-label="Código QR de la playlist de Spotify"></svg>
-    </div>
-    <p class="cap">Spotify · ANZEFEST</p>
-    <p class="foot">ANZEFEST · 01.11</p>
-  </div>
-</section>
+  </section>
+  <div class="cut" aria-hidden="true"><span class="scissors">✂</span></div>
+</div>
 
 <script>
   // URL exacta de la playlist colaborativa. No quitar parámetros.
   var PLAYLIST_URL = "https://open.spotify.com/playlist/4pPHBF36njJmS3zVNspLYT?si=LhCiz-PjSH-5uH2JQKWoVg&utm_source=copy-link&pt=e1ee5271ad95ec6fa8b5999045284cd9&pi=tTNRP7wJT46ic";
 
-  // Modo captura: deja solo el letrero N (1-based).
+  // Modo captura: deja solo la hoja N (1-based).
   (function () {
     var only = new URLSearchParams(location.search).get("only");
     if (!only) return;
     document.documentElement.classList.add("only");
-    document.querySelectorAll(".sign").forEach(function (s, i) {
+    document.querySelectorAll(".sheet").forEach(function (s, i) {
       if (i !== Number(only) - 1) s.remove();
     });
   })();
 
-  // Ajusta cada palabra para que su línea más ancha ocupe el ancho del margen interior.
-  // Todas las líneas de una misma palabra usan el mismo tamaño (el menor que cabe).
+  // Ajusta cada palabra para que su línea más ancha ocupe el ancho del margen interior,
+  // sin pasarse del alto del bloque si este crece (flex:1). Todas las líneas de una misma
+  // palabra usan el mismo tamaño (el menor que cabe).
   function fitWords() {
     document.querySelectorAll(".word").forEach(function (w) {
       w.style.fontSize = "100px";
       var max = w.clientWidth * 0.995;
       var size = Infinity;
-      w.querySelectorAll(".ln").forEach(function (l) {
+      var lines = w.querySelectorAll(".ln");
+      lines.forEach(function (l) {
         size = Math.min(size, (100 * max) / l.getBoundingClientRect().width);
       });
+      var mid = w.parentElement;
+      if (parseFloat(getComputedStyle(mid).flexGrow) > 0) {
+        size = Math.min(size, (mid.clientHeight * 0.98) / (lines.length * 0.92));
+      }
       w.style.fontSize = size + "px";
     });
   }
 
   // Dibuja el QR como SVG: módulos negros sobre blanco, zona silenciosa de 4 módulos.
   function drawQR() {
-    var el = document.getElementById("qr");
-    if (!el || typeof qrcode !== "function") return;
+    if (typeof qrcode !== "function") return;
     window.__qrText = PLAYLIST_URL; // para verificar por CDP el texto que recibe qrcode()
     var qr = qrcode(0, "M");
     qr.addData(PLAYLIST_URL);
@@ -345,8 +417,10 @@
         if (qr.isDark(r, c)) d += "M" + (c + q) + " " + (r + q) + "h1v1h-1z";
       }
     }
-    el.setAttribute("viewBox", "0 0 " + s + " " + s);
-    el.innerHTML = '<rect width="' + s + '" height="' + s + '" fill="#fff"/><path fill="#000" d="' + d + '"/>';
+    document.querySelectorAll(".qr-svg").forEach(function (el) {
+      el.setAttribute("viewBox", "0 0 " + s + " " + s);
+      el.innerHTML = '<rect width="' + s + '" height="' + s + '" fill="#fff"/><path fill="#000" d="' + d + '"/>';
+    });
   }
 
   Promise.all([
