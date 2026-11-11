@@ -9,6 +9,7 @@ export const meta = {
   description:
     "Rediseño, seguridad y lanzamiento de Félix: fases, tiempos y entregables.",
   url: "https://pedroanze.com/p/felix-ai/",
+  imageAlt: "Félix, listo para vender: propuesta de Pedro Anze para Félix AI",
 };
 
 export const header = {
@@ -229,8 +230,8 @@ export const stages = [
           },
           {
             what: "14 pantallas",
-            hours: 26,
-            why: "~1,9 h cada una, en celular y desktop.",
+            hours: 22,
+            why: "~1,6 h cada una, en celular y desktop.",
           },
           {
             what: "Textos y botón de ayuda",
@@ -304,7 +305,8 @@ export const stages = [
           {
             what: "9 pantallas del panel",
             hours: 13,
-            why: "~1,5 h cada una: reutilizan el sistema.",
+            why: "Incluidas sin costo: eran parte del alcance original.",
+            included: true,
           },
           {
             what: "3 pantallas de entrada",

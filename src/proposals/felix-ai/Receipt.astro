@@ -10,8 +10,9 @@ import {
   plan,
 } from "@/proposals/felix-ai/content";
 
-const sumHours = (list: { hours: number }[]) =>
-  list.reduce((sum, x) => sum + x.hours, 0);
+// Las líneas incluidas (included) se muestran pero no se cobran
+const sumHours = (list: { hours: number; included?: boolean }[]) =>
+  list.reduce((sum, x) => sum + (x.included ? 0 : x.hours), 0);
 const usd = (hours: number) => `US$${(hours * rate).toLocaleString("es-BO")}`;
 const rows = stages.map((stage) => {
   const items = stage.items.map((item) => ({
@@ -164,7 +165,9 @@ const totalOptionBHours = optionBHours + otherStagesHours;
                             <div class="grid grid-cols-[1fr_auto] gap-x-3 text-xs">
                               <dt class="text-fx-ink font-medium">{b.what}</dt>
                               <dd class="text-fx-ink font-semibold tabular-nums">
-                                {b.hours} {plan.hoursUnit}
+                                {"included" in b && b.included
+                                  ? `${b.hours} ${plan.hoursUnit} · US$0`
+                                  : `${b.hours} ${plan.hoursUnit}`}
                               </dd>
                               <dd class="text-fx-muted col-span-2 mt-0.5 font-sans text-xs leading-snug">
                                 {b.why}

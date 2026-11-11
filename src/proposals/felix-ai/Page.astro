@@ -1,5 +1,6 @@
 ---
 import "./felix-ai.css";
+import ShareMeta from "@/proposals/ShareMeta.astro";
 import Button from "@/proposals/felix-ai/Button.astro";
 import Icon from "@/proposals/felix-ai/Icon.astro";
 import PhonePreview from "@/proposals/felix-ai/PhonePreview.astro";
@@ -18,8 +19,9 @@ import {
   closing,
 } from "@/proposals/felix-ai/content";
 
-const sumHours = (list: { hours: number }[]) =>
-  list.reduce((sum, x) => sum + x.hours, 0);
+// Las líneas incluidas (included) se muestran pero no se cobran
+const sumHours = (list: { hours: number; included?: boolean }[]) =>
+  list.reduce((sum, x) => sum + (x.included ? 0 : x.hours), 0);
 const stageHours = (stage: (typeof stages)[number]) =>
   stage.items.reduce((sum, item) => sum + sumHours(item.breakdown), 0);
 const usd = (hours: number) => `US$${(hours * rate).toLocaleString("es-BO")}`;
@@ -39,15 +41,13 @@ const stage1OptionBHours = stage1UiHours + stage1SecHours;
       document.documentElement.classList.add("js");
     </script>
     <title>{meta.title}</title>
-    <meta name="description" content={meta.description} />
-    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#f4f2ee" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={meta.title} />
-    <meta property="og:description" content={meta.description} />
-    <meta property="og:url" content={meta.url} />
-    <meta property="og:locale" content="es_BO" />
+    <ShareMeta
+      title={meta.title}
+      description={meta.description}
+      url={meta.url}
+      imageAlt={meta.imageAlt}
+    />
 
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -40,6 +40,11 @@ for (const slug of fs.readdirSync(ROOT)) {
     .jpeg({ quality: 82, mozjpeg: true })
     .toFile(out);
   const kb = Math.round(fs.statSync(out).size / 1024);
-  console.log(`[proposals:og] ${slug} → ${path.relative(process.cwd(), out)} (${kb} KB)`);
-  if (kb > 300) console.warn(`[proposals:og] ${slug}: pesa ${kb} KB, WhatsApp podría no mostrarla`);
+  console.log(
+    `[proposals:og] ${slug} → ${path.relative(process.cwd(), out)} (${kb} KB)`,
+  );
+  if (kb > 300)
+    console.warn(
+      `[proposals:og] ${slug}: pesa ${kb} KB, WhatsApp podría no mostrarla`,
+    );
 }
