@@ -1,4 +1,4 @@
-// Toda la copy y los números de la propuesta (reunión del 9 nov 2026 con Sebastián y Félix).
+// Toda la copy y los números de la propuesta (reunión del 9 nov 2026 + revisión del repo el 10 nov).
 const WHATSAPP_URL = "https://api.whatsapp.com/send?phone=59179288990";
 
 export const meta = {
@@ -20,13 +20,14 @@ export const hero = {
 export const context = {
   title: "Lo que entendimos",
   body: [
-    "Félix ya funciona: registra ingresos y gastos por WhatsApp y en la web, arma el presupuesto de cada persona con IA, lleva metas y deudas con el método bola de nieve, y tiene un panel para administrar clientes y afiliados.",
-    "Lo que falta es lo que hace que alguien pague y siga pagando: que se entienda sin que nadie lo guíe, que se vea profesional y que sus datos financieros estén protegidos.",
+    "Félix ya funciona: registra ingresos y gastos por WhatsApp y en la web, arma el presupuesto de cada persona con IA, lleva metas y deudas con el método bola de nieve, y tiene un panel para administrar clientes.",
+    "Revisé el código y la base está bien hecha: control de acceso en todas las tablas, verificación en dos pasos en el admin y la API oficial de WhatsApp. Lo que falta es lo que hace que alguien pague y siga pagando: que se entienda sin que nadie lo guíe y que se vea profesional.",
+    "También encontré lo que cambia el tamaño del trabajo: son 32 pantallas (20 del usuario y 12 del administrador), no 17, y cada cambio sale directo a producción sin un entorno de pruebas.",
   ],
   goals: [
     "Que alguien sin cultura financiera registre un gasto en segundos, sin leer instrucciones.",
     "Llegar a la charla del 20 de noviembre en Tarija con algo que se pueda mostrar.",
-    "Proteger los datos de cada usuario antes de abrir las ventas.",
+    "Cerrar los riesgos de seguridad antes de abrir las ventas.",
     "Que comprar y activar una cuenta no dependa de que alguien lo haga a mano.",
   ],
 };
@@ -34,10 +35,10 @@ export const context = {
 export const solution = {
   title: "La propuesta",
   body: [
-    "Primero, la base: reviso el repositorio y Supabase, corrijo lo crítico de seguridad y cambio la contraseña temporal por WhatsApp por un link de invitación.",
-    "Después, el rediseño de las 17 pantallas sobre un design system propio de Félix: menos texto, una acción principal por pantalla y ayuda justo donde la gente se traba.",
-    "Con eso, la landing y el cobro con QR para Bolivia, con la cuenta activándose sola después del pago.",
-    "Sebastián sigue con las funciones nuevas y yo con interfaz, experiencia y producción. Trabajamos en ramas separadas y con un entorno de prueba para no pisarnos.",
+    "Primero, la base: corrijo los riesgos que encontré y armo un entorno de pruebas para que nada salga a producción sin probarse.",
+    "Después, el panel del usuario, que es lo que ve quien paga: un design system propio de Félix, menos texto, una acción principal por pantalla y ayuda justo donde la gente se traba. Unifico las pantallas repetidas: de 20 quedan 14.",
+    "Luego, el panel del administrador con el mismo sistema, la landing y el cobro con QR para Bolivia, con la cuenta activándose sola después del pago.",
+    "Sebastián sigue con las funciones nuevas y yo con interfaz, experiencia y producción, cada uno en su rama.",
   ],
 };
 
@@ -45,29 +46,28 @@ export const scope = {
   title: "Qué vamos a hacer",
   items: [
     {
-      title: "Diagnóstico técnico",
+      title: "Base segura",
       detail:
-        "Repositorio, Supabase (políticas de acceso, autenticación, llaves), integración de WhatsApp y costo de IA por usuario. Informe con bugs y riesgos priorizados.",
+        "Enlace de un solo uso en vez de contraseña temporal, código de activación atado al número, contraseñas más fuertes y acceso del staff sin poder cambiar la clave del cliente.",
     },
     {
-      title: "Seguridad y producción",
+      title: "Entorno de pruebas",
       detail:
-        "Corrección de los hallazgos críticos, accesos por link de invitación, backups y entorno de pruebas.",
+        "Supabase de prueba, vista previa de cada cambio y número de prueba de WhatsApp. Los tests corren solos antes de publicar.",
     },
     {
       title: "Design system de Félix",
       detail:
-        "Colores, tipografía, componentes y tono, para que todo se sienta de la misma familia.",
+        "Colores, tipografía y los componentes base que hoy faltan (botones, campos, tarjetas), para que todo se vea de la misma familia.",
     },
     {
-      title: "10 pantallas del usuario",
+      title: "Panel del usuario",
       detail:
-        "Rediseñadas para celular y desktop, con textos más cortos y un botón de ayuda en cada una.",
+        "14 pantallas rediseñadas para celular y desktop, con textos más cortos y un botón de ayuda.",
     },
     {
-      title: "7 pantallas del administrador",
-      detail:
-        "Resumen, clientes, chats, contactos, equipo y afiliados con el mismo sistema.",
+      title: "Panel del administrador",
+      detail: "Las 12 pantallas con el mismo sistema.",
     },
     {
       title: "Landing",
@@ -77,12 +77,13 @@ export const scope = {
     {
       title: "Cobro con QR + activación automática",
       detail:
-        "Integración con la pasarela boliviana que elijan. Al pagar, la cuenta se crea y la invitación llega por correo y WhatsApp.",
+        "Integración con la pasarela boliviana que elijan. Al pagar, la cuenta se crea y el enlace de acceso llega por WhatsApp.",
     },
   ],
   excludedTitle: "Qué no incluye",
   excluded: [
-    "Funciones nuevas (deudas, categorización con IA, ventana de chat, recomendaciones de ahorro): siguen con Sebastián o van a la bolsa de horas.",
+    "Funciones nuevas (deudas, categorización con IA, ventana de chat, recomendaciones de ahorro, recordatorios automáticos, rol de contador o afiliado): siguen con Sebastián o se cotizan aparte.",
+    "Un tope de gasto de IA por usuario: hoy no existe y lo recomiendo, pero se cotiza aparte.",
     "La sección de negocios, que acordamos dejar para después.",
     "La ilustración del personaje de Félix, si todavía no existe.",
     "Trámites con bancos o pasarelas, y pagos internacionales con Stripe (opcional, aparte).",
@@ -96,28 +97,33 @@ export const phases = {
       name: "Semana 1 · Base segura y primeras pantallas",
       duration: "12 – 19 nov",
       deliverables: [
-        "Informe de diagnóstico y correcciones críticas",
-        "Accesos por link de invitación",
+        "Riesgos de seguridad corregidos",
+        "Entorno de pruebas",
         "Design system de Félix",
-        "Inicio y registro de movimientos rediseñados, listos para la charla del 20",
+        "Inicio y registro de movimientos, listos para la charla del 20",
       ],
     },
     {
-      name: "Semanas 2 y 3 · Resto del rediseño",
-      duration: "23 nov – 4 dic",
+      name: "Semanas 2 a 4 · Resto del panel del usuario",
+      duration: "23 nov – 11 dic",
       deliverables: [
-        "Las 10 pantallas del usuario",
-        "Las 7 pantallas del administrador",
+        "Las 14 pantallas del usuario",
+        "Tests actualizados",
         "Pruebas en celular y desktop",
       ],
     },
     {
-      name: "Etapa 2 · Landing y cobro",
+      name: "Etapa 2 · Administrador y landing",
       duration: "cuando la aprueben",
       deliverables: [
-        "Landing en una semana",
-        "Cobro con QR cuando tengan la cuenta en la pasarela",
+        "Landing en una semana (se puede adelantar para la charla)",
+        "Panel del administrador en dos semanas",
       ],
+    },
+    {
+      name: "Etapa 3 · Cobro y activación",
+      duration: "cuando tengan la cuenta en la pasarela",
+      deliverables: ["QR Bolivia integrado", "Cuenta activada al pagar"],
     },
   ],
 };
@@ -129,31 +135,71 @@ export const investment = {
   rate: 10,
   stages: [
     {
-      name: "Etapa 1 · Rediseño + base segura",
+      name: "Etapa 1 · Panel del usuario + base segura",
       note: "Lo que decidimos ahora.",
       items: [
         {
-          name: "Rediseño UX/UI",
+          name: "Base segura",
           breakdown: [
             {
-              what: "Design system de Félix",
-              hours: 6,
-              why: "La base para que las 17 pantallas salgan rápido y de la misma familia.",
+              what: "Revisión de Supabase en producción",
+              hours: 2,
+              why: "Confirmar que lo que corre en producción es igual al código revisado.",
             },
             {
-              what: "10 pantallas del usuario",
-              hours: 25,
-              why: "~2,5 h cada una: diseño, implementación, celular y desktop.",
+              what: "Enlace de un solo uso en vez de contraseña temporal",
+              hours: 3,
+              why: "Hoy la contraseña temporal no vence y queda guardada en los chats.",
             },
             {
-              what: "7 pantallas del administrador",
+              what: "Código de activación atado al número",
+              hours: 2,
+              why: "Hoy cualquier número que mande el código primero se queda con la cuenta.",
+            },
+            {
+              what: "Contraseñas y bloqueos",
+              hours: 2,
+              why: "Mínimo de 8 caracteres en el servidor y un bloqueo que no se pueda usar contra otra persona.",
+            },
+            {
+              what: "Acceso del staff a una cuenta",
+              hours: 3,
+              why: "Que el staff pueda ver la cuenta sin cambiar la contraseña y que quede registrado como staff.",
+            },
+            {
+              what: "Entorno de pruebas",
+              hours: 8,
+              why: "Supabase de prueba, vista previa y número de prueba de WhatsApp: nada sale a producción sin probarse.",
+            },
+            {
+              what: "Tests antes de publicar",
+              hours: 4,
+              why: "Los tests corren solos en cada cambio.",
+            },
+          ],
+        },
+        {
+          name: "Rediseño del panel del usuario",
+          breakdown: [
+            {
+              what: "Design system y componentes base",
               hours: 10,
-              why: "~1,5 h cada una: reutilizan los componentes del sistema.",
+              why: "Hoy no hay botones ni campos reutilizables: el mismo botón está copiado 27 veces.",
+            },
+            {
+              what: "14 pantallas del usuario",
+              hours: 35,
+              why: "~2,5 h cada una: diseño, implementación, celular y desktop. Unifico las repetidas: de 20 quedan 14.",
             },
             {
               what: "Textos más cortos y botón de ayuda",
-              hours: 4,
+              hours: 5,
               why: "Que se entienda sin que nadie lo guíe.",
+            },
+            {
+              what: "Actualizar los tests automáticos",
+              hours: 5,
+              why: "Los 94 tests buscan por texto: el rediseño los rompe y hay que ajustarlos.",
             },
             {
               what: "Pruebas en celular y desktop",
@@ -162,42 +208,32 @@ export const investment = {
             },
           ],
         },
-        {
-          name: "Base segura",
-          breakdown: [
-            {
-              what: "Revisión del repositorio y Supabase",
-              hours: 6,
-              why: "Quién puede ver qué datos, login y llaves: son datos financieros de personas.",
-            },
-            {
-              what: "Lista de bugs priorizada",
-              hours: 2,
-              why: "Ordenada por gravedad, para corregir primero lo que más importa.",
-            },
-            {
-              what: "Corrección de lo crítico",
-              hours: 8,
-              why: "Con tope: si aparece algo más grande, lo cotizo antes de tocarlo.",
-            },
-            {
-              what: "Accesos por link de invitación",
-              hours: 3,
-              why: "Reemplaza la contraseña temporal que hoy se manda por WhatsApp.",
-            },
-            {
-              what: "Ramas y entorno de pruebas",
-              hours: 1,
-              why: "Para que Sebastián siga programando sin que nos pisemos.",
-            },
-          ],
-        },
       ],
     },
     {
-      name: "Etapa 2 · Landing + cobro",
-      note: "Se decide después.",
+      name: "Etapa 2 · Administrador + landing",
+      note: "Se decide después. La landing se puede adelantar para la charla.",
       items: [
+        {
+          name: "Panel del administrador",
+          breakdown: [
+            {
+              what: "9 pantallas del panel",
+              hours: 13,
+              why: "~1,5 h cada una: usan el design system de la etapa 1.",
+            },
+            {
+              what: "3 pantallas de entrada",
+              hours: 3,
+              why: "Login, verificación en dos pasos y contraseña: más simples.",
+            },
+            {
+              what: "Tests del administrador",
+              hours: 3,
+              why: "Ajustarlos al nuevo diseño.",
+            },
+          ],
+        },
         {
           name: "Landing",
           breakdown: [
@@ -208,6 +244,12 @@ export const investment = {
             },
           ],
         },
+      ],
+    },
+    {
+      name: "Etapa 3 · Cobro y activación",
+      note: "Cuando tengan la cuenta en la pasarela.",
+      items: [
         {
           name: "Cobro y activación",
           breakdown: [
@@ -219,7 +261,7 @@ export const investment = {
             {
               what: "Activación automática",
               hours: 6,
-              why: "Al pagar se crea la cuenta y llega la invitación, sin trabajo manual.",
+              why: "Al pagar se crea la cuenta y llega el enlace por WhatsApp, sin trabajo manual.",
             },
             {
               what: "Pruebas con pagos reales",
@@ -246,7 +288,7 @@ export const nextSteps = {
   title: "Próximos pasos",
   steps: [
     "Revisan la propuesta y la conversamos el miércoles.",
-    "Aprueban la etapa 1. Si quieren la landing para la charla del 20, también la etapa 2.",
+    "Aprueban la etapa 1. Si quieren la landing para la charla del 20, la adelantamos.",
     "Anticipo del 50% y empiezo al día siguiente.",
   ],
   cta: {
