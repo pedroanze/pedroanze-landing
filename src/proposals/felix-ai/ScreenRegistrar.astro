@@ -1,0 +1,139 @@
+---
+// Rediseño propuesto de "Registrar un gasto" (inspirado en FELIX.IA/web/src/components/formulario-registro.tsx).
+// Reduce el formulario a un flujo de tres toques con valores por defecto claros y recordatorio de WhatsApp.
+import Device from "@/proposals/felix-ai/Device.astro";
+import Icon from "@/proposals/felix-ai/Icon.astro";
+import { preview } from "@/proposals/felix-ai/content";
+
+const { registrar } = preview;
+---
+
+<Device activeTab="registrar">
+  <div class="flex flex-col gap-3.5">
+    <!-- Encabezado de pantalla -->
+    <div>
+      <p
+        class="font-display text-fx-ink text-[22px] leading-tight font-bold tracking-[-0.01em]"
+      >
+        {registrar.headerTitle}
+      </p>
+      <p class="text-fx-muted text-xs">{registrar.headerSub}</p>
+    </div>
+
+    <!-- Selector Gasto / Ingreso -->
+    <div
+      class="border-fx-line bg-fx-surface grid grid-cols-2 gap-1 rounded-2xl border p-1"
+    >
+      {
+        registrar.modes.map((mode) => (
+          <span
+            class:list={[
+              "flex h-9 items-center justify-center rounded-xl text-xs font-semibold",
+              mode.active
+                ? "bg-fx-night text-white shadow-xs"
+                : "text-fx-muted",
+            ]}
+          >
+            {mode.label}
+          </span>
+        ))
+      }
+    </div>
+
+    <!-- Campo de monto protagonista en bolivianos y concepto -->
+    <div class="border-fx-blue/35 bg-fx-surface rounded-2xl border p-3.5">
+      <div class="flex items-baseline justify-between">
+        <span class="text-fx-muted text-xs font-medium">
+          {registrar.amountLabel}
+        </span>
+        <span class="text-fx-muted text-xs">
+          {registrar.conceptLabel}:
+          <strong class="text-fx-ink font-semibold"
+            >{registrar.conceptValue}</strong
+          >
+        </span>
+      </div>
+      <div class="mt-1 flex items-baseline gap-2">
+        <span
+          class="text-fx-blue font-display text-xl font-bold tracking-[-0.01em]"
+        >
+          {registrar.currency}
+        </span>
+        <span
+          class="font-display text-fx-ink text-4xl leading-none font-bold tracking-[-0.02em] tabular-nums"
+        >
+          {registrar.amountValue}
+        </span>
+      </div>
+    </div>
+
+    <!-- Selección rápida de categoría -->
+    <div>
+      <p class="text-fx-ink mb-2 text-xs font-semibold">
+        {registrar.categoryLabel}
+      </p>
+      <div class="grid grid-cols-2 gap-2">
+        {
+          registrar.categories.map((cat) => (
+            <span
+              class:list={[
+                "flex h-11 items-center gap-2 rounded-xl border px-3 text-xs font-medium",
+                cat.active
+                  ? "border-fx-blue bg-fx-blue-soft text-fx-blue font-semibold"
+                  : "border-fx-line bg-fx-surface text-fx-ink",
+              ]}
+            >
+              <Icon name={cat.icon} size={16} />
+              <span>{cat.name}</span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Selección rápida de cuenta -->
+    <div>
+      <p class="text-fx-ink mb-2 text-xs font-semibold">
+        {registrar.accountLabel}
+      </p>
+      <div class="flex flex-wrap gap-1.5">
+        {
+          registrar.accounts.map((acc) => (
+            <span
+              class:list={[
+                "inline-flex h-9 items-center rounded-full border px-3 text-xs",
+                acc.active
+                  ? "border-fx-blue bg-fx-blue-soft text-fx-blue font-semibold"
+                  : "border-fx-line bg-fx-surface text-fx-muted",
+              ]}
+            >
+              {acc.name}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Nota de Félix en primera persona -->
+    <div
+      class="border-fx-green/25 bg-fx-green/8 flex items-center gap-2.5 rounded-2xl border p-3"
+    >
+      <span
+        class="bg-fx-green grid size-7 shrink-0 place-items-center rounded-lg text-white"
+      >
+        <Icon name="whatsapp" size={14} />
+      </span>
+      <p class="text-fx-ink text-[11px] leading-snug">
+        <strong class="font-semibold">{registrar.felixTip.title}</strong> ·{" "}
+        {registrar.felixTip.text}
+      </p>
+    </div>
+
+    <!-- Botón de guardado -->
+    <span
+      class="bg-fx-blue mt-0.5 flex h-12 w-full items-center justify-center rounded-2xl text-sm font-semibold text-white shadow-[0_8px_20px_-4px_rgb(0_94_217/0.35)]"
+    >
+      {registrar.submit}
+    </span>
+  </div>
+</Device>

@@ -1,0 +1,54 @@
+---
+// Carcasa interna de 390×844 de la app móvil de Félix (barra de estado + Dynamic Island + navegación inferior).
+import Icon from "@/proposals/felix-ai/Icon.astro";
+import { preview } from "@/proposals/felix-ai/content";
+
+interface Props {
+  activeTab: "inicio" | "registrar";
+}
+
+const { activeTab } = Astro.props;
+const { device } = preview;
+---
+
+<div
+  class="bg-fx-paper text-fx-ink font-body relative flex h-[844px] w-[390px] flex-col overflow-hidden text-left leading-normal"
+>
+  <!-- Barra de estado iOS con Dynamic Island -->
+  <div
+    class="text-fx-ink relative z-10 flex h-[50px] shrink-0 items-end justify-between px-7 pb-2 text-xs font-semibold"
+  >
+    <span class="font-mono">{device.time}</span>
+    <span
+      class="bg-fx-night absolute top-2.5 left-1/2 h-[25px] w-[102px] -translate-x-1/2 rounded-full"
+    ></span>
+    <span class="font-mono text-[11px]">{device.signal}</span>
+  </div>
+
+  <!-- Contenido principal de la pantalla -->
+  <div class="relative flex-1 overflow-hidden px-5 pt-2 pb-4">
+    <slot />
+  </div>
+
+  <!-- Barra de navegación inferior de Félix -->
+  <div
+    class="border-fx-line bg-fx-surface/95 flex shrink-0 items-start gap-1 border-t px-3 pt-2.5 pb-6 backdrop-blur-md"
+  >
+    {
+      device.nav.map((item) => {
+        const isOn = item.id === activeTab;
+        return (
+          <span
+            class:list={[
+              "flex flex-1 flex-col items-center gap-1 py-1",
+              isOn ? "text-fx-blue font-semibold" : "text-fx-muted",
+            ]}
+          >
+            <Icon name={item.icon} size={21} />
+            <span class="text-[11px]">{item.label}</span>
+          </span>
+        );
+      })
+    }
+  </div>
+</div>

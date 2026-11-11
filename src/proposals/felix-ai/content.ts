@@ -1,45 +1,181 @@
 // Toda la copy y los números de la propuesta (reunión del 9 nov 2026 + revisión del repo el 10 nov).
-// Los montos no se escriben: salen de horas × rate en el recibo.
+// Los montos no se escriben: salen de horas × rate en el recibo y en las tarjetas de etapa.
+// Centralizar todo el texto aquí evita cadenas sueltas en los componentes Astro y garantiza consistencia.
 const WHATSAPP_URL = "https://api.whatsapp.com/send?phone=59179288990";
 
 export const meta = {
   title: "Propuesta para Félix AI · Pedro Anze",
-  // Sale en el preview de WhatsApp: nunca precios aquí
+  // Sale en el preview de WhatsApp: nunca precios aquí para cuidar la confidencialidad en chats grupales
   description:
     "Rediseño, seguridad y lanzamiento de Félix: fases, tiempos y entregables.",
   url: "https://pedroanze.com/p/felix-ai/",
 };
 
-export const hero = {
-  kicker: "Propuesta para Félix AI",
+export const header = {
+  brand: "Félix",
+  partner: "× Pedro Anze",
   date: "10 nov 2026",
+  nav: [
+    { label: "Vista previa", href: "#vista-previa" },
+    { label: "Diagnóstico", href: "#diagnostico" },
+    { label: "El plan", href: "#plan" },
+    { label: "El recibo", href: "#recibo" },
+    { label: "Alcance", href: "#alcance" },
+  ],
+  cta: {
+    label: "Aceptar propuesta",
+    href: `${WHATSAPP_URL}&text=${encodeURIComponent("Hola Pedro, aceptamos la propuesta de Félix.")}`,
+  },
+};
+
+export const hero = {
   title: "Félix, listo para",
   mark: "vender.",
   lead: "Que cualquiera lo entienda sin ayuda, que se vea confiable y que sea seguro antes de abrir las ventas.",
-  facts: [
-    { value: "3", label: "etapas" },
-    { value: "20 nov", label: "pantallas para la charla" },
-    { value: "4 sem.", label: "la etapa 1" },
+  cta: "Ver el plan y recibo",
+  secondaryCta: "Ver desglose de horas",
+};
+
+// Datos realistas de Bolivia para el teléfono interactivo (patrón IPhone/Device de nible-landing).
+// Muestra las dos pantallas prometidas para el hito del 20 de noviembre: Inicio y Registrar un gasto.
+export const preview = {
+  label: "Así podría verse Félix",
+  caption:
+    "Así podría verse Félix · inicio y registro, listos para el 20 de noviembre",
+  tabs: [
+    {
+      id: "inicio",
+      label: "Inicio",
+      tap: [195, 225] as const,
+    },
+    {
+      id: "registrar",
+      label: "Registrar un gasto",
+      tap: [195, 720] as const,
+    },
   ],
-  cta: "Ver el plan",
+  chips: {
+    whatsapp: {
+      title: "Anoté tu almuerzo 🙌",
+      subtitle: "WhatsApp · Comida · Bs 35",
+    },
+    balance: {
+      text: "Noviembre · Bs 3.480 disponibles",
+    },
+  },
+  device: {
+    time: "9:41",
+    signal: "LTE",
+    greeting: "Hola, Camila",
+    subtitle: "Así va tu dinero en noviembre",
+    nav: [
+      { id: "inicio", label: "Inicio", icon: "home" as const },
+      { id: "registrar", label: "Registrar", icon: "plus" as const },
+      { id: "presupuesto", label: "Presupuesto", icon: "pie" as const },
+      { id: "billetera", label: "Cuentas", icon: "wallet" as const },
+    ],
+  },
+  inicio: {
+    felixBubble: {
+      sender: "Félix · por WhatsApp",
+      message: "Anoté tu almuerzo 🙌",
+      detail: "Bs 35 en Comida. Vas al 62% de tu presupuesto del mes.",
+    },
+    balance: {
+      label: "Saldo disponible · Noviembre",
+      amount: "Bs 3.480",
+      incomesLabel: "Ingresos",
+      incomes: "+ Bs 5.600",
+      expensesLabel: "Gastos",
+      expenses: "− Bs 2.120",
+    },
+    movementsHeader: "Movimientos de hoy",
+    movementsAction: "Ver mes",
+    movements: [
+      {
+        title: "Almuerzo",
+        meta: "Comida · Por WhatsApp",
+        amount: "− Bs 35",
+        icon: "utensils" as const,
+        isNew: true,
+        isIncome: false,
+      },
+      {
+        title: "Micro",
+        meta: "Transporte · Efectivo",
+        amount: "− Bs 2",
+        icon: "bus" as const,
+        isNew: false,
+        isIncome: false,
+      },
+      {
+        title: "Mercado Rodríguez",
+        meta: "Supermercado · QR Simple",
+        amount: "− Bs 145",
+        icon: "bag" as const,
+        isNew: false,
+        isIncome: false,
+      },
+      {
+        title: "Adelanto consultoría",
+        meta: "Ingreso · Banco Unión",
+        amount: "+ Bs 1.200",
+        icon: "trending" as const,
+        isNew: false,
+        isIncome: true,
+      },
+    ],
+  },
+  registrar: {
+    headerTitle: "Añadir movimiento",
+    headerSub: "En un toque o por WhatsApp",
+    modes: [
+      { label: "− Gasto", active: true },
+      { label: "+ Ingreso", active: false },
+    ],
+    amountLabel: "¿Cuánto gastaste?",
+    currency: "Bs",
+    amountValue: "35",
+    conceptLabel: "¿En qué?",
+    conceptValue: "Almuerzo",
+    categoryLabel: "Categoría",
+    categories: [
+      { name: "Comida", icon: "utensils" as const, active: true },
+      { name: "Transporte", icon: "bus" as const, active: false },
+      { name: "Supermercado", icon: "bag" as const, active: false },
+      { name: "Hogar", icon: "home" as const, active: false },
+    ],
+    accountLabel: "¿De qué cuenta salió?",
+    accounts: [
+      { name: "Efectivo", active: true },
+      { name: "QR Banco Unión", active: false },
+      { name: "Tigo Money", active: false },
+    ],
+    felixTip: {
+      title: "Anoté tu almuerzo 🙌",
+      text: "También puedes escribirme «Almuerzo 35» por WhatsApp y lo guardo al instante.",
+    },
+    submit: "Guardar gasto · Bs 35",
+  },
 };
 
 export const findings = {
   title: "Lo que encontré en el código",
+  subtitle: "Revisé el código y las migraciones de la base el 10 de noviembre.",
   items: [
     {
-      value: "✓",
+      mark: "check" as const,
       title: "La base está bien hecha",
       text: "Control de acceso en cada tabla, verificación en dos pasos y WhatsApp oficial.",
     },
     {
-      value: "32",
-      title: "pantallas, no 17",
+      mark: "32",
+      title: "32 pantallas, no 17",
       text: "20 del usuario y 12 del admin. Unificando las repetidas, el usuario queda en 14.",
     },
     {
-      value: "0",
-      title: "pruebas antes de publicar",
+      mark: "0",
+      title: "0 pruebas antes de publicar",
       text: "Cada cambio sale directo a producción. Es lo primero que arreglo.",
     },
   ],
@@ -47,19 +183,72 @@ export const findings = {
 
 export const plan = {
   title: "El plan",
+  subtitle:
+    "Tres etapas independientes. Empezamos por lo que ve quien paga, con dos opciones para la Etapa 1; el resto avanza cuando ustedes lo aprueben.",
   badge: "Empezamos aquí",
+  inspectLabel: "Ver desglose en el recibo",
+  hoursUnit: "h",
 };
 
 export const rate = 10;
+
+// Metadatos de las dos opciones de la Etapa 1; las horas salen de stages[0].items.
+export const stage1Options = {
+  fromPrefix: "desde",
+  optionA: {
+    code: "Opción A",
+    title: "Solo UI",
+    description: "Rediseño del panel del usuario",
+    totalLabel: "Con opción A",
+  },
+  optionB: {
+    code: "Opción B",
+    title: "UI + base segura",
+    badge: "Recomendada",
+    why: "Cierra los riesgos de seguridad antes de vender",
+    receiptAddPrefix: "Opción B suma:",
+    totalLabel: "Con opción B",
+  },
+};
 
 export const stages = [
   {
     label: "Etapa 1",
     name: "Panel del usuario + base segura",
     line: "Lo que ve quien paga, sobre una base que no se rompe.",
-    when: "12 nov – 11 dic",
+    when: "12 nov – 4 dic",
     milestone: "20 nov · inicio y registro listos para la charla",
     items: [
+      {
+        name: "Rediseño del usuario",
+        breakdown: [
+          {
+            what: "Design system y componentes",
+            hours: 6,
+            why: "Hoy el mismo botón está copiado 27 veces.",
+          },
+          {
+            what: "14 pantallas",
+            hours: 26,
+            why: "~1,9 h cada una, en celular y desktop.",
+          },
+          {
+            what: "Textos y botón de ayuda",
+            hours: 4,
+            why: "Que se entienda sin que nadie lo guíe.",
+          },
+          {
+            what: "Actualizar los tests",
+            hours: 2,
+            why: "Los 94 tests buscan por texto: el rediseño los rompe.",
+          },
+          {
+            what: "Pruebas en dispositivos",
+            hours: 2,
+            why: "Que no se rompa en ningún equipo.",
+          },
+        ],
+      },
       {
         name: "Base segura",
         breakdown: [
@@ -97,36 +286,6 @@ export const stages = [
             what: "Tests antes de publicar",
             hours: 4,
             why: "Corren solos en cada cambio.",
-          },
-        ],
-      },
-      {
-        name: "Rediseño del usuario",
-        breakdown: [
-          {
-            what: "Design system y componentes",
-            hours: 10,
-            why: "Hoy el mismo botón está copiado 27 veces.",
-          },
-          {
-            what: "14 pantallas",
-            hours: 35,
-            why: "~2,5 h cada una, en celular y desktop.",
-          },
-          {
-            what: "Textos y botón de ayuda",
-            hours: 5,
-            why: "Que se entienda sin que nadie lo guíe.",
-          },
-          {
-            what: "Actualizar los tests",
-            hours: 5,
-            why: "Los 94 tests buscan por texto: el rediseño los rompe.",
-          },
-          {
-            what: "Pruebas en dispositivos",
-            hours: 3,
-            why: "Que no se rompa en ningún equipo.",
           },
         ],
       },
@@ -203,7 +362,11 @@ export const receipt = {
   header: "Félix AI × Pedro Anze",
   number: "Propuesta N.º 001",
   date: "10/11/2026",
+  validUntilLabel: "válida hasta",
   validUntil: "24/11/2026",
+  totalLabel: "TOTAL",
+  rateLabel: "Tarifa",
+  rateValue: "por hora",
   terms: [
     { label: "Pago", value: "50% al iniciar · 50% al entregar" },
     { label: "Ajustes", value: "2 rondas por etapa" },
@@ -214,6 +377,7 @@ export const receipt = {
 
 export const excluded = {
   title: "Fuera de esta propuesta",
+  notesTitle: "Condiciones y operación",
   items: [
     "Funciones nuevas",
     "Recordatorios automáticos",

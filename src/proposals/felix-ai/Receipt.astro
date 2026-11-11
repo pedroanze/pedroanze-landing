@@ -1,5 +1,14 @@
 ---
-import { stages, rate, receipt } from "@/proposals/felix-ai/content";
+// Recibo térmico interactivo con el desglose hora por hora de las 3 etapas.
+// En la Etapa 1 muestra la Opción A (Solo UI, US$400) y lo que suma la Opción B (Base segura, +US$240 = US$640).
+import Icon from "@/proposals/felix-ai/Icon.astro";
+import {
+  stages,
+  stage1Options,
+  rate,
+  receipt,
+  plan,
+} from "@/proposals/felix-ai/content";
 
 const sumHours = (list: { hours: number }[]) =>
   list.reduce((sum, x) => sum + x.hours, 0);
@@ -11,71 +20,162 @@ const rows = stages.map((stage) => {
   }));
   return { ...stage, items, hours: sumHours(items) };
 });
-const totalHours = sumHours(rows);
+
+// En Etapa 1: items[0] es Rediseño del usuario (Opción A) e items[1] es Base segura (lo que suma Opción B).
+const stage1 = rows[0];
+const optionAItem = stage1.items[0];
+const optionBExtraItem = stage1.items[1];
+const optionAHours = optionAItem.hours;
+const optionBHours = optionAItem.hours + optionBExtraItem.hours;
+
+const otherStagesHours = sumHours(rows.slice(1));
+const totalOptionAHours = optionAHours + otherStagesHours;
+const totalOptionBHours = optionBHours + otherStagesHours;
 ---
 
 <div data-print class="mx-auto w-full max-w-md">
   <!-- Ranura de la impresora: el papel sale de aquí -->
   <div
-    class="bg-fx-night relative z-10 mx-auto h-3 w-[calc(100%+1.5rem)] -translate-x-3 rounded-full shadow-md"
+    class="bg-fx-night relative z-10 mx-auto h-3.5 w-[calc(100%+1rem)] -translate-x-2 rounded-full shadow-md"
+    aria-hidden="true"
   >
   </div>
-  <div class="drop-shadow-[0_24px_32px_rgb(15_23_42/0.14)]">
+  <div class="drop-shadow-[0_20px_32px_rgb(15_23_42/0.14)]">
     <div
-      class="fx-paper bg-fx-surface text-fx-ink -mt-1.5 px-5 pt-8 pb-12 font-mono text-sm leading-relaxed sm:px-7"
+      class="fx-paper bg-fx-surface text-fx-ink -mt-1.5 px-4 pt-7 pb-12 font-mono text-sm leading-relaxed sm:px-7"
     >
       <header class="text-center">
-        <p class="font-medium tracking-widest uppercase">{receipt.header}</p>
-        <p class="text-fx-muted mt-1">{receipt.number}</p>
-        <p class="text-fx-muted">
-          {receipt.date} · válida hasta {receipt.validUntil}
+        <p class="font-semibold uppercase">{receipt.header}</p>
+        <p class="text-fx-muted mt-1 text-xs">{receipt.number}</p>
+        <p class="text-fx-muted text-xs">
+          {receipt.date} · {receipt.validUntilLabel}
+          {receipt.validUntil}
         </p>
       </header>
 
       <div class="border-fx-ink/25 my-5 border-t border-dashed"></div>
 
-      <ul class="space-y-1">
+      <ul class="space-y-2">
         {
-          rows.map((stage) => (
+          rows.map((stage, i) => (
             <li>
-              <details class="group">
-                <summary class="hover:bg-fx-paper -mx-2 flex cursor-pointer items-baseline gap-2 rounded px-2 py-2">
-                  <span
-                    class="text-fx-blue inline-block transition-transform group-open:rotate-90"
-                    aria-hidden="true"
-                  >
-                    ›
-                  </span>
+              <details
+                class="group border-fx-line/80 bg-fx-paper/45 open:bg-fx-paper/80 rounded-xl border transition-colors"
+                data-receipt-stage={i}
+              >
+                <summary class="hover:bg-fx-paper flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-3">
                   <span class="min-w-0 flex-1">
-                    <span class="text-fx-muted block text-xs tracking-wider uppercase">
-                      {stage.label} · {stage.hours} h
+                    <span class="text-fx-muted block text-xs whitespace-nowrap uppercase tabular-nums">
+                      {stage.label} ·{" "}
+                      {i === 0
+                        ? `${optionAHours}–${optionBHours} ${plan.hoursUnit}`
+                        : `${stage.hours} ${plan.hoursUnit}`}
                     </span>
-                    <span class="font-medium">{stage.name}</span>
+                    <span class="text-fx-ink mt-0.5 block font-sans text-sm font-semibold">
+                      {stage.name}
+                    </span>
                   </span>
-                  <span class="font-medium tabular-nums">
-                    {usd(stage.hours)}
+                  <span class="flex shrink-0 items-center gap-2">
+                    <span class="text-fx-ink font-semibold whitespace-nowrap tabular-nums">
+                      {i === 0
+                        ? `${stage1Options.fromPrefix} ${usd(optionAHours)}`
+                        : usd(stage.hours)}
+                    </span>
+                    <span
+                      class="text-fx-blue transition-transform duration-200 group-open:rotate-180"
+                      aria-hidden="true"
+                    >
+                      <Icon name="chevron-down" size={16} />
+                    </span>
                   </span>
                 </summary>
-                <div class="pb-3 pl-5">
-                  {stage.items.map((item) => (
-                    <div class="mt-3">
-                      <p class="text-fx-muted text-xs tracking-wider uppercase">
-                        {item.name} · {usd(item.hours)}
-                      </p>
-                      <dl>
-                        {item.breakdown.map((b) => (
-                          <div class="mt-2 grid grid-cols-[1fr_auto] gap-x-3">
-                            <dt>{b.what}</dt>
-                            <dd class="tabular-nums">{b.hours} h</dd>
-                            <dd class="text-fx-muted col-span-2 text-xs">
+
+                {i === 0 ? (
+                  <div class="border-fx-line/80 space-y-4 border-t px-3.5 pt-3 pb-4">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-2">
+                        <p class="text-fx-blue font-sans text-xs font-semibold">
+                          {stage1Options.optionA.code} ·{" "}
+                          {stage1Options.optionA.title} ({optionAItem.name})
+                        </p>
+                        <p class="text-fx-blue text-xs font-semibold whitespace-nowrap tabular-nums">
+                          {optionAHours} {plan.hoursUnit} · {usd(optionAHours)}
+                        </p>
+                      </div>
+                      <dl class="mt-2 space-y-2">
+                        {optionAItem.breakdown.map((b) => (
+                          <div class="grid grid-cols-[1fr_auto] gap-x-3 text-xs">
+                            <dt class="text-fx-ink font-medium">{b.what}</dt>
+                            <dd class="text-fx-ink font-semibold tabular-nums">
+                              {b.hours} {plan.hoursUnit}
+                            </dd>
+                            <dd class="text-fx-muted col-span-2 mt-0.5 font-sans text-xs leading-snug">
                               {b.why}
                             </dd>
                           </div>
                         ))}
                       </dl>
                     </div>
-                  ))}
-                </div>
+
+                    <div class="border-fx-ink/20 border-t border-dashed pt-3.5">
+                      <div class="flex items-baseline justify-between gap-2">
+                        <p class="text-fx-blue font-sans text-xs font-semibold">
+                          {stage1Options.optionB.receiptAddPrefix}{" "}
+                          {optionBExtraItem.name} +{usd(optionBExtraItem.hours)}
+                        </p>
+                        <p class="text-fx-muted text-xs whitespace-nowrap tabular-nums">
+                          +{optionBExtraItem.hours} {plan.hoursUnit}
+                        </p>
+                      </div>
+                      <dl class="mt-2 space-y-2">
+                        {optionBExtraItem.breakdown.map((b) => (
+                          <div class="grid grid-cols-[1fr_auto] gap-x-3 text-xs">
+                            <dt class="text-fx-ink font-medium">{b.what}</dt>
+                            <dd class="text-fx-ink font-semibold tabular-nums">
+                              {b.hours} {plan.hoursUnit}
+                            </dd>
+                            <dd class="text-fx-muted col-span-2 mt-0.5 font-sans text-xs leading-snug">
+                              {b.why}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+
+                      <div class="border-fx-blue/25 bg-fx-blue-soft/70 mt-3 flex items-baseline justify-between gap-2 rounded-lg border px-2.5 py-2 text-xs">
+                        <span class="text-fx-ink font-sans font-semibold">
+                          {stage1Options.optionB.code} ·{" "}
+                          {stage1Options.optionB.title}
+                        </span>
+                        <span class="text-fx-blue font-semibold whitespace-nowrap tabular-nums">
+                          {optionBHours} {plan.hoursUnit} · {usd(optionBHours)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div class="border-fx-line/80 space-y-3.5 border-t px-3.5 pt-3 pb-4">
+                    {stage.items.map((item) => (
+                      <div>
+                        <p class="text-fx-blue text-xs font-medium uppercase">
+                          {item.name} · {usd(item.hours)}
+                        </p>
+                        <dl class="mt-1.5 space-y-2">
+                          {item.breakdown.map((b) => (
+                            <div class="grid grid-cols-[1fr_auto] gap-x-3 text-xs">
+                              <dt class="text-fx-ink font-medium">{b.what}</dt>
+                              <dd class="text-fx-ink font-semibold tabular-nums">
+                                {b.hours} {plan.hoursUnit}
+                              </dd>
+                              <dd class="text-fx-muted col-span-2 mt-0.5 font-sans text-xs leading-snug">
+                                {b.why}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </details>
             </li>
           ))
@@ -84,36 +184,72 @@ const totalHours = sumHours(rows);
 
       <div class="border-fx-ink/25 my-5 border-t border-dashed"></div>
 
-      <div class="flex items-baseline justify-between gap-4">
-        <p class="text-base font-medium">TOTAL</p>
-        <p class="text-right">
-          <span class="text-fx-muted mr-2">{totalHours} h</span>
-          <span class="text-xl font-medium tabular-nums">{usd(totalHours)}</span
-          >
+      <div>
+        <p class="text-xs font-semibold uppercase">
+          {receipt.totalLabel}
         </p>
+        <div class="mt-2 space-y-2">
+          <div class="flex items-baseline justify-between gap-4 text-xs">
+            <span class="text-fx-muted font-sans font-medium">
+              {stage1Options.optionA.totalLabel} ({stage1Options.optionA.title})
+            </span>
+            <span
+              class="text-fx-ink font-semibold whitespace-nowrap tabular-nums"
+            >
+              {totalOptionAHours}
+              {plan.hoursUnit} · {usd(totalOptionAHours)}
+            </span>
+          </div>
+          <div
+            class="border-fx-blue/25 bg-fx-blue-soft/65 flex items-baseline justify-between gap-3 rounded-xl border px-3 py-2.5"
+          >
+            <span class="min-w-0">
+              <span class="text-fx-ink block font-sans text-xs font-bold">
+                {stage1Options.optionB.totalLabel} ({
+                  stage1Options.optionB.title
+                })
+              </span>
+              <span class="text-fx-blue font-sans text-[11px] font-semibold">
+                {stage1Options.optionB.badge}
+              </span>
+            </span>
+            <span class="text-right whitespace-nowrap tabular-nums">
+              <span class="text-fx-muted mr-1.5 text-xs">
+                {totalOptionBHours}
+                {plan.hoursUnit} ·
+              </span>
+              <span class="text-fx-ink text-lg font-bold">
+                {usd(totalOptionBHours)}
+              </span>
+            </span>
+          </div>
+        </div>
       </div>
 
       <div class="border-fx-ink/25 my-5 border-t border-dashed"></div>
 
-      <dl class="space-y-1 text-xs">
+      <dl class="space-y-1.5 text-xs">
         <div class="flex justify-between gap-4">
-          <dt class="text-fx-muted uppercase">Tarifa</dt>
-          <dd>US${rate} por hora</dd>
+          <dt class="text-fx-muted uppercase">{receipt.rateLabel}</dt>
+          <dd class="font-medium tabular-nums">
+            US${rate}
+            {receipt.rateValue}
+          </dd>
         </div>
         {
           receipt.terms.map((term) => (
             <div class="flex justify-between gap-4">
               <dt class="text-fx-muted uppercase">{term.label}</dt>
-              <dd class="text-right">{term.value}</dd>
+              <dd class="text-right font-medium">{term.value}</dd>
             </div>
           ))
         }
       </dl>
 
-      <p class="mt-8 text-center text-base font-medium">{receipt.thanks}</p>
+      <p class="mt-7 text-center text-base font-semibold">{receipt.thanks}</p>
       <!-- Código de barras decorativo -->
       <div
-        class="mx-auto mt-3 h-10 w-48 bg-[repeating-linear-gradient(90deg,var(--color-fx-ink)_0_2px,transparent_2px_4px,var(--color-fx-ink)_4px_5px,transparent_5px_8px,var(--color-fx-ink)_8px_11px,transparent_11px_13px)]"
+        class="mx-auto mt-3 h-9 w-44 bg-[repeating-linear-gradient(90deg,var(--color-fx-ink)_0_2px,transparent_2px_4px,var(--color-fx-ink)_4px_5px,transparent_5px_8px,var(--color-fx-ink)_8px_11px,transparent_11px_13px)]"
         aria-hidden="true"
       >
       </div>

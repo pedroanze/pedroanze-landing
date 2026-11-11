@@ -1,0 +1,47 @@
+---
+// Botón reutilizable inspirado en Button.astro de nible-landing (alturas táctiles 44px/52px,
+// radio redondeado, respuesta táctil active:scale-[0.98]), adaptado a la paleta de Félix.
+interface Props {
+  href: string;
+  variant?: "primary" | "whatsapp" | "secondary" | "outline" | "dark-outline";
+  size?: "sm" | "lg";
+  external?: boolean;
+  fullWidth?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "lg",
+  external = false,
+  fullWidth = false,
+  class: className,
+} = Astro.props;
+---
+
+<a
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener" : undefined}
+  class:list={[
+    "inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-150 active:scale-[0.98]",
+    size === "sm"
+      ? "h-11 gap-1.5 rounded-[10px] px-4 text-sm"
+      : "h-[52px] gap-2.5 rounded-[14px] px-6 text-base",
+    fullWidth && "flex w-full",
+    variant === "primary" &&
+      "bg-fx-blue hover:bg-fx-blue-hover text-white shadow-[0_10px_24px_-4px_rgb(0_94_217/0.28)]",
+    variant === "whatsapp" &&
+      "bg-fx-green hover:bg-fx-green-hover text-white shadow-[0_10px_24px_-4px_rgb(21_128_61/0.28)]",
+    variant === "secondary" &&
+      "bg-fx-night hover:bg-fx-night-2 text-white shadow-[0_4px_12px_rgb(15_23_42/0.12)]",
+    variant === "outline" &&
+      "border-fx-line bg-fx-surface text-fx-ink hover:border-fx-ink/30 border-[1.5px]",
+    variant === "dark-outline" &&
+      "border-[1.5px] border-white/20 bg-white/5 text-white hover:border-white/40 hover:bg-white/10",
+    className,
+  ]}
+>
+  <slot />
+</a>

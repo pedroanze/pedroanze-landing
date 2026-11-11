@@ -1,0 +1,14 @@
+---
+// Capa apilable dentro de la pantalla del iPhone (escala un lienzo de 390×844 a 281×608).
+interface Props {
+  active?: boolean;
+}
+
+const { active = false } = Astro.props;
+---
+
+<div class:list={["fx-layer", { "is-on": active }]} data-layer>
+  <div class="fx-layer-fit">
+    <slot />
+  </div>
+</div>

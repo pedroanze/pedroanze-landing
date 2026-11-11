@@ -1,0 +1,143 @@
+---
+// Rediseño propuesto de la pantalla "Inicio" de Félix (inspirado en FELIX.IA/web/src/app/(panel)/inicio/page.tsx).
+// Prioriza el saldo disponible en Bs, la voz en primera persona de Félix y los movimientos del día sin ruido visual.
+import Device from "@/proposals/felix-ai/Device.astro";
+import Icon from "@/proposals/felix-ai/Icon.astro";
+import { preview } from "@/proposals/felix-ai/content";
+
+const { device, inicio } = preview;
+---
+
+<Device activeTab="inicio">
+  <div class="flex flex-col gap-3.5">
+    <!-- Saludo del usuario -->
+    <div class="flex items-center justify-between">
+      <div>
+        <p
+          class="font-display text-fx-ink text-[22px] leading-tight font-bold tracking-[-0.01em]"
+        >
+          {device.greeting}
+        </p>
+        <p class="text-fx-muted text-xs">{device.subtitle}</p>
+      </div>
+      <span
+        class="bg-fx-blue text-fx-surface font-display grid size-9 place-items-center rounded-full text-sm font-bold"
+      >
+        F
+      </span>
+    </div>
+
+    <!-- Mensaje en primera persona de Félix confirmando el registro por WhatsApp -->
+    <div
+      class="border-fx-blue/20 bg-fx-blue-soft flex items-start gap-3 rounded-2xl border p-3.5"
+    >
+      <span
+        class="bg-fx-blue grid size-8 shrink-0 place-items-center rounded-xl text-white"
+      >
+        <Icon name="whatsapp" size={16} />
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="text-fx-blue font-mono text-[10px] font-medium uppercase">
+          {inicio.felixBubble.sender}
+        </p>
+        <p class="text-fx-ink mt-0.5 text-sm font-semibold">
+          {inicio.felixBubble.message}
+        </p>
+        <p class="text-fx-muted mt-0.5 text-xs leading-snug">
+          {inicio.felixBubble.detail}
+        </p>
+      </div>
+    </div>
+
+    <!-- Tarjeta principal de saldo del mes en bolivianos -->
+    <div
+      class="bg-fx-night rounded-[22px] p-4 text-white shadow-[0_12px_28px_-8px_rgb(15_23_42/0.25)]"
+    >
+      <p class="text-fx-night-text font-mono text-[11px] uppercase">
+        {inicio.balance.label}
+      </p>
+      <p
+        class="font-display mt-1 text-[34px] leading-none font-bold tracking-[-0.02em] text-white tabular-nums"
+      >
+        {inicio.balance.amount}
+      </p>
+
+      <div class="mt-3.5 grid grid-cols-2 gap-2">
+        <div class="bg-fx-night-2 rounded-xl px-3 py-2 ring-1 ring-white/10">
+          <span class="text-fx-night-text block text-[11px]">
+            {inicio.balance.incomesLabel}
+          </span>
+          <span
+            class="text-fx-sky mt-0.5 block font-mono text-sm font-medium tabular-nums"
+          >
+            {inicio.balance.incomes}
+          </span>
+        </div>
+        <div class="bg-fx-night-2 rounded-xl px-3 py-2 ring-1 ring-white/10">
+          <span class="text-fx-night-text block text-[11px]">
+            {inicio.balance.expensesLabel}
+          </span>
+          <span
+            class="mt-0.5 block font-mono text-sm font-medium text-white tabular-nums"
+          >
+            {inicio.balance.expenses}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de movimientos recientes con montos en Bs -->
+    <div>
+      <div class="mb-2 flex items-baseline justify-between">
+        <span class="font-display text-fx-ink text-base font-bold">
+          {inicio.movementsHeader}
+        </span>
+        <span class="text-fx-blue text-xs font-semibold">
+          {inicio.movementsAction}
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        {
+          inicio.movements.map((mov) => (
+            <div
+              class:list={[
+                "bg-fx-surface flex items-center gap-3 rounded-2xl border px-3.5 py-2.5",
+                mov.isNew
+                  ? "border-fx-blue/40 ring-fx-blue/15 ring-2"
+                  : "border-fx-line",
+              ]}
+            >
+              <span
+                class:list={[
+                  "grid size-9 shrink-0 place-items-center rounded-xl",
+                  mov.isIncome
+                    ? "bg-fx-blue-soft text-fx-blue"
+                    : "bg-fx-paper text-fx-ink",
+                ]}
+              >
+                <Icon name={mov.icon} size={18} />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="text-fx-ink block truncate text-sm font-semibold">
+                  {mov.title}
+                </span>
+                <span class="text-fx-muted block truncate text-xs">
+                  {mov.meta}
+                </span>
+              </span>
+              <span
+                class:list={[
+                  "font-mono text-sm font-medium whitespace-nowrap tabular-nums",
+                  mov.isIncome ? "text-fx-blue" : "text-fx-ink",
+                ]}
+              >
+                {mov.amount}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Device>

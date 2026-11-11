@@ -1,0 +1,241 @@
+<!doctype html>
+<!-- Banner para compartir (1200×630). Se renderiza con `npm run proposals:og felix-ai`. Sin precios. -->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Inter+Tight:wght@700&family=JetBrains+Mono:wght@400;500&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f4f2ee;
+        --surface: #ffffff;
+        --line: #e5e2dc;
+        --ink: #0f172a;
+        --muted: #475569;
+        --blue: #005ed9;
+        --blue-soft: #e9f1fd;
+        --night: #111827;
+        --green: #15803d;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 56px;
+        padding: 64px 72px;
+      }
+      .brand {
+        font-family: "Inter Tight", sans-serif;
+        font-weight: 700;
+        font-size: 26px;
+        letter-spacing: -0.01em;
+      }
+      .brand span {
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 400;
+        font-size: 18px;
+        letter-spacing: 0;
+        margin-left: 8px;
+      }
+      .copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      h1 {
+        font-family: "Inter Tight", sans-serif;
+        font-weight: 700;
+        font-size: 96px;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+      }
+      .mark {
+        color: var(--blue);
+        position: relative;
+        display: inline-block;
+      }
+      .mark svg {
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+        width: 100%;
+        height: 18px;
+      }
+      .sub {
+        font-size: 26px;
+        line-height: 1.35;
+        color: var(--muted);
+        max-width: 560px;
+      }
+      .receipt {
+        align-self: center;
+        background: var(--surface);
+        padding: 30px 30px 44px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 17px;
+        filter: drop-shadow(0 24px 32px rgb(15 23 42 / 0.16));
+        transform: rotate(2deg);
+        -webkit-mask: conic-gradient(
+            from -45deg at bottom,
+            #0000,
+            #000 1deg 89deg,
+            #0000 90deg
+          )
+          50% / 18px 100%;
+        mask: conic-gradient(
+            from -45deg at bottom,
+            #0000,
+            #000 1deg 89deg,
+            #0000 90deg
+          )
+          50% / 18px 100%;
+      }
+      .receipt header {
+        text-align: center;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        padding-bottom: 18px;
+        border-bottom: 1.5px dashed rgb(15 23 42 / 0.25);
+      }
+      .receipt ul {
+        list-style: none;
+        padding: 18px 0;
+        display: grid;
+        gap: 14px;
+        border-bottom: 1.5px dashed rgb(15 23 42 / 0.25);
+      }
+      .receipt li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .receipt li svg {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        color: var(--green);
+      }
+      .thanks {
+        text-align: center;
+        font-weight: 500;
+        padding-top: 18px;
+      }
+      .barcode {
+        margin: 12px auto 0;
+        width: 200px;
+        height: 40px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--ink) 0 2px,
+          transparent 2px 4px,
+          var(--ink) 4px 5px,
+          transparent 5px 8px,
+          var(--ink) 8px 11px,
+          transparent 11px 13px
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <div class="copy">
+      <p class="brand">Félix<span>× Pedro Anze</span></p>
+      <h1>
+        Félix, listo<br />para
+        <span class="mark"
+          >vender.<svg
+            viewBox="0 0 300 20"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 13 C 70 3, 160 3, 296 10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+              stroke-linecap="round"
+            /></svg
+        ></span>
+      </h1>
+      <p class="sub">
+        Propuesta de rediseño, seguridad y lanzamiento, por etapas.
+      </p>
+    </div>
+
+    <div class="receipt" aria-hidden="true">
+      <header>FÉLIX AI × PEDRO ANZE</header>
+      <ul>
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+          Panel del usuario
+        </li>
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+          Base segura
+        </li>
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+          Admin + landing
+        </li>
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+          Cobro con QR
+        </li>
+      </ul>
+      <p class="thanks">¡Gracias!</p>
+      <div class="barcode"></div>
+    </div>
+  </body>
+</html>

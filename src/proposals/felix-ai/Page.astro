@@ -1,11 +1,16 @@
 ---
 import "./felix-ai.css";
+import Button from "@/proposals/felix-ai/Button.astro";
+import Icon from "@/proposals/felix-ai/Icon.astro";
+import PhonePreview from "@/proposals/felix-ai/PhonePreview.astro";
 import Receipt from "@/proposals/felix-ai/Receipt.astro";
 import {
   meta,
+  header,
   hero,
   findings,
   plan,
+  stage1Options,
   stages,
   rate,
   receipt,
@@ -13,12 +18,16 @@ import {
   closing,
 } from "@/proposals/felix-ai/content";
 
+const sumHours = (list: { hours: number }[]) =>
+  list.reduce((sum, x) => sum + x.hours, 0);
 const stageHours = (stage: (typeof stages)[number]) =>
-  stage.items.reduce(
-    (sum, item) => sum + item.breakdown.reduce((s, b) => s + b.hours, 0),
-    0,
-  );
+  stage.items.reduce((sum, item) => sum + sumHours(item.breakdown), 0);
 const usd = (hours: number) => `US$${(hours * rate).toLocaleString("es-BO")}`;
+
+const stage1UiHours = sumHours(stages[0].items[0].breakdown);
+const stage1SecHours = sumHours(stages[0].items[1].breakdown);
+const stage1OptionAHours = stage1UiHours;
+const stage1OptionBHours = stage1UiHours + stage1SecHours;
 ---
 
 <!doctype html>
@@ -44,113 +53,152 @@ const usd = (hours: number) => `US$${(hours * rate).toLocaleString("es-BO")}`;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-fx-paper text-fx-ink font-body antialiased">
+  <body class="bg-fx-paper text-fx-ink font-body overflow-x-clip antialiased">
+    <!-- HEADER (patrón Header.astro de nible-landing, con fecha integrada) -->
     <header
-      class="mx-auto flex max-w-6xl items-center justify-between px-4 pt-5 sm:px-8"
+      class="border-fx-line bg-fx-paper/90 sticky top-0 z-30 border-b backdrop-blur-md"
     >
-      <p class="font-display text-xl font-semibold">Félix</p>
-      <p class="text-fx-muted font-mono text-xs">{hero.date}</p>
+      <div
+        class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-8"
+      >
+        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <span class="font-display text-xl font-bold tracking-[-0.01em]">
+            {header.brand}
+          </span>
+          <span class="text-fx-muted text-xs tabular-nums">
+            {header.partner} · {header.date}
+          </span>
+        </div>
+
+        <nav class="flex items-center gap-5" aria-label={meta.title}>
+          {
+            header.nav.map((item) => (
+              <a
+                href={item.href}
+                class="text-fx-muted hover:text-fx-blue hidden text-sm font-medium transition-colors md:inline"
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <Button href={header.cta.href} variant="whatsapp" size="sm" external>
+            <Icon name="whatsapp" size={16} />
+            {header.cta.label}
+          </Button>
+        </nav>
+      </div>
     </header>
 
     <main>
-      <!-- HERO -->
+      <!-- HERO + TELÉFONO INTERACTIVO (patrón Hero.astro de nible-landing) -->
       <section
-        class="mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-center px-4 py-16 sm:px-8"
+        class="mx-auto max-w-[1200px] px-4 pt-8 pb-12 sm:px-8 sm:pt-14 sm:pb-16"
       >
-        <p
-          data-reveal
-          class="text-fx-blue font-mono text-xs tracking-widest uppercase"
+        <div
+          class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12"
         >
-          {hero.kicker}
-        </p>
-        <h1
-          data-reveal
-          style="--d:80ms"
-          class="font-display mt-5 text-[clamp(3rem,12vw,8rem)] leading-[0.95] font-semibold tracking-tight"
-        >
-          {hero.title}
-          <span class="text-fx-blue relative inline-block italic">
-            {hero.mark}
-            <svg
-              class="fx-underline absolute -bottom-[0.08em] left-0 h-[0.18em] w-full"
-              viewBox="0 0 300 20"
-              preserveAspectRatio="none"
-              aria-hidden="true"
+          <div>
+            <h1
+              data-reveal
+              class="font-display text-[clamp(2.6rem,6.5vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.02em] text-balance"
             >
-              <path
-                d="M4 13 C 70 3, 160 3, 296 10"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="5"
-                stroke-linecap="round"
-                pathLength="1"></path>
-            </svg>
-          </span>
-        </h1>
-        <p
-          data-reveal
-          style="--d:160ms"
-          class="text-fx-muted mt-8 max-w-xl text-lg sm:text-xl"
-        >
-          {hero.lead}
-        </p>
+              {hero.title}{" "}
+              <span class="text-fx-blue relative inline-block">
+                {hero.mark}
+                <svg
+                  class="fx-underline absolute -bottom-[0.08em] left-0 h-[0.18em] w-full"
+                  viewBox="0 0 300 20"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 13 C 70 3, 160 3, 296 10"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    pathLength="1"></path>
+                </svg>
+              </span>
+            </h1>
 
-        <dl
-          data-reveal
-          style="--d:240ms"
-          class="border-fx-line mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t pt-6"
-        >
-          {
-            hero.facts.map((fact) => (
-              <div class="flex flex-col-reverse justify-end">
-                <dt class="text-fx-muted mt-1 text-xs sm:text-sm">
-                  {fact.label}
-                </dt>
-                <dd class="font-display text-2xl font-semibold lining-nums sm:text-4xl">
-                  {fact.value}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
+            <p
+              data-reveal
+              class="text-fx-muted mt-5 max-w-xl text-base leading-relaxed sm:text-lg"
+            >
+              {hero.lead}
+            </p>
 
-        <a
-          href="#plan"
-          data-reveal
-          style="--d:320ms"
-          class="text-fx-blue mt-12 inline-flex w-fit items-center gap-2 text-sm font-medium"
-        >
-          {hero.cta}
-          <span aria-hidden="true">↓</span>
-        </a>
+            <!-- Botones de acción (patrón CTA de Hero en nible-landing) -->
+            <div data-reveal class="mt-7 flex flex-wrap gap-3">
+              <Button href="#plan" variant="primary" size="lg">
+                {hero.cta}
+                <Icon name="arrow-right" size={18} />
+              </Button>
+              <Button href="#recibo" variant="outline" size="lg">
+                <Icon name="receipt" size={18} />
+                {hero.secondaryCta}
+              </Button>
+            </div>
+          </div>
+
+          <!-- Mockup interactivo del teléfono con las pantallas "Inicio" y "Registrar un gasto" -->
+          <div data-reveal>
+            <PhonePreview />
+          </div>
+        </div>
       </section>
 
-      <!-- LO QUE ENCONTRÉ: banda oscura, como el menú de Félix -->
-      <section class="bg-fx-night text-fx-night-text">
-        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-8 sm:py-28">
-          <h2
-            data-reveal
-            class="font-display max-w-2xl text-3xl font-semibold text-white sm:text-5xl"
-          >
-            {findings.title}
-          </h2>
-          <ul class="mt-12 grid gap-4 md:grid-cols-3">
+      <!-- LO QUE ENCONTRÉ EN EL CÓDIGO (lista tipográfica sobre panel oscuro, separada por filetes) -->
+      <section
+        id="diagnostico"
+        class="mx-auto max-w-[1200px] px-4 py-8 sm:px-8 sm:py-12"
+      >
+        <div
+          class="bg-fx-night text-fx-night-text rounded-[28px] p-6 shadow-[0_18px_44px_rgb(15_23_42/0.14)] sm:rounded-[36px] sm:p-10 lg:p-14"
+        >
+          <div class="max-w-2xl">
+            <h2
+              data-reveal
+              class="font-display text-[32px] font-bold tracking-[-0.02em] text-balance text-white sm:text-4xl"
+            >
+              {findings.title}
+            </h2>
+            <p data-reveal class="text-fx-night-text mt-2 text-sm sm:text-base">
+              {findings.subtitle}
+            </p>
+          </div>
+
+          <ul class="mt-8 divide-y divide-white/10 border-y border-white/10">
             {
-              findings.items.map((item, i) => (
+              findings.items.map((item) => (
                 <li
                   data-reveal
-                  style={`--d:${i * 100}ms`}
-                  class="bg-fx-night-2 rounded-2xl p-6 ring-1 ring-white/5"
+                  class="grid grid-cols-[3.75rem_1fr] items-baseline gap-4 py-6 sm:grid-cols-[6.5rem_1fr] sm:gap-8 sm:py-7"
                 >
-                  <p class="font-display text-fx-sky text-6xl font-semibold lining-nums">
-                    {item.value}
-                  </p>
-                  <p class="mt-4 font-semibold text-white">{item.title}</p>
-                  <p class="mt-2 text-sm leading-relaxed">{item.text}</p>
+                  <div class="text-fx-sky font-display flex items-center text-4xl leading-none font-bold tracking-[-0.02em] tabular-nums sm:text-5xl">
+                    {item.mark === "check" ? (
+                      <Icon
+                        name="check-mark"
+                        size={36}
+                        class="stroke-[2.5] sm:size-11"
+                      />
+                    ) : (
+                      <span>{item.mark}</span>
+                    )}
+                  </div>
+                  <div>
+                    <h3 class="text-base font-semibold text-white sm:text-lg">
+                      {item.title}
+                    </h3>
+                    <p class="text-fx-night-text mt-1 text-sm leading-relaxed sm:text-base">
+                      {item.text}
+                    </p>
+                  </div>
                 </li>
               ))
             }
@@ -158,175 +206,458 @@ const usd = (hours: number) => `US$${(hours * rate).toLocaleString("es-BO")}`;
         </div>
       </section>
 
-      <!-- PLAN -->
-      <section id="plan" class="mx-auto max-w-3xl px-4 py-20 sm:px-8 sm:py-28">
-        <h2 data-reveal class="font-display text-3xl font-semibold sm:text-5xl">
-          {plan.title}
-        </h2>
-        <ol class="mt-10 space-y-4">
-          {
-            stages.map((stage, i) => (
-              <li
-                data-reveal
-                style={`--d:${i * 100}ms`}
-                class:list={[
-                  "ring-fx-line rounded-2xl p-5 ring-1 sm:p-7",
-                  i === 0 &&
-                    "bg-fx-surface shadow-[0_12px_40px_-12px_rgb(15_23_42/0.18)]",
-                ]}
-              >
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-fx-muted font-mono text-xs tracking-wider uppercase">
-                    {stage.label} · {stage.when}
-                  </span>
-                  {i === 0 && (
-                    <span class="bg-fx-blue rounded-full px-2.5 py-0.5 text-xs font-medium text-white">
-                      {plan.badge}
-                    </span>
-                  )}
-                </div>
-                <div class="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 class="font-display text-2xl font-semibold sm:text-3xl">
-                    {stage.name}
-                  </h3>
-                  <p class="font-mono text-lg tabular-nums">
-                    {usd(stageHours(stage))}
-                  </p>
-                </div>
-                <p class="text-fx-muted mt-2">{stage.line}</p>
-                {stage.milestone && (
-                  <p class="bg-fx-blue-soft text-fx-blue mt-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium">
-                    <span
-                      class="bg-fx-blue size-1.5 shrink-0 rounded-full"
-                      aria-hidden="true"
-                    />
-                    {stage.milestone}
-                  </p>
-                )}
-              </li>
-            ))
-          }
-        </ol>
-      </section>
-
-      <!-- RECIBO -->
-      <section class="bg-fx-blue-soft/60 px-4 py-20 sm:py-28">
-        <div class="mx-auto max-w-md text-center">
-          <h2
-            data-reveal
-            class="font-display text-3xl font-semibold sm:text-5xl"
-          >
-            {receipt.title}
-          </h2>
-          <p data-reveal style="--d:80ms" class="text-fx-muted mt-3">
-            {receipt.hint}
-          </p>
-        </div>
-        <div class="mt-12">
-          <Receipt />
-        </div>
-      </section>
-
-      <!-- FUERA DE ALCANCE -->
-      <section class="mx-auto max-w-3xl px-4 py-16 sm:px-8">
-        <h2 data-reveal class="text-lg font-semibold">{excluded.title}</h2>
-        <ul data-reveal class="mt-4 flex flex-wrap gap-2">
-          {
-            excluded.items.map((item) => (
-              <li class="ring-fx-line text-fx-muted rounded-full px-3 py-1 text-sm ring-1">
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-        {
-          excluded.notes.map((note) => (
-            <p data-reveal class="text-fx-muted mt-4 max-w-2xl text-sm">
-              {note}
+      <!-- EL PLAN + EL RECIBO + ALCANCE (en desktop el recibo acompaña ambas secciones sin dejar hueco) -->
+      <section
+        id="plan"
+        class="mx-auto max-w-[1200px] px-4 py-12 sm:px-8 sm:py-16"
+      >
+        <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          <!-- Bloque 1 (izquierda arriba): las 3 etapas con resumen ejecutivo -->
+          <div class="order-1 lg:col-span-7">
+            <h2
+              data-reveal
+              class="font-display text-[32px] font-bold tracking-[-0.02em] text-balance sm:text-5xl"
+            >
+              {plan.title}
+            </h2>
+            <p
+              data-reveal
+              class="text-fx-muted mt-3 max-w-xl text-base leading-relaxed"
+            >
+              {plan.subtitle}
             </p>
-          ))
-        }
+
+            <ol class="mt-8 space-y-4">
+              {
+                stages.map((stage, i) => {
+                  const hours = stageHours(stage);
+                  return (
+                    <li
+                      data-reveal
+                      class:list={[
+                        "bg-fx-surface rounded-[28px] p-6 transition-shadow sm:p-7",
+                        i === 0
+                          ? "ring-fx-blue shadow-[0_18px_44px_-12px_rgb(15_23_42/0.14)] ring-2"
+                          : "border-fx-line border shadow-[0_2px_8px_rgb(15_23_42/0.05)]",
+                      ]}
+                    >
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="bg-fx-paper text-fx-ink rounded-full px-3 py-1 text-xs font-medium tabular-nums">
+                            {stage.label} · {stage.when}
+                          </span>
+                          {i === 0 && (
+                            <span class="bg-fx-blue rounded-full px-3 py-1 text-xs font-semibold text-white">
+                              {plan.badge}
+                            </span>
+                          )}
+                        </div>
+                        <span class="text-fx-muted text-xs font-medium tabular-nums">
+                          {i === 0
+                            ? `${stage1OptionAHours}–${stage1OptionBHours} ${plan.hoursUnit}`
+                            : `${hours} ${plan.hoursUnit}`}
+                        </span>
+                      </div>
+
+                      <div class="mt-3.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h3 class="font-display text-2xl font-bold tracking-[-0.01em] text-balance sm:text-[28px]">
+                          {stage.name}
+                        </h3>
+                        {i > 0 && (
+                          <p class="font-display text-fx-ink text-2xl font-bold tracking-[-0.01em] tabular-nums sm:text-[28px]">
+                            {usd(hours)}
+                          </p>
+                        )}
+                      </div>
+
+                      <p class="text-fx-muted mt-2 text-sm sm:text-base">
+                        {stage.line}
+                      </p>
+
+                      {i === 0 ? (
+                        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                          <div class="border-fx-line bg-fx-paper/55 flex flex-col justify-between rounded-2xl border p-4">
+                            <div>
+                              <div class="flex items-center justify-between gap-2">
+                                <span class="text-fx-muted text-xs font-semibold uppercase">
+                                  {stage1Options.optionA.code}
+                                </span>
+                                <span class="text-fx-muted text-xs font-medium tabular-nums">
+                                  {stage1OptionAHours} {plan.hoursUnit}
+                                </span>
+                              </div>
+                              <p class="text-fx-ink mt-1 text-base font-bold">
+                                {stage1Options.optionA.title}
+                              </p>
+                              <p class="text-fx-muted mt-1 text-xs leading-snug">
+                                {stage1Options.optionA.description}
+                              </p>
+                            </div>
+                            <p class="font-display text-fx-ink mt-3 text-2xl font-bold tracking-[-0.01em] tabular-nums sm:text-[28px]">
+                              {usd(stage1OptionAHours)}
+                            </p>
+                          </div>
+
+                          <div class="border-fx-blue bg-fx-blue-soft/55 ring-fx-blue/25 flex flex-col justify-between rounded-2xl border p-4 ring-1">
+                            <div>
+                              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                                <div class="flex items-center gap-1.5">
+                                  <span class="text-fx-blue text-xs font-semibold uppercase">
+                                    {stage1Options.optionB.code}
+                                  </span>
+                                  <span class="bg-fx-blue rounded-full px-2 py-0.5 text-[11px] font-semibold text-white">
+                                    {stage1Options.optionB.badge}
+                                  </span>
+                                </div>
+                                <span class="text-fx-blue text-xs font-semibold tabular-nums">
+                                  {stage1OptionBHours} {plan.hoursUnit}
+                                </span>
+                              </div>
+                              <p class="text-fx-ink mt-1 text-base font-bold">
+                                {stage1Options.optionB.title}
+                              </p>
+                              <p class="text-fx-muted mt-1 text-xs leading-snug">
+                                {stage1Options.optionB.why}
+                              </p>
+                            </div>
+                            <p class="font-display text-fx-blue mt-3 text-2xl font-bold tracking-[-0.01em] tabular-nums sm:text-[28px]">
+                              {usd(stage1OptionBHours)}
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <div class="mt-4 flex flex-wrap gap-2">
+                          {stage.items.map((sub) => {
+                            const subH = sumHours(sub.breakdown);
+                            return (
+                              <span class="border-fx-line bg-fx-paper/60 text-fx-ink inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium">
+                                <span>{sub.name}</span>
+                                <span class="text-fx-muted tabular-nums">
+                                  · {subH} {plan.hoursUnit} ({usd(subH)})
+                                </span>
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                        {stage.milestone ? (
+                          <p class="bg-fx-blue-soft text-fx-blue inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold sm:text-sm">
+                            <span
+                              class="bg-fx-blue size-1.5 shrink-0 rounded-full"
+                              aria-hidden="true"
+                            />
+                            {stage.milestone}
+                          </p>
+                        ) : (
+                          <span />
+                        )}
+
+                        <button
+                          type="button"
+                          data-open-stage={i}
+                          class="text-fx-blue hover:text-fx-blue-hover -my-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 py-2 text-xs font-semibold underline-offset-4 hover:underline"
+                        >
+                          <span>{plan.inspectLabel}</span>
+                          <Icon name="arrow-right" size={14} />
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })
+              }
+            </ol>
+          </div>
+
+          <!-- Bloque 2 (derecha en desktop, segundo en móvil): el recibo térmico interactivo -->
+          <div
+            id="recibo"
+            class="bg-fx-blue-soft/75 border-fx-blue/15 order-2 rounded-[28px] border p-5 sm:rounded-[36px] sm:p-8 lg:sticky lg:top-20 lg:col-span-5 lg:row-span-2"
+          >
+            <div class="mx-auto max-w-md text-center">
+              <h2
+                data-reveal
+                class="font-display text-2xl font-bold tracking-[-0.01em] text-balance sm:text-[28px]"
+              >
+                {receipt.title}
+              </h2>
+              <p data-reveal class="text-fx-muted mt-1.5 text-sm">
+                {receipt.hint}
+              </p>
+            </div>
+            <div class="mt-6">
+              <Receipt />
+            </div>
+          </div>
+
+          <!-- Bloque 3 (izquierda abajo en desktop, tercero en móvil): fuera de alcance y condiciones -->
+          <div id="alcance" class="order-3 grid gap-4 lg:col-span-7">
+            <div
+              data-reveal
+              class="border-fx-line bg-fx-surface rounded-[28px] border p-6 shadow-[0_2px_8px_rgb(15_23_42/0.04)] sm:p-7"
+            >
+              <h2 class="font-display text-2xl font-bold tracking-[-0.01em]">
+                {excluded.title}
+              </h2>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                {
+                  excluded.items.map((item) => (
+                    <li class="border-fx-line bg-fx-paper/70 text-fx-muted inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium">
+                      <Icon name="minus-circle" size={15} />
+                      <span>{item}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+
+            <div
+              data-reveal
+              class="border-fx-line bg-fx-surface rounded-[28px] border p-6 shadow-[0_2px_8px_rgb(15_23_42/0.04)] sm:p-7"
+            >
+              <h2 class="font-display text-2xl font-bold tracking-[-0.01em]">
+                {excluded.notesTitle}
+              </h2>
+              <ul class="divide-fx-line mt-3 divide-y">
+                {
+                  excluded.notes.map((note) => (
+                    <li class="text-fx-muted py-3 text-sm leading-relaxed first:pt-1 last:pb-0">
+                      {note}
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- CIERRE -->
-      <section class="mx-auto max-w-3xl px-4 pt-8 pb-24 sm:px-8">
-        <h2
-          data-reveal
-          class="font-display text-5xl font-semibold tracking-tight lining-nums sm:text-7xl"
-        >
-          {closing.title}
-        </h2>
-        <ol
-          data-reveal
-          style="--d:80ms"
-          class="text-fx-muted mt-8 flex flex-col gap-3 sm:flex-row sm:gap-8"
-        >
-          {
-            closing.steps.map((step, i) => (
-              <li class="flex items-center gap-3">
-                <span class="bg-fx-ink text-fx-paper grid size-6 shrink-0 place-items-center rounded-full font-mono text-xs">
-                  {i + 1}
-                </span>
-                {step}
-              </li>
-            ))
-          }
-        </ol>
+      <!-- CIERRE / CTA (patrón Signup.astro de nible-landing) -->
+      <section class="mx-auto max-w-[1200px] px-4 pt-6 pb-16 sm:px-8 sm:pb-24">
         <div
-          data-reveal
-          style="--d:160ms"
-          class="mt-10 flex flex-col gap-3 sm:flex-row"
+          class="bg-fx-night relative overflow-hidden rounded-[28px] px-6 py-12 text-center text-white shadow-[0_24px_48px_-12px_rgb(15_23_42/0.24)] sm:rounded-[36px] sm:px-12 sm:py-16"
         >
-          <a
-            href={closing.cta.href}
-            target="_blank"
-            rel="noopener"
-            class="bg-fx-green hover:bg-fx-green-hover rounded-full px-7 py-4 text-center font-semibold text-white transition-colors"
+          <div
+            class="pointer-events-none absolute top-1/2 left-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(0_94_217/0.28),transparent)]"
+            aria-hidden="true"
           >
-            {closing.cta.label}
-          </a>
-          <a
-            href={closing.secondary.href}
-            target="_blank"
-            rel="noopener"
-            class="ring-fx-ink/20 hover:ring-fx-ink/40 rounded-full px-7 py-4 text-center font-medium ring-1 transition-shadow"
-          >
-            {closing.secondary.label}
-          </a>
+          </div>
+
+          <div class="relative mx-auto max-w-2xl">
+            <h2
+              data-reveal
+              class="font-display text-4xl font-bold tracking-[-0.02em] text-balance text-white tabular-nums sm:text-6xl"
+            >
+              {closing.title}
+            </h2>
+
+            <ol
+              data-reveal
+              class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
+            >
+              {
+                closing.steps.map((step, i) => (
+                  <li class="bg-fx-night-2 text-fx-night-text flex items-center gap-2.5 rounded-full px-4 py-2 text-sm ring-1 ring-white/10">
+                    <span class="bg-fx-sky text-fx-night grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold tabular-nums">
+                      {i + 1}
+                    </span>
+                    <span class="font-medium text-white">{step}</span>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <div
+              data-reveal
+              class="mt-9 flex flex-col justify-center gap-3 sm:flex-row"
+            >
+              <Button
+                href={closing.cta.href}
+                variant="whatsapp"
+                size="lg"
+                external
+              >
+                <Icon name="whatsapp" size={20} />
+                {closing.cta.label}
+              </Button>
+              <Button
+                href={closing.secondary.href}
+                variant="dark-outline"
+                size="lg"
+                external
+              >
+                {closing.secondary.label}
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
+    <!-- FOOTER (patrón Footer.astro de nible-landing) -->
     <footer class="border-fx-line border-t">
       <div
-        class="text-fx-muted mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm sm:flex-row sm:justify-between sm:px-8"
+        class="text-fx-muted mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-3 px-4 py-7 text-sm sm:flex-row sm:items-center sm:px-8"
       >
-        <p>{closing.note}</p>
-        <p class="font-mono text-xs">{closing.signature}</p>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-fx-ink font-bold">{header.brand}</span>
+          <span>·</span>
+          <p>{closing.note}</p>
+        </div>
+        <p class="text-xs font-medium">{closing.signature}</p>
       </div>
     </footer>
 
     <script is:inline>
       (function () {
+        var reduce =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // 1. Aparición suave al hacer scroll con red de seguridad por si no se dispara el observer
         var targets = document.querySelectorAll("[data-reveal],[data-print]");
-        if (!("IntersectionObserver" in window)) {
+        var showAll = function () {
           targets.forEach(function (el) {
             el.classList.add("is-in");
           });
-          return;
+        };
+        if (reduce || !("IntersectionObserver" in window)) {
+          showAll();
+        } else {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-in");
+                io.unobserve(entry.target);
+              });
+            },
+            { threshold: 0.1 },
+          );
+          targets.forEach(function (el) {
+            io.observe(el);
+          });
+          setTimeout(showAll, 1200);
         }
-        var io = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (!entry.isIntersecting) return;
-              entry.target.classList.add("is-in");
-              io.unobserve(entry.target);
+
+        // 2. Demo interactiva del teléfono: reproduce solo en viewport + pestaña visible y se detiene al primer clic
+        var SCALE = 0.7256;
+        var replay = function (el, cls) {
+          if (!el) return;
+          el.classList.remove(cls);
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              el.classList.add(cls);
             });
-          },
-          { threshold: 0.15 },
-        );
-        targets.forEach(function (el) {
-          io.observe(el);
+          });
+        };
+
+        var demo = document.querySelector("[data-phone-demo]");
+        if (demo) {
+          var ms = Number(demo.getAttribute("data-ms")) || 4800;
+          var taps = JSON.parse(demo.getAttribute("data-taps") || "[]");
+          var layers = demo.querySelectorAll("[data-layer]");
+          var tabs = demo.querySelectorAll("[data-phone-tab]");
+          var tapEl = demo.querySelector("[data-tap]");
+          var step = 0;
+          var timer = 0;
+          var inView = false;
+          var stoppedByUser = false;
+
+          var canAutoplay = function () {
+            return (
+              !reduce &&
+              !stoppedByUser &&
+              inView &&
+              document.visibilityState === "visible"
+            );
+          };
+
+          var showScreen = function (idx) {
+            step = (idx + layers.length) % layers.length;
+            layers.forEach(function (layer, k) {
+              layer.classList.toggle("is-on", k === step);
+            });
+            tabs.forEach(function (tab, k) {
+              var active = k === step;
+              tab.classList.toggle("is-on", active);
+              tab.setAttribute("aria-selected", String(active));
+              var bar = tab.querySelector(".fx-tab-bar");
+              if (bar) {
+                bar.classList.remove("run");
+                if (active && canAutoplay()) replay(bar, "run");
+              }
+            });
+            if (tapEl && taps[step]) {
+              tapEl.style.left = taps[step][0] * SCALE - 21 + "px";
+              tapEl.style.top = taps[step][1] * SCALE - 21 + "px";
+              if (!reduce) replay(tapEl, "run");
+            }
+          };
+
+          var syncAutoplay = function () {
+            clearInterval(timer);
+            timer = 0;
+            var activeBar =
+              tabs[step] && tabs[step].querySelector(".fx-tab-bar");
+            if (canAutoplay()) {
+              if (activeBar) replay(activeBar, "run");
+              timer = window.setInterval(function () {
+                showScreen(step + 1);
+              }, ms);
+            } else if (activeBar) {
+              activeBar.classList.remove("run");
+            }
+          };
+
+          tabs.forEach(function (tab, i) {
+            tab.addEventListener("click", function () {
+              stoppedByUser = true;
+              syncAutoplay();
+              showScreen(i);
+            });
+          });
+
+          if ("IntersectionObserver" in window) {
+            var demoObserver = new IntersectionObserver(
+              function (entries) {
+                entries.forEach(function (entry) {
+                  inView = entry.isIntersecting;
+                  syncAutoplay();
+                });
+              },
+              { threshold: 0.25 },
+            );
+            demoObserver.observe(demo);
+          } else {
+            inView = true;
+          }
+
+          document.addEventListener("visibilitychange", function () {
+            syncAutoplay();
+          });
+
+          showScreen(0);
+          syncAutoplay();
+        }
+
+        // 3. Vincular cada tarjeta de etapa con su desglose dentro del recibo térmico
+        var stageBtns = document.querySelectorAll("[data-open-stage]");
+        stageBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = btn.getAttribute("data-open-stage");
+            var details = document.querySelector(
+              '[data-receipt-stage="' + idx + '"]',
+            );
+            if (details) {
+              details.setAttribute("open", "");
+              details.scrollIntoView({
+                behavior: reduce ? "auto" : "smooth",
+                block: "center",
+              });
+            }
+          });
         });
       })();
     </script>

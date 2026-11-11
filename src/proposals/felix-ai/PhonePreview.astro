@@ -1,0 +1,107 @@
+---
+// Escenario interactivo del teléfono (porta el patrón Hero/Steps de nible-landing):
+// permite alternar entre "Inicio" y "Registrar un gasto", muestra chips flotantes y simula el toque.
+import IPhone from "@/proposals/felix-ai/IPhone.astro";
+import PhoneLayer from "@/proposals/felix-ai/PhoneLayer.astro";
+import ScreenInicio from "@/proposals/felix-ai/ScreenInicio.astro";
+import ScreenRegistrar from "@/proposals/felix-ai/ScreenRegistrar.astro";
+import Icon from "@/proposals/felix-ai/Icon.astro";
+import { preview } from "@/proposals/felix-ai/content";
+
+const tapsJson = JSON.stringify(preview.tabs.map((t) => t.tap));
+---
+
+<div
+  id="vista-previa"
+  class="flex flex-col items-center gap-4"
+  data-phone-demo
+  data-ms="4800"
+  data-taps={tapsJson}
+>
+  <!-- Selector de pantallas estilo nible-landing con área táctil >= 44px -->
+  <div
+    class="flex flex-wrap items-center justify-center gap-2"
+    role="tablist"
+    aria-label={preview.label}
+  >
+    {
+      preview.tabs.map((tab, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? "true" : "false"}
+          class:list={[
+            "group border-fx-line bg-fx-surface text-fx-muted hover:border-fx-ink/30 relative flex min-h-11 cursor-pointer items-center gap-2 overflow-hidden rounded-full border px-4 text-xs font-semibold transition-colors",
+            "[&.is-on]:border-fx-night [&.is-on]:bg-fx-night [&.is-on]:text-white",
+            { "is-on": i === 0 },
+          ]}
+          data-phone-tab={i}
+        >
+          <span>{tab.label}</span>
+          <span class="fx-tab-bar" aria-hidden="true" />
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Escenario del iPhone con resplandor y chips flotantes -->
+  <div
+    class="relative flex w-full max-w-[440px] items-center justify-center py-2"
+  >
+    <div
+      class="bg-fx-blue-soft/90 pointer-events-none absolute inset-x-4 inset-y-8 rounded-full blur-2xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="fx-stage-phone relative">
+      <IPhone>
+        <PhoneLayer active>
+          <ScreenInicio />
+        </PhoneLayer>
+        <PhoneLayer>
+          <ScreenRegistrar />
+        </PhoneLayer>
+        <span class="fx-tap" data-tap aria-hidden="true"></span>
+      </IPhone>
+    </div>
+
+    <!-- Chip flotante superior: confirmación de Félix en primera persona -->
+    <div
+      class="border-fx-line bg-fx-surface pointer-events-none absolute top-5 -right-2 z-20 hidden items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 shadow-[0_12px_28px_-6px_rgb(15_23_42/0.14)] sm:flex"
+      aria-hidden="true"
+    >
+      <span
+        class="bg-fx-green grid size-8 shrink-0 place-items-center rounded-xl text-white"
+      >
+        <Icon name="whatsapp" size={16} />
+      </span>
+      <span class="text-left">
+        <span class="text-fx-ink block text-xs font-semibold">
+          {preview.chips.whatsapp.title}
+        </span>
+        <span class="text-fx-muted block text-[11px]">
+          {preview.chips.whatsapp.subtitle}
+        </span>
+      </span>
+    </div>
+
+    <!-- Chip flotante inferior: resumen del mes en bolivianos -->
+    <div
+      class="bg-fx-night pointer-events-none absolute bottom-24 -left-2 z-20 hidden items-center gap-2 rounded-2xl px-3.5 py-2.5 text-white shadow-[0_12px_28px_-6px_rgb(15_23_42/0.24)] sm:flex"
+      aria-hidden="true"
+    >
+      <span class="text-fx-sky">
+        <Icon name="check" size={18} />
+      </span>
+      <span class="text-xs font-medium whitespace-nowrap">
+        {preview.chips.balance.text}
+      </span>
+    </div>
+  </div>
+
+  <!-- Leyenda única debajo del teléfono -->
+  <p class="text-fx-muted text-center text-xs font-medium">
+    {preview.caption}
+  </p>
+</div>

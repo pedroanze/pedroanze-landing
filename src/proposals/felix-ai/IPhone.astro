@@ -1,0 +1,21 @@
+---
+// Marco físico de iPhone portado de nible-landing (303×630 con ventana interna de 281×608).
+// Es puramente decorativo: las etiquetas accesibles viven en las pestañas externas del preview.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["fx-iphone", className]}>
+  <span class="fx-btn-side fx-btn-left-1" aria-hidden="true"></span>
+  <span class="fx-btn-side fx-btn-left-2" aria-hidden="true"></span>
+  <span class="fx-btn-side fx-btn-left-3" aria-hidden="true"></span>
+  <span class="fx-btn-side fx-btn-right" aria-hidden="true"></span>
+  <div class="fx-bezel">
+    <div class="fx-screen" aria-hidden="true" inert>
+      <slot />
+    </div>
+  </div>
+</div>
