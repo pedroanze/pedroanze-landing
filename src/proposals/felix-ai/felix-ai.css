@@ -1,26 +1,105 @@
 @import "tailwindcss" source(none);
 @source "./**/*.{astro,ts}";
 
-/* Design system de Felix AI: PENDIENTE (DESIGN.md). Tokens neutros solo para ver la estructura. */
+/* Sistema de la propuesta: la marca de Félix (azul #005ed9, fondo papel, Playfair + Inter,
+   menú oscuro) llevada a algo editorial. Mono solo para el recibo y los datos. */
 @theme {
-  --color-fx-bg: #f7f7f5;
+  --color-fx-paper: #f4f2ee;
   --color-fx-surface: #ffffff;
-  --color-fx-line: #e4e4e0;
-  --color-fx-text: #141414;
-  --color-fx-muted: #5f5f5a;
-  --color-fx-accent: #141414;
-  --color-fx-on-accent: #ffffff;
+  --color-fx-line: #e5e2dc;
+  --color-fx-ink: #0f172a;
+  --color-fx-muted: #475569;
+  --color-fx-blue: #005ed9;
+  --color-fx-blue-soft: #e9f1fd;
+  --color-fx-sky: #8ab8ff;
+  --color-fx-night: #111827;
+  --color-fx-night-2: #1f2937;
+  --color-fx-night-text: #c4c9d4;
+  --color-fx-green: #15803d;
+  --color-fx-green-hover: #116a32;
 
-  --font-display: system-ui, -apple-system, sans-serif;
-  --font-body: system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Subrayado a mano: Félix "anota" */
+.fx-underline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fx-draw 0.9s 0.7s var(--ease-out-soft) forwards;
+}
+@keyframes fx-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Aparición al hacer scroll. Solo con JS (clase .js en <html>): sin JS todo se ve */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Recibo: borde dentado abajo y sale "impreso" de la ranura */
+.fx-paper {
+  -webkit-mask: conic-gradient(
+      from -45deg at bottom,
+      #0000,
+      #000 1deg 89deg,
+      #0000 90deg
+    )
+    50% / 16px 100%;
+  mask: conic-gradient(
+      from -45deg at bottom,
+      #0000,
+      #000 1deg 89deg,
+      #0000 90deg
+    )
+    50% / 16px 100%;
+}
+.js [data-print] .fx-paper {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.6s var(--ease-out-soft);
+}
+.js [data-print].is-in .fx-paper {
+  clip-path: inset(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .fx-underline path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .js [data-reveal],
+  .js [data-print] .fx-paper {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
   }
 }

@@ -1,0 +1,122 @@
+---
+import { stages, rate, receipt } from "@/proposals/felix-ai/content";
+
+const sumHours = (list: { hours: number }[]) =>
+  list.reduce((sum, x) => sum + x.hours, 0);
+const usd = (hours: number) => `US$${(hours * rate).toLocaleString("es-BO")}`;
+const rows = stages.map((stage) => {
+  const items = stage.items.map((item) => ({
+    ...item,
+    hours: sumHours(item.breakdown),
+  }));
+  return { ...stage, items, hours: sumHours(items) };
+});
+const totalHours = sumHours(rows);
+---
+
+<div data-print class="mx-auto w-full max-w-md">
+  <!-- Ranura de la impresora: el papel sale de aquí -->
+  <div
+    class="bg-fx-night relative z-10 mx-auto h-3 w-[calc(100%+1.5rem)] -translate-x-3 rounded-full shadow-md"
+  >
+  </div>
+  <div class="drop-shadow-[0_24px_32px_rgb(15_23_42/0.14)]">
+    <div
+      class="fx-paper bg-fx-surface text-fx-ink -mt-1.5 px-5 pt-8 pb-12 font-mono text-sm leading-relaxed sm:px-7"
+    >
+      <header class="text-center">
+        <p class="font-medium tracking-widest uppercase">{receipt.header}</p>
+        <p class="text-fx-muted mt-1">{receipt.number}</p>
+        <p class="text-fx-muted">
+          {receipt.date} · válida hasta {receipt.validUntil}
+        </p>
+      </header>
+
+      <div class="border-fx-ink/25 my-5 border-t border-dashed"></div>
+
+      <ul class="space-y-1">
+        {
+          rows.map((stage) => (
+            <li>
+              <details class="group">
+                <summary class="hover:bg-fx-paper -mx-2 flex cursor-pointer items-baseline gap-2 rounded px-2 py-2">
+                  <span
+                    class="text-fx-blue inline-block transition-transform group-open:rotate-90"
+                    aria-hidden="true"
+                  >
+                    ›
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="text-fx-muted block text-xs tracking-wider uppercase">
+                      {stage.label} · {stage.hours} h
+                    </span>
+                    <span class="font-medium">{stage.name}</span>
+                  </span>
+                  <span class="font-medium tabular-nums">
+                    {usd(stage.hours)}
+                  </span>
+                </summary>
+                <div class="pb-3 pl-5">
+                  {stage.items.map((item) => (
+                    <div class="mt-3">
+                      <p class="text-fx-muted text-xs tracking-wider uppercase">
+                        {item.name} · {usd(item.hours)}
+                      </p>
+                      <dl>
+                        {item.breakdown.map((b) => (
+                          <div class="mt-2 grid grid-cols-[1fr_auto] gap-x-3">
+                            <dt>{b.what}</dt>
+                            <dd class="tabular-nums">{b.hours} h</dd>
+                            <dd class="text-fx-muted col-span-2 text-xs">
+                              {b.why}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="border-fx-ink/25 my-5 border-t border-dashed"></div>
+
+      <div class="flex items-baseline justify-between gap-4">
+        <p class="text-base font-medium">TOTAL</p>
+        <p class="text-right">
+          <span class="text-fx-muted mr-2">{totalHours} h</span>
+          <span class="text-xl font-medium tabular-nums">{usd(totalHours)}</span
+          >
+        </p>
+      </div>
+
+      <div class="border-fx-ink/25 my-5 border-t border-dashed"></div>
+
+      <dl class="space-y-1 text-xs">
+        <div class="flex justify-between gap-4">
+          <dt class="text-fx-muted uppercase">Tarifa</dt>
+          <dd>US${rate} por hora</dd>
+        </div>
+        {
+          receipt.terms.map((term) => (
+            <div class="flex justify-between gap-4">
+              <dt class="text-fx-muted uppercase">{term.label}</dt>
+              <dd class="text-right">{term.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p class="mt-8 text-center text-base font-medium">{receipt.thanks}</p>
+      <!-- Código de barras decorativo -->
+      <div
+        class="mx-auto mt-3 h-10 w-48 bg-[repeating-linear-gradient(90deg,var(--color-fx-ink)_0_2px,transparent_2px_4px,var(--color-fx-ink)_4px_5px,transparent_5px_8px,var(--color-fx-ink)_8px_11px,transparent_11px_13px)]"
+        aria-hidden="true"
+      >
+      </div>
+    </div>
+  </div>
+</div>
