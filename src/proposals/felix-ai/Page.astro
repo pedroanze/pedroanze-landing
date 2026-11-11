@@ -1,0 +1,228 @@
+---
+// Esqueleto: estructura y contenido. La dirección visual llega con DESIGN.md.
+import "./felix-ai.css";
+import {
+  meta,
+  hero,
+  context,
+  solution,
+  scope,
+  phases,
+  investment,
+  nextSteps,
+} from "@/proposals/felix-ai/content";
+
+const money = new Intl.NumberFormat("es-BO", {
+  style: "currency",
+  currency: investment.currency,
+  maximumFractionDigits: 0,
+});
+const sumHours = (list: { hours: number }[]) =>
+  list.reduce((sum, x) => sum + x.hours, 0);
+const stages = investment.stages.map((stage) => {
+  const items = stage.items.map((item) => ({
+    ...item,
+    hours: sumHours(item.breakdown),
+  }));
+  return { ...stage, items, hours: sumHours(items) };
+});
+const price = (hours: number) => money.format(hours * investment.rate);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={meta.url} />
+    <meta property="og:locale" content="es_BO" />
+
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body class="bg-fx-bg font-body text-fx-text antialiased">
+    <main class="mx-auto max-w-3xl px-4 sm:px-6">
+      <section id="hero" data-section="hero" class="py-20 sm:py-28">
+        <p class="text-fx-muted text-sm">{hero.kicker}</p>
+        <h1 class="font-display mt-4 text-4xl font-semibold sm:text-6xl">
+          {hero.title}
+        </h1>
+        <p class="text-fx-muted mt-6 text-lg sm:text-xl">{hero.lead}</p>
+        <p class="text-fx-muted mt-8 text-sm">
+          {hero.date} · Válida hasta el {hero.validUntil}
+        </p>
+      </section>
+
+      <section
+        id="contexto"
+        data-section="contexto"
+        class="border-fx-line border-t py-16"
+      >
+        <h2 class="font-display text-2xl font-semibold">{context.title}</h2>
+        {context.body.map((p) => <p class="text-fx-muted mt-4">{p}</p>)}
+        <ul class="mt-6 list-disc space-y-2 pl-5">
+          {context.goals.map((goal) => <li>{goal}</li>)}
+        </ul>
+      </section>
+
+      <section
+        id="propuesta"
+        data-section="propuesta"
+        class="border-fx-line border-t py-16"
+      >
+        <h2 class="font-display text-2xl font-semibold">{solution.title}</h2>
+        {solution.body.map((p) => <p class="text-fx-muted mt-4">{p}</p>)}
+      </section>
+
+      <section
+        id="alcance"
+        data-section="alcance"
+        class="border-fx-line border-t py-16"
+      >
+        <h2 class="font-display text-2xl font-semibold">{scope.title}</h2>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+          {
+            scope.items.map((item) => (
+              <li class="border-fx-line bg-fx-surface rounded-lg border p-5">
+                <h3 class="font-semibold">{item.title}</h3>
+                <p class="text-fx-muted mt-2 text-sm">{item.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <h3 class="mt-10 font-semibold">{scope.excludedTitle}</h3>
+        <ul class="text-fx-muted mt-3 list-disc space-y-2 pl-5">
+          {scope.excluded.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section
+        id="fases"
+        data-section="fases"
+        class="border-fx-line border-t py-16"
+      >
+        <h2 class="font-display text-2xl font-semibold">{phases.title}</h2>
+        <ol class="mt-6 space-y-6">
+          {
+            phases.items.map((phase, i) => (
+              <li class="flex gap-4">
+                <span class="text-fx-muted text-sm tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 class="font-semibold">
+                    {phase.name}
+                    <span class="text-fx-muted font-normal">
+                      {" "}
+                      · {phase.duration}
+                    </span>
+                  </h3>
+                  <ul class="text-fx-muted mt-2 list-disc space-y-1 pl-5 text-sm">
+                    {phase.deliverables.map((d) => (
+                      <li>{d}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section
+        id="inversion"
+        data-section="inversion"
+        class="border-fx-line border-t py-16"
+      >
+        <h2 class="font-display text-2xl font-semibold">{investment.title}</h2>
+        <p class="text-fx-muted mt-4">
+          Tarifa: {money.format(investment.rate)} por hora. Cada monto es horas ×
+          tarifa.
+        </p>
+        {
+          stages.map((stage) => (
+            <div class="mt-10">
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="text-lg font-semibold">{stage.name}</h3>
+                <p class="text-lg font-semibold tabular-nums">
+                  {price(stage.hours)}
+                </p>
+              </div>
+              <p class="text-fx-muted mt-1 text-sm">
+                {stage.hours} h · {stage.note}
+              </p>
+              {stage.items.map((item) => (
+                <div class="border-fx-line bg-fx-surface mt-6 rounded-lg border p-5">
+                  <div class="flex justify-between gap-4 font-semibold">
+                    <h4>{item.name}</h4>
+                    <p class="tabular-nums">
+                      {item.hours} h · {price(item.hours)}
+                    </p>
+                  </div>
+                  <dl class="divide-fx-line mt-3 divide-y text-sm">
+                    {item.breakdown.map((b) => (
+                      <div class="grid grid-cols-[1fr_auto] gap-x-4 py-3">
+                        <dt class="font-medium">{b.what}</dt>
+                        <dd class="tabular-nums">{b.hours} h</dd>
+                        <dd class="text-fx-muted col-span-2 mt-1">{b.why}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+          ))
+        }
+        <div
+          class="border-fx-line mt-10 flex justify-between gap-4 border-t pt-4 font-semibold"
+        >
+          <p>Las dos etapas</p>
+          <p class="tabular-nums">{price(sumHours(stages))}</p>
+        </div>
+        <ul class="text-fx-muted mt-6 list-disc space-y-1 pl-5 text-sm">
+          {investment.payment.map((p) => <li>{p}</li>)}
+        </ul>
+        {
+          investment.notes.map((note) => (
+            <p class="text-fx-muted mt-3 text-sm">{note}</p>
+          ))
+        }
+      </section>
+
+      <section
+        id="siguientes"
+        data-section="siguientes"
+        class="border-fx-line border-t py-16"
+      >
+        <h2 class="font-display text-2xl font-semibold">{nextSteps.title}</h2>
+        <ol class="mt-6 list-decimal space-y-2 pl-5">
+          {nextSteps.steps.map((step) => <li>{step}</li>)}
+        </ol>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={nextSteps.cta.href}
+            target="_blank"
+            rel="noopener"
+            class="bg-fx-accent text-fx-on-accent rounded-lg px-6 py-3 text-center font-semibold"
+          >
+            {nextSteps.cta.label}
+          </a>
+          <a
+            href={nextSteps.secondary.href}
+            target="_blank"
+            rel="noopener"
+            class="border-fx-line rounded-lg border px-6 py-3 text-center"
+          >
+            {nextSteps.secondary.label}
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

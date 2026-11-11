@@ -22,6 +22,7 @@ export default defineConfig({
         !page.includes("/cv/") &&
         !page.includes("/talks/") &&
         !page.includes("/birthday-24") &&
+        !page.startsWith("https://pedroanze.com/p/") &&
         page.replace(/\/$/, "") !== "https://pedroanze.com/meet",
       customPages: [
         "https://pedroanze.com/es/",

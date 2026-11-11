@@ -1,0 +1,26 @@
+@import "tailwindcss" source(none);
+@source "./**/*.{astro,ts}";
+
+/* Design system de Felix AI: PENDIENTE (DESIGN.md). Tokens neutros solo para ver la estructura. */
+@theme {
+  --color-fx-bg: #f7f7f5;
+  --color-fx-surface: #ffffff;
+  --color-fx-line: #e4e4e0;
+  --color-fx-text: #141414;
+  --color-fx-muted: #5f5f5a;
+  --color-fx-accent: #141414;
+  --color-fx-on-accent: #ffffff;
+
+  --font-display: system-ui, -apple-system, sans-serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
