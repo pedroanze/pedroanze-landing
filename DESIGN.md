@@ -129,7 +129,7 @@ Effectively grayscale — the entire system runs on two ink/paper pairs (light a
 
 ## Layout
 
-Single-column, reading-width layout: `.container-minimal` caps content at `640px`, centered, with `24px` horizontal padding and `96px` (`py-24`) vertical breathing room top and bottom. There is no multi-column grid anywhere in the main content — the system is deliberately linear, matching its "notebook" character. Sections stack with generous vertical rhythm (`space-y-10` to `space-y-16`, i.e. 40–64px between major sections). The footer is a fixed 3-column grid (`grid-cols-3`) only for its own compact row (lang switch / socials / theme toggle) — the one exception to the single-column rule, justified because it's a low-density utility bar, not content.
+Single-column, reading-width layout: `.container-minimal` caps content at `640px`, centered, with `24px` horizontal padding and `96px` (`py-24`) vertical breathing room top and bottom. There is no multi-column grid anywhere in the main content — the system is deliberately linear, matching its "notebook" character. On short pages the footer sits at the bottom of the viewport. Sections stack with generous vertical rhythm (`space-y-10` to `space-y-16`, i.e. 40–64px between major sections). The footer is a fixed 3-column grid (`grid-cols-3`) only for its own compact row (lang switch / socials / theme toggle) — the one exception to the single-column rule, justified because it's a low-density utility bar, not content.
 
 Responsive behavior is mobile-first and mostly a stack-to-row flip: header rows that are `flex-col` on mobile become `sm:flex-row` at the `sm` breakpoint (640px) for date/period metadata, share icons, and list-item headers.
 

@@ -39,6 +39,11 @@
     @apply bg-dark-bg text-dark-text;
   }
 
+  /* Con poco contenido, el footer queda al fondo de la pantalla */
+  body:has(> footer) {
+    @apply flex min-h-dvh flex-col;
+  }
+
   h1,
   h2,
   h3,
@@ -55,7 +60,7 @@
 
 @layer components {
   .container-minimal {
-    @apply mx-auto max-w-[640px] px-6 py-24;
+    @apply mx-auto w-full max-w-[640px] px-6 py-24;
   }
 
   .link-arrow {
