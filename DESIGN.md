@@ -149,7 +149,7 @@ Rounded corners scale with a surface's size, not its importance: small interacti
 
 ### Buttons
 
-- **Icon buttons** (theme toggle, social links, share icons): no fill, no border — just the icon in `graphite`, `8px` padding as a tap target, transitioning to `ink` on hover/focus. No background ever appears, even on hover.
+- **Icon buttons** (theme toggle, social links, share icons): no fill, no border — just the icon in `graphite` with a fine `1.25` stroke (lucide-astro takes `stroke-width`, not `strokeWidth`), `8px` padding as a tap target, transitioning to `ink` on hover/focus. No background ever appears, even on hover.
 - **Pill buttons** (blog tag filter, active state): fully rounded (`rounded-full`), `6px 16px` padding, inverted ink/paper fill when selected (`bg-ink text-paper`) vs. a quiet `neutral-surface` fill when unselected.
 - **Hover / Focus:** color-only transitions (`transition-colors`/`transition-opacity`), 150–300ms. No scale or shadow on plain buttons — reserve motion for cards (see Cards below).
 

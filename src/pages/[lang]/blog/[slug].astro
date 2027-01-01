@@ -151,7 +151,7 @@ const shareTitle = encodeURIComponent(metadata.title);
               class="rounded-full border border-gray-200 bg-gray-50 p-1.5 text-gray-500 transition-colors hover:text-gray-900 sm:hidden dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-gray-400 dark:hover:text-gray-100"
               title={lang === "es" ? "Compartir" : "Share"}
             >
-              <Share2 size={16} strokeWidth={1.5} />
+              <Share2 size={16} stroke-width={1.25} />
             </button>
 
             {/* Individual Icons (Desktop default, Mobile fallback) */}
@@ -165,12 +165,12 @@ const shareTitle = encodeURIComponent(metadata.title);
                 title={lang === "es" ? "Copiar enlace" : "Copy link"}
               >
                 <span id="copy-icon"
-                  ><LinkIcon size={18} strokeWidth={1.5} /></span
+                  ><LinkIcon size={18} stroke-width={1.25} /></span
                 >
                 <span
                   id="check-icon"
                   class="text-light-text dark:text-dark-text hidden"
-                  ><Check size={18} strokeWidth={2} /></span
+                  ><Check size={18} stroke-width={1.5} /></span
                 >
               </button>
               <a
@@ -180,7 +180,7 @@ const shareTitle = encodeURIComponent(metadata.title);
                 class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
                 title="Twitter / X"
               >
-                <Twitter size={18} strokeWidth={1.5} />
+                <Twitter size={18} stroke-width={1.25} />
               </a>
               {
                 /* share-offsite uses open graph tags to preview correctly on LinkedIn */
@@ -192,7 +192,7 @@ const shareTitle = encodeURIComponent(metadata.title);
                 class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
                 title="LinkedIn"
               >
-                <Linkedin size={18} strokeWidth={1.5} />
+                <Linkedin size={18} stroke-width={1.25} />
               </a>
               <a
                 href={`https://api.whatsapp.com/send?text=${shareTitle}%20${shareUrl}`}
@@ -201,7 +201,7 @@ const shareTitle = encodeURIComponent(metadata.title);
                 class="text-gray-dim/60 hover:text-light-text dark:text-gray-dim/50 dark:hover:text-dark-text transition-colors"
                 title="WhatsApp"
               >
-                <MessageCircle size={18} strokeWidth={1.5} />
+                <MessageCircle size={18} stroke-width={1.25} />
               </a>
             </div>
           </div>

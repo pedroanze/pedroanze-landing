@@ -57,20 +57,9 @@ Ver Fase 4. Hasta entonces se queda como está.
 - Idioma inactivo del footer (EN/ES): sin la opacidad del 30-40%.
 - Actualizar `DESIGN.md` con el nuevo valor.
 
-## Fase 2: un solo bloque nuevo en la home
+## Fase 2: descartada
 
-Lista corta entre la bio y el footer, con el mismo patrón visual de Experiencia: nombre, una línea y fecha en mono.
-
-Título: `Lo que he construido` / `Things I've built`
-
-| Nombre             | Español                                                   | Inglés                                               | Fecha       |
-| ------------------ | --------------------------------------------------------- | ---------------------------------------------------- | ----------- |
-| Uplabs AI          | Empleados de IA para banca, bienes raíces y aseguradoras. | AI employees for banking, real estate and insurance. | 2026 —      |
-| Favorcito          | De MVP a +50k usuarios, con expansión a Perú.             | From MVP to 50k+ users, with expansion to Peru.      | 2025 — 2026 |
-| Contratos Abiertos | +20k documentos públicos, consultables al instante.       | 20k+ public documents, instantly searchable.         | 2023 — 2024 |
-| GDG Tarija         | Comunidad, talleres y hackatones.                         | Community, workshops and hackathons.                 | 2022 —      |
-
-Uplabs AI y Favorcito enlazan a su sitio y GDG Tarija a `/talks/`. Contratos Abiertos va sin link porque su dominio ya no responde.
+Se probó una lista de trabajos en la home y se retiró: repite lo que ya cuenta Experiencia.
 
 ## Fase 3: correcciones en las páginas internas
 
@@ -102,7 +91,7 @@ Página de proyectos, casos de estudio, fotos en la home, últimos posts en la h
 ## Archivos afectados
 
 - `src/i18n/ui.ts`: todos los textos.
-- `src/components/Hero.astro`: fila de links y lista.
+- `src/components/Hero.astro`: fila de links.
 - `src/components/Loader.astro`, `src/components/SEO.astro`, `public/favicon.ico` (Fase 4).
 - `src/components/Footer.astro`, `src/styles/global.css`.
 - `src/pages/[lang]/experience.astro`, `src/pages/links.astro`.
@@ -113,6 +102,6 @@ Página de proyectos, casos de estudio, fotos en la home, últimos posts en la h
 - es y en tienen el mismo contenido.
 - Se ve bien a 390px y 1440px, en claro y oscuro, sin scroll horizontal.
 - Texto gris con contraste mínimo de 4.5:1.
-- Los links de la fila y de la lista abren el destino correcto.
+- Los links de la fila abren el destino correcto.
 - `npm run build` pasa y ESLint no suma errores en los archivos tocados.
 - Cada fase va en un commit separado, para poder revertirla sola.
