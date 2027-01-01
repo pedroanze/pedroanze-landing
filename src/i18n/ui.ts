@@ -92,7 +92,7 @@ export const ui = {
     "experience.meta.description":
       "My experience: Uplabs AI, CTO at Favorcito (50k+ users) and earlier projects.",
     "experience.header.subtitle":
-      "Software Engineer with 3+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
+      "Software Engineer with 4+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
     "experience.title": "Experience",
     "talks.title": "Talks",
     "talks.meta.description": "Slides and material from my talks.",
@@ -110,13 +110,25 @@ export const ui = {
         intro:
           "I lead the development of Uplabs AI's SaaS, a platform that deploys AI employees to automate critical processes for corporates in banking, real estate, and insurance.",
         role: "Software Engineer",
-        period: "March 2026 — Present",
+        period: "May 2026 — Present",
         bullets: [
-          "Lead the SaaS development as head of engineering, owning the architecture and technical roadmap.",
-          "Develop AI-first agentic systems that boost operational productivity by 90-95% in corporate environments.",
-          "Implement solutions that reduce operational costs by 20-80% while ensuring full process traceability.",
+          "In charge of most of the technology area and involved in hiring the team (QA, PM, customer support and developers).",
+          "Built the company's new platform and migrated everything running on the previous one to it.",
+          "Built and migrated 20+ voice and WhatsApp AI agents for banks, insurers, real estate firms and call centers.",
+          "Work AI-native across the entire development cycle with Claude Code, MCP and RAG.",
         ],
-        tech: ["React", "n8n", "AI Agents", "B2B SaaS"],
+        tech: [
+          "React",
+          "Java",
+          "Python",
+          "PostgreSQL",
+          "RAG",
+          "ElevenLabs",
+          "Vapi",
+          "WhatsApp Business API",
+          "n8n",
+          "Claude Code",
+        ],
       },
       {
         company:
@@ -143,7 +155,7 @@ export const ui = {
             ],
           },
           {
-            role: "Product Developer",
+            role: "Founding Engineer",
             period: "January 2025 — May 2025",
             bullets: [
               "Developed mobile and web applications using Flutter and React, playing a key role in the MVP launch.",
@@ -239,7 +251,7 @@ export const ui = {
       {
         title: "ACM ICPC / Strong Byte (2020 — 2024)",
         description:
-          "3-time qualifier for the South American Regional Finals in competitive programming.",
+          "2-time qualifier for the South American Regional Finals in competitive programming.",
       },
     ],
     "volunteer.title": "Community & Leadership",
@@ -425,7 +437,7 @@ export const ui = {
     "experience.meta.description":
       "Mi experiencia: Uplabs AI, CTO en Favorcito (+50k usuarios) y proyectos anteriores.",
     "experience.header.subtitle":
-      "Software Engineer con +3 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
+      "Software Engineer con +4 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
     "experience.title": "Experiencia",
     "talks.title": "Charlas",
     "talks.meta.description": "Slides y material de mis charlas.",
@@ -443,13 +455,25 @@ export const ui = {
         intro:
           "Lidero el desarrollo del SaaS de Uplabs AI, una plataforma que despliega empleados de inteligencia artificial para automatizar procesos críticos en corporativos de banca, bienes raíces y aseguradoras.",
         role: "Software Engineer",
-        period: "Marzo 2026 — Presente",
+        period: "Mayo 2026 — Presente",
         bullets: [
-          "Dirijo el desarrollo del SaaS como head de ingeniería, liderando la arquitectura y el roadmap técnico del producto.",
-          "Desarrollo sistemas agénticos IA primero que incrementan la productividad operativa entre un 90-95% en corporativos.",
-          "Implemento soluciones que reducen costos operativos entre un 20-80% y garantizan trazabilidad completa de procesos.",
+          "Estoy a cargo de gran parte del área de tecnología y participo en la contratación del equipo (QA, PM, ATC y developers).",
+          "Construí la nueva plataforma de la empresa y migré a ella todo lo que corría en la anterior.",
+          "Desarrollé y migré +20 agentes de IA de voz y WhatsApp para bancos, aseguradoras, inmobiliarias y call centers.",
+          "Trabajo de forma AI-native: ocupo Claude Code, MCP y RAG en todo el ciclo de desarrollo.",
         ],
-        tech: ["React", "n8n", "AI Agents", "B2B SaaS"],
+        tech: [
+          "React",
+          "Java",
+          "Python",
+          "PostgreSQL",
+          "RAG",
+          "ElevenLabs",
+          "Vapi",
+          "WhatsApp Business API",
+          "n8n",
+          "Claude Code",
+        ],
       },
       {
         company:
@@ -476,7 +500,7 @@ export const ui = {
             ],
           },
           {
-            role: "Product Developer",
+            role: "Founding Engineer",
             period: "Enero 2025 — Mayo 2025",
             bullets: [
               "Desarrollé aplicaciones móviles y web utilizando Flutter y React, colaborando en el lanzamiento del MVP.",
@@ -572,7 +596,7 @@ export const ui = {
       {
         title: "ACM ICPC / Strong Byte (2020 — 2024)",
         description:
-          "3 veces clasificado a las Finales Sudamericanas de programación competitiva.",
+          "2 veces clasificado a las Finales Sudamericanas de programación competitiva.",
       },
     ],
     "volunteer.title": "Comunidad y Liderazgo",

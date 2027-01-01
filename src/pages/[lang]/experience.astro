@@ -95,6 +95,13 @@ const t = useTranslations(lang);
                   ))}
                 </ul>
               )}
+
+              <!-- Stack -->
+              {item.tech && (
+                <p class="text-gray-dim pt-1 font-mono text-xs leading-relaxed">
+                  {item.tech.join(" · ")}
+                </p>
+              )}
             </li>
           ))
         }
