@@ -1,14 +1,20 @@
 ---
-// Líneas que ondulan despacio entre la bio y el footer. Solo decoración.
+// Líneas que ondulan despacio. Solo decoración.
+interface Props {
+  /** Posición y tamaño del contenedor */
+  class?: string;
+  /** Dónde se forma el pliegue: 0 = izquierda, 1 = derecha */
+  crest?: number;
+}
+
+const { class: className, crest = 0.58 } = Astro.props;
 ---
 
-<div
-  class="relative mx-auto min-h-[92px] w-full max-w-[640px] flex-1"
-  aria-hidden="true"
->
+<div class:list={["relative", className]} aria-hidden="true">
   <canvas
     data-waves
-    class="text-gray-dim pointer-events-none absolute inset-x-0 bottom-0 h-full max-h-[300px] w-full"
+    data-crest={crest}
+    class="text-gray-dim pointer-events-none absolute inset-x-0 bottom-0 h-full max-h-[200px] w-full"
   ></canvas>
 </div>
 
@@ -38,6 +44,7 @@
     const controller = new AbortController();
     const { signal } = controller;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const origin = Number(canvas.dataset.crest);
     const pointer = { x: 0.5, target: 0.5, pull: 0, pullTarget: 0 };
     let width = 0;
     let height = 0;
@@ -51,7 +58,7 @@
       const t = time / 1000;
       ctx.clearRect(0, 0, width, height);
       ctx.strokeStyle = getComputedStyle(canvas).color;
-      ctx.globalAlpha = 0.55;
+      ctx.globalAlpha = 0.4;
       ctx.lineWidth = 1;
 
       for (let i = 0; i < lines; i++) {
@@ -59,7 +66,7 @@
         const depth = i / (lines - 1);
         const base = 0.36 + depth * 0.5;
         // La cresta se corre según la línea: ahí se juntan y forman el pliegue
-        const crest = 0.58 - depth * 0.12 + Math.sin(t * 0.35 + depth) * 0.06;
+        const crest = origin - depth * 0.12 + Math.sin(t * 0.35 + depth) * 0.06;
         const lift = (0.14 + depth * 0.3) * (1 + Math.sin(t * 0.5) * 0.18);
         const dip = 0.07 * depth * (1 + Math.cos(t * 0.4) * 0.3);
 

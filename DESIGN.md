@@ -141,9 +141,9 @@ Flat by default. This system does not use shadows for hierarchy — depth is con
 
 **The Ring-Not-Shadow Rule.** When a surface needs to be visually separated from its background (framed photos, image containers), use a 1px ring at low opacity, never a drop shadow. Shadows are reserved for the rare case of tabular/structural content in light mode only.
 
-### Waves (home only)
+### Waves (home and /links)
 
-`src/components/Waves.astro` fills the free space between the bio and the footer with thin `graphite` contour lines, the same motif as Pedro's LinkedIn banner. It drifts slowly at 30fps, lifts slightly near the mouse, pauses when off-screen and stays still with `prefers-reduced-motion`. It is the site's only ambient motion: don't repeat it on reading pages.
+`src/components/Waves.astro` fills the free space between the bio and the footer with thin `graphite` contour lines, the same motif as Pedro's LinkedIn banner. It drifts slowly at 30fps, lifts slightly near the mouse, pauses when off-screen and stays still with `prefers-reduced-motion`. Keep it low (max 200px) and faint so the text leads. On `/links` it runs behind the portrait. It is the site's only ambient motion: don't repeat it on reading pages.
 
 ## Shapes
 

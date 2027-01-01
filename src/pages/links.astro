@@ -1,11 +1,23 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import Waves from "../components/Waves.astro";
+import portrait from "../assets/pedro-anze.png";
+import { localizeNotionImage } from "../lib/post-html";
 import { getPosts } from "../lib/notion";
 import { Github, Linkedin, Instagram, Mail, Check } from "lucide-astro";
 
 // Obtenemos los posts desde Notion y tomamos los últimos 3
 const allPosts = await getPosts();
-const latestPosts = allPosts.slice(0, 3);
+const latestPosts = await Promise.all(
+  allPosts.slice(0, 3).map(async (post) => ({
+    ...post,
+    // Las URLs de Notion expiran en ~1h: se publica una copia en /_astro/
+    bannerImage: post.bannerImage
+      ? await localizeNotionImage(post.bannerImage, 640)
+      : "",
+  })),
+);
 ---
 
 <Layout
@@ -17,21 +29,25 @@ const latestPosts = allPosts.slice(0, 3);
   <main
     class="relative z-0 mx-auto flex min-h-screen max-w-[480px] flex-col items-center pb-12"
   >
-    <!-- 1. Header Photo with bottom fade -->
+    <!-- 1. Foto: círculo, olas y retrato, desvanecidos abajo -->
     <div
-      class="animate-fade-up relative mt-16 mb-10 w-full px-20"
-      style="animation-delay: 0ms"
+      class="relative mt-20 mb-10 w-full mask-[linear-gradient(to_top,transparent,black_33%)]"
     >
-      <img
-        src="https://res.cloudinary.com/dkoqe8las/image/upload/v1777489737/Black_and_Gray_Minimalist_Real_Estate_Twitter_Header_1_1_gj7hji.png"
-        alt="Pedro Anze Header"
-        class="block h-auto w-full"
-      />
-      <!-- Degrade de desvanecimiento hacia arriba desde abajo -->
       <div
-        class="from-light-bg dark:from-dark-bg absolute right-0 bottom-0 left-0 h-1/3 bg-linear-to-t to-transparent dark:to-transparent"
+        class="bg-gray-dim/25 dark:bg-gray-dim/35 absolute top-[21%] left-1/2 aspect-square w-[230px] -translate-x-1/2 rounded-full"
       >
       </div>
+      <Waves class="absolute! inset-x-0 top-[12%] bottom-0" crest={0.24} />
+      <Image
+        src={portrait}
+        alt="Foto de Pedro Anze"
+        width={476}
+        format="webp"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="relative mx-auto block h-auto w-[230px]"
+      />
     </div>
 
     <!-- 2 & 3. Nombre y Subtítulo -->
@@ -44,7 +60,9 @@ const latestPosts = allPosts.slice(0, 3);
       >
         Pedro Anze
       </h1>
-      <p class="text-gray-dim text-sm">AI-native Software Engineer | Community Leader</p>
+      <p class="text-gray-dim text-sm">
+        AI-native Software Engineer | Community Leader
+      </p>
     </div>
 
     <!-- 4. Botones de Redes Sociales (Cards) -->
@@ -56,7 +74,7 @@ const latestPosts = allPosts.slice(0, 3);
         href="mailto:pedro2528anze@gmail.com"
         id="email-card"
         data-email="pedro2528anze@gmail.com"
-        class="bg-light-bg/50 dark:bg-dark-bg/50 hover:ring-gray-dim/30 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border border-gray-200 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 hover:ring-1 dark:border-gray-700 dark:hover:bg-gray-800"
+        class="border-gray-dim/25 hover:border-gray-dim/60 hover:bg-gray-dim/10 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border p-4 transition-all duration-300 hover:-translate-y-0.5"
       >
         <span class="flex flex-col">
           <span
@@ -87,7 +105,7 @@ const latestPosts = allPosts.slice(0, 3);
         href="https://www.linkedin.com/in/pedroanze/"
         target="_blank"
         rel="noopener noreferrer"
-        class="bg-light-bg/50 dark:bg-dark-bg/50 hover:ring-gray-dim/30 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border border-gray-200 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 hover:ring-1 dark:border-gray-700 dark:hover:bg-gray-800"
+        class="border-gray-dim/25 hover:border-gray-dim/60 hover:bg-gray-dim/10 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border p-4 transition-all duration-300 hover:-translate-y-0.5"
       >
         <span class="font-medium transition-opacity group-hover:opacity-80"
           >LinkedIn</span
@@ -98,7 +116,7 @@ const latestPosts = allPosts.slice(0, 3);
         href="https://www.instagram.com/pedroanze_/"
         target="_blank"
         rel="noopener noreferrer"
-        class="bg-light-bg/50 dark:bg-dark-bg/50 hover:ring-gray-dim/30 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border border-gray-200 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 hover:ring-1 dark:border-gray-700 dark:hover:bg-gray-800"
+        class="border-gray-dim/25 hover:border-gray-dim/60 hover:bg-gray-dim/10 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border p-4 transition-all duration-300 hover:-translate-y-0.5"
       >
         <span class="font-medium transition-opacity group-hover:opacity-80"
           >Instagram</span
@@ -109,7 +127,7 @@ const latestPosts = allPosts.slice(0, 3);
         href="https://github.com/pedroanze/"
         target="_blank"
         rel="noopener noreferrer"
-        class="bg-light-bg/50 dark:bg-dark-bg/50 hover:ring-gray-dim/30 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border border-gray-200 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 hover:ring-1 dark:border-gray-700 dark:hover:bg-gray-800"
+        class="border-gray-dim/25 hover:border-gray-dim/60 hover:bg-gray-dim/10 text-light-text dark:text-dark-text group flex w-full items-center justify-between rounded-xl border p-4 transition-all duration-300 hover:-translate-y-0.5"
       >
         <span class="font-medium transition-opacity group-hover:opacity-80"
           >GitHub</span
@@ -120,7 +138,7 @@ const latestPosts = allPosts.slice(0, 3);
 
     <!-- 5. Últimos 3 Blogs -->
     <div
-      class="animate-fade-up w-full space-y-6 border-t border-gray-200 px-6 pt-10 dark:border-gray-700"
+      class="animate-fade-up border-gray-dim/25 w-full space-y-6 border-t px-6 pt-10"
       style="animation-delay: 300ms"
     >
       <h2 class="mono-small text-gray-dim mb-2 text-center">Últimos Posts</h2>
@@ -134,7 +152,7 @@ const latestPosts = allPosts.slice(0, 3);
               href={`/es/blog/${post.slug}/`}
               class="group block w-[280px] shrink-0 snap-start transition-transform duration-300 hover:-translate-y-1 sm:w-[320px]"
             >
-              <div class="relative mb-4 aspect-video w-full overflow-hidden rounded-xl border border-gray-200/50 bg-gray-100 dark:border-gray-700/50 dark:bg-zinc-800">
+              <div class="bg-gray-dim/10 ring-gray-dim/20 relative mb-4 aspect-video w-full overflow-hidden rounded-xl ring-1">
                 {post.bannerImage && (
                   <img
                     src={post.bannerImage}
@@ -149,7 +167,7 @@ const latestPosts = allPosts.slice(0, 3);
                   post.tags
                     .slice(0, 2)
                     .map((t: string) => (
-                      <span class="text-gray-dim rounded border border-gray-200 px-2 py-0.5 text-xs font-medium dark:border-gray-700">
+                      <span class="text-gray-dim border-gray-dim/25 rounded border px-2 py-0.5 text-xs font-medium">
                         {t}
                       </span>
                     ))}
@@ -165,6 +183,7 @@ const latestPosts = allPosts.slice(0, 3);
                   day: "numeric",
                   month: "long",
                   year: "numeric",
+                  timeZone: "UTC",
                 })}
               </time>
             </a>
@@ -224,13 +243,17 @@ const latestPosts = allPosts.slice(0, 3);
     });
   }
 
-  setupEmailCopyFallback();
   document.addEventListener("astro:page-load", setupEmailCopyFallback);
 </script>
 
 <style is:global>
   .animate-fade-up {
     animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-up {
+      animation: none;
+    }
   }
   @keyframes fadeUp {
     0% {

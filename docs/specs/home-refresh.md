@@ -86,7 +86,13 @@ Dirección: retrato con pelo sólido en el loader y símbolo de pelo y lentes en
 
 ## Fase 5: olas en la home
 
-Líneas finas animadas entre la bio y el footer, con el mismo motivo del banner de LinkedIn. Movimiento lento, reacción leve al cursor y versión quieta con movimiento reducido. Solo en la home.
+Líneas finas animadas entre la bio y el footer, con el mismo motivo del banner de LinkedIn. Movimiento lento, reacción leve al cursor y versión quieta con movimiento reducido. También en `/links`, detrás de la foto.
+
+## Fase 6: `/links`
+
+- Foto servida desde el propio sitio en WebP, recortada, con prioridad de carga y sin animación de entrada.
+- Círculo, bordes y fondos con el gris del sistema, en vez de los grises azulados.
+- Fechas de los posts en UTC, para que no se corran un día.
 
 ## Fuera de alcance
 

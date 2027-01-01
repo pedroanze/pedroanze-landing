@@ -20,9 +20,14 @@ const isNotionFile = (url: string) => {
   }
 };
 
-export const localizeNotionImage = async (url: string) => {
+export const localizeNotionImage = async (url: string, width?: number) => {
   if (!isNotionFile(url)) return url;
-  const image = await getImage({ src: url, inferSize: true, format: "webp" });
+  const image = await getImage({
+    src: url,
+    inferSize: true,
+    format: "webp",
+    ...(width && { width }),
+  });
   return image.src;
 };
 
