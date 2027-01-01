@@ -45,29 +45,64 @@ const glasses: Stroke[] = [
   { d: "M844 450L866 456", delay: 0.35, time: 0.1 },
 ];
 
-const strands: Stroke[] = [
-  { d: "M388 172C460 50 640 0 800 62", delay: 0.5, time: 0.2, kind: "strand" },
+// Contorno y mechones: líneas finas, el mismo lenguaje que Waves.astro
+const hair: Stroke[] = [
   {
-    d: "M405 186C510 90 700 75 862 142",
-    delay: 0.55,
-    time: 0.2,
+    d: "M290 500C272 420 270 330 300 255C315 215 335 190 362 172C372 80 450 -10 570 -45C690 -75 800 -40 870 30C900 60 935 75 975 70C965 110 945 135 920 150C945 230 952 320 944 400C941 450 936 475 930 500L868 500C866 450 858 400 846 350C838 318 826 292 806 268C690 306 510 290 400 205C385 250 366 290 358 340C345 400 335 450 330 500Z",
+    delay: 0.2,
+    time: 0.5,
+  },
+  {
+    d: "M376 177C407 -10 750 -51 878 90",
+    delay: 0.4,
+    time: 0.25,
     kind: "strand",
   },
   {
-    d: "M428 206C540 170 720 175 868 228",
+    d: "M380 181C424 40 740 9 866 119",
+    delay: 0.45,
+    time: 0.25,
+    kind: "strand",
+  },
+  {
+    d: "M384 186C441 90 730 68 854 149",
+    delay: 0.5,
+    time: 0.25,
+    kind: "strand",
+  },
+  {
+    d: "M388 191C459 140 720 128 842 179",
+    delay: 0.55,
+    time: 0.25,
+    kind: "strand",
+  },
+  {
+    d: "M392 196C476 190 710 187 830 209",
+    delay: 0.6,
+    time: 0.25,
+    kind: "strand",
+  },
+  {
+    d: "M396 200C493 240 700 247 818 238",
+    delay: 0.65,
+    time: 0.25,
+    kind: "strand",
+  },
+  {
+    d: "M318 440C314 370 326 300 356 232",
     delay: 0.6,
     time: 0.2,
     kind: "strand",
   },
   {
-    d: "M900 262C914 320 918 380 912 440",
-    delay: 0.65,
+    d: "M872 230C890 300 896 370 892 440",
+    delay: 0.64,
     time: 0.2,
     kind: "strand",
   },
   {
-    d: "M312 400C310 340 320 290 340 240",
-    delay: 0.7,
+    d: "M900 262C914 320 918 380 912 440",
+    delay: 0.68,
     time: 0.2,
     kind: "strand",
   },
@@ -116,9 +151,6 @@ const face: Stroke[] = [
   { d: "M411 885C410 1000 435 1085 505 1160", delay: 0.75, time: 0.25 },
   { d: "M810 885C812 975 735 1085 640 1160", delay: 0.75, time: 0.25 },
 ];
-
-const hair =
-  "M290 500C272 420 270 330 300 255C315 215 335 190 362 172C372 80 450 -10 570 -45C690 -75 800 -40 870 30C900 60 935 75 975 70C965 110 945 135 920 150C945 230 952 320 944 400C941 450 936 475 930 500L868 500C866 450 858 400 846 350C838 318 826 292 806 268C690 306 510 290 400 205C385 250 366 290 358 340C345 400 335 450 330 500Z";
 ---
 
 <noscript>
@@ -139,22 +171,6 @@ const hair =
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
-    <defs>
-      <mask
-        id="loader-hair"
-        maskUnits="userSpaceOnUse"
-        x="150"
-        y="-100"
-        width="900"
-        height="700"
-      >
-        <path
-          pathLength="1"
-          class="brush"
-          style="--delay:0.25s;--time:0.45s"
-          d="M310 560C270 300 380 80 600 80C830 80 920 260 900 560"></path>
-      </mask>
-    </defs>
     <g>
       {
         glasses.map(({ d, delay, time, kind }) => (
@@ -168,15 +184,12 @@ const hair =
       }
     </g>
     <g class="eyes">
-      <ellipse cx="470" cy="495" rx="17" ry="23"></ellipse>
-      <ellipse cx="722" cy="499" rx="17" ry="23"></ellipse>
-    </g>
-    <g mask="url(#loader-hair)">
-      <path class="hair" d={hair}></path>
+      <ellipse cx="470" cy="495" rx="12" ry="17"></ellipse>
+      <ellipse cx="722" cy="499" rx="12" ry="17"></ellipse>
     </g>
     <g>
       {
-        strands.map(({ d, delay, time, kind }) => (
+        hair.map(({ d, delay, time, kind }) => (
           <path
             pathLength="1"
             class:list={["stroke", kind]}
@@ -204,13 +217,12 @@ const hair =
 
 <style>
   .portrait {
-    width: 190px;
+    width: 170px;
     height: auto;
     overflow: visible;
   }
 
-  .stroke,
-  .brush {
+  .stroke {
     fill: none;
     stroke-dasharray: 1 2;
     animation: draw var(--time) cubic-bezier(0.6, 0, 0.2, 1) var(--delay) both;
@@ -218,38 +230,21 @@ const hair =
 
   .stroke {
     stroke: currentColor;
-    stroke-width: 13;
+    stroke-width: 7;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
-  .brush {
-    stroke: #fff;
-    stroke-width: 440;
-  }
-
   .stroke.bar {
-    stroke-width: 30;
+    stroke-width: 14;
   }
 
   .stroke.brow {
-    stroke-width: 20;
+    stroke-width: 11;
   }
 
   .stroke.strand {
-    stroke: #8d919b;
-    stroke-width: 8;
-  }
-
-  .hair {
-    fill: currentColor;
-    stroke: currentColor;
-    stroke-width: 10;
-    stroke-linejoin: round;
-  }
-
-  :global(.dark) .hair {
-    fill: #2a2a2a;
+    stroke-width: 5;
   }
 
   .eyes {
@@ -292,8 +287,7 @@ const hair =
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .stroke,
-    .brush {
+    .stroke {
       stroke-dasharray: none;
       animation: none;
     }

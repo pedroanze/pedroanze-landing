@@ -75,10 +75,10 @@ Se probó una lista de trabajos en la home y se retiró: repite lo que ya cuenta
 
 ## Fase 4: loader con ilustración propia
 
-Dirección: retrato con pelo sólido en el loader y símbolo de pelo y lentes en el favicon. Dibujo aprobado.
+Dirección: retrato a línea fina en el loader y símbolo de pelo y lentes en el favicon. Dibujo aprobado.
 
-- **Ilustración:** retrato original en SVG que reemplaza al avatar hecho en Notion. Rostro a línea y pelo sólido. Rasgos: lentes tipo wayfarer, pelo peinado hacia un costado, sonrisa leve y hoodie. En modo oscuro el pelo va en gris oscuro con contorno claro.
-- **Animación:** el retrato se dibuja trazo a trazo (lentes, pelo como pincelada, rostro), parpadea una vez y se desvanece.
+- **Ilustración:** retrato original en SVG que reemplaza al avatar hecho en Notion. Todo a línea fina, con el pelo dibujado por mechones, en el mismo lenguaje que las olas. Rasgos: lentes tipo wayfarer, pelo peinado hacia un costado, sonrisa leve y hoodie.
+- **Animación:** el retrato se dibuja trazo a trazo (lentes, pelo mechón a mechón, rostro), parpadea una vez y se desvanece.
 - **Texto:** el anillo giratorio se reemplaza por una línea en mono bajo el retrato: `// hola, soy Pedro` / `// hi, I'm Pedro`.
 - **Duración:** 1,4 s en total, una vez por sesión, y se salta con un clic. Con `prefers-reduced-motion`, el retrato aparece quieto y se va en 0,4 s.
 - **Peso:** SVG dentro de la página, sin librerías ni descarga externa.
