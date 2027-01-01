@@ -1,0 +1,158 @@
+---
+// Líneas que ondulan despacio entre la bio y el footer. Solo decoración.
+---
+
+<div
+  class="relative mx-auto min-h-[92px] w-full max-w-[640px] flex-1"
+  aria-hidden="true"
+>
+  <canvas
+    data-waves
+    class="text-gray-dim pointer-events-none absolute inset-x-0 bottom-0 h-full max-h-[300px] w-full"
+  ></canvas>
+</div>
+
+<style>
+  canvas {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 30%,
+      black 70%,
+      transparent
+    );
+  }
+</style>
+
+<script>
+  const FRAME_MS = 1000 / 30;
+  const STEP = 8;
+
+  const bell = (x: number, center: number, width: number) =>
+    Math.exp(-(((x - center) / width) ** 2));
+
+  function startWaves(canvas: HTMLCanvasElement) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pointer = { x: 0.5, target: 0.5, pull: 0, pullTarget: 0 };
+    let width = 0;
+    let height = 0;
+    let time = 0;
+    let last = 0;
+    let frame = 0;
+    let visible = false;
+
+    const draw = () => {
+      const lines = Math.max(10, Math.min(24, Math.round(height / 11)));
+      const t = time / 1000;
+      ctx.clearRect(0, 0, width, height);
+      ctx.strokeStyle = getComputedStyle(canvas).color;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1;
+
+      for (let i = 0; i < lines; i++) {
+        // 0 = línea de arriba, 1 = línea de abajo
+        const depth = i / (lines - 1);
+        const base = 0.36 + depth * 0.5;
+        // La cresta se corre según la línea: ahí se juntan y forman el pliegue
+        const crest = 0.58 - depth * 0.12 + Math.sin(t * 0.35 + depth) * 0.06;
+        const lift = (0.14 + depth * 0.3) * (1 + Math.sin(t * 0.5) * 0.18);
+        const dip = 0.07 * depth * (1 + Math.cos(t * 0.4) * 0.3);
+
+        ctx.beginPath();
+        for (let px = 0; px <= width + STEP; px += STEP) {
+          const x = px / width;
+          const y =
+            base -
+            lift * bell(x, crest, 0.14) +
+            dip * bell(x, crest + 0.24, 0.1) +
+            Math.sin(x * 7 + t * 0.6 + depth * 2.5) * 0.012 -
+            pointer.pull * (0.04 + depth * 0.1) * bell(x, pointer.x, 0.11);
+          if (px === 0) ctx.moveTo(px, y * height);
+          else ctx.lineTo(px, y * height);
+        }
+        ctx.stroke();
+      }
+    };
+
+    const tick = (now: number) => {
+      frame = requestAnimationFrame(tick);
+      const elapsed = now - last;
+      if (elapsed < FRAME_MS - 2) return;
+      last = now;
+      time += Math.min(elapsed, 100);
+      pointer.x += (pointer.target - pointer.x) * 0.08;
+      pointer.pull += (pointer.pullTarget - pointer.pull) * 0.06;
+      draw();
+    };
+
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      if (still.matches) draw();
+      else if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw();
+    });
+    resizeObserver.observe(canvas);
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    visibilityObserver.observe(canvas);
+
+    // Con movimiento reducido no hay frames que recojan el cambio de tema
+    const themeObserver = new MutationObserver(draw);
+    themeObserver.observe(document.documentElement, {
+      attributeFilter: ["class"],
+    });
+
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        if (event.pointerType !== "mouse") return;
+        const box = canvas.getBoundingClientRect();
+        const near =
+          event.clientX > box.left &&
+          event.clientX < box.right &&
+          event.clientY > box.top &&
+          event.clientY < box.bottom;
+        pointer.pullTarget = near ? 1 : 0;
+        if (near) pointer.target = (event.clientX - box.left) / box.width;
+      },
+      { signal, passive: true },
+    );
+    document.addEventListener("visibilitychange", sync, { signal });
+    still.addEventListener("change", sync, { signal });
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        cancelAnimationFrame(frame);
+        resizeObserver.disconnect();
+        visibilityObserver.disconnect();
+        themeObserver.disconnect();
+        controller.abort();
+      },
+      { once: true },
+    );
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    document
+      .querySelectorAll<HTMLCanvasElement>("canvas[data-waves]")
+      .forEach(startWaves);
+  });
+</script>

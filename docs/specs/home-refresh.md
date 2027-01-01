@@ -10,7 +10,7 @@ Que alguien que entra por primera vez entienda en segundos qué hace Pedro, qué
 
 - Paleta monocromática, General Sans + JetBrains Mono, una columna de 640px, modo oscuro.
 - Nombre arriba, bio en tres párrafos con links dentro del texto, kaomojis y footer.
-- Sin navbar, tarjetas, botones grandes, color de acento ni animaciones nuevas.
+- Sin navbar, tarjetas, botones grandes, ni color de acento.
 - Sin CTA dominante ni mensajes de disponibilidad.
 - Estructura de "Sobre mí", Experiencia y blog.
 
@@ -83,6 +83,10 @@ Dirección: retrato con pelo sólido en el loader y símbolo de pelo y lentes en
 - **Duración:** 1,4 s en total, una vez por sesión, y se salta con un clic. Con `prefers-reduced-motion`, el retrato aparece quieto y se va en 0,4 s.
 - **Peso:** SVG dentro de la página, sin librerías ni descarga externa.
 - **Reuso:** el mismo retrato reemplaza al logo actual en la imagen para compartir y en los datos de SEO, en PNG. El favicon ocupa una versión reducida a lentes y pelo.
+
+## Fase 5: olas en la home
+
+Líneas finas animadas entre la bio y el footer, con el mismo motivo del banner de LinkedIn. Movimiento lento, reacción leve al cursor y versión quieta con movimiento reducido. Solo en la home.
 
 ## Fuera de alcance
 
