@@ -55,176 +55,137 @@ const fullPortrait = () => `
   </g>
   ${strokes(portrait.glasses)}${strokes(portrait.hair)}${strokes(portrait.face)}
   <g fill="${INK}"><ellipse cx="470" cy="495" rx="12" ry="17"/><ellipse cx="722" cy="499" rx="12" ry="17"/></g>`;
-/** Símbolo reducido: pelo y lentes */
-const mark = (k = 1) =>
-  strokes(portrait.hair.slice(0, 1), k) +
-  strokes(portrait.hair.slice(1, 7), k) +
-  strokes(portrait.glasses, k);
+// Foto real, la misma de /links
+const photo = `data:image/png;base64,${fs.readFileSync(path.join(ROOT, "src", "assets", "pedro-anze.png")).toString("base64")}`;
 
+// Regla: un solo objeto por banner, chico, y como mucho 9 líneas de fondo.
 const art = {
-  // El retrato sobre las olas
+  // La foto, con las olas apenas detrás
   home: () =>
     faded(
-      range(26)
-        .map((i) => {
-          const k = i / 25;
-          return thin(
+      range(8)
+        .map((i) =>
+          thin(
             line(
               (x) =>
-                215 +
-                k * 330 -
-                (40 + k * 150) * bell(x, 690 - k * 50, 85) +
-                45 * k * bell(x, 1090, 80) -
-                60 * (1 - k) * bell(x, 1110, 90) +
-                Math.sin(x / 90 + k * 2) * 6,
+                400 +
+                i * 22 -
+                (70 - i * 7) * bell(x, 740, 90) -
+                (50 - i * 5) * bell(x, 1110, 80) +
+                Math.sin(x / 90 + i * 0.3) * 5,
             ),
-          );
-        })
-        .join(""),
-    ) + `<g transform="translate(622 104) scale(.46)">${fullPortrait()}</g>`,
-
-  // Audífonos: la onda pasa de un lado al otro
-  about: () => {
-    const sound = range(19)
-      .map((i) => {
-        const k = (i - 9) / 9;
-        return thin(
-          line(
-            (x) =>
-              372 +
-              k * 26 +
-              k * 120 * bell(x, 860, 95) * Math.cos((x - 860) / 27) +
-              Math.sin(x / 70 + k) * 7 * (1 - bell(x, 860, 150)),
           ),
-        );
-      })
-      .join("");
-    const cup = (x, side) => `
-      ${ink(`M${x - 26} 300H${x + 26}Q${x + 44} 300 ${x + 44} 320V424Q${x + 44} 444 ${x + 26} 444H${x - 26}Q${x - 44} 444 ${x - 44} 424V320Q${x - 44} 300 ${x - 26} 300Z`, 2.8, PAPER)}
-      ${ink(`M${x + side * 20} 318V426`, 1.6)}`;
-    return `${faded(sound)}
-      ${ink("M672 300C672 90 1048 90 1048 300", 2.8)}
-      ${ink("M694 300C694 120 1026 120 1026 300", 2.8)}
-      ${range(5)
-        .map((i) =>
-          ink(`M${800 + i * 30} ${147 - 4 * (2 - Math.abs(i - 2))}l0 15`, 1.4),
         )
-        .join("")}
-      ${cup(683, 1)}${cup(1037, -1)}`;
-  },
+        .join(""),
+    ) +
+    `<image href="${photo}" x="714" y="222" width="411" height="408" preserveAspectRatio="xMidYMax meet"/>`,
+
+  // El retrato dibujado del loader, solo
+  about: () =>
+    `<g transform="translate(720 170) scale(.3)">${fullPortrait()}</g>`,
 
   // Cumbres que crecen hacia la derecha; cada línea tapa a la de atrás
   experience: () => {
     const peak = (x, k) =>
-      (70 * bell(x, 610, 50) +
-        135 * bell(x, 775, 62) +
-        250 * bell(x, 985, 82)) *
-        (1 - k) ** 1.1 +
-      Math.sin(x / 23 + k * 17) * 4 * (1 - k);
-    const ridge = range(20)
+      (45 * bell(x, 690, 42) + 90 * bell(x, 815, 52) + 170 * bell(x, 980, 68)) *
+      (1 - k) ** 1.1;
+    const ridge = range(9)
       .map((i) => {
-        const k = i / 19;
-        const d = line((x) => 400 + k * 200 - peak(x, k));
+        const k = i / 8;
+        const d = line((x) => 400 + k * 110 - peak(x, k));
         return `<path d="${d}V640H470Z" fill="${PAPER}"/>${thin(d)}`;
       })
       .join("");
     return `${faded(ridge)}
-      ${ink("M985 150V72", 2.8)}
-      ${ink("M985 74C1004 62 1018 86 1042 74V108C1018 120 1004 96 985 108", 2.8, PAPER)}`;
+      ${ink("M980 230V172", 2.6)}
+      ${ink("M980 174C994 165 1005 183 1022 174V199C1005 208 994 190 980 199", 2.6, PAPER)}`;
   },
 
-  // Una hoja cuyos renglones se sueltan y se vuelven olas
-  blog: () => {
-    const inside = (x) =>
-      1 / (1 + Math.exp(-(x - 735) / 16)) - 1 / (1 + Math.exp(-(x - 985) / 16));
-    const rows = range(13)
-      .map((i) =>
-        thin(
-          line(
-            (x) =>
-              178 +
-              i * 25 +
-              (1 - inside(x)) *
-                (34 * Math.sin(x / 62 + i * 0.16) +
-                  (i - 6) * 7 * Math.sin(x / 95)),
+  // Lo que escribe el lápiz se vuelve ola
+  blog: () =>
+    faded(
+      range(5)
+        .map((i) =>
+          thin(
+            line(
+              (x) => {
+                const t = (880 - x) / 410;
+                return (
+                  400 +
+                  (i - 2) * 30 * t +
+                  Math.sin((880 - x) / 42) *
+                    26 *
+                    Math.min(1, t * 2.5) *
+                    (1 - t * 0.4)
+                );
+              },
+              470,
+              880,
+            ),
           ),
-        ),
-      )
-      .join("");
-    return `<path d="M720 92H950L1000 142V540H720Z" fill="${PAPER}"/>${faded(rows)}
-      ${ink("M720 92H950L1000 142V540H720Z", 2.8)}${ink("M950 92V142H1000", 2.4, PAPER)}
-      ${ink("M752 134H880", 5)}
-      <g transform="translate(905 478) rotate(-48)">
-        ${ink("M0 0L30 -12H190Q200 -12 200 -2V2Q200 12 190 12H30Z", 2.8, PAPER)}
-        ${ink("M30 -12V12M172 -12V12M30 0H172", 1.8)}
-      </g>`;
-  },
-
-  // De un mismo punto salen todos los caminos
-  links: () => {
-    const nodes = [
-      // mail, linkedin, instagram, github (trazos de Lucide, 24×24)
-      "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z",
-      "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2ZM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z",
-      "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5ZM16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37ZM17.5 6.5h.01",
-      "M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2",
-    ];
-    const y = (i) => 117 + i * 132;
-    const paths = nodes
-      .flatMap((_, n) =>
-        range(7).map((i) => {
-          const o = (i - 3) * 7;
-          return thin(
-            `M690 ${315 + o * 1.6}C840 ${315 + o * 2.5} 880 ${y(n) + o * 2.4} 1056 ${y(n) + o}`,
-          );
-        }),
-      )
-      .join("");
-    return `${paths}
-      <circle cx="690" cy="315" r="92" fill="${PAPER}" stroke="${INK}" stroke-width="2.8"/>
-      <g transform="translate(580 246) scale(.18)">${mark(1.9)}</g>
-      ${nodes
-        .map(
-          (
-            d,
-            n,
-          ) => `<circle cx="1080" cy="${y(n)}" r="44" fill="${PAPER}" stroke="${INK}" stroke-width="2.8"/>
-        <g transform="translate(1059 ${y(n) - 21}) scale(1.75)">${ink(d, 1.35)}</g>`,
         )
-        .join("")}`;
+        .join(""),
+    ) +
+    `<g transform="translate(880 400) rotate(-50)">
+      ${ink("M0 0L38 -15H236Q248 -15 248 -3V3Q248 15 236 15H38Z", 2.6, PAPER)}
+      ${ink("M38 -15V15M214 -15V15M38 0H214", 1.6)}
+      ${ink("M0 0L11 -4.3V4.3Z", 1.6, INK)}
+    </g>`,
+
+  // Dos eslabones
+  links: () => {
+    const ring = (x) =>
+      `M${x + 46} -46H${x + 134}A46 46 0 0 1 ${x + 134} 46H${x + 46}A46 46 0 0 1 ${x + 46} -46Z` +
+      `M${x + 46} -24H${x + 134}A24 24 0 0 1 ${x + 134} 24H${x + 46}A24 24 0 0 1 ${x + 46} -24Z`;
+    const solid = (x) =>
+      `<path d="${ring(x)}" fill="${PAPER}" fill-rule="evenodd" stroke="${INK}" stroke-width="2.6"/>`;
+    return `<g transform="translate(905 320) rotate(-35)">
+      <clipPath id="over"><rect x="-60" y="-60" width="120" height="60"/></clipPath>
+      ${solid(-155)}${solid(-25)}
+      <g clip-path="url(#over)">${solid(-155)}</g>
+    </g>`;
   },
 
   // La voz sale del micrófono y se abre
   talks: () => {
-    const voice = range(23)
+    const voice = range(9)
       .map((i) => {
-        const k = (i - 11) / 11;
+        const k = (i - 4) / 4;
         return thin(
           line(
             (x) => {
-              const t = (x - 760) / 440;
+              const t = (x - 860) / 340;
               return (
-                250 +
-                k * (34 + 235 * t ** 1.25) +
-                Math.sin(x / 38 - k * 1.4) * 20 * t
+                270 + k * (20 + 105 * t ** 1.2) + Math.sin(x / 38 - k) * 12 * t
               );
             },
-            760,
+            860,
             1210,
           ),
         );
       })
       .join("");
     return `${voice}
-      <g transform="translate(742 262) rotate(38)">
-        ${ink("M-34 62L-20 330Q0 342 20 330L34 62Z", 2.8, PAPER)}
-        ${ink("M-9 130V172Q0 180 9 172V130Q0 122 -9 130Z", 2)}
-        ${ink("M-62 -6A62 62 0 1 1 62 -6V26Q62 46 44 52H-44Q-62 46 -62 26Z", 2.8, PAPER)}
-        ${ink("M-62 2H62M-62 18H62", 2.2)}
-        ${[-36, -12, 12, 36].map((x) => ink(`M${x} ${-6 - Math.sqrt(62 ** 2 - x ** 2)}V2`, 1.3)).join("")}
-        ${[-48, -30, -14].map((y) => ink(`M${-Math.sqrt(62 ** 2 - (y + 6) ** 2)} ${y}H${Math.sqrt(62 ** 2 - (y + 6) ** 2)}`, 1.3)).join("")}
+      <g transform="translate(850 276) rotate(38) scale(.68)">
+        ${ink("M-34 62L-20 330Q0 342 20 330L34 62Z", 3.8, PAPER)}
+        ${ink("M-62 -6A62 62 0 1 1 62 -6V26Q62 46 44 52H-44Q-62 46 -62 26Z", 3.8, PAPER)}
+        ${ink("M-62 2H62M-62 20H62", 2.8)}
       </g>`;
   },
+
+  // Un calendario con un día elegido
+  meet: () => `
+    ${ink("M800 196H1010Q1028 196 1028 214V416Q1028 434 1010 434H800Q782 434 782 416V214Q782 196 800 196Z", 2.6, PAPER)}
+    ${ink("M782 254H1028M842 178V212M968 178V212", 2.6)}
+    ${range(12)
+      .map((i) => {
+        const x = 830 + (i % 4) * 50;
+        const y = 296 + Math.floor(i / 4) * 48;
+        return i === 6
+          ? `<circle cx="${x}" cy="${y}" r="17" fill="${INK}"/>${`<path d="M${x - 7} ${y}l5 5 9 -10" fill="none" stroke="${PAPER}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`}`
+          : `<circle cx="${x}" cy="${y}" r="4" fill="${GRAY}" fill-opacity=".55"/>`;
+      })
+      .join("")}`,
 };
 
 const banners = [
@@ -267,6 +228,7 @@ const banners = [
     "Charlas",
     "Slides y material para<br>revisar o descargar",
   ],
+  ["meet", "meet", "Agenda una llamada", "30 minutos<br>para charlar"],
 ];
 
 const page = ([
@@ -281,9 +243,9 @@ const page = ([
   body { width: 1200px; height: 630px; position: relative; overflow: hidden; background: ${PAPER}; color: ${INK}; font-family: "General Sans" }
   svg.art { position: absolute; inset: 0 }
   .text { position: absolute; left: 80px; top: 0; height: 530px; display: flex; flex-direction: column; justify-content: center }
-  h1 { font-size: 84px; font-weight: 500; letter-spacing: -.03em; line-height: 1.05 }
-  p { font-size: 32px; line-height: 1.35; color: ${GRAY}; margin-top: 20px }
-  .site { position: absolute; left: 80px; bottom: 64px; font-size: 26px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; text-decoration-color: #9ca3af }
+  h1 { font-size: 64px; font-weight: 500; letter-spacing: -.03em; line-height: 1.05 }
+  p { font-size: 27px; line-height: 1.4; color: ${GRAY}; margin-top: 16px }
+  .site { position: absolute; left: 80px; bottom: 64px; font-size: 22px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; text-decoration-color: #9ca3af }
 </style>
 <svg class="art" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
