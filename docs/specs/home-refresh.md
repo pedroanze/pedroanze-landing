@@ -91,7 +91,8 @@ Líneas finas animadas entre la bio y el footer, con el mismo motivo del banner 
 ## Fase 6: `/links`
 
 - Foto servida desde el propio sitio en WebP, recortada, con prioridad de carga y sin animación de entrada.
-- Círculo, bordes y fondos con el gris del sistema, en vez de los grises azulados.
+- Retrato directo sobre las olas, sin círculo de fondo, y footer del sitio al final.
+- Bordes y fondos con el gris del sistema, en vez de los grises azulados.
 - Fechas de los posts en UTC, para que no se corran un día.
 
 ## Fuera de alcance

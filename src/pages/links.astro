@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import Footer from "../components/Footer.astro";
 import Waves from "../components/Waves.astro";
 import portrait from "../assets/pedro-anze.png";
 import { localizeNotionImage } from "../lib/post-html";
@@ -27,16 +28,12 @@ const latestPosts = await Promise.all(
   hideLoader={true}
 >
   <main
-    class="relative z-0 mx-auto flex min-h-screen max-w-[480px] flex-col items-center pb-12"
+    class="relative z-0 mx-auto flex w-full max-w-[480px] flex-col items-center pb-12"
   >
-    <!-- 1. Foto: círculo, olas y retrato, desvanecidos abajo -->
+    <!-- 1. Foto: retrato sobre las olas, desvanecidos abajo -->
     <div
       class="relative mt-20 mb-10 w-full mask-[linear-gradient(to_top,transparent,black_33%)]"
     >
-      <div
-        class="bg-gray-dim/25 dark:bg-gray-dim/35 absolute top-[21%] left-1/2 aspect-square w-[230px] -translate-x-1/2 rounded-full"
-      >
-      </div>
       <Waves class="absolute! inset-x-0 top-[12%] bottom-0" crest={0.24} />
       <Image
         src={portrait}
@@ -205,6 +202,7 @@ const latestPosts = await Promise.all(
       </a>
     </div>
   </main>
+  <Footer lang="es" />
 </Layout>
 
 <script>
