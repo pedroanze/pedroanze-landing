@@ -1,6 +1,6 @@
 # Spec: SEO
 
-Estado: **borrador, pendiente de aprobación**. Auditoría hecha sobre el build estático y las respuestas de pedroanze.com.
+Estado: fases 1 y 2 implementadas en `feat/seo-audit`; fase 3 pendiente. Auditoría hecha sobre el build estático y las respuestas de pedroanze.com.
 
 ## Fase 1: indexación
 

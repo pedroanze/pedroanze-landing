@@ -54,14 +54,17 @@ export const ui = {
     "about.community.imgCaption":
       "// Sharing at GDG events. Knowledge is meant to be shared.",
 
+    "home.meta.title": "Pedro Anze | AI-native Software Engineer",
     "home.meta.description":
-      "Pedro Anze, software engineer at Uplabs AI. I build AI employees for companies and organize Google Developer Groups Tarija.",
+      "Software engineer in Bolivia. I lead SaaS development at Uplabs AI, was CTO at Favorcito (50k+ users) and organize GDG Tarija.",
     "about.meta.description":
       "Who I am outside the code: startups, community and what drives me.",
+    "blog.meta.title": "Blog: AI, startups and software | Pedro Anze",
     "blog.meta.description":
-      "What I learn building products, AI and communities.",
+      "Vibe coding, architecture and startups, told from experience. Posts in Spanish.",
+    "experience.meta.title": "Experience: Uplabs AI, former Favorcito CTO | Pedro Anze",
     "experience.meta.description":
-      "My experience: Uplabs AI, CTO at Favorcito (50k+ users) and earlier projects.",
+      "4+ years building products: voice and WhatsApp AI agents at Uplabs AI, CTO at Favorcito and civic tech.",
     "experience.header.subtitle":
       "Software Engineer with 4+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
     "experience.title": "Experience",
@@ -370,14 +373,17 @@ export const ui = {
     "about.community.imgCaption":
       "// Compartiendo en eventos del GDG. El conocimiento está para compartirse.",
 
+    "home.meta.title": "Pedro Anze | AI-native Software Engineer",
     "home.meta.description":
-      "Pedro Anze, software engineer en Uplabs AI. Construyo empleados de IA para empresas y organizo Google Developer Groups Tarija.",
+      "Ingeniero de software en Bolivia. Lidero el SaaS de Uplabs AI, fui CTO de Favorcito (+50k usuarios) y organizo GDG Tarija.",
     "about.meta.description":
       "Quién soy fuera del código: startups, comunidad y lo que me mueve.",
+    "blog.meta.title": "Blog: IA, startups y desarrollo | Pedro Anze",
     "blog.meta.description":
-      "Lo que aprendo construyendo productos, IA y comunidades.",
+      "Vibe coding, arquitectura y startups contados desde la experiencia.",
+    "experience.meta.title": "Experiencia: Uplabs AI, ex-CTO de Favorcito | Pedro Anze",
     "experience.meta.description":
-      "Mi experiencia: Uplabs AI, CTO en Favorcito (+50k usuarios) y proyectos anteriores.",
+      "+4 años creando productos: agentes de IA de voz y WhatsApp en Uplabs AI, CTO en Favorcito y civic tech.",
     "experience.header.subtitle":
       "Software Engineer con +4 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
     "experience.title": "Experiencia",

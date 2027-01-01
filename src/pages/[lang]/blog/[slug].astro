@@ -71,14 +71,19 @@ const latest = await Promise.all(
 const shareUrl = encodeURIComponent(
   new URL(Astro.url.pathname, Astro.site).href,
 );
+const fullTitle = `${metadata.title} | Pedro Anze`;
+// Google corta los títulos largos: ahí va solo el del post
+const pageTitle = fullTitle.length > 60 ? metadata.title : fullTitle;
 const shareTitle = encodeURIComponent(metadata.title);
 ---
 
 <Layout
-  title={`${metadata.title} | Pedro Anze`}
+  title={pageTitle}
   description={description}
   lang={lang}
   hideLoader={true}
+  publishedDate={metadata.date ?? ""}
+  articleImage={bannerImage}
 >
   <main
     class="container-minimal pb-24"
@@ -109,7 +114,10 @@ const shareTitle = encodeURIComponent(metadata.title);
         )
       }
 
-      <h1 class="mb-6 text-3xl font-medium text-gray-900 dark:text-gray-100">
+      <h1
+        lang="es"
+        class="mb-6 text-3xl font-medium text-gray-900 dark:text-gray-100"
+      >
         {metadata.title}
       </h1>
 
@@ -222,6 +230,7 @@ const shareTitle = encodeURIComponent(metadata.title);
 
     <article
       id="post-content"
+      lang="es"
       class="prose prose-minimal dark:prose-invert max-w-none"
       set:html={content}
     />
