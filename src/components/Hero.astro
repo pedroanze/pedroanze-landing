@@ -51,12 +51,16 @@ const quickLinks = [
         t("home.work.items").map(({ name, href, text, period }) => (
           <li class="space-y-1">
             <div class="flex items-baseline justify-between gap-4">
-              <a
-                href={href}
-                class="text-sm font-medium underline decoration-gray-400 transition-colors hover:decoration-gray-900 dark:decoration-gray-500 dark:hover:decoration-white"
-              >
-                {name}
-              </a>
+              {href ? (
+                <a
+                  href={href}
+                  class="text-sm font-medium underline decoration-gray-400 transition-colors hover:decoration-gray-900 dark:decoration-gray-500 dark:hover:decoration-white"
+                >
+                  {name}
+                </a>
+              ) : (
+                <span class="text-sm font-medium">{name}</span>
+              )}
               <span class="text-gray-dim shrink-0 font-mono text-xs tracking-widest">
                 {period}
               </span>

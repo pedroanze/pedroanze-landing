@@ -34,7 +34,7 @@ export const ui = {
       },
       {
         name: "Contratos Abiertos",
-        href: "https://contratosabiertos-bo.org/",
+        href: undefined,
         text: "20k+ public documents, instantly searchable.",
         period: "2023 — 2024",
       },
@@ -205,7 +205,7 @@ export const ui = {
           "Spearheaded the technical development of multiple high-impact civic-tech products. Delivered platforms capable of processing and visualizing massive volumes of public data without compromising speed or UX.",
         bullets: [
           '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos</a>: Achieved a 100% Lighthouse performance score and optimized SEO by leading web development with Astro and React.',
-          '<a href="https://contratosabiertos-bo.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Contratos Abiertos</a>: Automated manual workflows by developing APIs and dashboards, allowing instant queries of 20k+ government documents.',
+          '<span class="font-medium text-gray-900 dark:text-white">Contratos Abiertos</span>: Automated manual workflows by developing APIs and dashboards, allowing instant queries of 20k+ government documents.',
           '<a href="https://arbu.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Arbu</a>: Built a high-impact search engine using Redux and Tailwind CSS, ensuring a seamless UX and robust state management.',
         ],
         tech: [
@@ -379,7 +379,7 @@ export const ui = {
       },
       {
         name: "Contratos Abiertos",
-        href: "https://contratosabiertos-bo.org/",
+        href: undefined,
         text: "+20k documentos públicos, consultables al instante.",
         period: "2023 — 2024",
       },
@@ -550,7 +550,7 @@ export const ui = {
           "Lideré el desarrollo técnico de múltiples productos cívico-tecnológicos de alto impacto. Entregué plataformas capaces de procesar y visualizar grandes volúmenes de datos públicos sin comprometer la velocidad ni la UX.",
         bullets: [
           '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos</a>: Logré un 100% de rendimiento en Lighthouse y optimicé el SEO liderando el desarrollo web con Astro y React.',
-          '<a href="https://contratosabiertos-bo.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Contratos Abiertos</a>: Automaticé procesos manuales desarrollando APIs y dashboards para consultar +20k documentos gubernamentales al instante.',
+          '<span class="font-medium text-gray-900 dark:text-white">Contratos Abiertos</span>: Automaticé procesos manuales desarrollando APIs y dashboards para consultar +20k documentos gubernamentales al instante.',
           '<a href="https://arbu.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Arbu</a>: Construí un motor de búsqueda de alto impacto con Redux y Tailwind CSS, garantizando una UX fluida y gestión de estado robusta.',
         ],
         tech: [
