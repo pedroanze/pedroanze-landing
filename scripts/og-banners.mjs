@@ -34,158 +34,256 @@ const line = (y, x0 = 470, x1 = 1210) => {
     d += `${d ? "L" : "M"}${x} ${y(x).toFixed(1)}`;
   return d;
 };
+
+// Solo dos grosores en todos los banners: contorno y detalle. Con
+// non-scaling-stroke no cambian aunque el dibujo esté escalado.
+const EDGE = 2.4;
+const DETAIL = 1.2;
+const ink = (d, width = EDGE, fill = "none") =>
+  `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+const detail = (d) => ink(d, DETAIL);
+/** Línea de fondo */
 const thin = (d) =>
-  `<path d="${d}" fill="none" stroke="${GRAY}" stroke-opacity=".55" stroke-width="1.3"/>`;
-const ink = (d, width = 2.6, fill = "none") =>
-  `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  `<path d="${d}" fill="none" stroke="${GRAY}" stroke-opacity=".55" stroke-width="${DETAIL}"/>`;
 // Las líneas aparecen de a poco desde la izquierda, para no pisar el texto
 const faded = (content) => `<g mask="url(#fade)">${content}</g>`;
+const waves = (n, y) =>
+  faded(
+    range(n)
+      .map((i) => thin(line((x) => y(x, i / (n - 1)))))
+      .join(""),
+  );
 
-const WIDTHS = { bar: 14, brow: 11, strand: 5 };
-const strokes = (list, k = 1) =>
-  list.map(({ d, kind }) => ink(d, (WIDTHS[kind] ?? 7) * k)).join("");
+const roundRect = (x, y, w, h, r) =>
+  `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+const circle = (x, y, r) =>
+  `M${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}Z`;
+/** Caja con volumen: contorno, relleno suave y una línea interior de bisel */
+const bevelBox = (x, y, w, h, r, inset = 7) =>
+  ink(roundRect(x, y, w, h, r), EDGE, "url(#volume)") +
+  detail(
+    roundRect(x + inset, y + inset, w - inset * 2, h - inset * 2, r - inset),
+  );
 
-const hairOutline = portrait.hair[0].d;
-const fullPortrait = () => `
+const strokes = (list, edge = EDGE) =>
+  list
+    .map(({ d, kind }) =>
+      ink(d, kind === "bar" ? edge * 1.8 : kind === "strand" ? edge / 2 : edge),
+    )
+    .join("");
+const drawnPortrait = (edge = EDGE) => `
   <g fill="${PAPER}">
     <path d="${portrait.face[0].d}V400H326Z"/>
-    <path d="${hairOutline}"/>
+    <path d="${portrait.hair[0].d}"/>
     <path d="M400 205L806 268L868 505H930L880 735H315L285 505H330Z"/>
     <path d="M50 1160L150 1115L210 1100L245 1030L232 930L300 865L408 850H814L985 842L1012 940L1010 1000L1042 1050L1160 1080V1400H50Z"/>
   </g>
-  ${strokes(portrait.glasses)}${strokes(portrait.hair)}${strokes(portrait.face)}
+  ${strokes(portrait.glasses, edge)}${strokes(portrait.hair, edge)}${strokes(portrait.face, edge)}
   <g fill="${INK}"><ellipse cx="470" cy="495" rx="12" ry="17"/><ellipse cx="722" cy="499" rx="12" ry="17"/></g>`;
+
 // Foto real, la misma de /links
 const photo = `data:image/png;base64,${fs.readFileSync(path.join(ROOT, "src", "assets", "pedro-anze.png")).toString("base64")}`;
 
-// Regla: un solo objeto por banner, chico, y como mucho 9 líneas de fondo.
 const art = {
-  // La foto, con las olas apenas detrás
+  // La foto sobre las olas
   home: () =>
-    faded(
-      range(8)
-        .map((i) =>
-          thin(
-            line(
-              (x) =>
-                400 +
-                i * 22 -
-                (70 - i * 7) * bell(x, 740, 90) -
-                (50 - i * 5) * bell(x, 1110, 80) +
-                Math.sin(x / 90 + i * 0.3) * 5,
-            ),
-          ),
-        )
-        .join(""),
+    waves(
+      28,
+      (x, k) =>
+        190 +
+        k * 390 -
+        (50 + k * 130) * bell(x, 655 - k * 30, 80) +
+        40 * k * bell(x, 1110, 80) -
+        75 * (1 - k) * bell(x, 1110, 90) +
+        Math.sin(x / 90 + k * 2) * 7,
     ) +
-    `<image href="${photo}" x="714" y="222" width="411" height="408" preserveAspectRatio="xMidYMax meet"/>`,
+    `<image href="${photo}" x="600" y="92" width="541" height="538" preserveAspectRatio="xMidYMax meet"/>`,
 
-  // El retrato dibujado del loader, solo
-  about: () =>
-    `<g transform="translate(720 170) scale(.3)">${fullPortrait()}</g>`,
+  // El retrato dibujado, rodeado de líneas como una huella digital
+  about: () => {
+    const rings = range(24)
+      .map((i) => {
+        const points = range(181).map((j) => {
+          const a = (j / 180) * Math.PI * 2;
+          const wobble =
+            1 +
+            0.045 * Math.sin(3 * a + i * 0.14) +
+            0.03 * Math.sin(5 * a - i * 0.2);
+          const x = 872 + (130 + i * 17) * wobble * Math.cos(a);
+          const y = 300 + (165 + i * 17) * wobble * Math.sin(a);
+          return `${x.toFixed(1)} ${y.toFixed(1)}`;
+        });
+        return thin(`M${points.join("L")}Z`);
+      })
+      .join("");
+    return `${faded(rings)}<g transform="translate(612 140) scale(.43)">${drawnPortrait()}</g>`;
+  },
 
   // Cumbres que crecen hacia la derecha; cada línea tapa a la de atrás
   experience: () => {
     const peak = (x, k) =>
-      (45 * bell(x, 690, 42) + 90 * bell(x, 815, 52) + 170 * bell(x, 980, 68)) *
-      (1 - k) ** 1.1;
-    const ridge = range(9)
+      (60 * bell(x, 640, 48) +
+        120 * bell(x, 785, 60) +
+        225 * bell(x, 980, 78)) *
+        (1 - k) ** 1.1 +
+      Math.sin(x / 23 + k * 17) * 3 * (1 - k);
+    const ridge = range(17)
       .map((i) => {
-        const k = i / 8;
-        const d = line((x) => 400 + k * 110 - peak(x, k));
+        const k = i / 16;
+        const d = line((x) => 395 + k * 175 - peak(x, k));
         return `<path d="${d}V640H470Z" fill="${PAPER}"/>${thin(d)}`;
       })
       .join("");
     return `${faded(ridge)}
-      ${ink("M980 230V172", 2.6)}
-      ${ink("M980 174C994 165 1005 183 1022 174V199C1005 208 994 190 980 199", 2.6, PAPER)}`;
+      ${ink("M980 168V84")}
+      ${ink("M980 86C998 74 1012 98 1036 86V122C1012 134 998 110 980 122Z", EDGE, "url(#volume)")}
+      ${detail("M987 91C1001 85 1013 102 1029 96V117C1013 123 1001 106 987 112Z")}`;
   },
 
   // Lo que escribe el lápiz se vuelve ola
-  blog: () =>
-    faded(
-      range(5)
-        .map((i) =>
-          thin(
-            line(
-              (x) => {
-                const t = (880 - x) / 410;
-                return (
-                  400 +
-                  (i - 2) * 30 * t +
-                  Math.sin((880 - x) / 42) *
-                    26 *
-                    Math.min(1, t * 2.5) *
-                    (1 - t * 0.4)
-                );
-              },
-              470,
-              880,
-            ),
+  blog: () => {
+    const ribbon = range(24)
+      .map((i) => {
+        const k = (i / 23) * 2 - 1;
+        return thin(
+          line(
+            (x) => {
+              const t = (830 - x) / 400;
+              return (
+                468 -
+                70 * Math.sin(t * 3.4) * Math.tanh(t * 2) +
+                k * 150 * Math.sin(t * 3.7) * (0.45 + t * 0.55)
+              );
+            },
+            430,
+            830,
           ),
-        )
-        .join(""),
-    ) +
-    `<g transform="translate(880 400) rotate(-50)">
-      ${ink("M0 0L38 -15H236Q248 -15 248 -3V3Q248 15 236 15H38Z", 2.6, PAPER)}
-      ${ink("M38 -15V15M214 -15V15M38 0H214", 1.6)}
-      ${ink("M0 0L11 -4.3V4.3Z", 1.6, INK)}
-    </g>`,
+        );
+      })
+      .join("");
+    return `${faded(ribbon)}
+      <g transform="translate(830 468) rotate(-52)">
+        ${ink("M0 0L66 -25H396Q414 -25 414 -7V7Q414 25 396 25H66Z", EDGE, "url(#volume)")}
+        ${detail("M66 -25Q76 -16 66 -8Q76 0 66 8Q76 16 66 25M70 -8H346M70 8H346M346 -25V25M354 -25V25M364 -25V25M372 -25V25")}
+        ${ink("M0 0L18 -6.8Q22 0 18 6.8Z", DETAIL, INK)}
+      </g>`;
+  },
 
-  // Dos eslabones
+  // La página de links en un teléfono
   links: () => {
-    const ring = (x) =>
-      `M${x + 46} -46H${x + 134}A46 46 0 0 1 ${x + 134} 46H${x + 46}A46 46 0 0 1 ${x + 46} -46Z` +
-      `M${x + 46} -24H${x + 134}A24 24 0 0 1 ${x + 134} 24H${x + 46}A24 24 0 0 1 ${x + 46} -24Z`;
-    const solid = (x) =>
-      `<path d="${ring(x)}" fill="${PAPER}" fill-rule="evenodd" stroke="${INK}" stroke-width="2.6"/>`;
-    return `<g transform="translate(905 320) rotate(-35)">
-      <clipPath id="over"><rect x="-60" y="-60" width="120" height="60"/></clipPath>
-      ${solid(-155)}${solid(-25)}
-      <g clip-path="url(#over)">${solid(-155)}</g>
-    </g>`;
+    const icons = [
+      // mail, linkedin, instagram, github (trazos de Lucide, 24×24)
+      "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z",
+      "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2ZM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z",
+      "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5ZM16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37ZM17.5 6.5h.01",
+      "M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2",
+    ];
+    const rows = icons
+      .map((icon, i) => {
+        const y = 298 + i * 72;
+        return `${ink(roundRect(764, y, 232, 54, 14), DETAIL, PAPER)}
+          <g transform="translate(782 ${y + 16}) scale(.92)">${ink(icon, 1.6)}</g>
+          <rect x="820" y="${y + 24}" width="${[88, 104, 96, 78][i]}" height="6" rx="3" fill="${GRAY}" fill-opacity=".45"/>
+          ${detail(`M968 ${y + 21}l6 6l-6 6`)}`;
+      })
+      .join("");
+    return `${waves(
+      28,
+      (x, k) =>
+        130 +
+        k * 400 -
+        (110 - k * 60) * bell(x, 640, 75) +
+        (20 + k * 80) * bell(x, 1120, 75) +
+        Math.sin(x / 80 + k * 2.4) * 10,
+    )}
+      ${bevelBox(740, 64, 280, 620, 46, 8)}
+      ${ink(roundRect(846, 86, 68, 16, 8), DETAIL, INK)}
+      ${ink(circle(880, 182, 52), EDGE, PAPER)}
+      <clipPath id="avatar"><circle cx="880" cy="182" r="50"/></clipPath>
+      <g clip-path="url(#avatar)"><g transform="translate(826 138) scale(.09)">${drawnPortrait(1.5)}</g></g>
+      <rect x="834" y="252" width="92" height="8" rx="4" fill="${INK}"/>
+      <rect x="848" y="269" width="64" height="6" rx="3" fill="${GRAY}" fill-opacity=".45"/>
+      ${rows}`;
   },
 
   // La voz sale del micrófono y se abre
   talks: () => {
-    const voice = range(9)
+    const voice = range(24)
       .map((i) => {
-        const k = (i - 4) / 4;
+        const k = (i / 23) * 2 - 1;
         return thin(
           line(
             (x) => {
-              const t = (x - 860) / 340;
+              const t = (x - 790) / 410;
               return (
-                270 + k * (20 + 105 * t ** 1.2) + Math.sin(x / 38 - k) * 12 * t
+                250 +
+                k * (34 + 225 * t ** 1.25) +
+                Math.sin(x / 38 - k * 1.4) * 20 * t
               );
             },
-            860,
+            790,
             1210,
           ),
         );
       })
       .join("");
+    const chord = (y) => Math.sqrt(62 ** 2 - (y + 6) ** 2);
     return `${voice}
-      <g transform="translate(850 276) rotate(38) scale(.68)">
-        ${ink("M-34 62L-20 330Q0 342 20 330L34 62Z", 3.8, PAPER)}
-        ${ink("M-62 -6A62 62 0 1 1 62 -6V26Q62 46 44 52H-44Q-62 46 -62 26Z", 3.8, PAPER)}
-        ${ink("M-62 2H62M-62 20H62", 2.8)}
+      <g transform="translate(772 262) rotate(38)">
+        ${ink("M-34 62L-20 330Q0 342 20 330L34 62Z", EDGE, "url(#volume)")}
+        ${detail("M-25 70L-13 324M25 70L13 324M-9 130V172Q0 180 9 172V130Q0 122 -9 130Z")}
+        ${ink("M-62 -6A62 62 0 1 1 62 -6V26Q62 46 44 52H-44Q-62 46 -62 26Z", EDGE, "url(#volume)")}
+        ${detail("M-62 2H62M-62 9H62M-62 24H62M-56 38H56")}
+        ${[-48, -36, -24, -12, 0, 12, 24, 36, 48].map((x) => detail(`M${x} ${-6 - Math.sqrt(62 ** 2 - x ** 2)}V2`)).join("")}
+        ${[-56, -44, -32, -20, -8].map((y) => detail(`M${-chord(y)} ${y}H${chord(y)}`)).join("")}
       </g>`;
   },
 
-  // Un calendario con un día elegido
-  meet: () => `
-    ${ink("M800 196H1010Q1028 196 1028 214V416Q1028 434 1010 434H800Q782 434 782 416V214Q782 196 800 196Z", 2.6, PAPER)}
-    ${ink("M782 254H1028M842 178V212M968 178V212", 2.6)}
-    ${range(12)
+  // Un calendario con un día elegido y un reloj que marca media hora
+  meet: () => {
+    const days = range(35)
       .map((i) => {
-        const x = 830 + (i % 4) * 50;
-        const y = 296 + Math.floor(i / 4) * 48;
-        return i === 6
-          ? `<circle cx="${x}" cy="${y}" r="17" fill="${INK}"/>${`<path d="M${x - 7} ${y}l5 5 9 -10" fill="none" stroke="${PAPER}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`}`
-          : `<circle cx="${x}" cy="${y}" r="4" fill="${GRAY}" fill-opacity=".55"/>`;
+        const day = i - 2;
+        if (day < 1 || day > 30) return "";
+        const x = 752 + (i % 7) * 38;
+        const y = 288 + Math.floor(i / 7) * 38;
+        const chosen = day === 17;
+        return `${chosen ? `<circle cx="${x}" cy="${y}" r="17" fill="${INK}"/>` : ""}
+          <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="500" fill="${chosen ? PAPER : GRAY}">${day}</text>`;
       })
-      .join("")}`,
+      .join("");
+    const clock = [1036, 488];
+    const tick = (i) => {
+      const a = (i / 12) * Math.PI * 2;
+      const [s, c] = [Math.sin(a), Math.cos(a)];
+      const from = i % 3 ? 48 : 43;
+      return `M${clock[0] + s * from} ${clock[1] - c * from}L${clock[0] + s * 53} ${clock[1] - c * 53}`;
+    };
+    return `${waves(
+      28,
+      (x, k) =>
+        120 +
+        k * 420 -
+        (40 + k * 90) * bell(x, 630, 75) -
+        (100 - k * 50) * bell(x, 1120, 70) +
+        Math.sin(x / 85 + k * 2) * 9,
+    )}
+      ${ink(roundRect(718, 148, 300, 342, 24), DETAIL, PAPER)}
+      ${bevelBox(706, 136, 320, 346, 24)}
+      ${detail("M713 212H1019M713 218H1019")}
+      ${[780, 952].map((x) => ink(roundRect(x - 7, 116, 14, 46, 7), EDGE, "url(#volume)")).join("")}
+      <rect x="816" y="180" width="100" height="8" rx="4" fill="${INK}"/>
+      ${["S", "M", "T", "W", "T", "F", "S"].map((d, i) => `<text x="${752 + i * 38}" y="249" text-anchor="middle" font-size="13" font-weight="500" fill="${INK}">${d}</text>`).join("")}
+      ${days}
+      ${ink(circle(...clock, 70), EDGE, "url(#volume)")}
+      ${detail(circle(...clock, 62))}
+      <path d="M${clock[0]} ${clock[1] - 38}A38 38 0 0 1 ${clock[0]} ${clock[1] + 38}Z" fill="${INK}" fill-opacity=".1"/>
+      ${range(12)
+        .map((i) => detail(tick(i)))
+        .join("")}
+      ${ink(`M${clock[0]} ${clock[1] - 36}V${clock[1] + 36}`)}
+      <circle cx="${clock[0]}" cy="${clock[1]}" r="5" fill="${INK}"/>`;
+  },
 };
 
 const banners = [
@@ -228,7 +326,12 @@ const banners = [
     "Charlas",
     "Slides y material para<br>revisar o descargar",
   ],
-  ["meet", "meet", "Agenda una llamada", "30 minutos<br>para charlar"],
+  [
+    "meet",
+    "meet",
+    "Book a call",
+    "30 minutes to talk about<br>projects, mentoring or tech",
+  ],
 ];
 
 const page = ([
@@ -241,15 +344,16 @@ const page = ([
 <style>
   * { margin: 0; box-sizing: border-box }
   body { width: 1200px; height: 630px; position: relative; overflow: hidden; background: ${PAPER}; color: ${INK}; font-family: "General Sans" }
-  svg.art { position: absolute; inset: 0 }
+  svg.art { font-family: "General Sans"; position: absolute; inset: 0 }
   .text { position: absolute; left: 80px; top: 0; height: 530px; display: flex; flex-direction: column; justify-content: center }
-  h1 { font-size: 64px; font-weight: 500; letter-spacing: -.03em; line-height: 1.05 }
-  p { font-size: 27px; line-height: 1.4; color: ${GRAY}; margin-top: 16px }
-  .site { position: absolute; left: 80px; bottom: 64px; font-size: 22px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; text-decoration-color: #9ca3af }
+  h1 { font-size: 50px; font-weight: 500; letter-spacing: -.03em; line-height: 1.05 }
+  p { font-size: 23px; line-height: 1.4; color: ${GRAY}; margin-top: 14px }
+  .site { position: absolute; left: 80px; bottom: 64px; font-size: 19px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; text-decoration-color: #9ca3af }
 </style>
 <svg class="art" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    <linearGradient id="g"><stop offset=".4" stop-color="#000"/><stop offset=".56" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#555"/></linearGradient>
+    <linearGradient id="g"><stop offset=".36" stop-color="#000"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="volume" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e9e7e1"/></linearGradient>
     <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="630"><rect width="1200" height="630" fill="url(#g)"/></mask>
   </defs>
   ${art[kind]()}
