@@ -8,7 +8,7 @@
   --color-dark-bg: #121212;
   --color-dark-text: #ededed;
 
-  --color-gray-dim: #888888;
+  --color-gray-dim: #6b6b6b;
   --color-gray-ultra-dim: rgba(136, 136, 136, 0.4);
 
   --font-sans: "General Sans", system-ui, sans-serif;
@@ -18,6 +18,11 @@
 @variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  /* El gris secundario necesita más luz sobre fondo oscuro */
+  html.dark {
+    --color-gray-dim: #888888;
+  }
+
   body {
     @apply min-h-screen antialiased transition-colors duration-300 selection:bg-gray-300 selection:text-black dark:selection:bg-white/10 dark:selection:text-white;
     font-family: var(--font-sans);
@@ -32,6 +37,11 @@
 
   html.dark body {
     @apply bg-dark-bg text-dark-text;
+  }
+
+  /* Con poco contenido, el footer queda al fondo de la pantalla */
+  body:has(> footer) {
+    @apply flex min-h-dvh flex-col;
   }
 
   h1,
@@ -50,7 +60,7 @@
 
 @layer components {
   .container-minimal {
-    @apply mx-auto max-w-[640px] px-6 py-24;
+    @apply mx-auto w-full max-w-[640px] px-6 py-24;
   }
 
   .link-arrow {

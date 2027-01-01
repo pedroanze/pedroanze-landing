@@ -14,7 +14,7 @@ const {
   title,
   description = useTranslations(Astro.props.lang)("home.meta.description"),
   lang = "en",
-  image = "https://res.cloudinary.com/dkoqe8las/image/upload/q_auto,f_auto,w_1200/v1772665384/logo_pedro_Anze_qyuqfo.png",
+  image = new URL("/og.jpg", Astro.site ?? Astro.url).href,
   canonicalUrl = Astro.site
     ? new URL(Astro.url.pathname, Astro.site).href
     : Astro.url.href,
@@ -81,8 +81,7 @@ const defaultLangUrl = canonicalUrl.replace(`/${lang}/`, "/es/");
     jobTitle: "Software Engineer",
     worksFor: { "@type": "Organization", name: "Uplabs AI" },
     url: "https://pedroanze.com",
-    image:
-      "https://res.cloudinary.com/dkoqe8las/image/upload/q_auto,f_auto,w_400/v1772665384/logo_pedro_Anze_qyuqfo.png",
+    image: "https://pedroanze.com/pedro-anze.png",
     sameAs: [
       "https://www.linkedin.com/in/pedroanze/",
       "https://github.com/pedroanze",

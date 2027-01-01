@@ -1,0 +1,112 @@
+# Spec: ajuste gradual de la home
+
+Estado: aprobada, en implementación en `feat/home-refresh`.
+
+## Objetivo
+
+Que alguien que entra por primera vez entienda en segundos qué hace Pedro, qué logró y dónde ver más. La página debe seguir sintiéndose la misma.
+
+## Lo que no cambia
+
+- Paleta monocromática, General Sans + JetBrains Mono, una columna de 640px, modo oscuro.
+- Nombre arriba, bio en tres párrafos con links dentro del texto, kaomojis y footer.
+- Sin navbar, tarjetas, botones grandes, ni color de acento.
+- Sin CTA dominante ni mensajes de disponibilidad.
+- Estructura de "Sobre mí", Experiencia y blog.
+
+## Fase 1: ajustes casi invisibles
+
+### 1.1 Tagline
+
+|         | Hoy                                   | Propuesta                                       |
+| ------- | ------------------------------------- | ----------------------------------------------- |
+| es / en | Software Engineer \| Community Leader | AI-native Software Engineer \| Community Leader |
+
+Se actualiza también en `/links`, donde está escrito a mano.
+
+### 1.2 Fila de links bajo el tagline: descartada
+
+Se probó CV, LinkedIn y llamada bajo el tagline y se retiró para dejar el hero limpio.
+
+### 1.3 Bio más corta
+
+**Español**
+
+1. Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales de punta a punta: web, mobile y agentes de IA. Si tienes curiosidad sobre quién soy fuera del código, puedes [leer más sobre mí].
+2. He pasado los últimos años entre startups y el mundo corporativo, entregando software de calidad con deadlines encima. Hoy lidero el desarrollo del SaaS en Uplabs AI; antes fui CTO de Favorcito. El detalle está en mi [experiencia profesional].
+3. Sin cambios.
+
+**Inglés**
+
+1. I'm a software engineer and community leader. I focus on building digital products end to end: web, mobile and AI agents. If you're curious about who I am outside of code, you can [read more about me].
+2. I've spent the last few years between startups and corporate environments, shipping quality software under tight deadlines. Today I lead SaaS development at Uplabs AI; before that, I was CTO at Favorcito. The details are in my [professional experience].
+3. Sin cambios.
+
+### 1.4 Loader
+
+Ver Fase 4. Hasta entonces se queda como está.
+
+### 1.5 Contraste
+
+- `gray-dim` en modo claro: de `#888888` a `#6b6b6b`. En modo oscuro no cambia. Es un token global: oscurece un poco el gris en todo el sitio.
+- Idioma inactivo del footer (EN/ES): sin la opacidad del 30-40%.
+- Actualizar `DESIGN.md` con el nuevo valor.
+
+## Fase 2: descartada
+
+Se probó una lista de trabajos en la home y se retiró: repite lo que ya cuenta Experiencia.
+
+## Fase 3: correcciones en las páginas internas
+
+- **ICPC:** 2 clasificaciones a las Finales Sudamericanas, en es y en. "Sobre mí" ya es correcto.
+- **Experiencia:** mostrar el stack que ya está cargado, en una línea gris en mono al final de cada trabajo.
+- **Redacción:** "sistemas agénticos IA primero" pasa a "sistemas agénticos AI-first".
+- **Datos de Experiencia** (fuente: CV):
+  - Uplabs AI empieza en mayo de 2026.
+  - El resumen dice +4 años de experiencia.
+  - El primer cargo en Favorcito es Founding Engineer.
+  - Los logros de Uplabs AI se reemplazan por los del CV: a cargo de gran parte del área de tecnología y participación en la contratación; nueva plataforma construida y migración completa; +20 agentes de IA de voz y WhatsApp; trabajo AI-native en todo el ciclo.
+  - El stack de Uplabs AI pasa a ser el del CV.
+
+## Fase 4: loader con ilustración propia
+
+Dirección: retrato a línea fina en el loader y símbolo de pelo y lentes en el favicon. Dibujo aprobado.
+
+- **Ilustración:** retrato original en SVG que reemplaza al avatar hecho en Notion. Todo a línea fina, con el pelo dibujado por mechones, en el mismo lenguaje que las olas. Rasgos: lentes tipo wayfarer, pelo peinado hacia un costado, sonrisa leve y hoodie.
+- **Animación:** el retrato se dibuja trazo a trazo (lentes, pelo mechón a mechón, rostro), parpadea una vez y se desvanece.
+- **Texto:** el anillo giratorio se reemplaza por una línea en mono bajo el retrato: `// hola, soy Pedro` / `// hi, I'm Pedro`.
+- **Duración:** 1,4 s en total, una vez por sesión, y se salta con un clic. Con `prefers-reduced-motion`, el retrato aparece quieto y se va en 0,4 s.
+- **Peso:** SVG dentro de la página, sin librerías ni descarga externa.
+- **Reuso:** el mismo retrato reemplaza al logo actual en la imagen para compartir y en los datos de SEO, en PNG. El favicon ocupa una versión reducida a lentes y pelo.
+
+## Fase 5: olas en la home
+
+Líneas finas animadas entre la bio y el footer, con el mismo motivo del banner de LinkedIn. Movimiento lento, reacción leve al cursor y versión quieta con movimiento reducido. También en `/links`, detrás de la foto.
+
+## Fase 6: `/links`
+
+- Foto servida desde el propio sitio en WebP, recortada, con prioridad de carga y sin animación de entrada.
+- Retrato directo sobre las olas, sin círculo de fondo, y footer del sitio al final.
+- Bordes y fondos con el gris del sistema, en vez de los grises azulados.
+- Fechas de los posts en UTC, para que no se corran un día.
+
+## Fuera de alcance
+
+Página de proyectos, casos de estudio, fotos en la home, últimos posts en la home, rediseño de Experiencia o "Sobre mí", y contenido del CV (vive en Google Docs).
+
+## Archivos afectados
+
+- `src/i18n/ui.ts`: todos los textos.
+- `src/components/Hero.astro`: espaciado.
+- `src/components/Loader.astro`, `src/components/SEO.astro`, `public/favicon.ico` (Fase 4).
+- `src/components/Footer.astro`, `src/styles/global.css`.
+- `src/pages/[lang]/experience.astro`, `src/pages/links.astro`.
+- `DESIGN.md`.
+
+## Criterios de aceptación
+
+- es y en tienen el mismo contenido.
+- Se ve bien a 390px y 1440px, en claro y oscuro, sin scroll horizontal.
+- Texto gris con contraste mínimo de 4.5:1.
+- `npm run build` pasa y ESLint no suma errores en los archivos tocados.
+- Cada fase va en un commit separado, para poder revertirla sola.

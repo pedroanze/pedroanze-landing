@@ -6,7 +6,8 @@ colors:
   paper: "#faf9f6"
   ink-inverted: "#ededed"
   paper-inverted: "#121212"
-  graphite: "#888888"
+  graphite: "#6b6b6b"
+  graphite-inverted: "#888888"
   graphite-faint: "rgba(136, 136, 136, 0.4)"
   neutral-surface-light: "#f3f4f6"
   neutral-surface-dark: "#27272a"
@@ -96,7 +97,7 @@ Effectively grayscale — the entire system runs on two ink/paper pairs (light a
 ### Neutral
 
 - **Warm Bone Paper** (`#faf9f6` light-mode background) / **Near-Black Paper** (`#121212` dark-mode background): the page canvas. Warm and slightly off-white, never stark `#ffffff`.
-- **Graphite Dim** (`#888888`): secondary/muted text — dates, footer nav, disabled-feeling states. One value shared across both themes at ~60% perceived weight.
+- **Graphite Dim** (`#6b6b6b` light / `#888888` dark): secondary/muted text — dates, footer nav, disabled-feeling states. Each value keeps at least 4.5:1 contrast on its page canvas; don't lower it with opacity.
 - **Graphite Faint** (`rgba(136,136,136,0.4)`): dividers and hairline borders (e.g. the footer's top border).
 - **Paper Surface** (`#f3f4f6` light / `#27272a` dark): subtle fill for image placeholders, skeleton loaders, and tag chip backgrounds — one step off the page canvas, never a hard block.
 - **Hairline Border** (`#e5e7eb` light / `#374151` dark): table borders, ring-outlines around framed images.
@@ -128,7 +129,7 @@ Effectively grayscale — the entire system runs on two ink/paper pairs (light a
 
 ## Layout
 
-Single-column, reading-width layout: `.container-minimal` caps content at `640px`, centered, with `24px` horizontal padding and `96px` (`py-24`) vertical breathing room top and bottom. There is no multi-column grid anywhere in the main content — the system is deliberately linear, matching its "notebook" character. Sections stack with generous vertical rhythm (`space-y-10` to `space-y-16`, i.e. 40–64px between major sections). The footer is a fixed 3-column grid (`grid-cols-3`) only for its own compact row (lang switch / socials / theme toggle) — the one exception to the single-column rule, justified because it's a low-density utility bar, not content.
+Single-column, reading-width layout: `.container-minimal` caps content at `640px`, centered, with `24px` horizontal padding and `96px` (`py-24`) vertical breathing room top and bottom. There is no multi-column grid anywhere in the main content — the system is deliberately linear, matching its "notebook" character. On short pages the footer sits at the bottom of the viewport. Sections stack with generous vertical rhythm (`space-y-10` to `space-y-16`, i.e. 40–64px between major sections). The footer is a fixed 3-column grid (`grid-cols-3`) only for its own compact row (lang switch / socials / theme toggle) — the one exception to the single-column rule, justified because it's a low-density utility bar, not content.
 
 Responsive behavior is mobile-first and mostly a stack-to-row flip: header rows that are `flex-col` on mobile become `sm:flex-row` at the `sm` breakpoint (640px) for date/period metadata, share icons, and list-item headers.
 
@@ -140,6 +141,10 @@ Flat by default. This system does not use shadows for hierarchy — depth is con
 
 **The Ring-Not-Shadow Rule.** When a surface needs to be visually separated from its background (framed photos, image containers), use a 1px ring at low opacity, never a drop shadow. Shadows are reserved for the rare case of tabular/structural content in light mode only.
 
+### Waves (home and /links)
+
+`src/components/Waves.astro` fills the free space between the bio and the footer with thin `graphite` contour lines, the same motif as Pedro's LinkedIn banner. It drifts slowly at 30fps, lifts slightly near the mouse, pauses when off-screen and stays still with `prefers-reduced-motion`. Keep it low (max 200px) and faint so the text leads. On `/links` it runs behind the portrait. It is the site's only ambient motion: don't repeat it on reading pages.
+
 ## Shapes
 
 Rounded corners scale with a surface's size, not its importance: small interactive chips and badges use small radii (`4–8px`), while large photo/image containers use generous radii (`12–16px`, i.e. `rounded-xl`/`rounded-2xl`). Fully circular (`rounded-full`) is reserved for pill-shaped interactive controls — the active blog tag filter and (implicitly) icon buttons. No hard 0-radius corners appear anywhere; everything has at least a small, soft edge.
@@ -148,7 +153,7 @@ Rounded corners scale with a surface's size, not its importance: small interacti
 
 ### Buttons
 
-- **Icon buttons** (theme toggle, social links, share icons): no fill, no border — just the icon in `graphite`, `8px` padding as a tap target, transitioning to `ink` on hover/focus. No background ever appears, even on hover.
+- **Icon buttons** (theme toggle, social links, share icons): no fill, no border — just the icon in `graphite` with a fine `1.25` stroke (lucide-astro takes `stroke-width`, not `strokeWidth`), `8px` padding as a tap target, transitioning to `ink` on hover/focus. No background ever appears, even on hover.
 - **Pill buttons** (blog tag filter, active state): fully rounded (`rounded-full`), `6px 16px` padding, inverted ink/paper fill when selected (`bg-ink text-paper`) vs. a quiet `neutral-surface` fill when unselected.
 - **Hover / Focus:** color-only transitions (`transition-colors`/`transition-opacity`), 150–300ms. No scale or shadow on plain buttons — reserve motion for cards (see Cards below).
 
@@ -171,7 +176,7 @@ Rounded corners scale with a surface's size, not its importance: small interacti
 
 ### Label / Comment Caption (signature component)
 
-The recurring `.mono-small` eyebrow (`11px`, uppercase, `0.1em` tracking, mono, `graphite` at 50% opacity) doubles as two things: a section marker (e.g. "EXPERIENCE") and — prefixed with `// ` — an image caption styled as a code comment. Both are confirmed, reusable patterns; see the Comment Caption Rule under Typography.
+The recurring `.mono-small` eyebrow (`11px`, uppercase, `0.1em` tracking, mono, `graphite`) doubles as two things: a section marker (e.g. "EXPERIENCE") and — prefixed with `// ` — an image caption styled as a code comment. Both are confirmed, reusable patterns; see the Comment Caption Rule under Typography.
 
 ## Do's and Don'ts
 

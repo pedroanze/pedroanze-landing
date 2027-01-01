@@ -8,13 +8,14 @@ export const defaultLang = "en";
 export const ui = {
   en: {
     "site.name": "Pedro Anze",
-    "site.tagline": "Software Engineer | Community Leader",
+    "site.tagline": "AI-native Software Engineer | Community Leader",
     "site.bio.p1":
-      'I’m a software engineer and community leader. I focus on building high-performance digital products with a refined user experience, ranging from web and mobile to AI-driven solutions. If you’re curious about who I am outside of code and my take on technology, you can <a href="/en/about/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
+      'I’m a software engineer and community leader. I focus on building digital products end to end: web, mobile and AI agents. If you’re curious about who I am outside of code, you can <a href="/en/about/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
     "site.bio.p2":
-      'I\'ve spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. Currently, I lead the SaaS development at Uplabs AI, deploying AI employees for corporates. Previously, as CTO at Favorcito, I scaled the platform to 50k+ users and achieved regional expansion in LATAM. To dive deeper into the technical and management challenges I\'ve tackled, check out my <a href="/en/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
+      'I’ve spent the last few years between startups and corporate environments, shipping quality software under tight deadlines. Today I lead SaaS development at Uplabs AI; before that, I was CTO at Favorcito. The details are in my <a href="/en/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Drop me a line</a> if you want to talk leadership, dev, or collaborate on impactful projects. In my free time, I also write about my experiences and lessons learned in the tech world on my <a href="/en/blog/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
+    "loader.greeting": "// hi, I’m Pedro",
     "nav.about": "About me",
     "nav.blog": "Blog",
     "nav.experience": "Experience",
@@ -62,7 +63,7 @@ export const ui = {
     "experience.meta.description":
       "My experience: Uplabs AI, CTO at Favorcito (50k+ users) and earlier projects.",
     "experience.header.subtitle":
-      "Software Engineer with 3+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
+      "Software Engineer with 4+ years of experience in the development and technical leadership of digital products. Strong ability to align technological solutions with business objectives, optimize workflows, and automate operational processes. Specialized in delivering scalable MVPs and managing technical teams under agile methodologies.",
     "experience.title": "Experience",
     "talks.title": "Talks",
     "talks.meta.description": "Slides and material from my talks.",
@@ -80,13 +81,25 @@ export const ui = {
         intro:
           "I lead the development of Uplabs AI's SaaS, a platform that deploys AI employees to automate critical processes for corporates in banking, real estate, and insurance.",
         role: "Software Engineer",
-        period: "March 2026 — Present",
+        period: "May 2026 — Present",
         bullets: [
-          "Lead the SaaS development as head of engineering, owning the architecture and technical roadmap.",
-          "Develop AI-first agentic systems that boost operational productivity by 90-95% in corporate environments.",
-          "Implement solutions that reduce operational costs by 20-80% while ensuring full process traceability.",
+          "In charge of most of the technology area and involved in hiring the team (QA, PM, customer support and developers).",
+          "Built the company's new platform and migrated everything running on the previous one to it.",
+          "Built and migrated 20+ voice and WhatsApp AI agents for banks, insurers, real estate firms and call centers.",
+          "Work AI-native across the entire development cycle with Claude Code, MCP and RAG.",
         ],
-        tech: ["React", "n8n", "AI Agents", "B2B SaaS"],
+        tech: [
+          "React",
+          "Java",
+          "Python",
+          "PostgreSQL",
+          "RAG",
+          "ElevenLabs",
+          "Vapi",
+          "WhatsApp Business API",
+          "n8n",
+          "Claude Code",
+        ],
       },
       {
         company:
@@ -113,7 +126,7 @@ export const ui = {
             ],
           },
           {
-            role: "Product Developer",
+            role: "Founding Engineer",
             period: "January 2025 — May 2025",
             bullets: [
               "Developed mobile and web applications using Flutter and React, playing a key role in the MVP launch.",
@@ -163,7 +176,7 @@ export const ui = {
           "Spearheaded the technical development of multiple high-impact civic-tech products. Delivered platforms capable of processing and visualizing massive volumes of public data without compromising speed or UX.",
         bullets: [
           '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos</a>: Achieved a 100% Lighthouse performance score and optimized SEO by leading web development with Astro and React.',
-          '<a href="https://contratosabiertos-bo.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Contratos Abiertos</a>: Automated manual workflows by developing APIs and dashboards, allowing instant queries of 20k+ government documents.',
+          '<span class="font-medium text-gray-900 dark:text-white">Contratos Abiertos</span>: Automated manual workflows by developing APIs and dashboards, allowing instant queries of 20k+ government documents.',
           '<a href="https://arbu.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Arbu</a>: Built a high-impact search engine using Redux and Tailwind CSS, ensuring a seamless UX and robust state management.',
         ],
         tech: [
@@ -209,7 +222,7 @@ export const ui = {
       {
         title: "ACM ICPC / Strong Byte (2020 — 2024)",
         description:
-          "3-time qualifier for the South American Regional Finals in competitive programming.",
+          "2-time qualifier for the South American Regional Finals in competitive programming.",
       },
     ],
     "volunteer.title": "Community & Leadership",
@@ -311,13 +324,14 @@ export const ui = {
   },
   es: {
     "site.name": "Pedro Anze",
-    "site.tagline": "Software Engineer | Community Leader",
+    "site.tagline": "AI-native Software Engineer | Community Leader",
     "site.bio.p1":
-      'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales con una experiencia de usuario refinada y de alto rendimiento, integrando desde web y mobile hasta soluciones con IA. Si tienes curiosidad sobre quién soy fuera del código y cómo entiendo la tecnología, puedes <a href="/es/about/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
+      'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales de punta a punta: web, mobile y agentes de IA. Si tienes curiosidad sobre quién soy fuera del código, puedes <a href="/es/about/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
     "site.bio.p2":
-      'He pasado los últimos años entre startups y el mundo corporativo, enfrentando el reto de entregar software de calidad con deadlines encima. Actualmente lidero el desarrollo del SaaS en Uplabs AI, desplegando empleados de IA para corporativos. Antes, como CTO de Favorcito, escalé la plataforma a más de 50k usuarios y logré la expansión regional en LATAM. Si quieres profundizar en los desafíos técnicos y de gestión que he manejado, puedes revisar mi <a href="/es/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
+      'He pasado los últimos años entre startups y el mundo corporativo, entregando software de calidad con deadlines encima. Hoy lidero el desarrollo del SaaS en Uplabs AI; antes fui CTO de Favorcito. El detalle está en mi <a href="/es/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o colaborar en proyectos de impacto. En mis ratos libres, también escribo sobre mis experiencias y aprendizajes en el mundo tech en mi <a href="/es/blog/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
+    "loader.greeting": "// hola, soy Pedro",
     "nav.about": "Sobre mí",
     "nav.blog": "Blog",
     "nav.experience": "Experiencia",
@@ -365,7 +379,7 @@ export const ui = {
     "experience.meta.description":
       "Mi experiencia: Uplabs AI, CTO en Favorcito (+50k usuarios) y proyectos anteriores.",
     "experience.header.subtitle":
-      "Software Engineer con +3 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
+      "Software Engineer con +4 años de experiencia en el desarrollo y liderazgo técnico de productos digitales. Con sólida capacidad para alinear soluciones tecnológicas con objetivos de negocio, optimizar flujos de trabajo y automatizar procesos operativos. Especializado en la entrega de MVPs escalables y la gestión de equipos técnicos bajo metodologías ágiles.",
     "experience.title": "Experiencia",
     "talks.title": "Charlas",
     "talks.meta.description": "Slides y material de mis charlas.",
@@ -383,13 +397,25 @@ export const ui = {
         intro:
           "Lidero el desarrollo del SaaS de Uplabs AI, una plataforma que despliega empleados de inteligencia artificial para automatizar procesos críticos en corporativos de banca, bienes raíces y aseguradoras.",
         role: "Software Engineer",
-        period: "Marzo 2026 — Presente",
+        period: "Mayo 2026 — Presente",
         bullets: [
-          "Dirijo el desarrollo del SaaS como head de ingeniería, liderando la arquitectura y el roadmap técnico del producto.",
-          "Desarrollo sistemas agénticos IA primero que incrementan la productividad operativa entre un 90-95% en corporativos.",
-          "Implemento soluciones que reducen costos operativos entre un 20-80% y garantizan trazabilidad completa de procesos.",
+          "Estoy a cargo de gran parte del área de tecnología y participo en la contratación del equipo (QA, PM, ATC y developers).",
+          "Construí la nueva plataforma de la empresa y migré a ella todo lo que corría en la anterior.",
+          "Desarrollé y migré +20 agentes de IA de voz y WhatsApp para bancos, aseguradoras, inmobiliarias y call centers.",
+          "Trabajo de forma AI-native: ocupo Claude Code, MCP y RAG en todo el ciclo de desarrollo.",
         ],
-        tech: ["React", "n8n", "AI Agents", "B2B SaaS"],
+        tech: [
+          "React",
+          "Java",
+          "Python",
+          "PostgreSQL",
+          "RAG",
+          "ElevenLabs",
+          "Vapi",
+          "WhatsApp Business API",
+          "n8n",
+          "Claude Code",
+        ],
       },
       {
         company:
@@ -416,7 +442,7 @@ export const ui = {
             ],
           },
           {
-            role: "Product Developer",
+            role: "Founding Engineer",
             period: "Enero 2025 — Mayo 2025",
             bullets: [
               "Desarrollé aplicaciones móviles y web utilizando Flutter y React, colaborando en el lanzamiento del MVP.",
@@ -466,7 +492,7 @@ export const ui = {
           "Lideré el desarrollo técnico de múltiples productos cívico-tecnológicos de alto impacto. Entregué plataformas capaces de procesar y visualizar grandes volúmenes de datos públicos sin comprometer la velocidad ni la UX.",
         bullets: [
           '<a href="https://ciudatoslab.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Ciudatos</a>: Logré un 100% de rendimiento en Lighthouse y optimicé el SEO liderando el desarrollo web con Astro y React.',
-          '<a href="https://contratosabiertos-bo.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Contratos Abiertos</a>: Automaticé procesos manuales desarrollando APIs y dashboards para consultar +20k documentos gubernamentales al instante.',
+          '<span class="font-medium text-gray-900 dark:text-white">Contratos Abiertos</span>: Automaticé procesos manuales desarrollando APIs y dashboards para consultar +20k documentos gubernamentales al instante.',
           '<a href="https://arbu.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Arbu</a>: Construí un motor de búsqueda de alto impacto con Redux y Tailwind CSS, garantizando una UX fluida y gestión de estado robusta.',
         ],
         tech: [
@@ -512,7 +538,7 @@ export const ui = {
       {
         title: "ACM ICPC / Strong Byte (2020 — 2024)",
         description:
-          "3 veces clasificado a las Finales Sudamericanas de programación competitiva.",
+          "2 veces clasificado a las Finales Sudamericanas de programación competitiva.",
       },
     ],
     "volunteer.title": "Comunidad y Liderazgo",

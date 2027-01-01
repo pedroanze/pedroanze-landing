@@ -6,7 +6,7 @@ const newTabSuffix =
   lang === "es" ? " (abre en pestaña nueva)" : " (opens in new tab)";
 ---
 
-<footer class="relative z-10 mx-auto max-w-[640px] px-6">
+<footer class="relative z-10 mx-auto mt-auto w-full max-w-[640px] px-6 pb-4">
   <div
     class="border-gray-ultra-dim text-gray-dim grid grid-cols-3 items-center border-t py-4 text-[11px] font-medium tracking-tight"
   >
@@ -16,7 +16,7 @@ const newTabSuffix =
         href="/en/"
         onclick="localStorage.setItem('language', 'en')"
         aria-current={lang === "en" ? "page" : undefined}
-        class={`${lang === "en" ? "text-light-text dark:text-white" : "text-gray-dim/30 dark:text-gray-dim/40"}`}
+        class={`${lang === "en" ? "text-light-text dark:text-white" : "text-gray-dim"}`}
         >EN</a
       >
       <span class="opacity-20">/</span>
@@ -24,7 +24,7 @@ const newTabSuffix =
         href="/es/"
         onclick="localStorage.setItem('language', 'es')"
         aria-current={lang === "es" ? "page" : undefined}
-        class={`${lang === "es" ? "text-light-text dark:text-white" : "text-gray-dim/30 dark:text-gray-dim/40"}`}
+        class={`${lang === "es" ? "text-light-text dark:text-white" : "text-gray-dim"}`}
         >ES</a
       >
     </div>
@@ -37,7 +37,7 @@ const newTabSuffix =
         aria-label={`GitHub${newTabSuffix}`}
         class="hover:text-light-text dark:hover:text-dark-text group p-2 transition-colors"
       >
-        <Github size={20} strokeWidth={1.5} />
+        <Github size={20} stroke-width={1.25} />
       </a>
       <a
         href="https://www.linkedin.com/in/pedroanze/"
@@ -45,7 +45,7 @@ const newTabSuffix =
         aria-label={`LinkedIn${newTabSuffix}`}
         class="hover:text-light-text dark:hover:text-dark-text p-2 transition-colors"
       >
-        <Linkedin size={20} strokeWidth={1.5} />
+        <Linkedin size={20} stroke-width={1.25} />
       </a>
       <a
         href="https://www.instagram.com/pedroanze_/"
@@ -53,7 +53,7 @@ const newTabSuffix =
         aria-label={`Instagram${newTabSuffix}`}
         class="hover:text-light-text dark:hover:text-dark-text p-2 transition-colors"
       >
-        <Instagram size={20} strokeWidth={1.5} />
+        <Instagram size={20} stroke-width={1.25} />
       </a>
     </div>
 
@@ -61,11 +61,11 @@ const newTabSuffix =
     <div class="relative z-20 flex justify-end">
       <button
         id="theme-toggle"
-        class="-mr-2 flex cursor-pointer items-center gap-2 p-2 transition-opacity hover:opacity-100"
+        class="hover:text-light-text dark:hover:text-dark-text -mr-2 flex cursor-pointer items-center gap-2 p-2 transition-colors"
         aria-label="Toggle theme"
       >
-        <Sun class="hidden h-5 w-5 text-white dark:block" strokeWidth={1.5} />
-        <Moon class="h-5 w-5 text-black dark:hidden" strokeWidth={1.5} />
+        <Sun class="hidden h-5 w-5 dark:block" stroke-width={1.25} />
+        <Moon class="h-5 w-5 dark:hidden" stroke-width={1.25} />
       </button>
     </div>
   </div>
