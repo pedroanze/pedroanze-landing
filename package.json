@@ -10,6 +10,7 @@
     "astro": "astro",
     "lint": "eslint .",
     "format": "prettier --write .",
+    "og": "node scripts/og-banners.mjs",
     "talks:covers": "node scripts/talk-covers.mjs",
     "proposals:og": "node scripts/proposal-og.mjs"
   },

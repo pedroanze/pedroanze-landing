@@ -18,7 +18,7 @@ const {
   title,
   description = useTranslations(Astro.props.lang)("home.meta.description"),
   lang = "en",
-  image = new URL("/og.jpg", Astro.site ?? Astro.url).href,
+  image = new URL("/og/home.jpg", Astro.site ?? Astro.url).href,
   canonicalUrl = Astro.site
     ? new URL(Astro.url.pathname, Astro.site).href
     : Astro.url.href,

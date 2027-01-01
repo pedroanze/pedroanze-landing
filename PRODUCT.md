@@ -38,7 +38,7 @@ Pedro's differentiator, in his own words: **"liderazgo tech, gestión de equipos
 ## Brand Commitments
 
 - Name: **Pedro Anze**. Tagline used across surfaces: "AI-native Software Engineer | Community Leader."
-- Portrait: original line drawing of Pedro (wayfarer glasses, side-swept hair, hoodie). It lives as inline SVG in `src/components/Loader.astro` and, exported, as `public/og.jpg` (default share image) and `public/pedro-anze.png` (JSON-LD Person). The favicon uses the reduced mark: hair and glasses only.
+- Portrait: original line drawing of Pedro (wayfarer glasses, side-swept hair, hoodie). Its strokes live in `src/assets/portrait.json`, drawn by `src/components/Loader.astro` and, exported, as `public/og/*.jpg` (share banners, one per page) and `public/pedro-anze.png` (JSON-LD Person). The favicon uses the reduced mark: hair and glasses only.
 - Voice for written content (blog, experience, about) follows the dedicated `pedro-writing-style` skill: Spanish-primary with natural technical Spanglish, "Yo ocupo" (never "uso"), narrative/anecdotal openings, kaomojis (o/, \o/, ^^), never corporate jargon.
 - Social presence: LinkedIn (`/in/pedroanze`), GitHub (`pedroanze`), Instagram (`pedroanze_`).
 

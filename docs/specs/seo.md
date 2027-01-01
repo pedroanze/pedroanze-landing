@@ -11,7 +11,7 @@ Estado: fases 1 y 2 implementadas en `feat/seo-audit`; fase 3 pendiente. Auditor
 
 ## Fase 2: cómo te muestran
 
-1. `twitter:card` grande por defecto, con `og.jpg`.
+1. `twitter:card` grande por defecto, con un banner propio por página (`scripts/og-banners.mjs`).
 2. Posts: `og:type` `article`, fecha de publicación y datos estructurados `BlogPosting` con autor.
 3. Persona (JSON-LD): agregar IA, liderazgo técnico y GDG Tarija, e idiomas. Incluir `WebSite`.
 4. Títulos y descripciones:
