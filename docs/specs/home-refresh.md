@@ -24,14 +24,9 @@ Que alguien que entra por primera vez entienda en segundos qué hace Pedro, qué
 
 Se actualiza también en `/links`, donde está escrito a mano.
 
-### 1.2 Fila de links bajo el tagline
+### 1.2 Fila de links bajo el tagline: descartada
 
-Texto pequeño en gris, mismo estilo que los links "Volver" actuales. Sin botones ni íconos.
-
-- es: `CV · LinkedIn · Agendar una llamada`
-- en: `Resume · LinkedIn · Book a call`
-
-Destinos: `/cv/es/` o `/cv/en/`, LinkedIn y `/meet/`. En móvil la fila puede partirse en dos líneas.
+Se probó CV, LinkedIn y llamada bajo el tagline y se retiró para dejar el hero limpio.
 
 ### 1.3 Bio más corta
 
@@ -102,7 +97,7 @@ Página de proyectos, casos de estudio, fotos en la home, últimos posts en la h
 ## Archivos afectados
 
 - `src/i18n/ui.ts`: todos los textos.
-- `src/components/Hero.astro`: fila de links.
+- `src/components/Hero.astro`: espaciado.
 - `src/components/Loader.astro`, `src/components/SEO.astro`, `public/favicon.ico` (Fase 4).
 - `src/components/Footer.astro`, `src/styles/global.css`.
 - `src/pages/[lang]/experience.astro`, `src/pages/links.astro`.
@@ -113,6 +108,5 @@ Página de proyectos, casos de estudio, fotos en la home, últimos posts en la h
 - es y en tienen el mismo contenido.
 - Se ve bien a 390px y 1440px, en claro y oscuro, sin scroll horizontal.
 - Texto gris con contraste mínimo de 4.5:1.
-- Los links de la fila abren el destino correcto.
 - `npm run build` pasa y ESLint no suma errores en los archivos tocados.
 - Cada fase va en un commit separado, para poder revertirla sola.

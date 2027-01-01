@@ -15,9 +15,6 @@ export const ui = {
       'I’ve spent the last few years between startups and corporate environments, shipping quality software under tight deadlines. Today I lead SaaS development at Uplabs AI; before that, I was CTO at Favorcito. The details are in my <a href="/en/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Drop me a line</a> if you want to talk leadership, dev, or collaborate on impactful projects. In my free time, I also write about my experiences and lessons learned in the tech world on my <a href="/en/blog/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
-    "home.links.label": "Quick links",
-    "home.links.cv": "Resume",
-    "home.links.meet": "Book a call",
     "loader.greeting": "// hi, I’m Pedro",
     "nav.about": "About me",
     "nav.blog": "Blog",
@@ -334,9 +331,6 @@ export const ui = {
       'He pasado los últimos años entre startups y el mundo corporativo, entregando software de calidad con deadlines encima. Hoy lidero el desarrollo del SaaS en Uplabs AI; antes fui CTO de Favorcito. El detalle está en mi <a href="/es/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o colaborar en proyectos de impacto. En mis ratos libres, también escribo sobre mis experiencias y aprendizajes en el mundo tech en mi <a href="/es/blog/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
-    "home.links.label": "Accesos rápidos",
-    "home.links.cv": "CV",
-    "home.links.meet": "Agendar una llamada",
     "loader.greeting": "// hola, soy Pedro",
     "nav.about": "Sobre mí",
     "nav.blog": "Blog",
