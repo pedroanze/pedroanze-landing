@@ -16,7 +16,7 @@ const newTabSuffix =
         href="/en/"
         onclick="localStorage.setItem('language', 'en')"
         aria-current={lang === "en" ? "page" : undefined}
-        class={`${lang === "en" ? "text-light-text dark:text-white" : "text-gray-dim/30 dark:text-gray-dim/40"}`}
+        class={`${lang === "en" ? "text-light-text dark:text-white" : "text-gray-dim"}`}
         >EN</a
       >
       <span class="opacity-20">/</span>
@@ -24,7 +24,7 @@ const newTabSuffix =
         href="/es/"
         onclick="localStorage.setItem('language', 'es')"
         aria-current={lang === "es" ? "page" : undefined}
-        class={`${lang === "es" ? "text-light-text dark:text-white" : "text-gray-dim/30 dark:text-gray-dim/40"}`}
+        class={`${lang === "es" ? "text-light-text dark:text-white" : "text-gray-dim"}`}
         >ES</a
       >
     </div>

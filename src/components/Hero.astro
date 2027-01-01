@@ -3,6 +3,12 @@ import { useTranslations } from "../i18n/utils";
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+const quickLinks = [
+  { label: t("home.links.cv"), href: `/cv/${lang}/` },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/pedroanze/" },
+  { label: t("home.links.meet"), href: "/meet/" },
+];
 ---
 
 <div class="container-minimal relative z-0 space-y-16">
@@ -11,6 +17,23 @@ const t = useTranslations(lang);
     <div class="space-y-1">
       <h1 class="text-2xl">{t("site.name")}</h1>
       <p class="text-gray-dim text-sm">{t("site.tagline")}</p>
+      <nav aria-label={t("home.links.label")}>
+        <ul class="text-gray-dim flex flex-wrap gap-x-2 text-sm">
+          {
+            quickLinks.map(({ label, href }, i) => (
+              <li class="flex gap-x-2">
+                {i > 0 && <span aria-hidden="true">·</span>}
+                <a
+                  href={href}
+                  class="hover:text-light-text dark:hover:text-dark-text -my-1 py-1 transition-colors"
+                >
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </div>
     <div
       class="max-w-2xl space-y-4 text-base leading-relaxed text-gray-700 dark:text-gray-300"

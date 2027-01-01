@@ -37,7 +37,7 @@ Pedro's differentiator, in his own words: **"liderazgo tech, gestión de equipos
 
 ## Brand Commitments
 
-- Name: **Pedro Anze**. Tagline used across surfaces: "Software Engineer | Community Leader."
+- Name: **Pedro Anze**. Tagline used across surfaces: "AI-native Software Engineer | Community Leader."
 - Logo asset: hosted on Cloudinary (`logo_pedro_Anze_qyuqfo`), used in the loader, SEO/OG image default, and JSON-LD Person schema.
 - Voice for written content (blog, experience, about) follows the dedicated `pedro-writing-style` skill: Spanish-primary with natural technical Spanglish, "Yo ocupo" (never "uso"), narrative/anecdotal openings, kaomojis (o/, \o/, ^^), never corporate jargon.
 - Social presence: LinkedIn (`/in/pedroanze`), GitHub (`pedroanze`), Instagram (`pedroanze_`).

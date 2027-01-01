@@ -8,13 +8,16 @@ export const defaultLang = "en";
 export const ui = {
   en: {
     "site.name": "Pedro Anze",
-    "site.tagline": "Software Engineer | Community Leader",
+    "site.tagline": "AI-native Software Engineer | Community Leader",
     "site.bio.p1":
-      'I’m a software engineer and community leader. I focus on building high-performance digital products with a refined user experience, ranging from web and mobile to AI-driven solutions. If you’re curious about who I am outside of code and my take on technology, you can <a href="/en/about/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
+      'I’m a software engineer and community leader. I focus on building digital products end to end: web, mobile and AI agents. If you’re curious about who I am outside of code, you can <a href="/en/about/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">read more about me</a>.',
     "site.bio.p2":
-      'I\'ve spent the last few years bridging the gap between startups and corporate environments, shipping quality software under tight deadlines. Currently, I lead the SaaS development at Uplabs AI, deploying AI employees for corporates. Previously, as CTO at Favorcito, I scaled the platform to 50k+ users and achieved regional expansion in LATAM. To dive deeper into the technical and management challenges I\'ve tackled, check out my <a href="/en/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
+      'I’ve spent the last few years between startups and corporate environments, shipping quality software under tight deadlines. Today I lead SaaS development at Uplabs AI; before that, I was CTO at Favorcito. The details are in my <a href="/en/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">professional experience</a>.',
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Drop me a line</a> if you want to talk leadership, dev, or collaborate on impactful projects. In my free time, I also write about my experiences and lessons learned in the tech world on my <a href="/en/blog/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
+    "home.links.label": "Quick links",
+    "home.links.cv": "Resume",
+    "home.links.meet": "Book a call",
     "nav.about": "About me",
     "nav.blog": "Blog",
     "nav.experience": "Experience",
@@ -311,13 +314,16 @@ export const ui = {
   },
   es: {
     "site.name": "Pedro Anze",
-    "site.tagline": "Software Engineer | Community Leader",
+    "site.tagline": "AI-native Software Engineer | Community Leader",
     "site.bio.p1":
-      'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales con una experiencia de usuario refinada y de alto rendimiento, integrando desde web y mobile hasta soluciones con IA. Si tienes curiosidad sobre quién soy fuera del código y cómo entiendo la tecnología, puedes <a href="/es/about/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
+      'Soy ingeniero de software y líder de comunidades. Me enfoco en buildear productos digitales de punta a punta: web, mobile y agentes de IA. Si tienes curiosidad sobre quién soy fuera del código, puedes <a href="/es/about/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">leer más sobre mí</a>.',
     "site.bio.p2":
-      'He pasado los últimos años entre startups y el mundo corporativo, enfrentando el reto de entregar software de calidad con deadlines encima. Actualmente lidero el desarrollo del SaaS en Uplabs AI, desplegando empleados de IA para corporativos. Antes, como CTO de Favorcito, escalé la plataforma a más de 50k usuarios y logré la expansión regional en LATAM. Si quieres profundizar en los desafíos técnicos y de gestión que he manejado, puedes revisar mi <a href="/es/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
+      'He pasado los últimos años entre startups y el mundo corporativo, entregando software de calidad con deadlines encima. Hoy lidero el desarrollo del SaaS en Uplabs AI; antes fui CTO de Favorcito. El detalle está en mi <a href="/es/experience/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">experiencia profesional</a>.',
     "site.bio.p3":
       '<a href="mailto:pedro2528anze@gmail.com" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">Escríbeme</a> si quieres charlar sobre liderazgo, desarrollo o colaborar en proyectos de impacto. En mis ratos libres, también escribo sobre mis experiencias y aprendizajes en el mundo tech en mi <a href="/es/blog/" class="font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-500 hover:decoration-gray-900 dark:hover:decoration-white transition-colors">blog</a> ^^.',
+    "home.links.label": "Accesos rápidos",
+    "home.links.cv": "CV",
+    "home.links.meet": "Agendar una llamada",
     "nav.about": "Sobre mí",
     "nav.blog": "Blog",
     "nav.experience": "Experiencia",

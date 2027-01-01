@@ -6,7 +6,8 @@ colors:
   paper: "#faf9f6"
   ink-inverted: "#ededed"
   paper-inverted: "#121212"
-  graphite: "#888888"
+  graphite: "#6b6b6b"
+  graphite-inverted: "#888888"
   graphite-faint: "rgba(136, 136, 136, 0.4)"
   neutral-surface-light: "#f3f4f6"
   neutral-surface-dark: "#27272a"
@@ -96,7 +97,7 @@ Effectively grayscale — the entire system runs on two ink/paper pairs (light a
 ### Neutral
 
 - **Warm Bone Paper** (`#faf9f6` light-mode background) / **Near-Black Paper** (`#121212` dark-mode background): the page canvas. Warm and slightly off-white, never stark `#ffffff`.
-- **Graphite Dim** (`#888888`): secondary/muted text — dates, footer nav, disabled-feeling states. One value shared across both themes at ~60% perceived weight.
+- **Graphite Dim** (`#6b6b6b` light / `#888888` dark): secondary/muted text — dates, footer nav, disabled-feeling states. Each value keeps at least 4.5:1 contrast on its page canvas; don't lower it with opacity.
 - **Graphite Faint** (`rgba(136,136,136,0.4)`): dividers and hairline borders (e.g. the footer's top border).
 - **Paper Surface** (`#f3f4f6` light / `#27272a` dark): subtle fill for image placeholders, skeleton loaders, and tag chip backgrounds — one step off the page canvas, never a hard block.
 - **Hairline Border** (`#e5e7eb` light / `#374151` dark): table borders, ring-outlines around framed images.
@@ -171,7 +172,7 @@ Rounded corners scale with a surface's size, not its importance: small interacti
 
 ### Label / Comment Caption (signature component)
 
-The recurring `.mono-small` eyebrow (`11px`, uppercase, `0.1em` tracking, mono, `graphite` at 50% opacity) doubles as two things: a section marker (e.g. "EXPERIENCE") and — prefixed with `// ` — an image caption styled as a code comment. Both are confirmed, reusable patterns; see the Comment Caption Rule under Typography.
+The recurring `.mono-small` eyebrow (`11px`, uppercase, `0.1em` tracking, mono, `graphite`) doubles as two things: a section marker (e.g. "EXPERIENCE") and — prefixed with `// ` — an image caption styled as a code comment. Both are confirmed, reusable patterns; see the Comment Caption Rule under Typography.
 
 ## Do's and Don'ts
 
