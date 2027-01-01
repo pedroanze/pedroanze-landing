@@ -43,4 +43,30 @@ const quickLinks = [
       <p set:html={t("site.bio.p3")} />
     </div>
   </header>
+
+  <section class="space-y-6">
+    <h2 class="mono-small">{t("home.work.title")}</h2>
+    <ul class="space-y-6">
+      {
+        t("home.work.items").map(({ name, href, text, period }) => (
+          <li class="space-y-1">
+            <div class="flex items-baseline justify-between gap-4">
+              <a
+                href={href}
+                class="text-sm font-medium underline decoration-gray-400 transition-colors hover:decoration-gray-900 dark:decoration-gray-500 dark:hover:decoration-white"
+              >
+                {name}
+              </a>
+              <span class="text-gray-dim shrink-0 font-mono text-xs tracking-widest">
+                {period}
+              </span>
+            </div>
+            <p class="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+              {text}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </div>
