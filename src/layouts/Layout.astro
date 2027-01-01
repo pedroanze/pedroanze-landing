@@ -11,6 +11,8 @@ interface Props {
   image?: string;
   hideLoader?: boolean;
   noindex?: boolean;
+  publishedDate?: string;
+  articleImage?: string;
 }
 
 const {
@@ -20,6 +22,8 @@ const {
   image,
   hideLoader = false,
   noindex = false,
+  publishedDate,
+  articleImage,
 } = Astro.props;
 ---
 
@@ -39,6 +43,8 @@ const {
       lang={lang}
       image={image}
       noindex={noindex}
+      publishedDate={publishedDate}
+      articleImage={articleImage}
     />
 
     <!-- Fonts: General Sans (body/headings) + JetBrains Mono (labels) -->
