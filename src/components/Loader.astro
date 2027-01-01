@@ -1,5 +1,124 @@
 ---
+import { useTranslations } from "../i18n/utils";
 
+interface Props {
+  lang?: string;
+}
+
+interface Stroke {
+  d: string;
+  /** Segundos desde que aparece el loader */
+  delay: number;
+  time: number;
+  kind?: string;
+}
+
+const { lang = "es" } = Astro.props;
+const t = useTranslations(lang);
+
+// Retrato propio. Cada trazo se dibuja en orden: lentes, pelo, rostro y hoodie.
+const glasses: Stroke[] = [
+  {
+    d: "M352 436C420 424 510 426 566 440C574 490 560 560 530 590C495 612 420 612 392 588C362 550 348 490 352 436Z",
+    delay: 0,
+    time: 0.3,
+  },
+  { d: "M566 454C582 444 612 444 628 454", delay: 0.2, time: 0.1 },
+  {
+    d: "M842 436C774 424 684 426 628 440C620 490 634 560 664 590C699 612 774 612 802 588C832 550 846 490 842 436Z",
+    delay: 0.15,
+    time: 0.3,
+  },
+  {
+    d: "M354 440C420 430 510 432 564 445",
+    delay: 0.25,
+    time: 0.15,
+    kind: "bar",
+  },
+  {
+    d: "M840 440C774 430 684 432 630 445",
+    delay: 0.3,
+    time: 0.15,
+    kind: "bar",
+  },
+  { d: "M350 450L330 456", delay: 0.3, time: 0.1 },
+  { d: "M844 450L866 456", delay: 0.35, time: 0.1 },
+];
+
+const strands: Stroke[] = [
+  { d: "M388 172C460 50 640 0 800 62", delay: 0.5, time: 0.2, kind: "strand" },
+  {
+    d: "M405 186C510 90 700 75 862 142",
+    delay: 0.55,
+    time: 0.2,
+    kind: "strand",
+  },
+  {
+    d: "M428 206C540 170 720 175 868 228",
+    delay: 0.6,
+    time: 0.2,
+    kind: "strand",
+  },
+  {
+    d: "M900 262C914 320 918 380 912 440",
+    delay: 0.65,
+    time: 0.2,
+    kind: "strand",
+  },
+  {
+    d: "M312 400C310 340 320 290 340 240",
+    delay: 0.7,
+    time: 0.2,
+    kind: "strand",
+  },
+];
+
+const face: Stroke[] = [
+  {
+    d: "M326 500C326 600 330 690 348 760C370 830 420 880 470 920C540 965 650 965 710 930C780 885 820 830 842 760C862 690 868 600 868 500",
+    delay: 0.5,
+    time: 0.4,
+  },
+  {
+    d: "M290 505C278 560 290 640 305 690C312 712 322 720 338 716",
+    delay: 0.55,
+    time: 0.2,
+  },
+  {
+    d: "M928 505C934 570 920 650 900 705C892 728 878 732 856 728",
+    delay: 0.6,
+    time: 0.2,
+  },
+  {
+    d: "M378 380C415 352 478 358 530 384",
+    delay: 0.45,
+    time: 0.15,
+    kind: "brow",
+  },
+  {
+    d: "M662 384C714 358 780 354 820 382",
+    delay: 0.5,
+    time: 0.15,
+    kind: "brow",
+  },
+  { d: "M548 642C572 664 622 664 646 640", delay: 0.65, time: 0.15 },
+  { d: "M482 742C545 770 650 768 716 732", delay: 0.75, time: 0.2 },
+  {
+    d: "M408 850C340 850 250 870 232 930C222 990 240 1010 245 1030C215 1050 208 1075 210 1100C150 1115 95 1135 50 1160",
+    delay: 0.6,
+    time: 0.35,
+  },
+  {
+    d: "M814 848C880 825 960 820 985 842C1005 870 1000 910 1012 940C1016 970 1005 985 1010 1000C1040 1010 1046 1030 1042 1050C1090 1057 1130 1067 1160 1080",
+    delay: 0.65,
+    time: 0.35,
+  },
+  { d: "M411 885C410 1000 435 1085 505 1160", delay: 0.75, time: 0.25 },
+  { d: "M810 885C812 975 735 1085 640 1160", delay: 0.75, time: 0.25 },
+];
+
+const hair =
+  "M290 500C272 420 270 330 300 255C315 215 335 190 362 172C372 80 450 -10 570 -45C690 -75 800 -40 870 30C900 60 935 75 975 70C965 110 945 135 920 150C945 230 952 320 944 400C941 450 936 475 930 500L868 500C866 450 858 400 846 350C838 318 826 292 806 268C690 306 510 290 400 205C385 250 366 290 358 340C345 400 335 450 330 500Z";
 ---
 
 <noscript>
@@ -12,94 +131,177 @@
 
 <div
   id="loader"
-  class="bg-light-bg dark:bg-dark-bg pointer-events-none fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-700"
+  class="bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 transition-opacity duration-300"
 >
-  <div class="loader-ring-wrapper">
-    <!-- Texto circular rotando -->
-    <svg
-      class="circular-text"
-      viewBox="0 0 200 200"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <defs>
+  <svg
+    class="portrait"
+    viewBox="30 -60 1150 1225"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <defs>
+      <mask
+        id="loader-hair"
+        maskUnits="userSpaceOnUse"
+        x="150"
+        y="-100"
+        width="900"
+        height="700"
+      >
         <path
-          id="textCircle"
-          d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0"></path>
-      </defs>
-      <text class="ring-text">
-        <textPath href="#textCircle" startOffset="0%">
-          Pedro Anze · Pedro Anze · Pedro Anze · Pedro Anze ·
-        </textPath>
-      </text>
-    </svg>
-
-    <!-- Logo centrado con pulso -->
-    <img
-      src="https://res.cloudinary.com/dkoqe8las/image/upload/q_auto,f_auto,w_200/v1772665384/logo_pedro_Anze_qyuqfo.png"
-      alt="Pedro Anze"
-      width="100"
-      height="100"
-      class="loader-logo animate-pulse-logo"
-    />
-  </div>
+          pathLength="1"
+          class="brush"
+          style="--delay:0.25s;--time:0.45s"
+          d="M310 560C270 300 380 80 600 80C830 80 920 260 900 560"></path>
+      </mask>
+    </defs>
+    <g>
+      {
+        glasses.map(({ d, delay, time, kind }) => (
+          <path
+            pathLength="1"
+            class:list={["stroke", kind]}
+            style={`--delay:${delay}s;--time:${time}s`}
+            d={d}
+          />
+        ))
+      }
+    </g>
+    <g class="eyes">
+      <ellipse cx="470" cy="495" rx="17" ry="23"></ellipse>
+      <ellipse cx="722" cy="499" rx="17" ry="23"></ellipse>
+    </g>
+    <g mask="url(#loader-hair)">
+      <path class="hair" d={hair}></path>
+    </g>
+    <g>
+      {
+        strands.map(({ d, delay, time, kind }) => (
+          <path
+            pathLength="1"
+            class:list={["stroke", kind]}
+            style={`--delay:${delay}s;--time:${time}s`}
+            d={d}
+          />
+        ))
+      }
+      {
+        face.map(({ d, delay, time, kind }) => (
+          <path
+            pathLength="1"
+            class:list={["stroke", kind]}
+            style={`--delay:${delay}s;--time:${time}s`}
+            d={d}
+          />
+        ))
+      }
+    </g>
+  </svg>
+  <p class="greeting text-gray-dim font-mono text-xs">
+    {t("loader.greeting")}
+  </p>
 </div>
 
 <style>
-  .loader-ring-wrapper {
-    position: relative;
-    width: 200px;
-    height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .portrait {
+    width: 190px;
+    height: auto;
+    overflow: visible;
   }
 
-  .circular-text {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    animation: spin 8s linear infinite;
+  .stroke,
+  .brush {
+    fill: none;
+    stroke-dasharray: 1 2;
+    animation: draw var(--time) cubic-bezier(0.6, 0, 0.2, 1) var(--delay) both;
   }
 
-  .ring-text {
-    font-size: 11.5px;
-    font-family: inherit;
-    font-weight: 500;
-    letter-spacing: 0.27em;
+  .stroke {
+    stroke: currentColor;
+    stroke-width: 13;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .brush {
+    stroke: #fff;
+    stroke-width: 440;
+  }
+
+  .stroke.bar {
+    stroke-width: 30;
+  }
+
+  .stroke.brow {
+    stroke-width: 20;
+  }
+
+  .stroke.strand {
+    stroke: #8d919b;
+    stroke-width: 8;
+  }
+
+  .hair {
     fill: currentColor;
-    opacity: 0.45;
+    stroke: currentColor;
+    stroke-width: 10;
+    stroke-linejoin: round;
   }
 
-  .loader-logo {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
+  :global(.dark) .hair {
+    fill: #2a2a2a;
   }
 
-  @keyframes spin {
-    from {
-      transform: rotate(0deg);
+  .eyes {
+    fill: currentColor;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation:
+      appear 0.1s 0.4s both,
+      blink 0.17s 1.1s;
+  }
+
+  .greeting {
+    animation: appear 0.3s 0.75s both;
+  }
+
+  @keyframes draw {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 0;
     }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes pulse-logo {
-    0%,
-    100% {
+    2% {
       opacity: 1;
     }
-    50% {
-      opacity: 0.5;
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 1;
     }
   }
 
-  .animate-pulse-logo {
-    animation: pulse-logo 2.5s ease-in-out infinite;
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      transform: scaleY(0.08);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stroke,
+    .brush {
+      stroke-dasharray: none;
+      animation: none;
+    }
+
+    .eyes,
+    .greeting {
+      animation: none;
+    }
   }
 </style>
 
@@ -127,7 +329,10 @@
       loader.style.pointerEvents = "none";
     };
 
-    const timer = setTimeout(dismiss, 2000);
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const timer = setTimeout(dismiss, reducedMotion ? 400 : 1400);
 
     // Tap-to-dismiss: si alguien quiere saltarse la animación, no lo hacemos esperar
     loader.addEventListener(

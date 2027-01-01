@@ -1,6 +1,6 @@
 # Spec: ajuste gradual de la home
 
-Estado: **borrador, pendiente de aprobación**. No se escribe código hasta aprobarla.
+Estado: aprobada, en implementación en `feat/home-refresh`.
 
 ## Objetivo
 
@@ -70,7 +70,7 @@ Título: `Lo que he construido` / `Things I've built`
 | Contratos Abiertos | +20k documentos públicos, consultables al instante.       | 20k+ public documents, instantly searchable.         | 2023 — 2024 |
 | GDG Tarija         | Comunidad, talleres y hackatones.                         | Community, workshops and hackathons.                 | 2022 —      |
 
-Los tres primeros enlazan a su sitio y GDG Tarija a `/talks/`.
+Uplabs AI y Favorcito enlazan a su sitio y GDG Tarija a `/talks/`. Contratos Abiertos va sin link porque su dominio ya no responde.
 
 ## Fase 3: correcciones en las páginas internas
 
@@ -86,11 +86,11 @@ Los tres primeros enlazan a su sitio y GDG Tarija a `/talks/`.
 
 ## Fase 4: loader con ilustración propia
 
-Dirección: retrato con pelo sólido en el loader y símbolo de pelo y lentes en el favicon. **Falta el visto bueno final del dibujo** antes de integrarlo.
+Dirección: retrato con pelo sólido en el loader y símbolo de pelo y lentes en el favicon. Dibujo aprobado.
 
 - **Ilustración:** retrato original en SVG que reemplaza al avatar hecho en Notion. Rostro a línea y pelo sólido. Rasgos: lentes tipo wayfarer, pelo peinado hacia un costado, sonrisa leve y hoodie. En modo oscuro el pelo va en gris oscuro con contorno claro.
 - **Animación:** el retrato se dibuja trazo a trazo (lentes, pelo como pincelada, rostro), parpadea una vez y se desvanece.
-- **Texto:** el anillo giratorio se reemplaza por una línea en mono bajo el retrato: `// hola, soy Pedro o/` / `// hi, I'm Pedro o/`.
+- **Texto:** el anillo giratorio se reemplaza por una línea en mono bajo el retrato: `// hola, soy Pedro` / `// hi, I'm Pedro`.
 - **Duración:** 1,4 s en total, una vez por sesión, y se salta con un clic. Con `prefers-reduced-motion`, el retrato aparece quieto y se va en 0,4 s.
 - **Peso:** SVG dentro de la página, sin librerías ni descarga externa.
 - **Reuso:** el mismo retrato reemplaza al logo actual en la imagen para compartir y en los datos de SEO, en PNG. El favicon ocupa una versión reducida a lentes y pelo.

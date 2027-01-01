@@ -57,7 +57,7 @@ const {
     <ViewTransitions />
   </head>
   <body>
-    {!hideLoader && <Loader />}
+    {!hideLoader && <Loader lang={lang} />}
     <div
       class="bg-light-bg/60 dark:bg-dark-bg/60 pointer-events-none fixed top-0 right-0 left-0 z-40 h-24 backdrop-blur-md"
       style="mask-image: linear-gradient(to bottom, black 0%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);"
